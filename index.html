@@ -289,7 +289,19 @@ footer{border-top:1px solid var(--line);background:#f2f6f9}
       </div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner">© 2026 Jiaxin Liu</div></footer>
+  <footer><div class="wrap footer-inner">© <span id="copyright-year"></span> Jiaxin Liu</div></footer>
+  <script>
+    (() => {
+      const yearLabel = document.getElementById('copyright-year');
+      function updateYear() {
+        const now = new Date();
+        yearLabel.textContent = String(now.getFullYear());
+        const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        window.setTimeout(updateYear, nextMidnight.getTime() - now.getTime());
+      }
+      updateYear();
+    })();
+  </script>
 <script>(() => {
   const sections = Array.from(document.querySelectorAll('main > .view'));
   const nav = document.getElementById('sections');
