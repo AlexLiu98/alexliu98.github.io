@@ -163,7 +163,12 @@ footer{border-top:1px solid var(--line);background:#f2f6f9}
     .identity h1 span { white-space: nowrap; }
     .identity .name-zh { font: 400 .80em/1 "Jiaxin Signature", "Kaiti SC", KaiTi, serif; letter-spacing: 0; }
     .identity .portrait { object-position: 50% 20%; }
+    #publications .entry {
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: 2rem;
+    }
     @media (max-width: 37rem) {
+      #publications .entry-meta { margin-bottom: .3rem; }
       .identity h1 { font-size: clamp(1.82rem, 7.7vw, 2.85rem); }
     }
     @media (max-width: 23rem) {
@@ -238,7 +243,7 @@ footer{border-top:1px solid var(--line);background:#f2f6f9}
       <div class="page-band"><div class="wrap"><h1 id="pub-heading">Publications</h1></div></div>
       <div class="wrap page-body">
         <div class="entry"><p class="entry-meta">2026</p><article>
-          <h2 style="text-wrap: balance">Boundary Hölder Regularity for the Fractional <i>p</i>-Laplacian with Integrable Data</h2>
+          <h2>Boundary Hölder Regularity for the Fractional <i>p</i>-Laplacian with Integrable Data</h2>
           <p>Jiaxin Liu</p>
           <p><cite>Journal of Mathematical Analysis and Applications</cite>, accepted for publication.</p>
         </article></div>
