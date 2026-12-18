@@ -1,0 +1,2030 @@
+% !TeX program = pdflatex
+% Run pdfLaTeX twice with NonlinearPDE2-cover.jpg in this directory.
+\documentclass[a4paper,12pt,oneside]{book}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,txfonts,graphicx,tikz,tcolorbox,titlesec}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\tcbuselibrary{skins,breakable}
+\usepackage[margin=23mm,top=24mm,bottom=25mm,footskip=11mm]{geometry}
+\usepackage[unicode,bookmarksnumbered,pdfauthor={Jiaxin Liu},pdftitle={Nonlinear Partial Differential Equations II}]{hyperref}
+\definecolor{blueink}{HTML}{3E7094}
+\definecolor{pine}{HTML}{3D7461}
+\definecolor{sea}{HTML}{197D94}
+\definecolor{rust}{HTML}{B74424}
+\definecolor{berry}{HTML}{864864}
+\definecolor{ink}{HTML}{172C29}
+\definecolor{sage}{HTML}{DCECD9}
+\hypersetup{colorlinks,linkcolor=berry,citecolor=pine,urlcolor=blueink}
+\pagestyle{plain}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{4pt plus 1pt minus 1pt}
+\setlength\emergencystretch{2em}
+\allowdisplaybreaks[2]
+\titleformat{\chapter}[hang]{\centering\color{blueink}\bfseries\fontsize{25}{29}\selectfont}{Chapter \thechapter}{.65em}{}
+\titlespacing*{\chapter}{0pt}{9pt}{16pt}
+\titleformat{\section}{\color{blueink}\fontsize{18}{21}\selectfont\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\color{blueink}\large\bfseries}{\thesubsection}{.6em}{}
+\setcounter{tocdepth}{1}
+\makeatletter
+\let\plainchapterentry\l@chapter
+\renewcommand*\l@chapter[2]{\begingroup
+  \renewcommand*\numberline[1]{\makebox[5.5em][l]{Chapter~##1}}%
+  \plainchapterentry{#1}{#2}\endgroup}
+\makeatother
+\newcounter{result}[chapter]
+\renewcommand\theresult{\thechapter.\arabic{result}}
+\newcommand{\statement}[3]{\newenvironment{#1}[1]{%
+\refstepcounter{result}\begin{tcolorbox}[enhanced,unbreakable,boxrule=.5pt,arc=1mm,colback=#3!5!white,colframe=#3!88!white,colbacktitle=#3,
+attach boxed title to top left={xshift=4.4mm,yshift=-2.6mm},
+boxed title style={sharp corners,boxrule=0pt,left=2mm,right=2mm,top=.65mm,bottom=.65mm,boxsep=0pt},
+title={\textbf{#2 \theresult}\enspace(##1)},fonttitle=\fontsize{14}{16}\selectfont,
+before skip=14pt,after skip=6pt,left=4.5mm,right=4.5mm,top=4.1mm,bottom=2mm,boxsep=.65mm]}{\end{tcolorbox}}}
+\statement{defn}{Definition}{pine}
+\statement{thm}{Theorem}{blueink}
+\statement{lem}{Lemma}{berry}
+\statement{prop}{Proposition}{sea}
+\statement{cor}{Corollary}{pine}
+\statement{ex}{Example}{rust}
+\newenvironment{pf}[1][Proof]{\par\noindent\pushQED{\qed}\textbf{\color{rust}#1.}\enspace\ignorespaces}{\popQED\par}
+\newcommand{\rem}{\par\textbf{\color{blueink}Remark.}\enspace}
+\newcommand{\step}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\avint}{\mathop{\mathchoice{\mkern2mu\vrule height .56ex depth -.45ex width .87em\mkern-15mu\int}{\mkern2mu\vrule height .56ex depth -.45ex width .69em\mkern-12mu\int}{\int}{\int}}\nolimits}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\weak}{\rightharpoonup}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\cc}{\Subset}
+\newcommand{\dd}{\,dx}
+\newcommand{\dt}{\,dt}
+\newcommand{\ds}{\,dS}
+\newcommand{\f}[2]{\frac{#1}{#2}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\xx}{x_0}
+\newcommand{\HH}{H^1_0(U)}
+\newcommand{\Lp}{L^p}
+\newcommand{\Wp}{W^{1,p}}
+\newcommand{\DG}{\mathrm{DG}}
+\newenvironment{fig}{\par\begin{center}\begin{tikzpicture}[>=Stealth,thick,draw=blueink,font=\small,text=ink]}{\end{tikzpicture}\end{center}}
+\newcommand{\captext}[1]{\par{\centering\small\color{pine}#1\par}\medskip}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\D}{\mathrm D}
+\newcommand{\e}{\mathrm e}
+\newcommand{\pp}{\partial}
+\newcommand{\la}{\lambda}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\si}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\vphi}{\varphi}
+\newcommand{\pL}{u_{\rm L}}
+\newcommand{\pR}{u_{\rm R}}
+\newcommand{\ut}{\underline u}
+\newcommand{\ot}{\overline u}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\absval}[1]{\left|#1\right|}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\dx}{\,dx}
+\newcommand{\dy}{\,dy}
+\newcommand{\dz}{\,dz}
+\newcommand{\eqn}[1]{\[\begin{aligned}#1\end{aligned}\]}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{pine}#1}\par\nobreak}
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)},every node/.style={inner sep=0pt,anchor=base west,text=ink}]
+\fill[sage] (0,0) rectangle (210,297);
+% Fine botanical linework on the title page, in millimetres.
+\begin{scope}[line cap=round,line join=round]
+\colorlet{stem}{pine!74!sage}
+\colorlet{leafink}{pine!57!sage}
+\def\sprig#1#2#3#4#5{%
+  \begin{scope}[shift={(#1,#2)},rotate=#3,scale=#4]
+    \draw[stem,line width=.34pt] (0,0) ..controls (1,.08) and (1.55,-.16).. (2.1,-.38);
+    \path[draw=leafink,fill=pine!#5!sage,line width=.29pt]
+      (2.1,-.38) ..controls (2.9,-2.16) and (5.5,-1.7).. (7.5,-2.18)
+       ..controls (6.2,-.92) and (4.72,1.22).. (2.1,-.38);
+    \draw[stem,line width=.22pt] (2.1,-.38) ..controls (3.56,-.63) and (5.05,-.85).. (6.82,-1.83);
+  \end{scope}}
+% A descending stem with two curled tendrils.
+\draw[stem,line width=.54pt] (211,12) ..controls (199,18) and (204,30)..(197,40)
+ ..controls (190,50) and (196,58).. (190,71)
+ ..controls (184,84) and (171,80)..(162,92)
+ ..controls (154,102.67) and (146,96)..(137,103)
+ ..controls (130,108.44) and (127,102)..(130,100.8)
+ ..controls (131.85,100.06) and (132.6,102.5)..(131,102.5);
+\draw[stem,line width=.37pt] (197,40) ..controls (191,48) and (182,46).. (183,38)
+ ..controls (183.9,30.8) and (175,31.8)..(176,36)
+ ..controls (176.7,38.94) and (180.75,37.4)..(179.1,35.6);
+\draw[stem,line width=.35pt] (190,71) ..controls (188,77) and (193,82)..(190,88)
+ ..controls (187,94) and (180,94).. (180.1,98)
+ ..controls (180.17,100.8) and (185,100.6)..(183.4,97.7);
+\sprig{201.765}{26.197}{-64}{.95}{21}
+\sprig{200.091}{33.509}{-165}{1.15}{34}
+\sprig{197.000}{40.000}{-36}{1.13}{26}
+\sprig{185.887}{44.524}{165}{.91}{17}
+\sprig{193.233}{51.602}{-145}{1.14}{28}
+\sprig{193.019}{57.839}{-49}{1.37}{27}
+\sprig{192.829}{60.525}{-133}{.98}{18}
+\sprig{190.000}{71.000}{-174}{1.02}{32}
+\sprig{190.799}{81.616}{-28}{1.03}{21}
+\sprig{188.322}{90.434}{-80}{.86}{19}
+\sprig{179.252}{80.964}{-193}{1.17}{19}
+\sprig{173.703}{83.303}{-69}{1.02}{27}
+\sprig{162.000}{92.000}{-89}{1.1}{29}
+\sprig{156.613}{96.909}{-215}{1.04}{22}
+\sprig{144.959}{99.535}{-65}{.83}{18}
+% A second, lighter stem below the author block.
+\draw[stem,line width=.53pt] (-1,188) ..controls (13,200) and (2,214)..(20,224)
+ ..controls (38,234) and (33,244)..(52,244)
+ ..controls (71,244) and (66,254)..(87,249)
+ ..controls (93.3,247.5) and (97,251).. (100.3,250.1)
+ ..controls (106,248.54) and (103,243.5)..(100.5,245)
+ ..controls (98.88,245.97) and (100.2,248.2)..(101.6,246.8);
+\draw[stem,line width=.36pt] (20,224) ..controls (27,227.9) and (34,222)..(40,224)
+ ..controls (48,226.67) and (49,218)..(44.6,217.9)
+ ..controls (41.3,217.82) and (41.45,222.8)..(44.25,221);
+\draw[stem,line width=.34pt] (30,231.25) ..controls (40,243) and (21,244)..(25,251)
+ ..controls (27,254.5) and (33,250.7)..(29.3,248)
+ ..controls (27.4,246.61) and (26.77,250.1)..(28.7,249.63);
+\sprig{7.604}{204.717}{6}{1.06}{24}
+\sprig{10.238}{214.224}{-98}{1.14}{24}
+\sprig{14.063}{219.647}{24}{1.32}{31}
+\sprig{20.000}{224.000}{-78}{.94}{20}
+\sprig{29.685}{224.859}{46}{.95}{24}
+\sprig{40.000}{224.000}{-40}{1.01}{18}
+\sprig{34.157}{236.056}{-92}{1.02}{23}
+\sprig{36.939}{239.126}{29}{1.15}{32}
+\sprig{42.380}{242.631}{-83}{1.02}{26}
+\sprig{52.000}{244.000}{37}{1.16}{21}
+\sprig{60.433}{244.877}{-73}{1.2}{29}
+\sprig{65.423}{246.674}{10}{.89}{21}
+\sprig{76.527}{250.392}{-51}{.91}{18}
+\sprig{87.000}{249.000}{21}{.86}{24}
+\end{scope}
+\draw[pine,line width=.9pt] (18,24)--(192,24) (18,262)--(192,262) (18,145)--(30,145);
+\node at (18,19){\small\textsc{University of Bonn}};
+\node[anchor=base east] at (192,19){\small Academic Year 2024/2025};
+\node at (18,54){\fontsize{36}{38}\selectfont Nonlinear Partial};
+\node at (18,68){\fontsize{36}{38}\selectfont Differential Equations II};
+\node[text=pine] at (18,88){\fontsize{17}{20}\selectfont\itshape Lecture Notes};
+\fill[pine!43!sage] (91.5,118) rectangle (186.5,236.71);
+\node[anchor=north west] at (89.5,116){\includegraphics[width=95mm]{NonlinearPDE2-cover.jpg}};
+\node at (18,155){\small\textsc{Author}};
+\node at (18,165){\fontsize{20}{22}\selectfont Jiaxin Liu};
+\node at (18,188){\small\textsc{Lecturer}};
+\node at (18,197){\fontsize{13.5}{16}\selectfont Juan J.\ L.\ Vel\'azquez};
+\node at (18,270){\small M.Sc.\ in Mathematics};
+\node[anchor=base east] at (192,270){\small Summer Semester 2025};
+\end{tikzpicture}
+\end{titlepage}
+\fontsize{13.5}{19}\selectfont
+\pagenumbering{roman}\hypersetup{pageanchor=true}
+{\hypersetup{linkcolor=black}\tableofcontents}
+\clearpage\pagenumbering{arabic}
+\setcounter{chapter}{-1}
+% pp. 1--18
+\chapter{First Order Partial Differential Equations}
+Our main examples are hyperbolic equations. The method of characteristics reduces a first order equation
+\[
+ F(Du(x),u(x),x)=0,\qquad x\in\Omega\subset\R^n,
+\]
+to ordinary differential equations. In general there is no such reduction for a second order equation such as $\Delta u=0$. Consider, for example,
+\[
+ \sum_i a_i(x,t)u_{x_i}=b(x,t),\quad
+ u_t+\tfrac12|Du|^2=0,\quad u_t+(u^2/2)_x=0.
+\]
+The last two are a Hamilton--Jacobi equation and Burgers' equation. Even for smooth initial data, singularities may develop. We shall study generalized solutions, shock waves, and systems $U_t+A(U)U_x=F(U,x,t)$, in particular the Euler equations of gas dynamics. Self-similar solutions and parabolic regularizations will play a role.
+
+\section{Complete integrals}
+Write $F=F(p,z,x)$ on $\R^n\times\R\times\Omega$ and use $D_pF$, $F_z$, $D_xF$ for derivatives in the three arguments. The natural data are $u=g$ on a hypersurface $\Gamma$ of dimension $n-1$. The geometric viewpoint originates in mechanics and geometrical optics.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[fill=pine!6] (0,0) ellipse(2.1 and 1);
+\draw[rust,very thick](-1.68,-.6) arc(216.87:138:2.1 and 1);
+\node at (0,0){$\Omega$};\draw[->](-3,1)node[above]{$\Gamma,\ g$}--(-2,.28);
+\end{fig}
+\captext{The initial value is given on the red portion $\Gamma$ of the boundary.}\end{minipage}\par
+\begin{defn}{Complete integral}
+Let $A\subset\R^n$ be open. A $C^2$ function $u(x,a)$ is a complete integral if it solves the equation for every $a\in A$ and
+\[
+ \operatorname{rank}\big(D_a u\mid D^2_{ax}u\big)=n .
+\]
+The $i$th row is $(u_{a_i},u_{a_i x_1},\dots,u_{a_i x_n})$.
+\end{defn}
+The parameters must be independent. Indeed, if $u(x,a)=V(x,\psi(a))$ with $\psi:A\to\R^{n-1}$, the rows satisfy
+\[
+ (u_{a_i},D_xu_{a_i})=\sum_{k=1}^{n-1}\psi^k_{a_i}(V_{b_k},D_x V_{b_k}).
+\]
+In each term of the multilinear expansion of an $n$-row minor two indices $k$ coincide. Thus every such determinant vanishes. A complete integral depends on $n$ numbers, whereas the Cauchy data involve a function of $n-1$ variables.
+
+\begin{ex}{Clairaut's equation}
+For $x\cdot Du+f(Du)=u$, try $u=a\cdot x+Q$. Substitution gives $Q=f(a)$. The matrix for the family $a\cdot x+f(a)$ is $(x+Df(a)\mid I_n)$, of rank $n$.
+\end{ex}
+\begin{ex}{The eikonal equation}
+For $|Du|=1$ the linear solution $a\cdot x$, $a\in S^{n-1}$, has only $n-1$ parameters. Add $b\in\R$ and write $u=a\cdot x+b$. By rotation take $a=e_1$. In the chart $a_1=(1-a_2^2-\cdots-a_n^2)^{1/2}$, $\partial_{a_k}a_1=-a_k/a_1=0$ at this point. In coordinates $(b,a_2,\ldots,a_n)$ the rows are $(1,0,\ldots,0)$ and $(x_k,e_k^T)$, $2\le k\le n$. They are independent.
+\end{ex}
+\begin{ex}{Hamilton--Jacobi equation}
+For $u_t+H(D_xu)=0$ in $n+1$ variables put $u=a\cdot x+Qt+b$. Then $Q=-H(a)$. The $n+1$ rows for $a\cdot x-tH(a)+b$ are independent already in the columns corresponding to $u$ and $D_xu$.
+\end{ex}
+
+\section{Envelopes}
+For a family of solutions $u(x,a)$, $a\in A\subset\R^m$, solve $D_a u(x,a)=0$ for $a=\phi(x)$. The function $v(x)=u(x,\phi(x))$ is called an envelope.
+\begin{ex}{Circles}
+The zero sets of $u(x,a)=(x_1-a)^2+x_2^2-1$ are unit circles. Since $u_a=-2(x_1-a)$, the envelope has $a=x_1$ and $v=x_2^2-1$. For $|x_2|<1$ there are two circles through $x$, for $|x_2|>1$ none. At $|x_2|=1$ there is exactly one and the implicit function theorem for $u(x,a)=0$ in $a$ fails.
+\end{ex}
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-4,0)--(4.2,0)node[right]{$x_1$};\draw[->](0,-1.45)--(0,1.55)node[above]{$x_2$};
+\foreach \x in {-2.4,-1.6,...,2.4}{\draw[blueink!65](\x,0)circle(1);}
+\foreach \y in {-1,1}{\draw[rust,very thick](-3.65,\y)--(3.65,\y)node[right]{$\y$};}
+\draw[pine,very thick](1.6,0)circle(1);\draw[pine,dashed](1.6,0)node[below]{$a$}--(1.6,1);
+\fill[rust](1.6,1)circle(2pt)node[above]{$(a,1)$};
+\end{fig}
+\captext{The two horizontal lines are tangent to every circle in the family.}\end{minipage}\par
+\begin{thm}{Envelope of a family of solutions}
+Suppose $u(\cdot,a)$ solves $F(Du,u,x)=0$ for all $a$. If $\phi$ is $C^1$ and $D_a u(x,\phi(x))=0$, then $v$ also solves the equation.
+\end{thm}
+\begin{pf}
+At $(x,\phi(x))$ the chain rule gives $v_{x_i}=u_{x_i}+\sum_j u_{a_j}\phi^j_{x_i}=u_{x_i}$. Substitution gives $F(Dv(x),v(x),x)=0$.
+\end{pf}
+\topic{A rotationally invariant equation}
+Consider $u^2(1+|Du|^2)=1$. For $u(x)=\vphi(r)$, $r=|x|$, one obtains
+\[
+ (\vphi')^2=\frac{1-\vphi^2}{\vphi^2},\qquad
+ \frac d{dr}\sqrt{1-\vphi^2}=-\frac{\vphi\vphi'}{\sqrt{1-\vphi^2}}=\mp1 .
+\]
+Choosing the integration constant zero and using translation invariance gives
+\[
+ u(x,a)=\pm\sqrt{1-|x-a|^2},\qquad |x-a|<1.
+\]
+For the positive branch $D_a u=(x-a)/u$ and $D^2_{ax}u=I/u+(x-a)\otimes(x-a)/u^3$ is invertible. The negative branch has the opposite matrix. The envelopes are the planes $v=\pm1$ since $D_a u=0$ precisely for $a=x$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-3.4,0)--(3.5,0)node[right]{$x$};\draw[->](-3,-1.4)--(-3,1.45)node[above]{$u$};
+\foreach \a in {-1.65,-.55,.55,1.65}{\draw[pine](\a,0)circle(1);}
+\draw[rust](-3,1)--(3,1)node[right]{$1$}(-3,-1)--(3,-1)node[right]{$-1$};
+\end{fig}
+\captext{A cross-section of the translated upper and lower hemispheres. The horizontal envelopes occur where the horizontal displacement from the centre vanishes.}\end{minipage}\par
+\topic{Introducing arbitrary functions}
+Write $a=(a',a_n)$ and restrict a complete integral to $a_n=h(a')$. The family $U(x,a')=u(x,a',h(a'))$ still consists of solutions. Where $D_{a'}U=0$ can be solved, its envelope depends on the arbitrary function $h$.
+
+For the planar eikonal equation take $U=x_1\cos a+x_2\sin a+h(a)$. For $h=0$ the stationarity condition is $-x_1\sin a+x_2\cos a=0$. The unit vector $(\cos a,\sin a)$ is parallel to $x$ and hence $v=\pm|x|$. Neither branch is $C^1$ at the origin.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-.3,0)--(3.4,0)node[right]{$x_1$};\draw[->](0,-.2)--(0,1.8)node[above]{$x_2$};
+\draw[pine,thick](0,0)--(2.65,1.38)node[midway,above]{$|x|$}--(2.65,0);
+\draw[rust](.83,0)arc(0:27.5:.83)node[right]{$a$};
+\begin{scope}[xshift=7cm]
+\draw[->](-1.75,0)--(1.9,0)node[right]{$x_1$};
+\draw[->](0,-.3)--(0,1.93)node[above]{$v$};
+\draw[rust,very thick](-1.5,1.5)--(0,0)--(1.5,1.5)node[right]{$|x_1|$};
+\end{scope}
+\end{fig}
+\captext{The direction selected by stationarity is radial. On a line through the origin the positive envelope has a corner.}\end{minipage}\par
+For $u_t+|Du|^2=0$, set $b=0$ in $a\cdot x-t|a|^2+b$. Then $x-2ta=0$ gives
+\[
+ v(x,t)=\frac{|x|^2}{2t}-\frac{|x|^2}{4t}=\frac{|x|^2}{4t},\qquad t>0.
+\]
+As $t\downarrow0$ this tends to $+\infty$ for fixed $x\ne0$ and to zero at $x=0$.
+\rem Completeness does not ensure that the construction describes all branches. If $F=F_1F_2$, a complete integral for $F_1=0$ solves $F=0$ but can miss solutions on $F_2=0$.
+
+
+% pp. 18--44
+\chapter{Characteristics}
+\section{Characteristic equations}
+For a quasilinear equation
+\[
+ A(x,u)\cdot Du=B(x,u)
+\]
+the highest derivatives occur linearly. On a graph $z=u(x)$ a normal is $(Du,-1)$. The equation says precisely that the vector $(A,B)$ is tangent to the graph. Through $(x_0,z_0)$ solve
+\[
+ \dot x=A(x,z),\qquad \dot z=B(x,z),\qquad (x(0),z(0))=(x_0,z_0).
+\]
+Distinct trajectories of a smooth vector field cannot cross in $(x,z)$-space, by uniqueness for ODEs. Sweeping out the trajectories from an $(n-1)$-dimensional data manifold transverse to the field produces an $n$-dimensional surface. Wherever it is a graph, tangency gives the PDE.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\fill[pine!8](-2.2,-.4)..controls(-1.5,.4)and(-1,.35)..(-.6,.65)--(2.6,1.9)..controls(1.7,1.75)and(1.6,.8)..(1,.6)--cycle;
+\foreach \s in {0,.25,.5,.75,1}{
+\draw[blueink,->]({-2.2+1.6*\s},{-.4+1.05*\s})..controls({-1+1.6*\s},{-.3+1.05*\s})and({.25+1.6*\s},{.45+1.18*\s})..({1+1.6*\s},{.6+1.3*\s});}
+\draw[rust,very thick](-2.2,-.4)--(-.6,.65)node[above left]{$(y,g(y))$};
+\draw[->,pine,very thick](.1,.75)--(1.45,1.36)node[above]{$(A,B)$};
+\draw[->](-3.1,-.8)--(-3.1,1.7)node[above]{$z$};
+\draw[->](-3.1,-.8)--(2.8,-.8)node[right]{$x_1$};
+\draw[->](-3.1,-.8)--(-4.2,-1.45)node[left]{$x_2$};
+\end{fig}
+\captext{The lifted data curve (red) and the trajectories generating the graph.}\end{minipage}\par
+\topic{The fully nonlinear case}
+For $F(Du,u,x)=0$ introduce $p(s)=Du(x(s))$ in addition to $z(s)=u(x(s))$. Differentiation in $x_k$ gives
+\[
+ \sum_jF_{p_j}u_{x_jx_k}+F_z u_{x_k}+F_{x_k}=0.
+\]
+If we choose $\dot x_j=F_{p_j}$, symmetry of second derivatives turns the sum into $\dot p_k$. Also $\dot z=\sum_jp_j\dot x_j$.
+\begin{thm}{Characteristic system}
+Let $F,u$ be $C^2$ and $F(Du,u,x)=0$. Along an integral curve of $D_pF(Du,u,x)$ the triple $(x,z,p)$ satisfies the $2n+1$ equations
+\[
+ \dot x=D_pF,\qquad \dot z=p\cdot D_pF,\qquad
+ \dot p=-D_xF-F_zp,
+\]
+with all derivatives evaluated at $(p,z,x)$.
+\end{thm}
+For $F=b(x)\cdot p+c(x)z$ we have $\dot x=b(x)$, $\dot z=b\cdot p=-c(x)z$ and $\dot p=-(Db)^Tp-zDc-cp$. The first two equations are closed, so
+\[
+ z(s)=z(0)\exp\left(-\int_0^s c(x(r))\,dr\right).
+\]
+Obtaining $u$ also requires inversion of the projection of the trajectories to $x$-space.
+
+\section{Three Cauchy problems}
+\topic{Rotation}
+Let $x_1u_{x_2}-x_2u_{x_1}=u$ in the first quadrant and $u(r,0)=g(r)$, $r>0$. We have $\dot x_1=-x_2$, $\dot x_2=x_1$, $\dot z=z$. Hence $\ddot x_1+x_1=0$ and
+\[
+ x_1=r\cos s,\quad x_2=r\sin s,\quad z=g(r)e^s .
+\]
+Since $r=|x|$ and $s=\arctan(x_2/x_1)$ here,
+$u(x)=g(|x|)\exp(\arctan(x_2/x_1))$. Restricting the angle selects a single branch.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-.25,0)--(3.35,0)node[right]{$x_1$};
+\draw[->](0,-.2)--(0,3.05)node[above]{$x_2$};
+\foreach \r in {.7,1.35,2,2.65}{\draw[blueink,->](\r,0)arc(0:90:\r);}
+\draw[pine,dashed](0,0)--(37:2.65)node[midway,above]{$r$};
+\fill[rust](37:2.65)circle(2pt)node[right]{$x(s)$};
+\draw[rust,->](.94,0)arc(0:37:.94)node[midway,right]{$s$};
+\draw[rust,very thick](0,0)--(2.85,0)node[midway,below]{$u=g$};
+\begin{scope}[xshift=6cm]
+\draw[->](-.2,0)--(3.4,0)node[right]{$s$};\draw[->](0,-.2)--(0,3.05)node[above]{$z$};
+\draw[pine,very thick,domain=0:2.85,smooth]plot(\x,{.5*exp(.55*\x)});
+\node[left]at(0,.5){$g(r)$};\node at(1.35,2.4){$g(r)e^s$};
+\end{scope}
+\end{fig}
+\captext{Rotation at fixed radius. The right panel shows the lifted value for $g(r)>0$.}\end{minipage}\par
+\topic{A quasilinear equation with blow-up}
+Consider $u_{x_1}+u_{x_2}=u^2$ with $u(x_1,0)=g(x_1)$. Along a characteristic $x_1=r+s$, $x_2=s$, $\dot z=z^2$. Integrating $(1/z)'=-1$ where $z\ne0$, and including the zero solution, gives
+\[
+ z=\frac{g(r)}{1-sg(r)},\qquad u(x_1,x_2)=
+ \frac{g(x_1-x_2)}{1-x_2g(x_1-x_2)} .
+\]
+The graph exists for sufficiently small $|x_2|$ if $g$ is bounded. A positive value $g(r)$ produces blow-up at $s=1/g(r)$.
+\topic{A fully nonlinear equation}
+Solve $u_{x_1}u_{x_2}=u$ for $x_1>0$, $u(0,r)=r^2$. With $F=p_1p_2-z$ the system becomes
+\[
+ \dot p_i=p_i,\quad\dot x_1=p_2,\quad\dot x_2=p_1,\quad\dot z=2p_1p_2 .
+\]
+Write $p_i(0)=q_i$. Then $p_i=q_ie^s$ and
+\[
+ x_1=q_2(e^s-1),\quad x_2=r+q_1(e^s-1),\quad z=r^2+q_1q_2(e^{2s}-1).
+\]
+The tangential derivative gives $q_2=2r$. From $q_1q_2=r^2$ we get $q_1=r/2$ for $r\ne0$. Thus $x_1=2r(e^s-1)$, $x_2=r(1+e^s)/2$ and $z=r^2e^{2s}$. Elimination gives
+\[
+ r=\frac{4x_2-x_1}4,\quad e^s=\frac{4x_2+x_1}{4x_2-x_1},\qquad
+ u=\frac{(x_1+4x_2)^2}{16}.
+\]
+The parameterization degenerates at $r=0$. The polynomial itself solves the equation everywhere by substitution.
+
+\section{Noncharacteristic data}
+In a time-dependent problem $u_t+a(x,t)\cdot D_xu=0$, take the time variable as one of the coordinates. Then $\dot t=1$, $\dot x=a(x,t)$, $\dot z=0$. With initial time zero, $t=s$.
+
+Now consider $F(Du,u,x)=0$ with $u=g$ on $\Gamma$. A change of variables $y=\Phi(x)$ with inverse $\Psi$ and $v=u\circ\Psi$ transforms the equation into
+\[
+ G(Dv,v,y)=F(D\Phi(\Psi(y))^TDv,v,\Psi(y))=0 .
+\]
+We may thus work in coordinates where $\Gamma=\{x_n=0\}$, $\Omega$ is on the side $x_n>0$ and $y\in\R^{n-1}$ parameterizes the data. Assume smooth charts and $F,g\in C^2$. Write $\hat y=(y,0)$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[fill=pine!7](-2.1,0)..controls(-1,2.7)and(1.5,2.4)..(2,.3)..controls(.7,-.5)and(-.7,.85)..cycle;
+\draw[rust,very thick](-2.1,0)..controls(-.7,.85)and(.7,-.5)..(2,.3);
+\node at (0,1.16){$\Omega$};\node at (-.65,-.19){$\Gamma$};
+\draw[->](2.4,1)--node[above]{$\Phi$}(3.7,1);\draw[<-](2.4,.51)--node[below]{$\Psi$}(3.7,.51);
+\begin{scope}[xshift=6cm]
+\fill[pine!7](1.8,0)arc(0:180:1.8)--cycle;
+\draw(1.8,0)arc(0:180:1.8);
+\draw[rust,very thick](-1.8,0)--(1.8,0)node[below]{$x_n=0$};
+\foreach \x in {-1,-.5,0,.5,1}{\draw[blueink,->](\x,0)..controls(\x,.52)and({\x+.1},.85)..({\x+.3},1.15);}
+\end{scope}
+\end{fig}
+\captext{Flattening the data surface turns transversality into a nonzero normal velocity.}\end{minipage}\par
+\begin{lem}{Initial momentum}
+At $x^0=\hat y^0$ choose $p^0$ with $p^0_i=g_{y_i}(y^0)$ for $i<n$ and $F(p^0,g(y^0),x^0)=0$. If $F_{p_n}(p^0,g(y^0),x^0)\ne0$, then there is a unique nearby $C^1$ choice $p(0,y)=q(y)$ extending this branch of the initial data.
+\end{lem}
+\begin{pf}
+Solve the $n$ equations $p_i-g_{y_i}(y)=0$ for $i<n$ and $F(p,g(y),\hat y)=0$. The Jacobian in $p$ has first $n-1$ rows $(I_{n-1}\mid 0)$ and last row $D_pF$. Its determinant is $F_{p_n}\ne0$. The implicit function theorem gives $q$, and ODE theory gives $(x,z,p)(s,y)$ from $(\hat y,g(y),q(y))$ for small $s$.
+\end{pf}
+In general coordinates the condition is $D_pF(p^0,z^0,x^0)\cdot\nu(x^0)\ne0$.
+\begin{lem}{Local inversion}
+The map $(y,s)\mapsto x(s,y)$ is a local diffeomorphism near $(y^0,0)$.
+\end{lem}
+\begin{pf}
+Since $x(0,y)=\hat y$ and $x_s=D_pF$,
+\[
+ D_{(y,s)}x(0,y^0)=\begin{pmatrix} I_{n-1}&D_{p'}F\\ 0&F_{p_n}\end{pmatrix}.
+\]
+Apply the inverse function theorem to obtain $s=s(x)$, $y=y(x)$.
+\end{pf}
+\begin{thm}{Local existence}
+Near $x^0$ the function $u(x)=z(s(x),y(x))$ is a $C^2$ solution with $u=g$ on $\Gamma$ and $Du(x)=p(s(x),y(x))$.
+\end{thm}
+\begin{pf}
+\step{Preservation of the equation}
+Let $f(s,y)=F(p(s,y),z(s,y),x(s,y))$. Along each curve,
+\[
+ f_s=D_pF\cdot(-D_xF-F_zp)+F_z p\cdot D_pF+D_xF\cdot D_pF=0.
+\]
+Thus $f(s,y)=f(0,y)=0$.
+\step{The gradient identity}
+We know $z_s=p\cdot x_s$. Put $r_j=z_{y_j}-p\cdot x_{y_j}$ for $j<n$. At $s=0$, $r_j=g_{y_j}-q_j=0$. Differentiating $z_s=p\cdot x_s$ and canceling the mixed derivatives gives
+\eqn{(r_j)_s&=p_{y_j}\cdot x_s-p_s\cdot x_{y_j}\\
+ &=D_pF\cdot p_{y_j}+D_xF\cdot x_{y_j}+F_zp\cdot x_{y_j}.}
+Differentiating $f=0$ in $y_j$ shows the first two terms sum to $-F_z z_{y_j}$. Hence $(r_j)_s=-F_zr_j$ and uniqueness yields $r_j=0$. In particular $dz=p\cdot dx$ in the parameter coordinates. Explicitly,
+\[
+ u_{x_i}=z_ss_{x_i}+\sum_jz_{y_j}(y_j)_{x_i}
+ =\sum_k p_k\left((x_k)_s s_{x_i}+\sum_j(x_k)_{y_j}(y_j)_{x_i}\right)=p_i .
+\]
+The last equality follows by differentiating $x(s(x),y(x))=x$. Since $p$ and the inverse map are $C^1$, $u$ is $C^2$. Substitution and the initial values finish the proof.
+\end{pf}
+
+
+% pp. 44--57
+\section{Tangency and crossing}
+For $b(x)\cdot Du+c(x)u=0$ transversality means $b\cdot\nu\ne0$. At a tangent point one must check compatibility. For $c=0$ values are constant along each orbit. If it joins two data points $A,B$, then $g(A)=g(B)$. Near a tangency it may be possible to prescribe data on just one side.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}
+\draw[fill=pine!5](0,0)ellipse(1.75 and 1.16);
+\foreach \x in {-1.3,-.65,0,.65,1.3}{\pgfmathsetmacro{\h}{1.16*sqrt(1-(\x/1.75)^2)}\draw[->](\x,-\h)--(\x,\h);}
+\fill[rust](0,-1.16)circle(2pt)node[below]{$A$};\fill[rust](0,1.16)circle(2pt)node[above]{$B$};
+\draw[rust,->](1.75,-.53)--(1.75,.65)node[above]{$b$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\draw[fill=pine!5](0,0)circle(1.38);
+\foreach \a in {0,30,...,330}{\draw[->](\a:1.38)--(\a:.44);}
+\fill[rust](0,0)circle(2pt)node[above right=7pt,fill=white,inner sep=1.5pt]{$\bar x$};
+\end{scope}
+\end{fig}
+\captext{Left, two boundary values on one orbit must agree. Right, all orbits approach the same equilibrium.}\end{minipage}\par
+Even transversality everywhere on $\partial\Omega$ need not give a global solution. In the ball take $b(x)=-x$. Then $b\cdot\nu=-1$ and $x(s)=e^{-s}x_0\to0$. Continuity gives $g(x_0)=u(0)$ for every boundary point. Only constant data work.
+
+For a scalar conservation law $u_t+\Div F(u)=0$ in $\R^n$, $F:\R\to\R^n$, the smooth equation is $u_t+F'(u)\cdot Du=0$. In space-time the characteristic velocity is $(F'(u),1)$, transverse to $t=0$. Along the curve from $y$,
+\[
+ u=g(y),\qquad x=y+tF'(g(y)),\qquad u(x,t)=g(x-tF'(u(x,t))).
+\]
+For $Q(z)=z-g(x-tF'(z))$ the derivative is $1+tDg(x-tF'(z))\cdot F''(z)$. A uniform bound on the product gives local solvability for small times. If two projected characteristics carry different values to the same point, a classical solution cannot continue there. For Burgers' equation $g(y)=1/(1+y^2)$ gives a concrete example since $1+tg'(y)$ becomes negative somewhere.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \s in {0,6}{\begin{scope}[xshift=\s cm]
+\draw[->](-2.3,0)--(2.4,0)node[right]{$x$};\draw[->](0,-.12)--(0,2.85)node[above]{$t$};\end{scope}}
+\foreach \r in {-1.8,-1.2,-.6,.6,1.2,1.8}{
+\draw[->,pine](\r,0)--({\r+min(1.6,2.24-\r)},{min(2.4,1.5*(2.24-\r))});
+\draw[->,blueink]({6+\r},0)--({6-.6*\r},2.4);}
+\fill[rust](6,1.5)circle(2.5pt)node[right=25pt,fill=white,inner sep=1pt]{$t=1$};
+\node at (0,-.44){$x=y+ct$};\node at (6,-.44){$x=(1-t)y$};
+\end{fig}
+\captext{Linear transport preserves separation. Burgers data $g(y)=-y$ focus at $(0,1)$.}\end{minipage}\par
+A weak solution should be single-valued, allow jumps, and include classical solutions. Multiplication by a compactly supported test function gives $\iint(u\phi_t+F(u)\cdot D\phi)=0$ away from the initial plane. This condition alone need not select a unique solution. One physical selection procedure is to introduce viscosity $\eps\Delta u$ on the right and let $\eps\downarrow0$.
+
+For $u_{x_1}+u u_{x_2}=0$, $u(r,0)=g(r)$, we get $(x_1,x_2)=(r+s,sg(r))$. If $g(0)=0$ the data are characteristic at zero. For $g(r)=-r$, the points $r$ and $-r$ reach $(0,r^2)$ with opposite values. For $g(r)=r$ their intersection is below the axis, at $(0,-r^2)$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \h/\k/\lab in {0/1/{g(r)=r},6/-1/{g(r)=-r}}{
+\begin{scope}[xshift=\h cm]
+\draw[->](-2.1,0)--(2.15,0)node[right]{$x_1$};\draw[->](0,-.3)--(0,2.07)node[above]{$x_2$};
+\begin{scope}\clip(-2,0)rectangle(2,1.9);
+\foreach \r in {-1.25,-1,-.75,-.5,.5,.75,1,1.25}{\draw[pine](\r,0)--({\r+\k*2/\r},2);}
+\end{scope}
+\node at (0,-.56){$\lab$};
+\end{scope}}
+\foreach \y in {.25,.5625,1,1.5625}{\fill[rust](6,\y)circle(1.8pt);}
+\end{fig}
+\captext{The paired rays from $r$ and $-r$ separate above the axis on the left. On the right each pair meets at a red point. Rays on the same side may also intersect.}\end{minipage}\par
+
+\topic{Hamilton--Jacobi characteristics}
+For $u_t+H(D_xu,x)=0$ take $G(p,p_{n+1},z,x,t)=p_{n+1}+H(p,x)$. Then $\dot t=1$, $\dot p_{n+1}=0$ and
+\[
+ \dot x=D_pH,\qquad \dot p=-D_xH,\qquad \dot z=p\cdot D_pH-H.
+\]
+For $H=p^2/2$, $p=g'(y)$ is constant, $x=y+tg'(y)$. If $g$ is convex the map is increasing for $t>0$. For $H=(p^2+x^2)/2$, Hamilton's equations give $\dot x=p$, $\dot p=-x$. Thus the graph $(y,g'(y))$ rotates clockwise in the phase plane and its projection need not remain one-to-one.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-2.25,0)--(2.35,0)node[right]{$x$};\draw[->](0,-1.96)--(0,2.1)node[above]{$p$};
+\foreach \r in {.7,1.35,1.86}{\draw[blueink!35](0,0)circle(\r);}
+\draw[->,blueink](130:1.86)arc(130:65:1.86);
+\draw[pine,very thick,domain=-1.52:1.52,smooth]plot(\x,{.38*\x*\x*\x})node[right]{$p_0$};
+\draw[rust,very thick,domain=-1.52:1.52,smooth]plot({.38*\x*\x*\x},{-\x})node[below]{$p_{\pi/2}$};
+\begin{scope}[xshift=6cm]
+\draw[->](-2.25,0)--(2.35,0)node[right]{$x$};\draw[->](0,-1.96)--(0,2.1)node[above]{$p$};
+\draw[rust,very thick,domain=-1.55:1.55,samples=60]plot({-.5*\x+.866*.38*\x*\x*\x},{-.866*\x-.5*.38*\x*\x*\x});
+\draw[dashed](0,-1.85)--(0,1.85);
+\foreach \y in {-1.42,0,1.42}{\fill[blueink](0,\y)circle(2pt);}
+\node at (1.35,1.32){$t=2\pi/3$};
+\end{scope}
+\end{fig}
+\captext{A rotated cubic momentum graph folds. Three momenta are projected onto $x=0$.}\end{minipage}\par
+
+
+% pp. 57--88
+\chapter{Hamilton--Jacobi Equations}
+\section{Action and Hamilton's equations}
+Given $x,y\in\R^n$, $t>0$ and a smooth Lagrangian $L(q,x)$, set
+\[
+ I[w]=\int_0^t L(\dot w(s),w(s))\,ds,\quad
+ \A=\{w\in C^2([0,t];\R^n): w(0)=y,\ w(t)=x\}.
+\]
+\begin{thm}{Euler--Lagrange equations}
+If $X$ minimizes $I$ in $\A$, then
+$-\frac d{ds}D_qL(\dot X,X)+D_xL(\dot X,X)=0$.
+\end{thm}
+\begin{pf}
+Take a $C^2$ variation $v$ with $v(0)=v(t)=0$. Then $\phi(\tau)=I[X+\tau v]$ has a minimum at zero. Differentiating and integrating by parts,
+\eqn{0=\phi'(0)&=\int_0^t(D_q L\cdot\dot v+D_x L\cdot v)\,ds\\
+ &=\big[D_q L\cdot v\big]_0^t+
+ \int_0^t\left(-\frac d{ds}D_qL+D_x L\right)\cdot v\,ds.}
+The endpoint term vanishes. The assertion follows by varying each component independently.
+\end{pf}
+For $L(q,x)=m|q|^2/2-\Phi(x)$ this is Newton's law $m\ddot X=-D\Phi(X)$. Define the generalized momentum $p=D_qL(q,x)$. If this relation can be solved smoothly for $q=q(p,x)$, put
+\[
+ H(p,x)=p\cdot q(p,x)-L(q(p,x),x).
+\]
+In the mechanical example $q=p/m$, so $H=|p|^2/(2m)+\Phi(x)$ is the total energy.
+\begin{thm}{Hamiltonian form}
+Along an extremal $X$, $p=D_qL(\dot X,X)$ satisfies $\dot X=D_pH$, $\dot p=-D_xH$ and $H(p(s),X(s))$ is constant.
+\end{thm}
+\begin{pf}
+By the chain rule,
+\[
+ H_{p_i}=q_i+\sum_k(p_k-L_{q_k})q_{k,p_i}=q_i,\qquad
+ H_{x_i}=\sum_k(p_k-L_{q_k})q_{k,x_i}-L_{x_i}=-L_{x_i}.
+\]
+Use $\dot p=D_xL$ and $\dot X=q$. Consequently
+$\frac d{ds}H=D_pH\cdot(-D_xH)+D_xH\cdot D_pH=0$.
+\end{pf}
+
+\section{Legendre transformation}
+The following definition avoids the need to invert the momentum relation.
+\begin{defn}{Convex conjugate}
+Let $L:\R^n\to\R$ be convex and superlinear, i.e.\ $L(q)/|q|\to\infty$ as $|q|\to\infty$. Its Legendre transform is
+\[
+ H(p)=L^*(p)=\sup_{q\in\R^n}\{p\cdot q-L(q)\}.
+\]
+\end{defn}
+The supremum is attained by superlinearity and continuity. For differentiable $L$ a maximizer satisfies $p=D_qL(q)$. Where this equation is uniquely solvable the two definitions coincide.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-1.9,0)--(2.85,0)node[right]{$q$};\draw[->](0,-1.25)--(0,2.7)node[above]{$L$};
+\draw[pine,very thick,domain=-1.73:2.16,smooth]plot(\x,{.5*\x*\x})node[right]{$L(q)$};
+\draw[rust,domain=-.28:2.48]plot(\x,{1.2*\x-.72});
+\draw[dashed](1.2,0)node[below]{$q_*$}--(1.2,.72);
+\fill[rust](1.2,.72)circle(2pt);\node[left]at(0,-.72){$-H(p)$};
+\begin{scope}[xshift=6.6cm]
+\draw[->](-2.2,0)--(2.48,0)node[right]{$q$};\draw[->](0,-1.25)--(0,2.7)node[above]{$L$};
+\begin{scope}\clip(-2,-1.12)rectangle(2.1,2.6);
+\foreach \p in {-2,-1.5,...,2}{\draw[blueink!52,domain=-2:2.1]plot(\x,{\p*\x-.5*\p*\p});}
+\end{scope}
+\draw[pine,very thick,domain=-2:2,smooth]plot(\x,{.5*\x*\x});
+\end{scope}
+\end{fig}
+\captext{At $q_*$ the line of slope $p$ touches $L$. The upper envelope of all supporting lines recovers $L$.}\end{minipage}\par
+\begin{thm}{Duality}
+$H$ is convex and superlinear, $p\cdot q\le H(p)+L(q)$ and $H^*=L$.
+\end{thm}
+\begin{pf}
+For any family of convex functions $\phi_a$,
+\[
+ \sup_a\phi_a(\la p+(1-\la)r)
+ \le\la\sup_a\phi_a(p)+(1-\la)\sup_a\phi_a(r)
+\]
+for $0\le\la\le1$. Apply this to the affine functions of $p$ defining $H$. For any $M>0$ and $p\ne0$, choose $q=Mp/|p|$. Then
+\[
+ \frac{H(p)}{|p|}\ge M-\frac{\max_{|q|\le M}L(q)}{|p|}.
+\]
+First send $|p|$ to infinity and then $M$ to infinity. The defining inequality for $H$ is Young's inequality, so $H^*(q)\le L(q)$. Conversely take a supporting slope $s$ at $q$, i.e.\ $L(r)\ge L(q)+s\cdot(r-q)$ for every $r$. Then
+\[
+ H^*(q)=\sup_p\inf_r\{p\cdot(q-r)+L(r)\}
+ \ge\inf_r\{s\cdot(q-r)+L(r)\}=L(q).
+\]
+For smooth $L$ take $s=DL(q)$.
+\end{pf}
+For the extended-valued example $L=0$ on $|q|\le R$ and $+\infty$ outside, $H(p)=\sup_{|q|\le R}p\cdot q=R|p|$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-2,0)--(2.2,0)node[right]{$q$};\draw[->](0,-.25)--(0,1.8)node[above]{$L$};
+\draw[pine,very thick](-1.2,0)node[below]{$-R$}--(1.2,0)node[below]{$R$};
+\foreach \x in {-1.2,1.2}{\draw[->,dashed,pine](\x,.09)--(\x,1.48);}
+\draw[->,rust](2.88,.75)--node[above]{$*$}(3.95,.75);
+\begin{scope}[xshift=6.6cm]
+\draw[->](-2,0)--(2.25,0)node[right]{$p$};\draw[->](0,-.25)--(0,1.8)node[above]{$H$};
+\draw[pine,very thick](-1.7,1.5)--(0,0)--(1.7,1.5)node[right]{$R|p|$};
+\end{scope}
+\end{fig}
+\captext{Only $|q|\le R$ has finite cost. The maximizing endpoint switches when $p$ changes sign.}\end{minipage}\par
+
+\section{The Hopf--Lax formula}
+Consider $u_t+H(Du)=0$ on $\R^n\times(0,\infty)$, $u(\cdot,0)=g$. Suppose $H$ is convex and superlinear, $L=H^*$ and $K=\Lip(g)<\infty$. Along a Hamiltonian trajectory $\dot z=p\cdot D_pH-H=L(\dot x)$. This suggests minimizing over all starting points and paths ending at $x$.
+\begin{thm}{Hopf--Lax}
+For $t>0$ the value
+\[
+ u(x,t)=\inf_{w(t)=x}\left\{g(w(0))+\int_0^t L(\dot w(s))\,ds\right\}
+\]
+over $C^1$ paths is
+\[
+ u(x,t)=\min_{y\in\R^n}\left\{g(y)+tL\left(\frac{x-y}{t}\right)\right\}.
+\]
+\end{thm}
+\begin{pf}
+For fixed $y$, the path $w(s)=y+s(x-y)/t$ has cost equal to the expression in braces. For any path with the same endpoints, Jensen's inequality gives
+\[
+ \frac1t\int_0^t L(\dot w)\,ds\ge L\left(\frac1t\int_0^t\dot w\,ds\right)
+ =L((x-y)/t).
+\]
+To see that the infimum is attained, use $g(y)\ge g(0)-K|y|$. For $M>K$, superlinearity gives $tL((x-y)/t)\ge M|x-y|$ for large $|y|$. The continuous cost goes to infinity.
+\end{pf}
+Where $g,L$ are differentiable at the relevant points, stationarity gives $DL((x-y)/t)=Dg(y)$. If $H$ is smooth with positive definite Hessian then $DL=(DH)^{-1}$: differentiating $L(v)=G(v)\cdot v-H(G(v))$ with $G=(DH)^{-1}$ cancels the $DG$ terms. Thus $x=y+tDH(Dg(y))$, exactly the characteristic relation. As long as the classical characteristic map is invertible, the formula agrees with the classical solution.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-.25,0)--(5.5,0)node[right]{$x$};\draw[->](0,-.22)--(0,3.2)node[above]{$t$};
+\draw[blueink!60,dashed](.65,0)..controls(3.2,.73)and(-.2,1.98)..(4.5,2.7);
+\draw[blueink!60,dashed](.65,0)..controls(3.9,.4)and(4.85,1.2)..(4.5,2.7);
+\draw[pine,very thick](.65,0)node[below]{$z$}--(4.5,2.7)node[right]{$(x,t)$};
+\draw[dashed](0,1.17)node[left]{$s$}--(2.318,1.17)--(2.318,0)node[below]{$y$};
+\fill[rust](2.318,1.17)circle(2.5pt);
+\end{fig}
+\captext{A straight minimizer split at $s$ has the same velocity on both segments.}\end{minipage}\par
+
+\section{Semigroup and regularity}
+Write $S_tg=u(\cdot,t)$, $S_0g=g$.
+\begin{prop}{Spatial Lipschitz bound}
+$|u(\bar x,t)-u(x,t)|\le K|\bar x-x|$.
+\end{prop}
+\begin{pf}
+If $y$ minimizes at $x$, take $\bar y=y+\bar x-x$ as a competitor at $\bar x$. The velocities agree, so the difference is at most $g(\bar y)-g(y)\le K|\bar x-x|$. Interchange $x,\bar x$.
+\end{pf}
+\begin{prop}{Semigroup property}
+For $0<s<t$,
+\[
+ u(x,t)=\min_y\left\{(t-s)L\left(\frac{x-y}{t-s}\right)+u(y,s)\right\},
+ \qquad S_t=S_{t-s}S_s .
+\]
+\end{prop}
+\begin{pf}
+Let $z$ minimize at $(x,t)$ and choose $y=z+s(x-z)/t$. Both velocities equal $(x-z)/t$. Replacing the cost of the first segment by $u(y,s)$ can only decrease the cost, so the right side is at most $u(x,t)$. Conversely, for any $y$ take a minimizer $z$ at $(y,s)$. Convexity yields
+\[
+ (t-s)L\left(\frac{x-y}{t-s}\right)+sL\left(\frac{y-z}{s}\right)
+ \ge tL\left(\frac{x-z}t\right).
+\]
+Add $g(z)$ and minimize in $y$.
+\end{pf}
+\begin{prop}{Space-time Lipschitz bound}
+With $u(x,0)=g(x)$ we have $|u(x,t)-u(y,s)|\le K|x-y|+C|t-s|$.
+\end{prop}
+\begin{pf}
+The competitor $y=x$ gives $u(x,t)-g(x)\le tL(0)$. For the reverse bound,
+\eqn{u(x,t)-g(x)&\ge t\inf_q\{L(q)-K|q|\}\\
+ &=-t\sup_{|p|\le K}\sup_q\{p\cdot q-L(q)\}=-t\max_{|p|\le K}H(p).}
+Thus $|S_tg-g|\le Ct$. Apply this to $S_sg$ whose Lipschitz constant is at most $K$, and use the semigroup property. The spatial bound finishes the proof.
+\end{pf}
+By Rademacher's theorem $u$ is differentiable almost everywhere.
+\begin{thm}{Equation at differentiability points}
+At every point of differentiability with $t>0$, $u_t+H(Du)=0$.
+\end{thm}
+\begin{pf}
+For $h>0$ and every $q$, $u(x+hq,t+h)\le u(x,t)+hL(q)$. Divide by $h$ after subtraction and let $h\downarrow0$. Thus $u_t+Du\cdot q\le L(q)$ for all $q$, so $u_t\le-H(Du)$.
+For the opposite inequality choose a minimizer $z$ at $(x,t)$ and put $q=(x-z)/t$. At $s=t-h$ take $y=x-hq$. The straight segment from $z$ to $y$ gives
+\[
+ u(x,t)-u(x-hq,t-h)\ge tL(q)+g(z)-sL(q)-g(z)=hL(q).
+\]
+Consequently $u_t+Du\cdot q\ge L(q)$, whence $u_t\ge L(q)-Du\cdot q\ge-H(Du)$.
+\end{pf}
+\rem A first definition of generalized solution requires a Lipschitz function with the prescribed data which solves the PDE wherever differentiable. Even with zero initial data uniqueness fails. For $u_t+u_x^2=0$ the zero function and, for $a>0$,
+\[
+ u_a(x,t)=\min\{0,\sqrt a\,|x|-at\}
+\]
+all qualify. The two affine branches have $u_t=-a$, $u_x=\pm\sqrt a$.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-3,0)--(3.2,0)node[right]{$x$};\draw[->](0,-1.8)--(0,.68)node[above]{$u$};
+\draw[very thick,pine](-2.85,0)--(-1.85,0)--(0,-1.38)--(1.85,0)--(2.85,0);
+\node[above]at(-1.85,0){$-\sqrt a\,t$};\node[above]at(1.85,0){$\sqrt a\,t$};\node[below]at(0,-1.38){$-at$};
+\end{fig}
+\captext{The upward corner at $x=0$ distinguishes $u_a$ from the Hopf--Lax solution.}\end{minipage}\par
+
+
+% pp. 75--119
+\section{Crossing and semiconcavity}
+Take $H(p)=|p|^2/2$ and $g(y)=-\sqrt{1+y^2}$ in one dimension. The initial slope is $p_0=-y/\sqrt{1+y^2}$, so
+\[
+ X(y,t)=y-\frac{ty}{\sqrt{1+y^2}},\quad
+ X_y=1-\frac{t}{(1+y^2)^{3/2}},\qquad z=g(y)+\frac t2p_0^2 .
+\]
+For $t<1$ the projection is strictly increasing. At $t=1$ the derivative first vanishes. For $t>1$ three characteristics reach $x=0$, from $0$ and $\pm\sqrt{t^2-1}$. The formula minimizes $(x-y)^2/(2t)-\sqrt{1+y^2}$ and selects the smallest value.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \s/\t/\lab in {0/.45/{t<1},4.55/1/{t=1},9.1/1.85/{t>1}}{
+\begin{scope}[xshift=\s cm]
+\draw[->](-1.85,0)--(1.9,0)node[right]{$x$};\draw[->](0,-1.7)--(0,1.8)node[above]{$y$};
+\draw[pine,very thick,domain=-2.4:2.4,samples=90] plot({.76*(\x-\t*\x/sqrt(1+\x*\x))},{.66*\x});
+\node at (0,-2.05){$\lab$};
+\end{scope}}
+\foreach \y in {-1.027,0,1.027}{\fill[rust](9.1,\y)circle(1.9pt);}
+\end{fig}
+\captext{The map $y\mapsto X(y,t)$ is plotted with the arrival point on the horizontal axis. A vertical line selects all possible starting points.}\end{minipage}\par
+
+\rem What changes if $H$ also depends on $x$, or if $H$ is nonconvex? The straight-line reduction and the use of convex duality above depend on these hypotheses.
+\begin{defn}{Semiconcavity}
+A continuous function $g$ is semiconcave with constant $C\ge0$ if
+\[
+ \Delta_h^2g(x):=g(x+h)-2g(x)+g(x-h)\le C|h|^2.
+\]
+\end{defn}
+Equivalently $g-C|x|^2/2$ is concave. Indeed the second difference of the quadratic is $C|h|^2$ and midpoint concavity implies concavity by dyadic subdivision and continuity. For $C^2$ functions this condition reads $D^2g\le CI$: divide by $s^2$ with $h=s\xi$ and pass to zero, or integrate the second derivative on the segment. Downward corners are allowed. The distributional second derivatives of $|x|$ and $-|x|+ax^2$ in dimension one are $2\delta_0$ and $2a-2\delta_0$, respectively.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \s/\lab in {0/{|x|},4.5/{-|x|},9/{-|x|+ax^2}}{
+\begin{scope}[xshift=\s cm]
+\draw[->](-1.8,0)--(1.92,0);\draw[->](0,-1.37)--(0,1.55);
+\node at(0,-1.75){$\lab$};\end{scope}}
+\draw[rust,very thick](-1.5,1.18)--(0,0)--(1.5,1.18);
+\draw[pine,very thick](3,-1.18)--(4.5,0)--(6,-1.18);
+\draw[pine,very thick,domain=-1.63:1.63,samples=81]plot({9+\x},{-1.6*abs(\x)+1.4*\x*\x});
+\end{fig}
+\captext{Only the upward corner violates the upper bound on the second difference.}\end{minipage}\par
+\begin{lem}{Preservation}
+If $g$ is semiconcave with constant $C$, the same bound holds for $S_tg$.
+\end{lem}
+\begin{pf}
+Take a minimizer $y$ for $u(x,t)$ and use $y\pm h$ as competitors at $x\pm h$. The three velocities are equal, hence $\Delta_h^2 u(x,t)\le\Delta_h^2g(y)\le C|h|^2$.
+\end{pf}
+For comparison the heat flow is
+\[
+ u(x,t)=(4\pi t)^{-n/2}\int_{\R^n}e^{-|x-y|^2/(4t)}g(y)\dy .
+\]
+It preserves Lipschitz bounds and for bounded $g$ gives $\|Du(t)\|_\infty\le C_n t^{-1/2}\|g\|_\infty$ by differentiating the kernel. A first order equation may also improve regularity, but the assumptions on $H$ matter. The Hamiltonian $|p|$ is neither superlinear nor uniformly convex.
+\begin{lem}{Regularization by uniform convexity}
+If $D^2H\ge\theta I$ for $\theta>0$, then
+\[
+ \Delta_h^2u(x,t)\le\frac{|h|^2}{\theta t},\qquad t>0 .
+\]
+In particular the bound is independent of the Lipschitz constant of $g$.
+\end{lem}
+\begin{pf}
+Convexity of $H(p)-\theta|p|^2/2$ implies
+\[
+ H((p_1+p_2)/2)\le\tfrac12(H(p_1)+H(p_2))-\tfrac\theta8|p_1-p_2|^2.
+\]
+Choose $p_i$ attaining $L(q_i)=p_i\cdot q_i-H(p_i)$. Test $L((q_1+q_2)/2)$ with $(p_1+p_2)/2$. Subtraction gives
+\eqn{&\tfrac12(L(q_1)+L(q_2))-L((q_1+q_2)/2)\\
+ &\quad\le\tfrac14(p_1-p_2)\cdot(q_1-q_2)-\tfrac\theta8|p_1-p_2|^2
+ \le \frac{|q_1-q_2|^2}{8\theta}.}
+The last maximum occurs at $p_1-p_2=(q_1-q_2)/\theta$. Now use the same minimizing $y$ at $x$ as competitor at $x\pm h$. With $q_{1,2}=(x\pm h-y)/t$ we obtain
+\[
+ \Delta_h^2u\le t\{L(q_1)+L(q_2)-2L((q_1+q_2)/2)\}
+ \le \frac{t}{4\theta}|2h/t|^2.
+\]
+\end{pf}
+
+\section{Uniqueness for Hamilton--Jacobi equations}
+\begin{defn}{Weak solution}
+A Lipschitz function on $\R^n\times[0,\infty)$ is a weak solution here if $u(x,0)=g(x)$, $u_t+H(Du)=0$ a.e., and for some $C>0$,
+\[
+ \Delta_h^2u(x,t)\le C(1+t^{-1})|h|^2\qquad(t>0).
+\]
+\end{defn}
+This condition rules out the upward corners in $u_a$.
+\begin{thm}{Uniqueness}
+For $H\in C^2$ convex and superlinear and globally Lipschitz $g$ there is at most one such solution. If $g$ is semiconcave or $H$ is uniformly convex, the Hopf--Lax formula gives this solution.
+\end{thm}
+\begin{pf}
+\step{Transport of the difference}
+For two solutions $u,\tilde u$ let $w=u-\tilde u$. Then $w(x,0)=0$ and
+\eqn{w_t&=-H(Du)+H(D\tilde u)=-b\cdot Dw,\\
+ b(x,t)&=\int_0^1 DH(rDu+(1-r)D\tilde u)\,dr.}
+For a smooth nonnegative $\phi$ vanishing on an interval about zero, $v=\phi(w)$ satisfies $v_t+b\cdot Dv=0$ a.e. We cannot assume $b$ differentiable.
+\step{Regularization}
+Convolve both solutions in space and time with a nonnegative smooth kernel $\eta_\eps$ of integral one supported in $|x|,|t|\le\eps$. For $t>\eps$ write
+\[
+ u^\eps(x,t)=\iint\eta_\eps(y,s)u(x-y,t-s)\dy\,ds
+\]
+and similarly for $\tilde u^\eps$. Form $b^\eps$ by inserting their gradients into the formula for $b$. With $M=\max(\Lip(u),\Lip(\tilde u))$ and $R>\max_{|p|\le M}|DH(p)|$, the gradients have norm at most $M$, $|b^\eps|\le R$ and $b^\eps\to b$ a.e. Convolution of the second difference inequalities for $t\ge2\eps$ gives
+\[
+ D^2u^\eps,\ D^2\tilde u^\eps\le C(1+2/t)I .
+\]
+Indeed divide the smoothed difference inequalities in direction $\xi$ by the squared step and let it go to zero.
+\step{An upper bound for divergence}
+Put $P_r=rDu^\eps+(1-r)D\tilde u^\eps$. Then
+\[
+ \Div b^\eps=\int_0^1\tr\left[D^2H(P_r)
+ \big(rD^2u^\eps+(1-r)D^2\tilde u^\eps\big)\right]\,dr
+ \le C_R(1+t^{-1}).
+\]
+For the sign, if $A\ge0$, $B\le cI$, diagonalize $cI-B=\sum_j\lambda_j e_j\otimes e_j$. Then $\tr(A(cI-B))=\sum_j\lambda_j e_j^TAe_j\ge0$. Use $A=D^2H(P_r)$, bounded on the momentum ball by continuity.
+
+\step{A backward cone}
+Fix $(x_0,T)$, set $B(t)=B(x_0,R(T-t))$ and $E(t)=\int_{B(t)}v(x,t)\dx$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\fill[pine!8](-2.65,0)--(0,2.95)--(2.65,0)--cycle;
+\draw[->](-3.2,0)--(3.4,0)node[right]{$x$};\draw[->](-3,0)--(-3,3.3)node[above]{$t$};
+\draw[pine,thick](-2.65,0)--(0,2.95)node[above]{$(x_0,T)$}--(2.65,0);
+\draw[dashed](0,0)node[below]{$x_0$}--(0,2.95);
+\draw[rust,very thick](-1.57,1.2)--(1.57,1.2)node[right]{$B(t)$};
+\draw[berry,thick](-2.29,.4)--(2.29,.4)node[right]{$B(\delta)$};
+\draw[<->](0,.91)--(1.57,.91)node[midway,below]{$R(T-t)$};
+\end{fig}
+\captext{The two sides move inward faster than the transport field can carry mass into the cone.}\end{minipage}\par
+For $2\eps\le\delta<t<T$, write
+$v_t+\Div(b^\eps v)=v\Div b^\eps+(b^\eps-b)\cdot Dv$.
+Differentiation of the moving integral yields for a.e.\ $t$
+\eqn{E'(t)&=-\int_{\pp B(t)}(R+b^\eps\cdot\nu)v\ds
+ +\int_{B(t)}(v\Div b^\eps+(b^\eps-b)\cdot Dv)\dx\\
+ &\le C_R(1+t^{-1})E(t)+\int_{B(t)}(b^\eps-b)\cdot Dv\dx .}
+The boundary term is nonpositive. On any interval away from zero the error tends to zero by dominated convergence. Thus $E'(t)\le C_R(1+t^{-1})E(t)$ a.e.
+\step{Avoiding the singular initial time}
+An inequality $E'\le\alpha E/t$ with $E(0)=0$ alone permits $E=t^\alpha$. Instead choose $\phi=\phi_\delta$ vanishing exactly on $[-2M\delta,2M\delta]$ and positive outside. Since $|w(x,\delta)|\le2M\delta$, $E(\delta)=0$. Gronwall now gives
+\[
+ E(t)\le E(\delta)\exp\left(C_R\int_\delta^t(1+s^{-1})\,ds\right)=0.
+\]
+Thus $|w|\le2M\delta$ inside the cone above $\delta$. Let $\delta\downarrow0$, then vary $x_0,T$. This proves uniqueness. Existence under either additional hypothesis follows from the preceding bounds.
+\end{pf}
+
+\section{Two initial corners}
+For $H(p)=|p|^2/2$ minimize $|x-y|^2/(2t)+g(y)$.
+\step{The upward corner $g(y)=|y|$}
+For $y\ne0$, stationarity gives $x=y(1+t/|y|)$, so $|y|=|x|-t$. For $|x|>t$ this yields $y=(1-t/|x|)x$. The value $|x|-t/2$ beats the cost at zero by $(|x|-t)^2/(2t)$. When $|x|\le t$ the radial derivative at $y\ne0$ is
+$\frac{|y|}t+1-\frac{x\cdot y}{t|y|}>0$. Therefore
+\[
+ u(x,t)=\begin{cases}|x|^2/(2t),& |x|\le t,\\ |x|-t/2,& |x|>t,\end{cases}
+ \quad Du=\begin{cases}x/t,& |x|\le t,\\ x/|x|,& |x|>t.\end{cases}
+\]
+The two gradients agree at $|x|=t$. Outside the cone the initial momentum points radially outwards. Inside, $|p|<1$ and the minimizing path starts at zero. One can approximate $|x|$ by $\sqrt{|x|^2+\eps^2}$ with gradient $x/\sqrt{|x|^2+\eps^2}$.
+
+\step{The downward corner $g(y)=-|y|$}
+Now $x=y(1-t/|y|)$. For $x\ne0$, the parallel candidate $y=(1+t/|x|)x$ has cost $-|x|-t/2$. When $|x|<t$ an antiparallel candidate $y=-(t-|x|)x/|x|$ has cost $|x|-t/2$. Zero has nonnegative cost. At $x=0$ every $|y|=t$ minimizes. Hence $u(x,t)=-|x|-t/2$ everywhere.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \s/\sign in {0/1,6.45/-1}{
+\begin{scope}[xshift=\s cm]
+\draw[->](-2.65,0)--(2.7,0)node[right]{$x$};\draw[->](0,-2.3)--(0,2.15)node[above]{$u$};
+\draw[blueink!65,dashed](-2.4,{1.92*\sign})--(0,0)--(2.4,{1.92*\sign});
+\begin{scope}[yshift=-5.0cm]
+\draw[->](-2.65,0)--(2.7,0)node[right]{$x$};\draw[->](0,0)--(0,2.07)node[above]{$t$};
+\end{scope}
+\end{scope}}
+\draw[pine,very thick](-2.4,1.52)--(-1,.4);\draw[pine,very thick,domain=-1:1,smooth]plot(\x,{.4*\x*\x});
+\draw[pine,very thick](1,.4)--(2.4,1.52);
+\foreach \x in {-1,1}{\draw[dashed](\x,.4)--(\x,0)node[below]{$\x$};}
+\draw[rust,very thick](4.05,-2.32)--(6.45,-.4)--(8.85,-2.32);
+\begin{scope}[yshift=-5.0cm]
+\foreach \a in {-1,-.66,-.33,0,.33,.66,1}{\draw[->,pine](0,0)--({1.6*\a},1.6);}
+\foreach \a in {.4,.8,1.2,1.6,2}{
+\foreach \s in {-1,1}{
+\draw[->,blueink]({\s*\a},0)--({\s*min(2.48,\a+1.6)},{min(2.48-\a,1.6)});
+\draw[->,blueink]({6.45+\s*\a},0)--({6.45+\s*max(0,\a-1.6)},{min(\a,1.6)});}}
+\draw[rust,very thick](6.45,0)--(6.45,1.66);
+\end{scope}
+\end{fig}
+\captext{One-dimensional sections at $t=1$ (solid) against the initial data (dashed). Below, minimizing rays fan out from the upward corner and meet at the downward corner.}\end{minipage}\par
+\topic{The cost at the origin}
+The difference between the two profiles can also be read from the minimization in the initial point. At $x=0$, $t=1$, the two costs are $J_\pm(y)=y^2/2\pm|y|$. The upward corner has one minimizer at zero. For the downward corner the two minimizers $-1,1$ give opposite terminal momenta.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \s/\name in {0/{J_+},6.45/{J_-}}{
+\begin{scope}[xshift=\s cm,x=1.16cm,y=1.28cm]
+\draw[->](-2.2,0)--(2.35,0)node[right]{$y$};
+\draw[->](0,-.85)--(0,1.9)node[above]{$\name$};
+\end{scope}}
+\begin{scope}[x=1.16cm,y=1.28cm]
+\draw[pine,very thick,domain=-1.12:1.12,samples=101]plot(\x,{.5*\x*\x+abs(\x)});
+\fill[rust](0,0)circle(2pt)node[below right]{$0$};
+\end{scope}
+\begin{scope}[shift={(6.45,0)},x=1.16cm,y=1.28cm]
+\draw[blueink,very thick,domain=-2.2:2.2,samples=101]plot(\x,{.5*\x*\x-abs(\x)});
+\draw[dashed](-1,-.5)--(1,-.5);
+\foreach \x in {-1,1}{\draw[dashed](\x,0)node[above]{$\x$}--(\x,-.5);\fill[rust](\x,-.5)circle(2pt);}
+\end{scope}
+\end{fig}
+\captext{The horizontal dashed segment joins points of equal minimum cost. The derivative in $x$ of the quadratic cost at $x=0$ is $-y$, so the two minimizing points on the right yield different slopes.}\end{minipage}\par
+
+
+% pp.120--139
+\chapter{Scalar Conservation Laws}
+\section{Integral solutions and moving discontinuities}
+Consider a flux $F:\R\to\R$ and the Cauchy problem
+\[
+ u_t+F(u)_x=0\quad(x\in\R,\ t>0),\qquad u(x,0)=g(x).
+\]
+For smooth $u$ we have $u_t+F'(u)u_x=0$. Along $x=a+tF'(g(a))$ the solution is $g(a)$. For nonlinear fluxes different characteristics can cross. To retain a single value almost everywhere we allow jumps.
+\begin{defn}{Integral or distributional solution}
+For $g\in L^\infty(\R)$, a bounded measurable $u$ is an integral solution if, for every $v\in C_c^\infty(\R\times[0,\infty))$,
+\[
+ \int_0^\infty\!\int_\R (u v_t+F(u)v_x)\dx\dt+
+ \int_\R g(x)v(x,0)\dx=0.
+\]
+\end{defn}
+Indeed, for smooth solutions multiply the equation by $v$ and integrate by parts. The temporal boundary term is $-\int g v(\cdot,0)$ and the spatial boundary terms vanish. The test function may be nonzero at $t=0$.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\fill[sage!70](0,0)--(2,0)..controls (3,1) and (2,2)..(3.6,3)--(0,3)--cycle;
+\fill[blueink!9](2,0)..controls(3,1) and (2,2)..(3.6,3)--(6,3)--(6,0)--cycle;
+\draw[->](0,0)--(6.6,0)node[right]{$x$};\draw[->](0,0)--(0,3.35)node[above]{$t$};
+\draw[rust,very thick](2,0)..controls(3,1) and (2,2)..(3.6,3)node[above]{$C:\ x=s(t)$};
+\node at (1.1,1.9){$V_1$};\node at (5,1.9){$V_2$};
+\draw[->,pine,very thick](2.575,1.5)--(4,1.29)node[right]{$\nu$};
+\draw[densely dashed](0,1.5)--(2.575,1.5)--(2.575,0)node[below]{$s(t)$};
+\fill[rust](2.575,1.5)circle(1.7pt);
+\begin{scope}[xshift=8cm]
+\draw[->](0,0)--(4.5,0)node[right]{$x$};\draw[->](0,0)--(0,3.35)node[above]{$u$};
+\draw[pine,very thick](0,2)..controls (1,1.9) and (1.5,2.5)..(2,2.4)node[above]{$\pL$};
+\draw[blueink,very thick](2,.85)node[right]{$\pR$}..controls(2.6,.47) and (3,.5)..(4.25,.78);
+\draw[rust,dashed](2,2.4)--(2,0)node[below]{$s(t)$};
+\end{scope}
+\end{fig}
+\captext{A horizontal cut through the moving interface gives the two traces. In $(x,t)$ coordinates the normal pointing to the right is proportional to $(1,-s')$.}\end{minipage}\par
+
+\begin{prop}{Rankine--Hugoniot condition}
+Let $u$ be piecewise smooth with traces $\pL,\pR$ along $C$ and the prescribed initial trace. Write $[q]=q_{\rm R}-q_{\rm L}$. Then $u$ is an integral solution precisely when it solves the equation on each side and
+\[
+ [F(u)]=\si[u],\qquad \si=s'(t).
+\]
+\end{prop}
+\begin{pf}
+Testing inside each $V_i$ gives the classical equation there. For tests away from the initial line apply the divergence theorem in $V_1$ to $(F(u)v,uv)$, obtaining
+$\int_C(F(\pL)\nu_x+\pL\nu_t)v\ds$.
+The outward normal for $V_2$ is $-\nu$. The sum vanishes for all $v$ exactly when $[F]\nu_x+[u]\nu_t=0$. Substitute $\nu=(1,-s')/\sqrt{1+(s')^2}$. Conversely the same computation cancels the interface integrals, and the initial trace cancels the remaining term. Isolated meeting points of curves give no line integral.
+\end{pf}
+
+\section{Burgers' equation}
+Take $F(u)=u^2/2$. For a step with left state $1$ and right state $0$, characteristics from the left move with speed one and those on the right stand still. The region $0<x<t$ has two characteristic values. The jump travels at $\si=(1+0)/2$, hence $u=1$ for $x<t/2$, $u=0$ for $x>t/2$.
+
+\rem The quantity conserved matters. For smooth solutions multiplication by $u$ gives $(u^2/2)_t+(u^3/3)_x=0$. Across this same jump the latter law requires $\si=2/3$, incompatible with $\si=1/2$.
+
+\step{Shock formation from Lipschitz data}
+Take $g=1$ to the left of $0$, $g=1-x$ on $[0,1]$ and $g=0$ to the right. From the middle interval $x=a+(1-a)t$ gives $1-x=(1-a)(1-t)$, so
+\[
+ u(x,t)=\begin{cases}1&x<t,\\ (1-x)/(1-t)&t\le x\le1,\\0&x>1\end{cases}
+ \quad (0<t<1).
+\]
+At $t=1$ this entire interval of characteristics arrives at $x=1$. For $t>1$ the jump is at $1+(t-1)/2$. More generally if $a<b$ and $g(a)>g(b)$, the free rays meet at time $(b-a)/(g(a)-g(b))$. Even smooth data may develop infinite slope. At an isolated first degeneracy the profile can still be continuous.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[scale=1.6]
+\draw[->](-1.35,0)--(2.5,0)node[right]{$x$};\draw[->](0,0)--(0,2.1)node[above]{$t$};
+\foreach \x in {0,.2,...,1}{\draw[pine](\x,0)--(1,1);}
+\foreach \x in {.2,.4,.6,.8,1,1.2}{
+\draw[blueink](-\x,0)--({min(1+\x,1.85-\x)},{min(1+2*\x,1.85)});
+\draw[blueink]({1+\x},0)--({1+\x},{min(1+2*\x,1.85)});}
+\draw[dashed](-1.3,1)--(2.3,1);\node[left]at (-1.3,1){$1$};
+\draw[rust,very thick](1,1)--(1.43,1.86);\fill[rust](1,1)circle(1.3pt);
+\node[below]at(1,0){$1$};\node[below]at(0,0){$0$};
+\end{scope}
+\begin{scope}[shift={(7.15,.22)},x=2cm,y=2cm]
+\draw[->](-.65,0)--(1.95,0)node[right]{$x$};\draw[->](0,0)--(0,1.55)node[above]{$u$};
+\draw[blueink,dashed](-.6,1)--(0,1)--(1,0);
+\draw[pine,very thick](-.6,1)--(.5,1)--(1,0);
+\draw[rust,thick](.5,1)--(1.25,1);\draw[rust,dashed](1.25,1)--(1.25,0);
+\draw[rust,very thick](1.25,0)--(1.8,0);
+\node[text=pine]at (.52,1.25){$t=1/2$};\node[text=rust]at(1.48,1.25){$t=3/2$};
+\foreach \x/\s in {.5/{\frac12},1/1,1.25/{\frac54}}{\node[below]at(\x,0){$\s$};}
+\end{scope}
+\end{fig}
+\captext{The green rays focus at $(1,1)$. The initial ramp (blue dashes) steepens as its width $1-t$ shrinks. The red discontinuity then travels with speed $1/2$.}\end{minipage}\par
+
+\rem A related blow-up test uses $I(t)=\int_\R x u(x,t)\dx$ for smooth compactly supported Burgers data. While the solution is classical with support in $[-R,R]$, integration by parts gives $I'=\frac12\int u^2\dx$. Cauchy--Schwarz yields $I'\ge3I^2/(4R^3)$. A positive initial moment is incompatible with a global smooth solution under this support bound.
+
+\step{Two integral solutions for the same increasing step}
+For $g=0$ on $x<0$, $g=1$ on $x>0$, no initial ray reaches $0<x<t$. Placing a jump at $t/2$ satisfies Rankine--Hugoniot. Filling the gap continuously gives the rarefaction
+\[
+ u(x,t)=\begin{cases}0&x<0,\\x/t&0\le x\le t,\\1&x>t.\end{cases}
+\]
+Indeed $u_t=-x/t^2$ and $uu_x=x/t^2$ inside, and the traces agree at both edges. Integral solutions need not be unique.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \j/\title in {0/Compression,5.1/Expansion jump,10.2/Rarefaction}{
+\begin{scope}[xshift=\j cm]
+\node[font=\small\bfseries]at (1.2,3.35){\title};
+\draw[->](-.95,0)--(3.45,0)node[right]{$x$};\draw[->](0,0)--(0,2.7)node[above]{$t$};
+\draw[berry,dashed](-.9,1.8)--(3.25,1.8)node[right,text=berry]{$T$};
+\draw[->](-.95,-2.55)--(3.45,-2.55)node[right]{$x$};
+\draw[->](0,-2.55)--(0,-.66)node[above left]{$u$};
+\node[left]at(-.92,-1.15){$1$};
+\end{scope}}
+\foreach \x in {.3,.6,.9,1.2,1.5,1.8,2.1,2.4,2.7,3}{
+\draw[->,blueink](\x,0)--(\x,{min(2*\x,2.4)});
+\draw[->,pine]({max(-.9,-\x)},{max(0,\x-.9)})--({min(\x,2.4-\x)},{min(2*\x,2.4)});}
+\foreach \j in {5.1,10.2}{\begin{scope}[xshift=\j cm]
+\foreach \x in {-.9,-.6,-.3,0}{\draw[->,blueink](\x,0)--(\x,2.4);}
+\foreach \x in {0,.3,...,3}{\draw[->,pine](\x,0)--({min(\x+2.4,3.2)},{min(2.4,3.2-\x)});}
+\end{scope}}
+\foreach \a in {.16,.32,.5,.68,.84}{\draw[->,pine](10.2,0)--({10.2+2.4*\a},2.4);}
+\foreach \j in {0,5.1}{\begin{scope}[xshift=\j cm]
+\draw[very thick,rust](0,0)--(1.22,2.44);\fill[rust](.9,1.8)circle(1.7pt);
+\draw[densely dotted,rust](.9,1.8)--(.9,-2.55)node[below]{$T/2$};
+\draw[dashed,rust](.9,-1.15)--(.9,-2.55);
+\end{scope}}
+\foreach \a in {.33,.64,.95}{\draw[->,rust!70](5.1+\a,{2*\a})--(5.1+\a,{2*\a+.47});
+\draw[->,rust!70](5.1+\a,{2*\a})--(5.57+\a,{2*\a+.47});}
+\draw[pine,very thick](-.9,-1.15)--(.9,-1.15);\draw[blueink,very thick](.9,-2.55)--(3.15,-2.55);
+\draw[blueink,very thick](4.2,-2.55)--(6,-2.55);\draw[pine,very thick](6,-1.15)--(8.25,-1.15);
+\draw[blueink,very thick](9.3,-2.55)--(10.2,-2.55);
+\draw[pine,very thick](10.2,-2.55)--(12,-1.15)--(13.35,-1.15);
+\draw[densely dotted,berry](12,1.8)--(12,-2.55)node[below]{$T$};
+\end{fig}
+\captext{Read each column downwards at the purple time slice. Left, rays enter the shock. Middle, rays emerge from a jump. Right, the same increasing data generate a continuous fan, with speed equal to height $x/T$.}\end{minipage}\par
+
+\section{Entropy and small viscosity}
+In the compressive case information is lost at the shock. An expansion jump emits information. The appropriate selection depends on the underlying model. We consider the parabolic regularization
+\[
+ u^\eps_t+F(u^\eps)_x=\eps u^\eps_{xx},\qquad \eps>0.
+\]
+In a layer of width $\delta$ with order-one change the terms scale as $\delta^{-1}$ and $\eps\delta^{-2}$, giving $\delta\sim\eps$. Set $(x,t)=\eps(\xi,\tau)$. Then $U_\tau+F(U)_\xi=U_{\xi\xi}$.
+\step{Travelling waves}
+Substitute $U=\phi(\xi-\si\tau)$ with $\phi(-\infty)=\pL$, $\phi(+\infty)=\pR$. Integrating $-\si\phi'+F(\phi)'=\phi''$ once gives
+\[
+ \phi'=F(\phi)-F(\pL)-\si(\phi-\pL)
+       =F(\phi)-F(\pR)-\si(\phi-\pR).
+\]
+Indeed the derivative has limits by the integrated equation and these must be zero since $\phi$ converges. Equality of constants gives Rankine--Hugoniot. A nonconstant orbit cannot cross an equilibrium. The linearized perturbations at the two ends are proportional to $\exp((F'(u_i)-\si)z)$, $z=\xi-\si\tau$. For nondegenerate end states decay requires
+\[
+                  F'(\pR)<\si<F'(\pL).
+\]
+For $F''>0$ this is equivalent to $\pL>\pR$. The graph lies strictly below the chord in between, so $\phi'<0$ and the orbit connects the states, approaching each only at infinite distance.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[x=1.4cm,y=.73cm]
+\fill[sage](.45,.10125)--(2.55,3.25125)--plot[domain=2.55:.45](\x,{.5*\x*\x})--cycle;
+\draw[->](-.2,0)--(3.45,0)node[right]{$u$};\draw[->](0,0)--(0,5)node[above]{$F$};
+\draw[domain=0:3.05,smooth,very thick]plot(\x,{.5*\x*\x});
+\draw[rust,very thick](.45,.10125)--(2.55,3.25125)node[midway,above left]{$\si$};
+\draw[pine,->](1.5,1.67625)--(1.5,1.125);
+\foreach \x/\s in {.45/{\pR},2.55/{\pL}}{\draw[dashed](\x,{.5*\x*\x})--(\x,0)node[below]{$\s$};}
+\end{scope}
+\begin{scope}[shift={(9,.35)}]
+\draw[->](-3,0)--(3,0)node[right]{$z$};\draw[->](0,-.25)--(0,3)node[above]{$\phi$};
+\foreach \y/\s in {.48/{\pR},2.6/{\pL}}{\draw[dashed](-2.8,\y)node[left]{$\s$}--(2.8,\y);}
+\draw[pine,very thick,domain=-2.8:2.8,samples=60]plot(\x,{.48+2.12/(1+exp(3*\x))});
+\draw[rust,->,thick](-.36,2.05)--(.34,.98);
+\end{scope}
+\end{fig}
+\captext{The signed distance in the vertical direction from the chord to $F$ equals $\phi'$. Its negative sign forces the viscous layer to descend from left to right.}\end{minipage}\par
+
+\section{Interaction of a fan with a shock}
+Let $g=\mathbf1_{(0,1)}$. The fan from zero meets the shock from one when $t=1+t/2$, i.e.\ at $(2,2)$. Before the meeting the successive values are
+\[
+ 0\ (x<0),\quad x/t\ (0<x<t),\quad 1\ (t<x<1+t/2),\quad 0\ (x>1+t/2).
+\]
+Afterwards the traces are $s(t)/t$ and $0$. Thus $s'=s/(2t)$, $s(2)=2$, giving $s(t)=\sqrt{2t}$. The solution is $x/t$ on $(0,\sqrt{2t})$ and zero elsewhere. Its height decays like $t^{-1/2}$ and its width grows like $\sqrt t$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[x=1.38cm,y=.65cm]
+\fill[sage!80](0,0)--plot[domain=2:5.3]( {sqrt(2*\x)},\x)--(0,5.3)--cycle;
+\draw[->](-.35,0)--(4,0)node[right]{$x$};\draw[->](0,0)--(0,6)node[above]{$t$};
+\foreach \v in {.1,.2,...,1}{\draw[pine](0,0)--({\v*min(5.3,2/(\v*\v))},{min(5.3,2/(\v*\v))});}
+\foreach \a in {.2,.4,.6,.8}{\draw[blueink](\a,0)--({2-\a},{2-2*\a});}
+\draw[rust,very thick](1,0)--(2,2)--plot[domain=2:5.3,smooth]({sqrt(2*\x)},\x);
+\fill[rust](2,2)circle(1.65pt)node[right]{$(2,2)$};
+\foreach \t in {1,4}{\draw[dashed,berry](0,\t)node[left]{$\t$}--(3.6,\t);}
+\node[below]at(1,0){$1$};
+\end{scope}
+\foreach \t/\sh/\h/\r in {1/2.5/1/1.5,4/0/.7071/2.8284}{
+\begin{scope}[shift={(7.45,\sh)},x=1.48cm,y=1.27cm]
+\draw[->](-.24,0)--(3.6,0)node[right]{$x$};\draw[->](0,0)--(0,1.45)node[left]{$u$};
+\fill[sage](0,0)--({min(\t,\r)},\h)--(\r,\h)--(\r,0)--cycle;
+\draw[pine,very thick](0,0)--({min(\t,\r)},\h)--(\r,\h);
+\draw[rust,very thick,dashed](\r,\h)--(\r,0);
+\node[text=berry]at(2.9,1.26){$t=\t$};
+\end{scope}}
+\node[below]at (9.67,2.5){$3/2$};\node[below]at(11.636,0){$\sqrt8$};
+\end{fig}
+\captext{The fan overtakes the shock. Both shaded profiles have area one. The plateau disappears at $t=2$, after which the right edge slows down.}\end{minipage}\par
+
+
+
+% pp.139--176
+\section{The Lax--Oleinik formula}
+Formally, if $w_t+F(w_x)=0$ and $w(x,0)=h(x)=\int_0^x g(a)\,da$, differentiation gives the conservation law for $u=w_x$. As $g\in L^\infty$, $h$ is Lipschitz. Suppose $F$ is smooth and $F''\ge\theta>0$. Subtracting $F(0)$ does not change the conservation law. Normalize $F(0)=0$ and set $G=(F')^{-1}$. Then
+\[
+ L(q)=F^*(q)=qG(q)-F(G(q))\ge0,\quad L'=G,\quad
+ L''(q)=1/F''(G(q))>0.
+\]
+Only on bounded intervals do we need a positive lower bound for $L''$.
+\begin{thm}{Minimizers and the Lax--Oleinik formula}
+Let $t>0$. The smallest minimizer $y(x,t)$ in
+\[
+ w(x,t)=\min_y\left\{tL\left(\frac{x-y}{t}\right)+h(y)\right\}
+\]
+is nondecreasing in $x$. Except at a countable set of $x$ the minimizer is unique. Almost everywhere
+\[
+ u(x,t)=w_x(x,t)=G\left(\frac{x-y(x,t)}t\right).
+\]
+\end{thm}
+\begin{pf}
+Superlinearity gives existence and compactness of the minimizing set.
+\step{Ordering}
+Let $x_1<x_2$, choose a minimizer $y_1$ at $x_1$, and take $y<y_1$. Put $\tau=(y_1-y)/(x_2-x_1+y_1-y)\in(0,1)$. Then
+\eqn{x_2-y_1&=\tau(x_1-y_1)+(1-\tau)(x_2-y),\\
+ x_1-y&=(1-\tau)(x_1-y_1)+\tau(x_2-y).}
+By strict convexity, writing $K(a)=tL(a/t)$,
+\[
+ K(x_2-y_1)+K(x_1-y)<K(x_1-y_1)+K(x_2-y).
+\]
+Since $K(x_1-y_1)-K(x_1-y)\le h(y)-h(y_1)$, the competitor $y_1$ beats $y$ at $x_2$. Thus every minimizer at $x_2$ is at least every minimizer at $x_1$. If there are two minimizers $a<b$ at $x$, the smallest selection is at most $a$ there but at least $b$ immediately to the right. A monotone function has only countably many discontinuities.
+
+\step{Differentiation}
+At a unique minimizer $y$, minimizers $y_\delta$ at $x+\delta$ tend to $y$ by local compactness and continuity of the cost. The increment of $w$ is bounded below by $K(x+\delta-y_\delta)-K(x-y_\delta)$ and above by $K(x+\delta-y)-K(x-y)$. Both equal $\delta L'((x-y)/t)+o(|\delta|)$. This avoids differentiating $h$ at a corner. Equivalently, where the composite derivatives exist, the terms from moving the minimizer cancel by stationarity of $z\mapsto K(x-y(z,t))+h(y(z,t))$ at $z=x$. Here $h(y(z,t))$ is locally of bounded variation since $h(a)+\Lip(h)a$ is nondecreasing.
+\end{pf}
+
+For Burgers' flux $K(x-y)=(x-y)^2/(2t)$. The decreasing step gives $h(y)=\min(y,0)$. For $0<x<t$ the two candidates $x-t$ and $x$ have costs $x-t/2$ and $0$. The first wins for $x<t/2$, the second for $x>t/2$ (also outside the overlap). For the increasing step $h(y)=\max(y,0)$ and the minimizer is $x$ for $x<0$, zero for $0\le x\le t$, and $x-t$ for $x>t$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \j/\a/\lab in {0/.24/{x<1/2},5/.5/{x=1/2},10/.76/{x>1/2}}{
+\begin{scope}[xshift=\j cm,x=1.72cm,y=1.72cm]
+\draw[->](-1.18,-.43)--(1.25,-.43)node[right]{$y$};
+\draw[->](0,-.47)--(0,1.04)node[above]{$J_x$};
+\draw[blueink,very thick,domain=-1.05:0]plot(\x,{.5*(\a-\x)^2+\x});
+\draw[pine,very thick,domain=0:1.05]plot(\x,{.5*(\a-\x)^2});
+\draw[dashed,thin](-1.06,0)--(1.06,0);
+\draw[rust,fill=white]({\a-1},{\a-.5})circle(2.1pt);
+\draw[rust,fill=white](\a,0)circle(2.1pt);
+\ifdim\a pt<.51pt\fill[rust]({\a-1},{\a-.5})circle(2.1pt);\fi
+\ifdim\a pt>.49pt\fill[rust](\a,0)circle(2.1pt);\fi
+\node at(0,-.69){$\lab$};
+\end{scope}}
+\end{fig}
+\captext{At $t=1$ the cost $J_x(y)=(x-y)^2/2+\min(y,0)$ has wells at $x-1$ and $x$. Filled circles mark the global minima. Their exchange at $x=1/2$ creates the shock.}\end{minipage}\par
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \j/\title in {0/Decreasing step,7/Increasing step}{
+\begin{scope}[xshift=\j cm,x=2.1cm,y=1.5cm]
+\draw[->](-1,0)--(2,0)node[right]{$x$};\draw[->](0,-1.15)--(0,1.35)node[above]{$y(x,1)$};
+\node[font=\bfseries\small]at(.5,2){\title};
+\end{scope}}
+\begin{scope}[x=2.1cm,y=1.5cm]
+\draw[blueink,very thick](-.15,-1.15)--(.5,-.5);
+\draw[blueink,very thick](.5,.5)--(1.25,1.25);
+\draw[rust,dashed](.5,-.5)--(.5,.5);\fill[rust](.5,-.5)circle(1.8pt);
+\draw[rust,fill=white](.5,.5)circle(1.8pt);
+\node[right]at(.51,.225){$x=1/2$};
+\node[right]at(0.18,-.99){$x-1$};\node[right]at(1.12,.87){$x$};
+\end{scope}
+\begin{scope}[shift={(7,0)},x=2.1cm,y=1.5cm]
+\draw[blueink,very thick](-.9,-.9)--(0,0);\draw[blueink,very thick](1,0)--(1.88,.88);
+\draw[pine,line width=2pt](0,0)--(1,0)node[below]{$1$};
+\node[above,text=pine]at (.5,.05){$y=0$};\node[below]at(-.46,-.66){$x$};\node[above]at(1.21,.55){$x-1$};
+\end{scope}
+\end{fig}
+\captext{The footpoint map at $t=1$. A jump skips an interval of initial points. A flat segment sends a whole family of terminal points back to the same corner.}\end{minipage}\par
+
+\begin{prop}{Integral equation and one-sided estimate}
+The formula gives an integral solution and a representative satisfying
+\[
+ u(x+z,t)-u(x,t)\le \frac{z}{\theta t}\qquad(z>0).
+\]
+\end{prop}
+\begin{pf}
+Compare a minimizer to $y=x$. With $q=(x-y)/t$ we get $L(q)\le L(0)+\norm g_\infty |q|$. Superlinearity gives $|q|\le C$, hence boundedness of $u$. The Hopf--Lax solution is Lipschitz and satisfies $w_t=-F(w_x)$ almost everywhere. For a test $v$, integrate first in time, then in space:
+\eqn{0&=\int_0^\infty\!\int_\R (w_t+F(u))v_x\dx\dt\\
+ &=-\int_\R h v_x(\cdot,0)\dx+\int_0^\infty\!\int_\R(-w v_{xt}+F(u)v_x)\dx\dt\\
+ &=\int_\R g v(\cdot,0)\dx+\int_0^\infty\!\int_\R(u v_t+F(u)v_x)\dx\dt.}
+By ordering, $(x+z-y(x+z,t))/t\le q+z/t$. Apply the increasing function $G$, whose derivative is bounded by $1/\theta$.
+\end{pf}
+Thus $x\mapsto u(x,t)-x/(\theta t)$ is nonincreasing. One-sided limits exist and jumps are downward. At a genuine shock the mean value theorem gives $F'(\pR)<[F]/[u]<F'(\pL)$. On a bounded interval $I$ the sum of positive increments is at most $|I|/(\theta t)$, hence $\TV_I u\le2|I|/(\theta t)+2\norm u_\infty$. This local regularization can deteriorate as $t\downarrow0$.
+
+\section{Uniqueness by the adjoint equation}
+\begin{defn}{Entropy solution in the one-sided class}
+We require the integral identity and, for $z>0$, the almost everywhere inequality
+$u(x+z,t)-u(x,t)\le C(1+1/t)z$.
+The Lax--Oleinik solution satisfies the stronger bound $Cz/t$.
+\end{defn}
+\begin{thm}{Uniqueness}
+For a smooth convex flux there is at most one bounded solution in this class. Uniform convexity was used above for existence.
+\end{thm}
+\begin{pf}
+Let $w=u-\tilde u$ for solutions with the same data. The difference of fluxes equals $bw$, where
+\[
+ b=\int_0^1 F'(ru+(1-r)\tilde u)\,dr,\qquad
+ \iint w(v_t+bv_x)\dx\dt=0.
+\]
+Given $\psi\in C_c^\infty(\R\times(0,T))$, we want $v_t+bv_x=\psi$. The coefficient is only measurable.
+
+\step{Regularization}
+Smooth $u,\tilde u$ by nonnegative space-time kernels of mass one, sampling times in $[t,t+\eps]$ so the upper derivative bound is preserved even near zero. Write $u^\eps,\tilde u^\eps$ and define $b_\eps$ by the same average. These functions are smooth, bounded uniformly and converge almost everywhere to their counterparts. The difference inequality gives $u_x^\eps,\tilde u_x^\eps\le C(1+1/t)$. Since $F''\ge0$ on the bounded range,
+\[
+ (b_\eps)_x=\int_0^1 F''(ru^\eps+(1-r)\tilde u^\eps)
+ (ru_x^\eps+(1-r)\tilde u_x^\eps)\,dr\le C_T/t.
+\]
+
+\step{Solving backwards}
+Let $X'(s)=b_\eps(X(s),s)$ with $X(t)=x$. Set
+\[
+ v^\eps(x,t)=-\int_t^T\psi(X(s;x,t),s)\,ds.
+\]
+Then $v_t^\eps+b_\eps v_x^\eps=\psi$ and $v^\eps(\cdot,T)=0$. Finite speed gives a common compact spatial support. Extend by zero after $T$.
+
+\step{Uniform bound away from zero}
+For $\delta\le t\le T$ put $\lambda=1+C_T/\delta$ and $a=e^{\lambda t}v_x^\eps$. Differentiation yields
+\[
+ a_t+b_\eps a_x=(\lambda-(b_\eps)_x)a+e^{\lambda t}\psi_x.
+\]
+At a positive maximum, $a_x=0$ and $a_t\le0$ (including the lower endpoint), since $a(T)=0$. Hence $a\le e^{\lambda T}\norm{\psi_x}_\infty$. Apply the same argument to $-a$ to obtain $|v_x^\eps|\le C_\delta$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\fill[berry!9](0,2.1)rectangle(7,3.55);\fill[sage!70](0,0)rectangle(7,.85);
+\draw[->](0,0)--(7.5,0)node[right]{$x$};\draw[->](0,0)--(0,4)node[above]{$t$};
+\foreach \y/\s in {.85/\delta,1.65/\tau,3.55/T}{\draw[dashed](0,\y)node[left]{$\s$}--(7,\y);}
+\foreach \a in {1,2,3,4,5}{
+\draw[pine,->](\a,0)..controls (\a+.8,1) and (\a-.65,2.35)..({.84*\a+1.4},3.55);}
+\node[fill=white,text=berry]at(3.6,2.72){$\supp\psi\subset\{t>\tau\}$};
+\node[right]at(7,3.55){$v^\eps=0$};
+\node[right]at(7,1.65){$\int|v_x^\eps|\le D$};
+\node[right]at(7,.43){error $\le C\delta$};
+\end{fig}
+\captext{Below $\tau$ the adjoint is transported without forcing. Smooth characteristics preserve order, so the variation on a horizontal slice cannot increase when traced backwards.}\end{minipage}\par
+
+\step{A uniform integral bound down to zero}
+Choose $\tau>0$ with $\psi=0$ for $0\le t\le\tau$. For $t\le\tau$ and any partition $x_0<\cdots<x_N$, the points $y_i=X(\tau;x_i,t)$ remain ordered by uniqueness for the smooth ODE. Therefore
+\[
+ \sum_i|v^\eps(x_i,t)-v^\eps(x_{i-1},t)|
+ \le\int_\R |v_x^\eps(y,\tau)|\dy\le D.
+\]
+Here $D$ is independent of $\eps$ by the preceding estimate and common support. Alternatively insert the characteristic formula, sum the successive separations and telescope. For endpoints in the support interval this bounds the sum by $T\norm{\psi_x}_\infty(x_N-x_0+2T\norm{b_\eps}_\infty)$. Taking the supremum gives the desired $L^1$ bound.
+
+\step{Passage to the limit}
+Testing with $v^\eps$ gives $\iint w\psi=-\iint w(b-b_\eps)v_x^\eps$. On $[\delta,T]$ the right side is bounded in modulus by $C_\delta\norm w_\infty\iint_K|b-b_\eps|\to0$ for a fixed compact cylinder $K$. On $(0,\delta)$, for $\delta<\tau$, it is at most $2\norm w_\infty\sup_\eps\norm{b_\eps}_\infty D\delta$. First send $\eps\to0$, then $\delta\downarrow0$. This gives $\iint w\psi=0$ for every $\psi$, proving equality almost everywhere.
+\end{pf}
+
+\section{The scalar Riemann problem}
+\begin{thm}{Two constant states}
+Let $F$ be smooth and uniformly convex, with initial values $\pL$ on $x<0$ and $\pR$ on $x>0$. The unique entropy solution has the form $V(x/t)$. Equal data give a constant. For $\pL>\pR$ the shock separates the two states at $\xi=[F]/[u]$. For $\pL<\pR$ one has
+\[
+ V(\xi)=\begin{cases}
+ \pL,&\xi\le F'(\pL),\\
+ (F')^{-1}(\xi),&F'(\pL)<\xi<F'(\pR),\\
+ \pR,&\xi\ge F'(\pR).
+ \end{cases}
+\]
+\end{thm}
+\begin{pf}
+The scaling $u(\lambda x,\lambda t)$ preserves the initial data, equation and entropy class, hence uniqueness gives self-similarity. At a jump the stated choice satisfies Rankine--Hugoniot and the decreasing profile satisfies the one-sided estimate. In smooth regions
+\[
+ u_t=-\xi V'/t,\quad u_x=V'/t,\qquad (F'(V)-\xi)V'=0.
+\]
+Thus $V$ is locally constant or follows the inverse branch. For increasing data the fan matches the constant states continuously and hence is an integral solution. It is the composition of $G$ with projection onto $[F'(\pL),F'(\pR)]$, so its spatial increments are at most $\Lip(G)z/t$, also across the two edges. This verifies admissibility.
+\end{pf}
+
+
+
+% pp.177--200
+\chapter{Large-Time Behaviour}
+\section{Decay for integrable data}
+Let $g\in L^1(\R)\cap L^\infty(\R)$, $F$ smooth and uniformly convex, $F(0)=0$. Write $\sigma=F'(0)$ and $d=F''(0)>0$. For comparison the heat equation gives
+\[
+ v(x,t)=\frac{1}{\sqrt{4\pi t}}\int_\R e^{-(x-y)^2/(4t)}g(y)\dy,
+ \qquad \norm{v(\cdot,t)}_\infty\le\frac{\norm g_1}{\sqrt{4\pi t}}.
+\]
+At the scale $x=O(\sqrt t)$ its leading profile is the Gaussian of mass $\int g$. For the conservation law the same decay exponent occurs, with different profiles. The zero state travels with speed $\sigma$. Passing to $\phi(X,t)=u(X+\sigma t,t)$ replaces $F(v)$ by $F(v)-\sigma v$. We retain $X=x-\sigma t$ below.
+\begin{thm}{Supremum bound}
+For the entropy solution, $\norm{u(\cdot,t)}_\infty\le C/\sqrt t$ for every $t>0$.
+\end{thm}
+\begin{pf}
+We have $G(\sigma)=0$, $L(\sigma)=L'(\sigma)=0$, and $L''(\sigma)=1/d$. The velocities $(x-y)/t$ of minimizers are bounded as in the previous chapter. On a compact interval containing them and $\sigma$ one has $L(q)\ge c(q-\sigma)^2$ for some $c>0$. With $h(y)=\int_0^y g$, $M=\norm g_1$, compare with the competitor $y=X$ to get
+\[
+ c\frac{(X-y)^2}t-M\le tL((x-y)/t)+h(y)\le h(X)\le M.
+\]
+Thus $|y-X|\le\sqrt{2Mt/c}$ and
+$|u|=|G((x-y)/t)-G(\sigma)|\le\Lip(G)\sqrt{2M/(ct)}$.
+\end{pf}
+
+\section{The two masses of an N-wave}
+Near zero, $F(u)=\sigma u+du^2/2+O(|u|^3)$. For the quadratic flux the equation in the moving frame is $\phi_t+d\phi\phi_X=0$. Define
+\[
+ p=-2\min_y\int_{-\infty}^y g(a)\,da,\qquad
+ q=2\max_y\int_y^\infty g(a)\,da
+\]
+for compactly supported data. Both are nonnegative. Put
+\[
+ N(x,t)=\begin{cases}
+ (x-\sigma t)/(dt),&-\sqrt{pdt}<x-\sigma t<\sqrt{qdt},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+The two lobes have signed masses $-p/2$ and $q/2$, and their sum is $\int g$. The conservation of mass follows by integrating the law when the boundary fluxes agree at infinity. Inside the ramp one checks the equation directly. At the edges the shock speeds are $\sigma-\frac12\sqrt{pd/t}$ and $\sigma+\frac12\sqrt{qd/t}$, precisely the chord slopes of the quadratic flux. Both jumps are downward when present. For $g\ge0$ only the right triangle remains. The Burgers pulse shows the decay exponent is sharp.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[x=1.05cm,y=1cm]
+\fill[blueink!15](-2.2,0)--(-2.2,-1.32)--(0,0)--cycle;
+\fill[pine!18](0,0)--(2.85,1.71)--(2.85,0)--cycle;
+\draw[->](-3,0)--(3.55,0)node[right]{$X$};\draw[->](0,-1.75)--(0,2.1)node[above]{$N$};
+\draw[very thick,blueink](-2.2,-1.32)--(0,0);\draw[very thick,pine](0,0)--(2.85,1.71);
+\draw[->,rust,very thick](-2.2,0)--(-2.2,-1.32);
+\draw[->,rust,very thick](2.85,1.71)--(2.85,0);
+\node[above]at(-2.2,0){$-\sqrt{pdt}$};\node[below]at(2.85,0){$\sqrt{qdt}$};
+\node at(-1.54,-.42){$-\frac p2$};\node at(2.04,.47){$\frac q2$};
+\end{scope}
+\begin{scope}[shift={(9.2,-1.56)},x=.92cm,y=.8cm]
+\fill[sage!70](0,0)--plot[domain=0:2.08]( {1.38*\x}, {\x*\x})--plot[domain=2.08:0]({-1.06*\x},{\x*\x})--cycle;
+\draw[->](-2.55,0)--(3.4,0)node[right]{$X$};\draw[->](0,0)--(0,4.9)node[above]{$t$};
+\draw[rust,very thick,domain=-2.08:0]plot({1.06*\x},{\x*\x});
+\draw[rust,very thick,domain=0:2.08]plot({1.38*\x},{\x*\x});
+\foreach \s in {1,2}{\draw[dashed,berry]({-1.06*\s},{\s*\s})--({1.38*\s},{\s*\s});}
+\node[left]at (-1.06,1){$T$};\node[left]at (-2.12,4){$4T$};
+\end{scope}
+\end{fig}
+\captext{In the moving frame the two edges spread like $\sqrt t$. From $T$ to $4T$ each base doubles and each height halves, so the two signed areas are preserved.}\end{minipage}\par
+
+\section{Convergence in the integral norm}
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-.3,1.48)--(11.6,1.48)node[right]{$y$};
+\draw[->](1,-.1)--(1,3.9)node[above]{$h$};
+\draw[pine,very thick](-.1,1.48)--(2,1.48)..controls(3,1.48)and(3.2,.35)..(4.4,.35)..controls(6,.35)and(6.7,3.05)..(8.9,3.05)--(11.15,3.05);
+\draw[blueink,dashed](1.6,.35)--(10.85,.35);
+\draw[<->,rust](1.8,.35)--(1.8,1.48)node[midway,left]{$p/2$};
+\draw[<->,rust](10.35,.35)--(10.35,3.05)node[midway,left]{$q/2$};
+\fill[rust](4.4,.35)circle(2pt)node[below]{$m$};
+\node[above]at (1.85,1.48){$h_-$};\node[above]at(9.7,3.05){$h_+$};
+\end{fig}
+\captext{The primitive $h$ is flat outside the support of $g$. Its minimum sets a common reference level. The two vertical distances give the absolute masses of the two lobes.}\end{minipage}\par
+\begin{thm}{Approximation by the N-wave}
+If $g$ is compactly supported, for the above parameters $p,q,d,\sigma$ there is $C$ such that
+$\int_\R|u(x,t)-N(x,t)|\dx\le C/\sqrt t$.
+\end{thm}
+\begin{pf}
+\step{Expansion at the drift velocity}
+Since $G'(F'(v))F''(v)=1$, $G'(\sigma)=1/d$. The decay proof gives $|X-y|/t\le C/\sqrt t$ for any minimizer. Consequently for large $t$
+\[
+ u=\frac{X-y}{dt}+O(t^{-1}),\qquad
+ tL\left(\sigma+\frac{X-y}{t}\right)=\frac{(X-y)^2}{2dt}+O(t^{-1/2}).
+\]
+The cost expansion holds uniformly whenever $|X-y|\le C\sqrt t$.
+
+\step{Locating the footpoint}
+Suppose $\supp g\subset[-R,R]$. Write $h=h_-$ on $y\le-R$, $h=h_+$ on $y\ge R$, and choose $z\in[-R,R]$ with $h(z)=m=\min h$. Then
+$m=h_--p/2=h_+-q/2$.
+Put $\eta=A/\sqrt t$ with $A$ fixed sufficiently large, $t$ large enough that $\eta<1/2$.
+
+For $X<-R-\sqrt{pdt(1+\eta)}$ the point $y=X$ gives cost $h_-$. Among $y\le-R$ it is uniquely optimal. If a minimizer lay to the right of $-R$, its cost would be at least
+\[
+ m+\frac{p(1+\eta)}2-Ct^{-1/2}
+ = h_-+(pA/2-C)t^{-1/2}>h_-
+\]
+for $p>0$. When $p=0$, use $h\ge h_-$ and $L>0$ off $\sigma$. Hence $y=X$ and $u=0$. The right exterior $X>R+\sqrt{qdt(1+\eta)}$ is treated in the same way.
+
+At $X_0=R-\sqrt{pdt(1-\eta)}$, for $p>0$ and $t$ large, $|X_0-z|\le\sqrt{pdt(1-\eta)}$. Thus the cost at $z$ is at most
+$m+p(1-\eta)/2+Ct^{-1/2}<h_-$. No minimizer there lies to the left of $-R$. By ordering this remains true for $X\ge X_0$. For $p=0$ and $X\ge R$, the competitor $z\in[-R,R]$ beats any $y<-R$ by strict decrease of the cost as the distance to $X$ decreases on that side. The symmetric argument bounds $y$ above by $R$ for $X\le\sqrt{qdt(1-\eta)}-R$.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\fill[blueink!7](0,0)rectangle(2,1.1);\fill[blueink!7](11,0)rectangle(13,1.1);
+\fill[rust!15](2,0)rectangle(3.35,1.1);\fill[rust!15](9.65,0)rectangle(11,1.1);
+\fill[sage](3.35,0)rectangle(9.65,1.1);
+\draw[->](0,0)--(13.45,0)node[right]{$X$};
+\foreach \x in {2,3.35,9.65,11}{\draw[thin](\x,-.12)--(\x,1.1);}
+\foreach \x/\s in {2.68/{-\sqrt{pdt}},10.32/{\sqrt{qdt}}}{\draw[rust,dashed](\x,1.2)--(\x,0)node[below]{$\s$};}
+\node at(1,.55){$u=0$};\node at(12,.55){$u=0$};\node at(6.5,.55){$|y|\le R$};
+\foreach \x in {2.68,10.32}{\node[text=rust]at(\x,1.55){$O(1)$};}
+\draw[<->,pine](3.35,1.36)--(9.65,1.36)node[midway,above]{$O(\sqrt t)$};
+\end{fig}
+\captext{The inner and outer estimates differ only on narrow bands near the two edges. The large interior has smaller pointwise error.}\end{minipage}\par
+
+\step{Integration}
+In the inner region $|y|\le R$, so $|u-N|\le C/t$ over length $O(\sqrt t)$. Both profiles vanish in the exterior. Each intervening strip has width at most
+$2R+\sqrt{pdt}(\sqrt{1+\eta}-\sqrt{1-\eta})=O(1)$
+or its analogue with $q$. There $|u-N|\le C/\sqrt t$. Adding the bounds gives the assertion, including when a lobe vanishes. If both vanish the two exterior bounds leave just $[-R,R]$ in the moving frame. For bounded times the footpoint estimate confines $u$ to $|X|\le R+C\sqrt t$, and boundedness of $u$ and the fixed $L^1$ norm of $N$ finish the proof.
+\end{pf}
+
+
+
+% pp.201--226
+\chapter{Systems of Conservation Laws}
+\section{Examples and integral solutions}
+In one space dimension we write
+\[
+ U_t+F(U)_x=0,\qquad U=(u^1,\ldots,u^m)^T,\quad F:\Om\subset\R^m\to\R^m.
+\]
+Componentwise $(u^i)_t+(F^i(U))_x=0$. On $[a,b]$ the change of $\int_a^b U\dx$ per unit time is $F(U(a,t))-F(U(b,t))$. In several dimensions this is the negative outward flux through the boundary.
+
+\begin{ex}{The $p$-system}
+For $U=(a,b)^T$ let $F=(-b,-p(a))^T$. Then $a_t-b_x=0$, $b_t-p(a)_x=0$. Differentiating gives $a_{tt}=(b_t)_x=p(a)_{xx}$, a nonlinear wave equation.
+\end{ex}
+\topic{Compressible Euler equations}
+Let $\rho>0$ denote density, $v$ velocity, $e$ specific internal energy, $E=e+v^2/2$ and $p=p(\rho,e)$ pressure. Conservation of mass, momentum and energy gives
+\[
+ \rho_t+(\rho v)_x=0,\quad
+ (\rho v)_t+(\rho v^2+p)_x=0,\quad
+ (\rho E)_t+((\rho E+p)v)_x=0.
+\]
+For $z=(\rho,\rho v,\rho E)$, set $P=p(z_1,z_3/z_1-z_2^2/(2z_1^2))$. Then
+$F(z)=(z_2,z_2^2/z_1+P,(z_3+P)z_2/z_1)^T$.
+
+\topic{Magnetogasdynamics}
+An example coupling fluid variables to electric and magnetic fields $E,B$ and current $J$ is
+\eqn{&\rho_t+v\rho_x+\rho v_x=0,\qquad \rho(v_t+vv_x)+p_x=JB,\\
+ &\frac{p_t+vp_x}{\gamma-1}-\frac{\gamma}{\gamma-1}\frac p\rho(\rho_t+v\rho_x)=\frac{J^2}{\sigma},\\
+ &B_t+E_x=0,\qquad \eps E_t+\mu^{-1}B_x+J=0,\qquad J=\sigma(E-vB),}
+where $\gamma>1$ and $\sigma,\eps,\mu>0$. Here the letter $E$ denotes the electric field.
+
+\begin{defn}{Integral solution of a system}
+A bounded vector field $U$ with bounded flux solves the Cauchy problem with data $g$ if
+\[
+ \iint_{t>0}(U\cdot V_t+F(U)\cdot V_x)\dx\dt+
+ \int_\R g(x)\cdot V(x,0)\dx=0
+\]
+for every $V\in C_c^\infty(\R\times[0,\infty);\R^m)$.
+\end{defn}
+As in the scalar calculation, integrate on both sides of $x=s(t)$, with normal $(\nu_x,\nu_t)=(1,-s')/\sqrt{1+(s')^2}$. Tests supported away from zero leave the interface integral of $([F]\nu_x+[U]\nu_t)\cdot V$. Allowing each component separately yields
+\[
+ F(U_{\rm R})-F(U_{\rm L})=\sigma(U_{\rm R}-U_{\rm L}),\quad \sigma=s'(t).
+\]
+Here one speed must work for all components. For fixed $U_{\rm L}$ only special right states can occur.
+
+\section{Linear waves and strict hyperbolicity}
+For smooth solutions write $U_t+B(U)U_x=0$, where $B=DF$ need not be symmetric. For a small perturbation $U=z+\phi$ of a constant state, the linearization is $\phi_t+B(z)\phi_x=0$. Substituting $\phi=\psi(x-ct)$ gives $(B(z)-cI)\psi'=0$.
+\begin{defn}{Strict hyperbolicity}
+On a state domain $\Om$ we require $m$ distinct real eigenvalues
+$\lambda_1(z)<\cdots<\lambda_m(z)$ at every $z\in\Om$. They are the propagation speeds of small disturbances.
+\end{defn}
+Write $Br_k=\lambda_k r_k$, $\ell_k B=\lambda_k\ell_k$ for column and row eigenvectors. From $\ell_k Br_j$ we get $(\lambda_k-\lambda_j)\ell_k r_j=0$. The right vectors form a basis, not necessarily orthogonal. We can normalize the left basis by $\ell_k r_j=\delta_{kj}$. For constant $B$, if $g(x)=\sum_k\psi_k(x)r_k$, then
+\[
+ U(x,t)=\sum_{k=1}^m\psi_k(x-\lambda_k t)r_k.
+\]
+\begin{ex}{Laplace and wave equations}
+Writing $U=(\phi_t,\phi_x)^T$, the matrices for $\phi_{tt}+\phi_{xx}=0$ and $\phi_{tt}-\phi_{xx}=0$, respectively, are
+\[
+ B_+=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ B_-=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}.
+\]
+The first has spectrum $\{\pm i\}$ despite the divergence form. The second has speeds $\pm1$, with solutions $\psi_1(x+t)(1,1)^T+\psi_2(x-t)(1,-1)^T$.
+\end{ex}
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \x in {-1.5,-1,-.5,0,.5,1,1.5}{
+\draw[->,pine](\x,0)--({\x+2.25},2.25);
+\draw[->,blueink](\x,0)--({\x-2.25},2.25);}
+\draw[->](-4,0)--(4.25,0)node[right]{$x$};\draw[->](0,0)--(0,2.85)node[above]{$t$};
+\node[above,text=pine]at (2.55,2.34){$x-t=\mathrm{const.}$};
+\node[above,text=blueink]at (-2.55,2.34){$x+t=\mathrm{const.}$};
+\end{fig}
+\captext{Different linear families may cross. Each transported component is single-valued along its own family, and the two contributions add at an intersection.}\end{minipage}\par
+
+\begin{prop}{Change of state variables}
+Under a smooth diffeomorphism $\tilde U=\Phi(U)$ with inverse $\Psi$, the smooth system has matrix
+$\tilde B(\tilde z)=D\Phi(z)B(z)D\Psi(\tilde z)$, $z=\Psi(\tilde z)$. Strict hyperbolicity is preserved.
+\end{prop}
+\begin{pf}
+Multiply $U_t=-B(U)U_x$ by $D\Phi(U)$ and use $U_x=D\Psi(\tilde U)\tilde U_x$. The matrices are similar. The transformed eigenvectors are $D\Phi\,r_k$ and $\ell_k D\Psi$, with the same eigenvalues. The calculation concerns smooth solutions. For jumps one uses the conserved variables.
+\end{pf}
+
+\begin{thm}{Smooth characteristic fields}
+If $B$ is smooth and strictly hyperbolic, the ordered eigenvalues are smooth. Locally the right and left eigenvectors can be chosen smoothly with unit lengths, or with dual normalization.
+\end{thm}
+\begin{pf}
+Fix $z_0$, $\lambda_0=\lambda_k(z_0)$ and a unit right eigenvector $r_0$. Apply the implicit function theorem to
+\[
+ \Phi(r,\lambda,z)=((B(z)-\lambda I)r,|r|^2)=(0,1).
+\]
+The derivative in $(r,\lambda)$ is the bordered matrix
+\[
+ M=\begin{pmatrix}B(z_0)-\lambda_0 I&-r_0\\2r_0^T&0\end{pmatrix}.
+\]
+By an orthogonal change take $r_0=e_m$. Replace the upper block by $B_\eps=B(z_0)-(\lambda_0+\eps)I$. For small nonzero $\eps$ it is invertible and $B_\eps^{-1}r_0=-r_0/\eps$. Block elimination gives
+\[
+ \det M_\eps=\det B_\eps\,2r_0^TB_\eps^{-1}r_0
+ =2\prod_{j\ne k}(\lambda_j(z_0)-\lambda_0-\eps).
+\]
+Its limit is nonzero. The implicit functions give the desired branch. The ordering identifies the eigenvalue branches on overlaps. Repeat with $B^T$ for left vectors, or invert the right eigenvector matrix.
+\end{pf}
+
+\section{Sound speeds}
+For the $p$-system,
+\[
+ B=\begin{pmatrix}0&-1\\-p'(a)&0\end{pmatrix},\qquad
+ \det(B-\lambda I)=\lambda^2-p'(a).
+\]
+Thus with this sign convention strict hyperbolicity requires $p'(a)>0$, and $\lambda_{1,2}=\mp\sqrt{p'(a)}$.
+
+For Euler, expand mass conservation as $\rho_t+v\rho_x+\rho v_x=0$. Subtract $v$ times this equation from momentum to get $\rho(v_t+vv_x)+p_x=0$. Energy becomes
+$\rho(E_t+vE_x)+vp_x+pv_x=0$. Subtract $v$ times the reduced momentum equation to obtain $\rho(e_t+ve_x)+pv_x=0$. In primitive variables $(\rho,v,e)$ the resulting matrix is
+\[
+ B=\begin{pmatrix}
+ v&\rho&0\\ p_\rho/\rho&v&p_e/\rho\\0&p/\rho&v
+ \end{pmatrix},\quad
+ \det(B-\lambda I)=(v-\lambda)\left((v-\lambda)^2-p_\rho-\frac{p p_e}{\rho^2}\right).
+\]
+The sound speed $c=\sqrt{p_\rho+pp_e/\rho^2}$ must be real and positive for strict hyperbolicity. The three speeds are $v-c,v,v+c$. For the fluid equations see also \cite{LL}.
+
+
+
+% pp.226--251
+\chapter{The Riemann Problem for Systems}
+\section{Simple waves and rarefaction curves}
+We seek a solution joining constant states $U_{\rm L},U_{\rm R}$. For a general nonlinear system a smooth profile $\psi(x-ct)$ with constant speed need not exist. Instead let $U(x,t)=V(w(x,t))$, where $w$ is scalar. Substitution gives
+\[
+ V'(w)w_t+DF(V(w))V'(w)w_x=0.
+\]
+At a nontrivial variation with $w_x\ne0$, $V'$ is an eigenvector. Reparametrize so that $V'=r_k(V)$.
+\begin{defn}{Rarefaction curve and reduced flux}
+Through $z_0$, the local $k$-curve $R_k(z_0)$ is the image of
+$V'(s)=r_k(V(s))$, $V(0)=z_0$.
+With $F_k(s)=\int_0^s\lambda_k(V(a))\,da$, the scalar equation is
+\[
+ w_t+\lambda_k(V(w))w_x=w_t+(F_k(w))_x=0.
+\]
+\end{defn}
+Since $F_k''=D\lambda_k(V)r_k(V)$, a positive sign gives convexity and a negative sign gives concavity. We call the field \emph{genuinely nonlinear} if this derivative never vanishes and \emph{linearly degenerate} if it vanishes identically. Compare $w_t+ww_x=0$ with $w_t+w_x=0$. Define $R_k^\pm(z_0)$ by $\pm(\lambda_k(z)-\lambda_k(z_0))>0$ along the curve.
+\begin{thm}{A single rarefaction}
+For a genuinely nonlinear family and $U_{\rm R}\in R_k^+(U_{\rm L})$ sufficiently close, the Riemann problem admits a continuous simple wave for $t>0$, constant on each ray $x/t=\xi$.
+\end{thm}
+\begin{pf}
+Write $V(w_{\rm L})=U_{\rm L}$, $V(w_{\rm R})=U_{\rm R}$. Orient $r_k$ so $F_k''>0$. Then $w_{\rm L}<w_{\rm R}$ and $F_k'(w_{\rm L})<F_k'(w_{\rm R})$. For the reverse orientation one replaces $w$ by $-w$ and the flux by $-F_k(-w)$. The scalar fan gives
+\[
+ U(x,t)=\begin{cases}
+ U_{\rm L}&\xi\le\lambda_k(U_{\rm L}),\\
+ V((F_k')^{-1}(\xi))&\lambda_k(U_{\rm L})<\xi<\lambda_k(U_{\rm R}),\\
+ U_{\rm R}&\xi\ge\lambda_k(U_{\rm R}).
+ \end{cases}
+\]
+It satisfies the system in each smooth region. No jump terms occur at the continuous edges. Reversing the speed inequality would make the rays converge.
+\end{pf}
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[x=1.3cm,y=1cm]
+\draw[->](0,0)--(4.3,0)node[right]{$z_1$};\draw[->](0,0)--(0,3.8)node[above]{$z_2$};
+\draw[pine,very thick,domain=.35:3.85,smooth]plot(\x,{.5+.18*\x*\x});
+\foreach \s/\n in {.8/L,2/M,3.6/R}{\fill[blueink](\s,{.5+.18*\s*\s})circle(2pt)node[above left]{$U_{\rm \n}$};}
+\draw[->,rust](2,1.22)--(3,1.94)node[below right]{$r_k$};
+\node at (2.1,-.55){state space};
+\end{scope}
+\begin{scope}[shift={(9.25,0)}]
+\fill[sage] (0,0)--(-1.6,3.4)--(2.6,3.4)--cycle;
+\draw[->](-2.45,0)--(3.35,0)node[right]{$x$};\draw[->](0,0)--(0,3.8)node[above]{$t$};
+\foreach \s in {-1.6,-1.18,-.76,-.34,.08,.5,.92,1.34,1.76,2.18,2.6}{\draw[->,pine](0,0)--(\s,3.4);}
+\draw[blueink,dashed](-2.3,2.4)--(3,2.4);
+\foreach \s/\n in {-1.6/L,.5/M,2.6/R}{\fill[blueink]({\s*2.4/3.4},2.4)circle(2pt)node[above,fill=white,inner sep=1pt]{$U_{\rm \n}$};}
+\node at(.35,-.55){physical space and time};
+\end{scope}
+\end{fig}
+\captext{The left curve lists the states of one family. On the right each state is carried by a ray of speed $\lambda_k(U)$. The middle dot is an intermediate state of the same fan.}\end{minipage}\par
+
+\section{The local shock set}
+A simple wave only reaches one side of $R_k$ in the genuinely nonlinear case. For the other side consider the nonlinear eigenvalue problem
+\[
+ S(z_0)=\{z:\ F(z)-F(z_0)=\sigma(z-z_0)\ \text{for some }\sigma\in\R\}.
+\]
+\begin{thm}{Structure near a strictly hyperbolic state}
+Locally $S(z_0)$ is the union of $m$ smooth curves $S_k(z_0)$ through $z_0$, tangent to $r_k(z_0)$. On the punctured $k$-curve the speed extends smoothly to $\lambda_k(z_0)$, and
+\[
+ \sigma(z,z_0)=\frac{\lambda_k(z_0)+\lambda_k(z)}2+O(|z-z_0|^2).
+\]
+\end{thm}
+\begin{pf}
+\step{An averaged matrix}
+Integrate the derivative of $F(z_0+\tau(z-z_0))$ to write $F(z)-F(z_0)=B(z)(z-z_0)$, where
+\[
+ B(z)=\int_0^1 DF(z_0+\tau(z-z_0))\,d\tau.
+\]
+Since $B(z_0)=DF(z_0)$, the simple real eigenvalues persist nearby. Write $\tilde\lambda_j,\tilde r_j,\tilde\ell_j$ for the smooth eigenfields of this averaged matrix. At $z_0$ they agree with the original fields, though generally they differ elsewhere. For $z\ne z_0$ the condition is precisely $z-z_0\parallel\tilde r_k(z)$ and $\sigma=\tilde\lambda_k(z)$ for some $k$.
+
+\step{Implicit curves}
+Set $\Phi_k(z)=(\tilde\ell_j(z)(z-z_0))_{j\ne k}$. Its derivative at $z_0$ has rows $\ell_j(z_0)$, $j\ne k$, hence rank $m-1$. The zero set is a curve $\phi(t)$ through $z_0$, with tangent in the span of $r_k(z_0)$. Indeed $\phi(t)-z_0=\mu(t)\tilde r_k(\phi(t))$. Reparametrize with $\mu'(0)=1$. This gives $\phi'(0)=r_k(z_0)$ and the asserted limit for the speed.
+
+\step{Speed to first order}
+Put $A=DF(z_0)$, $r=r_k(z_0)$, $\lambda=\lambda_k(z_0)$ and $\sigma(t)=\sigma(\phi(t),z_0)$. Twice differentiating the jump equation at zero gives
+\[
+ D^2F(z_0)[r,r]+(A-\lambda I)\phi''(0)=2\sigma'(0)r.
+\]
+For the rarefaction $V'=r_k(V)$, $DF(V)V'=\lambda_k(V)V'$. Differentiate this identity once at zero:
+\[
+ D^2F(z_0)[r,r]+(A-\lambda I)V''(0)=(D\lambda_k(z_0)r)r.
+\]
+Subtract and multiply by $\ell_k(z_0)$. Since $\ell_k r\ne0$, $2\sigma'(0)=D\lambda_k(z_0)r$. Taylor's formula and $|\phi(t)-z_0|\asymp|t|$ give the claimed expansion.
+\end{pf}
+
+\section{Contacts and admissibility}
+\begin{prop}{Linearly degenerate fields}
+Locally $R_k(z_0)=S_k(z_0)$ and the speed on this branch is $\lambda_k(z_0)$.
+\end{prop}
+\begin{pf}
+Along $V'=r_k(V)$ we have $(\lambda_k(V))'=0$. Hence
+\[
+ F(V(s))-F(z_0)=\int_0^s\lambda_k(V(a))V'(a)\,da
+ =\lambda_k(z_0)(V(s)-z_0).
+\]
+The curve lies on the $k$-branch and locally exhausts it by its nonzero tangent.
+\end{pf}
+The reduced equation is $w_t+cw_x=0$, $c=\lambda_k(z_0)$. A step in $w$ gives a \emph{contact discontinuity} with $\lambda_k(U_{\rm L})=c=\lambda_k(U_{\rm R})$. The corresponding characteristics run parallel to the interface.
+
+For a genuinely nonlinear field the first-order speed difference along the shock curve is nonzero. Thus near $z_0$ the speed lies strictly between the two characteristic speeds. Lax admissibility \cite{Lax} selects the compressive orientation
+\[
+ \lambda_k(U_{\rm R})<\sigma<\lambda_k(U_{\rm L}).
+\]
+The reversed strict inequalities give an outgoing jump. By spectral separation, for small shocks the neighbouring families also satisfy $\lambda_{k-1}(U_{\rm L})<\sigma<\lambda_{k+1}(U_{\rm R})$ whenever the indices exist.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \j/\name/\a in {0/Compressive/1,5/Contact/0,10/Expansive/-1}{
+\begin{scope}[xshift=\j cm]
+\draw[->](-1.85,0)--(2.1,0)node[right]{$x$};\draw[->](-1.85,0)--(-1.85,2.8)node[above]{$t$};
+\draw[rust,very thick](-.4,0)--(.4,2.6)node[above]{$\sigma$};
+\foreach \s in {-1,1}{\foreach \b in {.34,.68,1.02,1.36}{
+\ifnum\a=1
+\draw[->,pine]({-.4+\s*\b},0)--({-.4+.8*\b/1.53},{2.6*\b/1.53});
+\else\ifnum\a=0
+\draw[->,blueink]({-.4+\s*\b},0)--({.4+\s*\b},2.6);
+\else
+\draw[->,blueink]({.4-.8*\b/1.53},{2.6-2.6*\b/1.53})--({.4+\s*\b},2.6);
+\fi\fi}}
+\node at(0,-.52){\name};
+\end{scope}}
+\end{fig}
+\captext{The arrows follow the $k$-family forward in time. They enter an admissible shock, run alongside a contact, and leave an expansion jump.}\end{minipage}\par
+
+
+
+% pp.250--259
+\section{Joining the elementary waves}
+For a genuinely nonlinear family denote by $S_k^-(z)$ the compressive branch with right state $y$ satisfying $\lambda_k(y)<\sigma(y,z)<\lambda_k(z)$. The opposite branch $S_k^+(z)$ has the reversed inequalities. Define the admissible wave curve
+\[
+ T_k(z)=
+ \begin{cases}
+ S_k^-(z)\cup\{z\}\cup R_k^+(z)&\text{genuinely nonlinear},\\
+ R_k(z)=S_k(z)&\text{linearly degenerate}.
+ \end{cases}
+\]
+Both arcs share the tangent $r_k(z)$. Choose the unit eigenvector with $D\lambda_k r_k>0$ in a genuinely nonlinear family. Parametrize by signed arc length, positive on rarefactions and negative on shocks. Write $T_k(s;z)$ for the point at parameter $s$. The smooth dependence of the ODE and implicit curves on their base point and the matching derivatives at $s=0$ make this a $C^1$ map.
+
+\begin{thm}{Local Riemann solver}
+Suppose every family is genuinely nonlinear or linearly degenerate. For fixed $U_{\rm L}$ and sufficiently close $U_{\rm R}$ there is a self-similar integral solution composed of at most $m$ elementary waves, in order of increasing family index.
+\end{thm}
+\begin{pf}
+Starting at $z_0=U_{\rm L}$ set
+\[
+ z_k=T_k(s_k;z_{k-1}),\qquad \Phi(s_1,\ldots,s_m)=z_m.
+\]
+At $s=0$ all states equal $z_0$. With only $s_k$ nonzero we have $\Phi(s)=z_0+s_kr_k(z_0)+o(|s_k|)$. Hence
+\[
+ D\Phi(0)=(r_1(z_0),\ldots,r_m(z_0)).
+\]
+This is a basis matrix. The inverse function theorem supplies locally unique small strengths $s$ with $\Phi(s)=U_{\rm R}$.
+
+For $s_k>0$ in a genuinely nonlinear field insert the fan between $\lambda_k(z_{k-1})$ and $\lambda_k(z_k)$ given by the inverse of $F_k'$ in the curve parameter. For $s_k<0$ place the jump at $\xi=\sigma(z_k,z_{k-1})$. A linearly degenerate wave is a contact at $\lambda_k(z_{k-1})$ for either sign. Omit zero waves. Each speed stays close to $\lambda_k(z_0)$. By strict hyperbolicity we can take disjoint intervals about these $m$ speeds and shrink the data neighbourhood until all waves lie in their corresponding intervals. Fill the intervening sectors by $z_k$, the far left by $U_{\rm L}$ and the far right by $U_{\rm R}$. Each piece solves the equation and every jump satisfies Rankine--Hugoniot. The bounded solution has the prescribed trace.
+\end{pf}
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[x=1.1cm,y=1cm]
+\draw[->](0,0)--(5.4,0)node[right]{$z^1$};\draw[->](0,0)--(0,4.2)node[above]{$z^2$};
+\draw[pine!50,dashed](.36,1.67)..controls (1.45,.43) and (2.78,.42)..(4.65,.83);
+\draw[pine,very thick,->](.82,1.25)..controls (1.55,.65) and (2.24,.57)..(2.93,.62);
+\draw[rust!55,dashed](2.7,.1)..controls(3.12,1) and (3.85,2.1)..(4,3.8);
+\draw[rust,very thick,->](2.93,.62)..controls(3.36,1.44) and (3.8,2.38)..(3.9,3.05);
+\fill[ink](.82,1.25)circle(1.7pt)node[above]{$z_0$};
+\fill[ink](2.93,.62)circle(1.7pt)node[below right]{$z_1$};
+\fill[ink](3.9,3.05)circle(1.7pt)node[right]{$z_2$};
+\node[text=pine]at(2.1,1.23){$T_1$};\node[text=rust]at(3.12,2.22){$T_2$};
+\node at (2.5,-.58){states};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\fill[sage!90](0,0)--(-2.87,3.5)--(-1.05,3.5)--cycle;
+\draw[->](-3.2,0)--(3.3,0)node[right]{$x$};\draw[->](0,0)--(0,4.2)node[above]{$t$};
+\foreach \x in {-2.87,-2.61,...,-1.05}{\draw[->,pine](0,0)--(\x,3.5);}
+\draw[rust,very thick](0,0)--(2.1,3.5)node[above]{$\sigma_2$};
+\node at(-2.35,1.7){$z_0$};\node at(.6,2.55){$z_1$};\node at(2.55,2.15){$z_2$};
+\draw[dashed,berry](-3,2.9)--(3,2.9);
+\node at(.05,-.58){one fan, one shock};
+\end{scope}
+\begin{scope}[shift={(10,-3.64)}]
+\draw[->](-3.2,0)--(3.3,0)node[right]{$x/t$};
+\draw[blueink,very thick](-3.1,1.5)--(-2.48,1.5)..controls(-1.95,1.5) and (-1.5,.65)..(-.91,.65)--(1.81,.65);
+\draw[blueink,very thick](1.81,1.1)--(3.1,1.1);\draw[rust,dashed](1.81,.65)--(1.81,1.1);
+\foreach \x in {-2.48,-.91,1.81}{\draw[dotted](\x,0)--(\x,1.7);}
+\node[below]at(-2.48,0){$\lambda_1(z_0)$};\node[below]at(-.91,0){$\lambda_1(z_1)$};\node[below]at(1.81,0){$\sigma_2$};
+\end{scope}
+\begin{scope}[shift={(2.9,-3.64)}]
+\draw[->](-2.8,0)--(2.9,0)node[right]{$x$};\draw[->](0,0)--(0,1.98)node[above]{$t$};
+\draw[rust,very thick](0,0)--(-1.52,1.82)node[above]{$\sigma_1$};
+\draw[rust,very thick](0,0)--(1.56,1.82)node[above]{$\sigma_2$};
+\foreach \x/\n in {-2/0,.5/1,2/2}{\node at (\x,1.15){$z_{\n}$};}
+\node at(0,-.52){two shocks};
+\end{scope}
+\end{fig}
+\captext{Top left, compose two curves in state space. Top right, the same three states occupy sectors of the solution. Below the fan and shock is a schematic scalar component on a time slice. Two shocks also leave an intermediate sector (bottom left).}\end{minipage}\par
+
+\clearpage\section{Glimm's approximation}
+For general initial data of sufficiently small total variation, approximate $g$ by piecewise constant states on a mesh of size $h$. For a smooth initial profile the smallness condition reads $\int_\R |g'(x)|\dx\le\delta$. For a step function its variation is the sum of the magnitudes of its jumps.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](-.4,0)--(11.25,0)node[right]{$x$};
+\draw[->](0,-.2)--(0,3.55)node[above]{$g$};
+\draw[blueink,very thick,domain=0:10.8,samples=120]plot(\x,{1.75+.9*sin(40*\x)-.4*cos(66*\x)});
+\foreach \x in {0,2,4,6,8,10}{
+\pgfmathsetmacro{\h}{1.75+.9*sin(40*\x)-.4*cos(66*\x)}
+\draw[pine,line width=1.3pt]({max(0,\x-1)},\h)--({min(10.8,\x+1)},\h);
+\fill[berry](\x,\h)circle(1.9pt);}
+\foreach \x in {1,3,...,9}{\draw[rust,dashed](\x,0)--(\x,3.16);}
+\draw[<->](1,-.38)--(3,-.38)node[midway,below]{$h$};
+\end{fig}
+\captext{One component of the initial data (blue) and its piecewise constant approximation (green). Red dashed lines are the interfaces where the first Riemann problems start.}\end{minipage}\par
+At each discontinuity solve the local Riemann problem. Choose a time step $\Delta t$ small enough that waves from adjacent interfaces do not interact during a step, for example $2\sup_k|\lambda_k|\Delta t<h$ on the state neighbourhood. Sample the resulting profiles with a common random shift on the new grid and replace them by piecewise constants. Repeat the procedure. The convergence result for small variation gives a weak solution in the limit \cite{Glimm}.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->](0,0)--(11.25,0)node[right]{$x$};\draw[->](0,-.2)--(0,3.7)node[above]{$t$};
+\foreach \t/\s in {0/0,1.5/{\Delta t},3/{2\Delta t}}{
+\draw[blueink!70](0,\t)node[left,text=ink]{$\s$}--(10.65,\t);}
+\foreach \j in {1,3,...,9}{
+\fill[sage](\j,0)--(\j-.68,1.5)--(\j+.68,1.5)--cycle;
+\foreach \a in {-.68,-.46,-.24}{\draw[pine](\j,0)--(\j+\a,1.5);}
+\draw[rust](\j,0)--(\j+.68,1.5);
+\fill[berry](\j+.23,1.5)circle(2pt);}
+\foreach \j in {2,4,6,8,10}{
+\fill[blueink!8](\j,1.5)--(\j-.68,3)--(\j+.68,3)--cycle;
+\draw[rust](\j,1.5)--(\j-.68,3);
+\foreach \a in {.24,.46,.68}{\draw[blueink](\j,1.5)--(\j+\a,3);}
+\fill[berry](\j-.17,3)circle(2pt);}
+\draw[<->](1,-.38)--(3,-.38)node[midway,below]{$h$};
+\end{fig}
+\captext{Between mesh times the local Riemann solutions have disjoint wave regions. Purple dots are sampled values. The next set of interfaces lies between sample points.}\end{minipage}\par
+
+
+
+% pp.259--279
+\chapter{Entropy and Viscous Profiles}
+\section{Entropy and entropy flux}
+The mass equation gives
+$\frac d{dt}\int_a^b\rho\dx=(\rho v)(a,t)-(\rho v)(b,t)$.
+In higher dimensions $\rho_t+\Div J=0$ yields
+$\frac d{dt}\int_D\rho\dx=-\int_{\pp D}J\cdot\nu\ds$.
+We look for further scalar laws associated with a system.
+\begin{defn}{Entropy pair}
+A convex function $\eta:\Om\to\R$ and a scalar flux $Q:\Om\to\R$ form an entropy pair for $U_t+F(U)_x=0$ if
+$D\eta(z)DF(z)=DQ(z)$.
+\end{defn}
+For smooth solutions,
+$\eta(U)_t=D\eta(U)U_t=-D\eta(U)DF(U)U_x=-Q(U)_x$.
+For nonsmooth solutions the corresponding requirement is an inequality.
+\begin{defn}{Entropy solution}
+An integral solution with initial trace $g$ in $L^1_{\loc}$ is an entropy solution if for every entropy pair
+\[
+ \eta(U)_t+Q(U)_x\le0,\quad\text{i.e.}\quad
+ \iint\big(\eta(U)v_t+Q(U)v_x\big)\dx\dt\ge0
+\]
+for every nonnegative $v\in C_c^\infty(\R\times(0,\infty))$. For the integrable data class one may require convergence to $g$ in $L^1(\R)$.
+\end{defn}
+Testing both linear entropies $\pm U^i$ with fluxes $\pm F^i$ recovers equality componentwise.
+
+\begin{prop}{Vanishing viscosity}
+Suppose smooth solutions $U^\eps_t+F(U^\eps)_x=\eps U^\eps_{xx}$ with common initial data converge almost everywhere to $U$, taking values in a fixed compact subset of the state domain. Then $U$ satisfies the integral equation and all smooth convex entropy inequalities. With the prescribed strong initial trace it is an entropy solution.
+\end{prop}
+\begin{pf}
+Multiply by $D\eta(U^\eps)$. The chain rule gives
+\[
+ \eta(U^\eps)_t+Q(U^\eps)_x
+ =\eps\eta(U^\eps)_{xx}
+ -\eps D^2\eta(U^\eps)[U^\eps_x,U^\eps_x].
+\]
+Write $H_\eps$ for the last quadratic form without its factor $-\eps$. For $v\ge0$ compactly supported in positive times we have
+\eqn{\iint\left(\eta(U^\eps)v_t+Q(U^\eps)v_x\right)\dx\dt
+ &=\eps\iint(H_\eps v-\eta(U^\eps)v_{xx})\dx\dt\\
+ &\ge-\eps\iint\eta(U^\eps)v_{xx}\dx\dt.}
+The last term vanishes by boundedness, while dominated convergence applies to the left. The same identity bounds the local nonnegative dissipation $\eps\iint H_\eps v$. In the original vector equation, integrating the diffusion term twice transfers both derivatives to the test function. The resulting term $\eps\iint U^\eps\cdot V_{xx}$ tends to zero, and the term containing $g$ is unchanged.
+\end{pf}
+
+\section{Constructing pairs}
+For a scalar equation choose any smooth convex $\eta$ and take $Q(z)=\int_0^z\eta'(s)F'(s)\,ds$ up to an additive constant. In particular $\eta_c(z)=|z-c|$ gives $Q_c(z)=\sgn(z-c)(F(z)-F(c))$ by approximation.
+\begin{thm}{Scalar uniqueness}
+There is at most one bounded scalar entropy solution up to null sets for given initial data. The method is doubling of variables \cite{Kru}.
+\end{thm}
+
+For the system with flux $(-b,-p(a))^T$ the pair identity becomes
+\[
+ Q_a=-p'(a)\eta_b,\qquad Q_b=-\eta_a.
+\]
+Equality of mixed partials yields $\eta_{aa}-p'(a)\eta_{bb}=0$. Try $\eta=G_1(a)+G_2(b)$. Then $G_1''(a)/p'(a)=G_2''(b)$ is a constant. Choosing it to be one and discarding affine terms gives
+\[
+ \eta(a,b)=\frac{b^2}{2}+\int_0^a p(s)\,ds,\qquad Q(a,b)=-p(a)b .
+\]
+The Hessian has diagonal entries $p'(a),1$. It is positive definite in the strictly hyperbolic region $p'>0$.
+
+\section{Travelling waves and the Lax condition}
+For viscosity $\eps I$ a layer at speed $\sigma$ has the form $V(s)$, $s=(x-\sigma t)/\eps$. The rescaling $x=\eps y,\ t=\eps\tau$ also gives viscosity one. Substitution and integration yield
+\[
+ -\sigma V'+DF(V)V'=V'',\qquad V'=F(V)-\sigma V+C.
+\]
+We need $V(-\infty)=U_{\rm L}$, $V(+\infty)=U_{\rm R}$. Finite limits force both end states to be equilibria since $V'$ has limits by the ODE. Eliminating $C$ gives Rankine--Hugoniot and
+\[
+ V'=F(V)-F(U_{\rm L})-\sigma(V-U_{\rm L}).
+\]
+Thus we seek an orbit in $W^u(U_{\rm L})\cap W^s(U_{\rm R})$. At either equilibrium $U_*$ the linearization is $\phi'=(DF(U_*)-\sigma I)\phi$ with eigenvalues $\lambda_j(U_*)-\sigma$.
+
+\step{Counting stable and unstable directions}
+For a small compressive $k$-shock, $\lambda_k(U_{\rm R})<\sigma<\lambda_k(U_{\rm L})$. The other eigenvalues keep their signs across the layer. There are $k-1$ negative eigenvalues on the left, $k$ on the right. Consequently
+\[
+ \dim W^u(U_{\rm L})=m-k+1,\qquad \dim W^s(U_{\rm R})=k.
+\]
+Their sum is $m+1$, consistent with a one-dimensional transverse intersection. For an expansion jump the two dimensions are $m-k$ and $k-1$, with sum $m-1$. A transverse connection is then impossible. This dimension count motivates the admissibility criterion. It does not by itself prove existence of a connecting orbit.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \j/\name/\a/\b in {0/Compression/1.05/-1.05,7/Expansion/-1.05/1.05}{
+\begin{scope}[xshift=\j cm]
+\node[font=\bfseries\small]at(0,2.75){\name};
+\fill[blueink!7](-2.78,0)rectangle(0,1.9);\fill[sage!70](0,0)rectangle(2.78,1.9);
+\draw[ink,dashed](0,-.2)--(0,1.97)node[above right]{$0$};
+\foreach \y/\s/\x in {1.38/L/\a,.55/R/\b}{
+\draw[->](-2.78,\y)node[left]{$U_{\rm \s}$}--(2.82,\y);
+\foreach \p in {-2.18,2.18}{\fill[blueink](\p,\y)circle(1.9pt);}
+\fill[rust](\x,\y)circle(2.5pt)node[above,text=rust]{$k$};}
+\node at(-1.4,-.33){stable};\node at(1.4,-.33){unstable};
+\end{scope}}
+\end{fig}
+\captext{Spectra of $DF-\sigma I$ for three families with $k=2$. In compression the marked eigenvalue moves from positive at the left state to negative at the right state.}\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\fill[blueink!13](0,1.2)--(1.6,2.27)--(8.6,2.27)--(7,1.2)--cycle;
+\fill[pine!20](.8,.32)--(7.7,.32)--(7.7,3.14)--(.8,3.14)--cycle;
+\draw[pine](.8,.32)rectangle(7.7,3.14);
+\draw[blueink](0,1.2)--(1.6,2.27)--(8.6,2.27)--(7,1.2)--cycle;
+\draw[rust,line width=1.25pt](1.66,1.74)--(6.84,1.74);
+\foreach \x in {2.15,3.8,5.45}{\draw[->,rust,line width=1.25pt](\x,1.74)--(\x+.87,1.74);}
+\fill[ink](1.66,1.74)circle(2.2pt)node[above]{$U_{\rm L}$};
+\fill[ink](6.84,1.74)circle(2.2pt)node[above]{$U_{\rm R}$};
+\node[text=pine]at(4.25,2.69){$W^u(U_{\rm L})$};
+\node[text=blueink]at(9.93,2.27){$W^s(U_{\rm R})$};
+\node[text=rust]at(4.25,.78){$V(s)$};
+\end{fig}
+\captext{A possible transverse connection in three dimensions. In this schematic projection the two surfaces meet along the red orbit. Increasing $s$ takes the profile from the left equilibrium to the right one.}\end{minipage}\par
+\section{Liu's criterion and partial viscosity}
+For a right state $U_{\rm R}\in S_k(U_{\rm L})$, Liu's criterion compares the speed of the full shock with those to intermediate points on its arc \cite{Liu}:
+\[
+ \sigma(Z,U_{\rm L})\ge\sigma(U_{\rm R},U_{\rm L})
+ \quad\text{for }Z\text{ between }U_{\rm L}\text{ and }U_{\rm R}.
+\]
+For a strictly monotone compressive branch the inequality is strict at interior points.
+
+In the $p$-system write $a=\zeta_x$, $b=\zeta_t$. The equation $a_t-b_x=0$ is compatibility of mixed derivatives and $\zeta_{tt}-p(\zeta_x)_x=0$. Preserve compatibility by adding viscosity only to the second equation:
+\[
+ a_t-b_x=0,\qquad b_t-p(a)_x=\eps b_{xx}.
+\]
+For a profile $(A,B)$ in $s=(x-\sigma t)/\eps$,
+$-\sigma A'-B'=0$ and $-\sigma B'-p(A)'=B''$. Hence
+\eqn{B-b_{\rm L}&=-\sigma(A-a_{\rm L}),\\
+ B'&=-\sigma(B-b_{\rm L})-p(A)+p(a_{\rm L}).}
+At the right endpoint $B'=0$. Eliminate $B$ to obtain
+\[
+ \sigma^2=\frac{p(a_{\rm R})-p(a_{\rm L})}{a_{\rm R}-a_{\rm L}},
+ \qquad
+ A'=\frac{p(A)-p(a_{\rm L})-\sigma^2(A-a_{\rm L})}{\sigma}.
+\]
+Here $p'>0$, so $\sigma\ne0$. Reflecting $x\mapsto-x$, $b\mapsto-b$ if needed, take $a_{\rm L}<a_{\rm R}$. A connecting orbit must have $A'>0$ throughout the interval. Thus for $\sigma>0$ the intermediate secant slopes must be greater than $\sigma^2$, and for $\sigma<0$ they must be smaller. In both cases the corresponding signed intermediate speed is greater than the final one.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \j/\sign/\name in {0/1/{\sigma>0},6.9/-1/{\sigma<0}}{
+\begin{scope}[xshift=\j cm]
+\draw[->](0,0)--(5.3,0)node[right]{$A$};\draw[->](0,0)--(0,3.8)node[above]{$p$};
+\node at(2.35,3.68){$\name$};
+\draw[very thick,blueink,domain=0:1,samples=60]plot({.48+4*\x},{.4+2.6*\x+2.2*\sign*\x*(1-\x)});
+\draw[rust,thick](.48,.4)--(4.48,3);
+\draw[pine,very thick,->](2.48,1.7)--(2.48,{1.7+.55*\sign});
+\foreach \x/\y/\s in {.48/.4/{a_{\rm L}},4.48/3/{a_{\rm R}}}{\draw[dashed](\x,\y)--(\x,0)node[below]{$\s$};\fill[ink](\x,\y)circle(1.7pt);}
+\end{scope}}
+\end{fig}
+\captext{The red chord has slope $\sigma^2$. The vertical arrow is the numerator of $A'$. Its sign must match the sign of $\sigma$ on either branch for $A$ to increase.}\end{minipage}\par
+
+
+
+% pp.279--293 (p.293 blank)
+\chapter{Riemann Invariants}
+\section{Diagonal coordinates for two equations}
+Let $U=(u^1,u^2)$ and $U_t+DF(U)U_x=0$ be a smooth strictly hyperbolic system. In the state plane choose local coordinates $w=(w^1,w^2)$ satisfying
+\[
+ Dw^i(z)r_i(z)=0,\qquad Dw^i\ne0,\qquad i=1,2.
+\]
+Along $V'=r_i(V)$, $\frac d{ds}w^i(V(s))=0$. Thus $w^i$ labels $i$-rarefaction curves. Locally it can be specified by assigning distinct values on a transverse curve and extending them along these paths. Since $r_1,r_2$ are independent, the two nonzero gradients are independent too. Write $z=Z(w)$ for the local inverse.
+\begin{thm}{Transport of the opposite invariant}
+Set $v^i(x,t)=w^i(U(x,t))$, and write $\lambda_j(v)$ for $\lambda_j(Z(v))$. Then
+\[
+ v^1_t+\lambda_2(v)v^1_x=0,\qquad
+ v^2_t+\lambda_1(v)v^2_x=0.
+\]
+\end{thm}
+\begin{pf}
+For $j\ne i$, the row $Dw^i$ is proportional to $\ell_j$ because each annihilates $r_i$. Thus
+\[
+ v^i_t+\lambda_j v^i_x
+ =Dw^i(U)(-DF(U)+\lambda_j I)U_x=0.
+\]
+\end{pf}
+There are two different curves involved. In state space $w^i$ is constant along $r_i$, whereas in physical space-time $v^i$ is constant along $x'=\lambda_j$, $j\ne i$.
+
+For $i\ne j$, differentiating $w^i(Z(w))=w^i$ gives $Dw^i\,Z_{w^j}=0$. Hence $Z_{w^j}$ is a nonzero multiple of $r_i$. Consequently
+\[
+ D\lambda_i\,r_i\ne0\quad\Longleftrightarrow\quad
+ \frac{\partial\lambda_i}{\partial w^j}\ne0,\qquad
+ D\lambda_i\,r_i=0\quad\Longleftrightarrow\quad
+ \frac{\partial\lambda_i}{\partial w^j}=0.
+\]
+If one invariant is constant, say $v^1=K$, the remaining equation is the scalar equation $v^2_t+\lambda_1(K,v^2)v^2_x=0$.
+
+\section{Barotropic gas dynamics}
+Take $p=p(\rho)$, $\rho>0$, $p'(\rho)>0$. The equations are
+\[
+ \rho_t+(\rho v)_x=0,\qquad
+ (\rho v)_t+(\rho v^2+p(\rho))_x=0,
+\]
+where $v$ here denotes the fluid velocity. For $z=(\rho,\rho v)$,
+\[
+ F(z)=\binom{z_2}{z_2^2/z_1+p(z_1)},\qquad
+ DF(z)=\begin{pmatrix}0&1\\ p'(z_1)-z_2^2/z_1^2&2z_2/z_1\end{pmatrix}.
+\]
+The characteristic equation $(\lambda-z_2/z_1)^2=p'(z_1)$ gives
+$\lambda_1=v-c$, $\lambda_2=v+c$, $c=\sqrt{p'(\rho)}$.
+To compute the first invariant use its transport equation along the faster family. In primitive variables
+\[
+ \rho_t+v\rho_x=-\rho v_x,\qquad
+ v_t+vv_x=-\frac{c^2}{\rho}\rho_x.
+\]
+Expanding $(\partial_t+(v+c)\partial_x)w^1(\rho,v)$ gives
+\[
+ \left(cw^1_\rho-\frac{c^2}{\rho}w^1_v\right)\rho_x+
+ \left(cw^1_v-\rho w^1_\rho\right)v_x=0.
+\]
+It suffices that $\rho w^1_\rho=c w^1_v$. Similarly $\rho w^2_\rho=-c w^2_v$. For the first equation solve $d\rho/ds=\rho/c$, $dv/ds=-1$, which leaves $v+\int^\rho c(r)/r\,dr$ constant. Thus, up to invertible one-variable reparametrizations,
+\[
+ H(\rho)=\int_{\rho_*}^\rho\frac{\sqrt{p'(r)}}r\,dr,\qquad
+ w^1=v+H(\rho),\qquad w^2=v-H(\rho).
+\]
+Inverting gives $v=(w^1+w^2)/2$, $H(\rho)=(w^1-w^2)/2$. The strict positivity of $H'$ ensures local invertibility.
+
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[x=1.37cm,y=1cm]
+\draw[->](0,0)--(4.2,0)node[right]{$\rho$};\draw[->](0,-2.16)--(0,2.4)node[above]{$v$};
+\foreach \c in {-.8,-.4,0,.4,.8}{
+\draw[pine,domain=.48:3.85,smooth,samples=60]plot(\x,{\c-ln(\x/1.36)});
+\draw[blueink,domain=.48:3.85,smooth,samples=60]plot(\x,{\c+ln(\x/1.36)});}
+\fill[rust](1.36,0)circle(2pt)node[below,fill=white,inner sep=1pt]{$\rho_*$};
+\node[text=pine]at(2.9,-2.26){$w^1=\mathrm{const.}$};
+\node[text=blueink]at(2.9,2.27){$w^2=\mathrm{const.}$};
+\end{scope}
+\draw[->,rust,very thick](6.23,.4)--(7.37,.4)node[midway,above]{$w$};
+\begin{scope}[shift={(10.5,0)}]
+\foreach \s in {-1.6,-.8,0,.8,1.6}{
+\draw[pine](\s,-1.94)--(\s,1.94);
+\draw[blueink](-1.94,\s)--(1.94,\s);}
+\draw[->,ink](-2.2,-2.12)--(2.48,-2.12)node[right]{$w^1$};
+\draw[->,ink](-2.2,-2.12)--(-2.2,2.3)node[above]{$w^2$};
+\fill[rust](0,0)circle(2pt);
+\end{scope}
+\end{fig}
+\captext{For $p(\rho)=\rho$ one has $H=\log(\rho/\rho_*)$. Green curves fix the first invariant and blue curves the second. In invariant coordinates the same two families become vertical and horizontal lines.}\end{minipage}\par
+
+\section{Gradient blow-up}
+For Burgers' equation set $\alpha=u_x$. Differentiation gives
+$\alpha_t+u\alpha_x=-\alpha^2$. Along the characteristic from $x_0$,
+\[
+ \frac{d\alpha}{dt}=-\alpha^2,\qquad
+ \alpha(t)=\frac{g'(x_0)}{1+t g'(x_0)}.
+\]
+A negative initial slope becomes infinite in magnitude at $-1/g'(x_0)$ if smoothness persists that long.
+
+\begin{thm}{Two genuinely nonlinear families}
+Consider the diagonal system with smooth compactly supported initial invariants $g^1,g^2$. Assume the closed rectangle of their ranges lies in a strictly hyperbolic coordinate domain where $\partial_1\lambda_2$ and $\partial_2\lambda_1$ never vanish. Orient the invariants so these derivatives are positive. If $(g^1)'<0$ or $(g^2)'<0$ somewhere, no smooth solution can persist for all positive times.
+\end{thm}
+\begin{pf}
+Use $a=v^1_x$, $b=v^2_x$ and $D_j=\partial_t+\lambda_j\partial_x$. Differentiation of the first equation, and transport of $v^2$ by the first family, give
+\[
+ D_2a=-(\partial_1\lambda_2)a^2-(\partial_2\lambda_2)ab,\qquad
+ D_2v^2=(\lambda_2-\lambda_1)b.
+\]
+We remove the mixed term along $X'(t)=\lambda_2(v(X(t),t))$, $X(0)=x_0$. There $v^1=K=g^1(x_0)$ is constant. Define
+\[
+ Y(\mu)=\int_{g^2(x_0)}^\mu
+ \frac{\partial_2\lambda_2(K,s)}{\lambda_2(K,s)-\lambda_1(K,s)}\,ds,\qquad
+ f(t)=\exp Y(v^2(X(t),t)).
+\]
+Then $f(0)=1$ and
+\[
+ \frac{f'}f=\frac{\partial_2\lambda_2}{\lambda_2-\lambda_1}D_2v^2
+ =(\partial_2\lambda_2)b .
+\]
+Each invariant is transported from its initial range. Compactness of their range rectangle and the positive spectral gap give $0<c\le f\le C$ and $\partial_1\lambda_2\ge c_0>0$. Hence $\alpha=f a$ satisfies
+\[
+ \alpha'=f'a+fD_2a=-\frac{\partial_1\lambda_2}{f}\alpha^2,\qquad
+ \frac1{\alpha(t)}=\frac1{(g^1)'(x_0)}
+  +\int_0^t\frac{\partial_1\lambda_2(v(X(s),s))}{f(s)}\,ds .
+\]
+For $(g^1)'(x_0)<0$ the right side must reach zero by time $C/(c_0|(g^1)'(x_0)|)$. Since $\alpha$ remains negative while finite, this forces blow-up of $a$. Interchanging the families gives the assertion for $(g^2)'<0$.
+\end{pf}
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[x=1.3cm,y=1cm]
+\draw[->](0,0)--(4.25,0)node[right]{$t$};\draw[->](0,-2.45)--(0,.68)node[above]{$1/\alpha$};
+\fill[sage](0,-2)--(1.72,0)--(3.55,0)--cycle;
+\draw[pine,dashed](0,-2)--(1.72,0);\draw[pine,dashed](0,-2)--(3.55,0);
+\draw[blueink,very thick,domain=0:2.52,samples=80]plot(\x,{-2+.56*\x+.09271856*\x*\x});
+\fill[rust](2.52,0)circle(2pt)node[above]{$T_*$};
+\node[left]at (0,-2){$1/\alpha_0$};
+\end{scope}
+\begin{scope}[shift={(8,0)},x=1.3cm]
+\draw[->](0,0)--(4.2,0)node[right]{$t$};\draw[->](0,-2.45)--(0,.68)node[above]{$\alpha$};
+\draw[rust,dashed](2.52,-2.45)--(2.52,0)node[above]{$T_*$};
+\draw[blueink,very thick,domain=0:2.085,samples=80,->]plot(\x,{1/(-2+.56*\x+.092717*\x*\x)});
+\node[left]at(0,-.5){$\alpha_0$};
+\end{scope}
+\end{fig}
+\captext{Along a compressive characteristic the reciprocal increases at a rate bounded above and below by positive constants. Its first zero corresponds to divergence of the negative weighted slope.}\end{minipage}\par
+
+
+
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{References}
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{9}\raggedright
+\bibitem{LL} L.~D. Landau and E.~M. Lifshitz, \emph{Fluid Mechanics}, 2nd ed., Course of Theoretical Physics, vol.~6, Pergamon Press, 1987.
+\bibitem{Lax} P.~D. Lax, Hyperbolic systems of conservation laws II, \emph{Communications on Pure and Applied Mathematics} \textbf{10} (1957), 537--566.
+\bibitem{Glimm} J. Glimm, Solutions in the large for nonlinear hyperbolic systems of equations, \emph{Communications on Pure and Applied Mathematics} \textbf{18} (1965), 697--715.
+\bibitem{Kru} S.~N. Kru\v zkov, First order quasilinear equations in several independent variables, \emph{Mathematics of the USSR-Sbornik} \textbf{10} (1970), 217--243.
+\bibitem{Liu} T.-P. Liu, The Riemann problem for general systems of conservation laws, \emph{Journal of Differential Equations} \textbf{18} (1975), 218--234.
+\end{thebibliography}
+\medskip{\small\textcolor{pine}{\textbf{Cover image.}} Cecilia and Robbie on the steps in \emph{Atonement} (2007), directed by Joe Wright. Digitally enhanced with AI.}
+
+\end{document}
