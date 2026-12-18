@@ -14,7 +14,7 @@
 \definecolor{rust}{HTML}{B74424}
 \definecolor{berry}{HTML}{864864}
 \definecolor{ink}{HTML}{172C29}
-\definecolor{sage}{HTML}{E7F2E6}
+\definecolor{sage}{HTML}{DCECD9}
 \hypersetup{colorlinks,linkcolor=berry,citecolor=pine,urlcolor=blueink}
 \pagestyle{plain}
 \raggedbottom
@@ -86,16 +86,82 @@ before skip=14pt,after skip=6pt,left=4.5mm,right=4.5mm,top=4.1mm,bottom=2mm,boxs
 \hypersetup{pageanchor=false}\begin{titlepage}\thispagestyle{empty}\null
 \begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)},every node/.style={inner sep=0pt,anchor=base west,text=ink}]
 \fill[sage] (0,0) rectangle (210,297);
+% Fine botanical linework on the title page, in millimetres.
+\begin{scope}[line cap=round,line join=round]
+\colorlet{stem}{pine!74!sage}
+\colorlet{leafink}{pine!57!sage}
+\def\sprig#1#2#3#4#5{%
+  \begin{scope}[shift={(#1,#2)},rotate=#3,scale=#4]
+    \draw[stem,line width=.34pt] (0,0) ..controls (1,.08) and (1.55,-.16).. (2.1,-.38);
+    \path[draw=leafink,fill=pine!#5!sage,line width=.29pt]
+      (2.1,-.38) ..controls (2.9,-2.16) and (5.5,-1.7).. (7.5,-2.18)
+       ..controls (6.2,-.92) and (4.72,1.22).. (2.1,-.38);
+    \draw[stem,line width=.22pt] (2.1,-.38) ..controls (3.56,-.63) and (5.05,-.85).. (6.82,-1.83);
+  \end{scope}}
+% A descending stem with two curled tendrils.
+\draw[stem,line width=.54pt] (211,12) ..controls (199,18) and (204,30)..(197,40)
+ ..controls (190,50) and (196,58).. (190,71)
+ ..controls (184,84) and (171,80)..(162,92)
+ ..controls (154,102.67) and (146,96)..(137,103)
+ ..controls (130,108.44) and (127,102)..(130,100.8)
+ ..controls (131.85,100.06) and (132.6,102.5)..(131,102.5);
+\draw[stem,line width=.37pt] (197,40) ..controls (191,48) and (182,46).. (183,38)
+ ..controls (183.9,30.8) and (175,31.8)..(176,36)
+ ..controls (176.7,38.94) and (180.75,37.4)..(179.1,35.6);
+\draw[stem,line width=.35pt] (190,71) ..controls (188,77) and (193,82)..(190,88)
+ ..controls (187,94) and (180,94).. (180.1,98)
+ ..controls (180.17,100.8) and (185,100.6)..(183.4,97.7);
+\sprig{201.765}{26.197}{-64}{.95}{21}
+\sprig{200.091}{33.509}{-165}{1.15}{34}
+\sprig{197.000}{40.000}{-36}{1.13}{26}
+\sprig{185.887}{44.524}{165}{.91}{17}
+\sprig{193.233}{51.602}{-145}{1.14}{28}
+\sprig{193.019}{57.839}{-49}{1.37}{27}
+\sprig{192.829}{60.525}{-133}{.98}{18}
+\sprig{190.000}{71.000}{-174}{1.02}{32}
+\sprig{190.799}{81.616}{-28}{1.03}{21}
+\sprig{188.322}{90.434}{-80}{.86}{19}
+\sprig{179.252}{80.964}{-193}{1.17}{19}
+\sprig{173.703}{83.303}{-69}{1.02}{27}
+\sprig{162.000}{92.000}{-89}{1.1}{29}
+\sprig{156.613}{96.909}{-215}{1.04}{22}
+\sprig{144.959}{99.535}{-65}{.83}{18}
+% A second, lighter stem below the author block.
+\draw[stem,line width=.53pt] (-1,188) ..controls (13,200) and (2,214)..(20,224)
+ ..controls (38,234) and (33,244)..(52,244)
+ ..controls (71,244) and (66,254)..(87,249)
+ ..controls (93.3,247.5) and (97,251).. (100.3,250.1)
+ ..controls (106,248.54) and (103,243.5)..(100.5,245)
+ ..controls (98.88,245.97) and (100.2,248.2)..(101.6,246.8);
+\draw[stem,line width=.36pt] (20,224) ..controls (27,227.9) and (34,222)..(40,224)
+ ..controls (48,226.67) and (49,218)..(44.6,217.9)
+ ..controls (41.3,217.82) and (41.45,222.8)..(44.25,221);
+\draw[stem,line width=.34pt] (30,231.25) ..controls (40,243) and (21,244)..(25,251)
+ ..controls (27,254.5) and (33,250.7)..(29.3,248)
+ ..controls (27.4,246.61) and (26.77,250.1)..(28.7,249.63);
+\sprig{7.604}{204.717}{6}{1.06}{24}
+\sprig{10.238}{214.224}{-98}{1.14}{24}
+\sprig{14.063}{219.647}{24}{1.32}{31}
+\sprig{20.000}{224.000}{-78}{.94}{20}
+\sprig{29.685}{224.859}{46}{.95}{24}
+\sprig{40.000}{224.000}{-40}{1.01}{18}
+\sprig{34.157}{236.056}{-92}{1.02}{23}
+\sprig{36.939}{239.126}{29}{1.15}{32}
+\sprig{42.380}{242.631}{-83}{1.02}{26}
+\sprig{52.000}{244.000}{37}{1.16}{21}
+\sprig{60.433}{244.877}{-73}{1.2}{29}
+\sprig{65.423}{246.674}{10}{.89}{21}
+\sprig{76.527}{250.392}{-51}{.91}{18}
+\sprig{87.000}{249.000}{21}{.86}{24}
+\end{scope}
 \draw[pine,line width=.9pt] (18,24)--(192,24) (18,262)--(192,262) (18,145)--(30,145);
 \node at (18,19){\small\textsc{University of Bonn}};
 \node[anchor=base east] at (192,19){\small Academic Year 2024/2025};
 \node at (18,54){\fontsize{36}{38}\selectfont Nonlinear Partial};
 \node at (18,68){\fontsize{36}{38}\selectfont Differential Equations I};
 \node[text=pine] at (18,88){\fontsize{17}{20}\selectfont\itshape Lecture Notes};
-\fill[pine!43!sage] (76,120) rectangle (192,236);
-\begin{scope}\clip (74,118) rectangle (190,234);
-\node[anchor=north west] at (51,118){\includegraphics[height=116mm]{NonlinearPDE1-cover.jpg}};
-\end{scope}
+\fill[pine!43!sage] (91.5,118) rectangle (186.5,236.71);
+\node[anchor=north west] at (89.5,116){\includegraphics[width=95mm]{NonlinearPDE1-cover.jpg}};
 \node at (18,155){\small\textsc{Author}};
 \node at (18,165){\fontsize{20}{22}\selectfont Jiaxin Liu};
 \node at (18,188){\small\textsc{Lecturer}};
@@ -125,7 +191,7 @@ Repeated indices are summed unless otherwise indicated. One of our main question
 \[
  u_t-\Delta u+f(u,Du)=0,\qquad u_{tt}-\Delta u+u^3+|Du|^2=0
 \]
-lead to time-dependent energy estimates and Galerkin's method. We begin with the functional analysis needed for the elliptic problem \cite{Bonn,Evans,Brezis}.
+lead to time-dependent energy estimates and Galerkin's method. We begin with the functional analysis needed for the elliptic problem \cite{Evans,Brezis}.
 
 \section{Weak derivatives and boundary values}
 \begin{defn}{Weak derivatives}
@@ -197,7 +263,14 @@ Let $u(x)=|x|^{-\alpha}$ on $B_1\subset\R^n$, $\alpha>0$. For $x\ne0$,
 \[
  u_{x_i}=-\alpha x_i |x|^{-\alpha-2},\qquad |Du|=\alpha |x|^{-\alpha-1}.
 \]
-Integrate $u\varphi_{x_i}$ over $B_1\setminus\bar B_\eps$. The inner boundary term is bounded by $C\|\varphi\|_\infty\eps^{n-1-\alpha}$ and tends to zero if $\alpha<n-1$. Polar coordinates give $Du\in L^p$ precisely when $(\alpha+1)p<n$. Thus $u\in\Wp(B_1)$ precisely when $\alpha<(n-p)/p$.
+For $\varphi\in C_c^\infty(B_1)$ let $D_\eps=B_1\setminus\bar B_\eps$. The outward normal of $D_\eps$ on the inner sphere is $-x/\eps$. Thus
+\[
+ \int_{D_\eps}u\varphi_{x_i}
+ =-\int_{D_\eps}u_{x_i}\varphi
+ -\eps^{-\alpha}\int_{\partial B_\eps}\varphi\,x_i/\eps\ds.
+\] The inner boundary term is bounded by $C\|\varphi\|_\infty\eps^{n-1-\alpha}$ and tends to zero if $\alpha<n-1$. Since
+$\int_{B_1}|Du|^p=\alpha^p|\partial B_1|\int_0^1r^{n-1-(\alpha+1)p}\,dr$,
+we have $Du\in L^p$ precisely when $(\alpha+1)p<n$. Thus $u\in\Wp(B_1)$ precisely when $\alpha<(n-p)/p$.
 \end{ex}
 \begin{ex}{Dense singularities}
 Take a countable dense set $\{r_k\}$ in $B_1$, $p<n$, and $0<\alpha<(n-p)/p$. Then
@@ -290,9 +363,26 @@ $X\cc Y$ means that the inclusion is continuous and every bounded sequence in $X
 \end{defn}
 \begin{thm}{Rellich--Kondrachov}
 For bounded $U$ with $C^1$ boundary, $1\le p<n$ and $1\le q<p^*$, $\Wp(U)\cc L^q(U)$.
+For $p\ge n$ the compact embedding holds for every finite $q\ge1$.
 \end{thm}
+\begin{defn}{Dual and bidual}
+For a real normed space $E$, its dual $E^*$ is the Banach space of continuous linear functionals, with norm
+\[
+ \|f\|_{E^*}=\sup_{\|x\|\le1}|\langle f,x\rangle|.
+\]
+Write $E^{**}=(E^*)^*$. The canonical map $J:E\to E^{**}$ is given by
+$\langle Jx,f\rangle=\langle f,x\rangle$. A Banach space $E$ is reflexive if $J(E)=E^{**}$.
+\end{defn}
+The map $J$ is linear and $\|Jx\|\le\|x\|$. If $x\ne0$, define $f_0(tx)=t\|x\|$ on the line generated by $x$. Its norm is one. Hahn--Banach extends it to $f\in E^*$ with the same norm, so
+\[
+ \|Jx\|=\sup_{\|g\|_{E^*}\le1}|g(x)|\ge|f(x)|=\|x\|.
+\]
+Thus $J$ is an isometry. In particular it is injective.
+\begin{defn}{Weak convergence}
+We write $u_j\weak u$ in $E$ when $\ell(u_j)\to\ell(u)$ for every $\ell\in E^*$. Norm convergence requires $\|u_j-u\|_E\to0$.
+\end{defn}
 \begin{thm}{Eberlein--\v Smulian, reflexive case}
-In a reflexive Banach space a bounded sequence has a weakly convergent subsequence. Here $u_j\weak u$ means $\ell(u_j)\to\ell(u)$ for every $\ell\in X^*$. For $X=L^p(U)$, $1<p<\infty$, we have $(L^p(U))^*=L^{p\prime}(U)$. Every $\ell$ takes the form $\ell(v)=\int_U gv$ for a unique $g\in L^{p\prime}(U)$. Thus weak convergence means $\int gu_j\to\int gu$ for every $g\in L^{p'}$, $1/p+1/p'=1$.
+In a reflexive Banach space a bounded sequence has a weakly convergent subsequence. The spaces $L^p(U)$ are reflexive for $1<p<\infty$. For $X=L^p(U)$, $1\le p<\infty$, we have $(L^p(U))^*=L^{p\prime}(U)$. Every $\ell$ takes the form $\ell(v)=\int_U gv$ for a unique $g\in L^{p\prime}(U)$. Thus weak convergence means $\int gu_j\to\int gu$ for every $g\in L^{p'}$, $1/p+1/p'=1$.
 \end{thm}
 \begin{thm}{Poincar\'e}
 On a bounded connected $C^1$ domain and for $1\le p<\infty$,
@@ -309,6 +399,7 @@ Set $v(y)=u(x_0+ry)$ on $B_1$. Then $v_{B_1}=u_B$ and $Dv=rDu(x_0+ry)$. Thus
  \le Cr^n\int_{B_1}|Dv|^p=Cr^p\int_B|Du|^p.
 \]
 \end{pf}
+\newpage
 \section{Difference quotients}
 \begin{defn}{Difference quotient}
 For $V\cc U$ and $0<|h|<\dist(V,\partial U)$ put
@@ -317,22 +408,67 @@ For $V\cc U$ and $0<|h|<\dist(V,\partial U)$ put
  D^hu=(D_1^hu,\ldots,D_n^hu).
 \]
 \end{defn}
+\begin{fig}
+\draw[fill=pine!5] (0,0) ellipse(3 and 1.12);
+\draw[pine,fill=white](-.48,0) ellipse(1.7 and .72);
+\node at (-1.6,.1){$V$};\node at (2,.45){$U$};
+\fill(.48,-.06)circle(1.7pt)node[below]{$x$};
+\draw[->,rust,thick](.48,-.06)--(1.76,-.06)node[below]{$x+he_i$};
+\draw[dashed](1.22,0)--(1.22,-1.34);
+\end{fig}
 \begin{thm}{Difference quotients and weak derivatives}
 If $u\in\Wp(U)$, $1\le p<\infty$, then $\|D^hu\|_{L^p(V)}\le C\|Du\|_{L^p(U)}$ when $0<|h|<\dist(V,\partial U)/2$. Conversely, if $1<p<\infty$, $u\in L^p(U)$ and $\|D^hu\|_{L^p(V)}\le M$ for all such $h$, then $u\in\Wp(V)$ with $\|Du\|_{L^p(V)}\le M$.
 \end{thm}
 \begin{pf}
-For smooth $u$, $D_i^hu=\int_0^1 u_{x_i}(x+the_i)\,dt$. Jensen's inequality gives
+For smooth $u$, integrate along the segment contained in $U$:
+\[
+ u(x+he_i)-u(x)=\int_0^1\frac{d}{dt}u(x+the_i)\,dt
+ =h\int_0^1u_{x_i}(x+the_i)\,dt .
+\] Jensen's inequality gives
 \[
  \int_V|D_i^hu|^p\le\int_0^1\int_V|Du(x+the_i)|^p\dd\,dt
  \le\int_U|Du|^p.
 \]
-Approximation gives the first assertion. For $\varphi\in C_c^\infty(V)$ a change of variables gives discrete integration by parts:
+For general $u$ take $u_m\to u$ in $W^{1,p}$ on an intermediate open set $W\cc U$ containing all these segments. For fixed $h$,
 \[
- \int_U uD_i^{-h}\varphi\dd=-\int_V D_i^hu\,\varphi\dd.
+ \|D_i^h(u_m-u)\|_{L^p(V)}
+ \le 2|h|^{-1}\|u_m-u\|_{L^p(W)}\longrightarrow0.
 \]
-By reflexivity choose $h_j\to0$ so that $D^{h_j}u\weak v$ in $L^p(V;\R^n)$. Passing to the limit gives $\int_Vu\varphi_{x_i}=-\int_Vv_i\varphi$, hence $v=Du$. Weak lower semicontinuity gives the bound.
+Thus the estimate survives passage to the limit for each $h$, with the same constant. Summing over the coordinates proves the first assertion.
+
+\step{Converse} For $\varphi\in C_c^\infty(V)$ a change of variables gives discrete integration by parts:
+\[
+ \begin{aligned}
+ \int_U uD_i^{-h}\varphi\dd
+ &=\frac1h\int_Uu(x)\big(\varphi(x)-\varphi(x-he_i)\big)\dd\\
+ &=\frac1h\int_V\big(u(x)-u(x+he_i)\big)\varphi(x)\dd
+ =-\int_V D_i^hu\,\varphi\dd .
+ \end{aligned}
+\]
+Here $\varphi$ is extended by zero outside $V$. By reflexivity choose $h_j\to0$ so that $D^{h_j}u\weak v$ in $L^p(V;\R^n)$. The quotients $D_i^{-h_j}\varphi$ converge uniformly to $\varphi_{x_i}$ and have support in a fixed compact subset of $U$. The left side therefore converges by dominated convergence and the right side by weak convergence. We obtain $\int_Vu\varphi_{x_i}=-\int_Vv_i\varphi$, hence $v=Du$. Weak lower semicontinuity gives the bound.
 \end{pf}
-\rem The converse fails for $p=1$.
+\begin{ex}{Failure at the endpoint $p=1$}
+Take $u={\bf1}_{(-1,0)}$ on $U=(-1,1)$ and $V=(-1/2,1/2)$. For $0<h<1/2$ we have $D^hu=-h^{-1}{\bf1}_{(-h,0)}$ a.e.\ on $V$. Thus
+\[
+ \int_V|D^hu|\,dx=\frac1h\int_{-h}^0 dx=1.
+\]
+The same bound holds for negative $h$. Yet for $\varphi\in C_c^\infty(V)$,
+$\langle Du,\varphi\rangle=-\int_{-1/2}^0\varphi'(x)\,dx=-\varphi(0)$.
+Hence $Du=-\delta_0$ on $V$. We have $u\in BV(V)$ but $u\notin W^{1,1}(V)$.
+\end{ex}
+\begin{fig}
+\draw[->](-2.2,0)--(2.2,0)node[right]{$x$};
+\draw[->](0,-.25)--(0,1.35)node[above]{$u$};
+\draw[pine,thick](-1.85,.94)--(0,.94) (0,0)--(1.85,0);
+\draw[dashed](0,.94)--(0,0);\node[right]at(0,.94){$1$};
+\begin{scope}[xshift=6cm]
+\draw[->](-2.2,0)--(2.2,0)node[right]{$x$};
+\draw[->](0,-1.4)--(0,.65)node[above]{$D^hu$};
+\fill[rust!15](-.74,-1.12)rectangle(0,0);
+\draw[rust,thick](-1.85,0)--(-.74,0)--(-.74,-1.12)--(0,-1.12)node[right]{$-1/h$}--(0,0)--(1.85,0);
+\node[above]at(-.74,0){$-h$};
+\end{scope}
+\end{fig}
 
 % ------------------------------------------------------------------
 % Revised manuscript, pp. 17--27
@@ -385,7 +521,9 @@ Thus $\beta\|u\|\le\|Au\|\le\alpha\|u\|$. In particular $A$ is injective. If $Au
 
 If the range were proper, some nonzero $z$ would be orthogonal to it. Then $\beta\|z\|^2\le(Az,z)=0$, a contradiction. Hence $A$ is onto. Represent $f$ by $w$ and solve $Au=w$. Uniqueness also follows by testing the difference of the equations with $u-\tilde u$.
 \end{pf}
-\rem When $B$ is symmetric it is itself a scalar product with an equivalent norm, and Riesz representation applies directly. The first order term need not be symmetric.
+\rem When $B$ is symmetric it is itself a scalar product with an equivalent norm, and Riesz representation applies directly. The first order term need not be symmetric. Indeed, in the symmetric case the bounds
+$\sqrt{\beta}\|v\|\le B[v,v]^{1/2}\le\sqrt{\alpha}\|v\|$
+give completeness for the new scalar product. In the general case Riesz representation is applied to $v\mapsto B[u,v]$ in the original Hilbert space.
 
 \section{Energy estimates and solvability}
 By Poincar\'e, $\|u\|_2\le C_P\|Du\|_2$ for $u\in\HH$. Hence $\|Du\|_2$ is an equivalent norm on $\HH$.
@@ -421,7 +559,10 @@ On $(0,\pi)$ take $-u''-u=f$, $u(0)=u(\pi)=0$. Every $k\sin x$ solves the homoge
  \int_0^\pi f\psi=\int_0^\pi(u'\psi'-u\psi)
  =\int_0^\pi u(-\psi''-\psi)=0.
 \]
-For $\int_0^\pi f\sin x\,dx\ne0$ there is no solution.
+For $\int_0^\pi f\sin x\,dx\ne0$ there is no solution. The obstruction is precisely the loss of coercivity. Although $B[\psi,\psi]=0$ for the nonzero function $\psi$, we still have
+\[
+ B[u,u]+2\|u\|_2^2=\int_0^\pi (|u'|^2+|u|^2)\,dx=\|u\|_{H^1}^2.
+\]
 \end{ex}
 
 % ------------------------------------------------------------------
@@ -541,7 +682,11 @@ The right side is in $L^2(V)$ and $a^{nn}\ge\theta$ by taking $\xi=e_n$. Equival
 \draw[->,rust](-.85,.32)--(-.2,.32)node[midway,above]{$h$};
 \end{scope}
 \end{fig}
-Put $u'=u\circ\Psi$, $f'=f\circ\Psi$. The determinant of $D\Psi$ is one. For a test function $v'$ take $v=v'\circ\Phi$. Changing variables in the bilinear form yields
+Put $u'=u\circ\Psi$, $f'=f\circ\Psi$. The determinant of $D\Psi$ is one. Indeed, the derivative matrices are triangular with diagonal entries one. By the chain rule,
+\[
+ u_{x_i}(x)=\sum_k u'_{y_k}(\Phi(x))\Phi^k_{x_i}(x),\qquad
+ \sum_i\Phi^k_{x_i}(\Psi(y))\Psi^i_{y_l}(y)=\delta_{kl}.
+\] For a test function $v'$ take $v=v'\circ\Phi$. Changing variables in the bilinear form yields
 \[
  a'^{kl}=(a^{ij}\Phi^k_{x_i}\Phi^l_{x_j})\circ\Psi,\quad
  b'^k=(b^i\Phi^k_{x_i})\circ\Psi,\quad c'=c\circ\Psi.
@@ -550,8 +695,15 @@ Thus $B'[u',v']=(f',v')$ and $u'$ has zero trace on the plane. With $\eta=(D\Phi
 \[
  a'^{kl}\xi_k\xi_l=a^{ij}\eta_i\eta_j\ge\theta|\eta|^2\ge\theta'|\xi|^2.
 \]
-Apply the half-ball result and transform back. Cover $\partial U$ by finitely many such neighborhoods and use the interior estimate elsewhere. Testing the original equation with $u$ and applying the energy estimate controls $\|Du\|_2$ by $C(\|f\|_2+\|u\|_2)$.
+Here $\xi=(D\Psi)^T\eta$ and $\|D\Psi\|$ is bounded on the chart. The new ellipticity constant can thus be chosen as $\theta/\|D\Psi\|_\infty^2$. Apply the half-ball result and transform back. Cover $\partial U$ by finitely many such neighborhoods and use the interior estimate elsewhere. Testing the original equation with $u$ and applying the energy estimate controls $\|Du\|_2$ by $C(\|f\|_2+\|u\|_2)$.
 \end{pf}
+\begin{fig}
+\draw[fill=pine!6] (0,0) ellipse(2 and 1.05);
+\foreach \t in {0,20,...,340}{\draw[blueink,thin](\t:2 and 1.05)circle(.4);}
+\draw[pine,dashed](0,0)ellipse(1.65 and .84);
+\node at (0,0){$U$};
+\draw[->,rust](3.4,.95)node[right]{$B_{r_i}(x_i)$}--(2.02,.52);
+\end{fig}
 \begin{thm}{Higher boundary regularity}
 If $\partial U\in C^{m+2}$, $a^{ij},b^i,c\in C^{m+1}(\bar U)$ and $f\in H^m(U)$, then a weak solution $u\in\HH$ satisfies
 $\|u\|_{H^{m+2}(U)}\le C(\|f\|_{H^m(U)}+\|u\|_2)$.
@@ -559,7 +711,16 @@ $\|u\|_{H^{m+2}(U)}\le C(\|f\|_{H^m(U)}+\|u\|_2)$.
 \begin{pf}
 Induct from $m$ to $m+1$ in a flattened chart. Take $|\alpha|=m+1$ with $\alpha_n=0$. The tangential derivative $D^\alpha u$ has zero trace on the flat part. Its equation has the same right side $\tilde f$ as in the interior argument. Localizing and using the boundary $H^2$ estimate controls all derivatives of order $m+3$ containing at most two normal differentiations.
 
-Now suppose the bound holds with at most $j$ normal derivatives, $2\le j\le m+2$. For $|\beta|=m+3$ and $\beta_n=j+1$, write $\beta=\gamma+2e_n$. Differentiate the equation by $D^\gamma$ and isolate $a^{nn}D^\beta u$. Every other term of order $m+3$ has at most $j$ normal derivatives, and lower orders are controlled by the outer induction. Divide by $a^{nn}\ge\theta$ and continue up to $j+1=m+3$.
+Now suppose the bound holds with at most $s$ normal derivatives, $2\le s\le m+2$. For $|\beta|=m+3$ and $\beta_n=s+1$, write $\beta=\gamma+2e_n$. Differentiate the equation by $D^\gamma$ and isolate $a^{nn}D^\beta u$. More explicitly, with $\tilde b^i=b^i-\partial_ja^{ij}$ we obtain
+\[
+\begin{aligned}
+ a^{nn}D^\beta u={}&-\sum_{(i,j)\ne(n,n)}a^{ij}D^\gamma u_{x_ix_j}
+ +D^\gamma(\tilde b^iu_{x_i}+cu-f)\\
+ &-\sum_{0<\sigma\le\gamma}\binom{\gamma}{\sigma}
+ (D^\sigma a^{ij})D^{\gamma-\sigma}u_{x_ix_j}.
+\end{aligned}
+\]
+In the first sum $\gamma_n=s-1$ and at most one of the two extra differentiations is normal. In the last sum the order on $u$ is at most $m+2$ since $|\sigma|\ge1$. Thus each term is controlled in $L^2$ by the inner or the outer induction. Divide by $a^{nn}\ge\theta$ and continue up to $s+1=m+3$.
 \end{pf}
 \begin{cor}{Smoothness up to the boundary}
 For a smooth boundary, coefficients and right side, the homogeneous Dirichlet solution belongs to $C^\infty(\bar U)$.
@@ -570,7 +731,7 @@ For a smooth boundary, coefficients and right side, the homogeneous Dirichlet so
 % Revised manuscript pp. 42--50, original pp. 64--94, continuing from p. 79
 \chapter{The De Giorgi--Nash--Moser Theorem}
 \section{Truncation and the De Giorgi class}
-For the regularity estimates in this chapter see \cite{Bonn,GM}. Assume $A=(A^{\alpha\beta})\in L^\infty(\Om)$ and, after normalization,
+For the regularity estimates in this chapter see \cite{GM}. Assume $A=(A^{\alpha\beta})\in L^\infty(\Om)$ and, after normalization,
 \[
  A^{\alpha\beta}(x)\xi_\alpha\xi_\beta\ge|\xi|^2,\qquad
  |A(x)\xi|\le\Lambda|\xi|.
@@ -601,6 +762,8 @@ Put $w=(u-k)^+$ and take a smooth cutoff $\eta$, equal to one on $B_\rho$, suppo
 Absorb the first term. For solutions apply the argument also to $-u$.
 \end{pf}
 \rem If $u\in\DG^+$ then $u^+\in\DG^+$. The level sets need not have smooth boundary.
+For $k\ge0$, $(u^+-k)^+=(u-k)^+$. For $k<0$ the derivative is $Du^+$, so the estimate at level zero suffices since $u^+\le u^+-k$.
+In the following iteration take $n>2$.
 \begin{lem}{Improved integrability}
 Let $n>2$, $u\in\DG^+$ and $w=(u-k)^+$. Then
 \[
@@ -616,7 +779,18 @@ Take $s=(R+\rho)/2$ and $\eta=1$ on $B_\rho$, supported in $B_s$, $|D\eta|\le C/
  \le C\int_{B_s}(\eta^2|Dw|^2+w^2|D\eta|^2)
  \le \frac C{(R-\rho)^2}\int_{B_R}w^2.
 \]
-The higher exponent on the smaller ball explains the name \emph{reverse H\"older inequality}. Now use H\"older on $A(k,\rho)$ with $1-2/2^*=2/n$ and enlarge the level set.
+The higher exponent on the smaller ball explains the name \emph{reverse H\"older inequality}. Now use H\"older on $A(k,\rho)$ with $1-2/2^*=2/n$ and enlarge the level set. Explicitly,
+\[
+ \int_{B_\rho}w^2\le
+ \left(\int_{B_\rho}w^{2^*}\right)^{2/2^*}
+ |A(k,\rho)|^{1-2/2^*}.
+\]
+The reverse H\"older estimate is invariant under scaling. With $x=x_0+Ry$, $\tilde w(y)=w(x_0+Ry)$ and $\sigma=\rho/R$, it becomes
+\[
+ \left(\int_{B_\sigma}\tilde w^{2^*}\,dy\right)^{2/2^*}
+ \le\frac C{(1-\sigma)^2}\int_{B_1}\tilde w^2\,dy,
+\]
+because $2n/2^*=n-2$.
 \end{pf}
 \section{Local boundedness}
 \begin{prop}{De Giorgi iteration}
@@ -639,7 +813,7 @@ To match the powers in the product, choose
  z+1=z\theta,\qquad 2z/n=\theta,
  \qquad z=\frac1{\theta-1}.
 \]
-Define $\Phi(h,\rho)=U(h,\rho)^z|A(h,\rho)|$. Multiplying the second estimate to power $z$ by the first gives
+Eliminating $z$ gives $\theta(\theta-1)=2/n$, whose positive root is greater than one. Define $\Phi(h,\rho)=U(h,\rho)^z|A(h,\rho)|$. Multiplying the second estimate to power $z$ by the first gives
 \[
  \Phi(h,\rho)\le \frac{C^z}{(R-\rho)^{2z}(h-k)^2}\Phi(k,R)^\theta.
 \]
@@ -662,7 +836,7 @@ With $u^\pm=\max(\pm u,0)$ and $u=u^+-u^-$, a solution satisfies
 \]
 \end{cor}
 \begin{pf}
-Take $k=0$ for $u$ and $-u$ separately. For $\tau<1$, use the half-ball estimate at points $x\in B_{\tau R}$ with $B_{(1-\tau)R}(x)\subset B_R$. Taking the essential supremum gives
+Take $k=0$ for $u$ and $-u$ separately. For $\tau<1$, use the half-ball estimate at points $x\in B_{\tau R}$ with $B_{(1-\tau)R}(x)\subset B_R$. More precisely, if $S=\esssup_{B_{\tau R}}|u|$, the set $\{|u|>S-\eps\}\cap B_{\tau R}$ has positive measure for each $\eps>0$. Choose a density point $x$ of this set. Then $S-\eps\le\esssup_{B_{(1-\tau)R/2}(x)}|u|$. Applying the estimate there and letting $\eps\downarrow0$ gives
 \[
  \esssup_{B_\rho}|u|\le C(R-\rho)^{-n/2}\|u\|_{L^2(B_R)},\qquad \rho=\tau R.
 \]
@@ -717,14 +891,18 @@ Sobolev--Poincar\'e followed by Cauchy--Schwarz gives
  (h-k)^2|A(h,R)|^{2-2/n}
  \le C\int_{A(k,R)}|Du|^2\,\big(|A(k,R)|-|A(h,R)|\big).
 \]
-By Caccioppoli the integral is at most $CR^{n-2}(M(2R)-k)^2$. Set $k_i=M(2R)-2^{-i}(M(2R)-k_0)$ and $A_i=A(k_i,R)$. Since $k_{i+1}-k_i=(M(2R)-k_i)/2$,
+Indeed $Dv=Du\,{\bf1}_{\{k<u<h\}}$ a.e., so the intermediate bound is
+\[
+ (h-k)|A(h,R)|^{1-1/n}\le C\int_{A(k,R)\setminus A(h,R)}|Du|.
+\]
+By Caccioppoli the integral of $|Du|^2$ on $A(k,R)$ is at most $CR^{n-2}(M(2R)-k)^2$. Set $k_i=M(2R)-2^{-i}(M(2R)-k_0)$ and $A_i=A(k_i,R)$. Since $k_{i+1}-k_i=(M(2R)-k_i)/2$,
 \[
  |A_{i+1}|^{2-2/n}\le CR^{n-2}(|A_i|-|A_{i+1}|).
 \]
 Summing yields $l|A_l|^{2-2/n}\le CR^{n-2}|A_0|$, as required.
 \end{pf}
 \begin{thm}{De Giorgi}
-If $u,-u\in\DG^+(\Om)$, then $u$ has a locally H\"older continuous representative. For some $\alpha>0$ and $0<\rho<R$, $B_R\cc\Om$,
+If $n>2$ and $u,-u\in\DG^+(\Om)$, then $u$ has a locally H\"older continuous representative. For some $\alpha>0$ and $0<\rho<R$, $B_R\cc\Om$,
 \[
  \int_{B_\rho}|Du|^2\le C(\rho/R)^{n-2+2\alpha}R^{-2}
  \int_{B_R}|u-u_R|^2
@@ -743,7 +921,12 @@ Choose $l$ depending only on the data so that the last factor including $C$ is a
  M(R/2)\le M(2R)-2^{-l-2}\omega(2R),\qquad
  \omega(R/2)\le(1-2^{-l-2})\omega(2R).
 \]
-Iterating on concentric balls with ratio $1/4$ and using monotonicity between consecutive radii gives $\omega(\rho)\le C(\rho/R)^\alpha\omega(R)$.
+Write $\delta=1-2^{-l-2}$ and $\alpha=-\log\delta/\log4$. Choose $j$ with $4^{-j-1}R<\rho\le4^{-j}R$. Then
+\[
+ \omega(\rho)\le\omega(4^{-j}R)\le\delta^j\omega(R)
+ \le4^\alpha(\rho/R)^\alpha\omega(R).
+\]
+On each compact subdomain the initial oscillations on balls of a fixed small radius are uniformly bounded. At Lebesgue points $x,y$ use a ball centered at $x$ of radius $2|x-y|$. The resulting H\"older bound extends by density to a continuous representative.
 
 For $2\rho\le R/2$, apply Caccioppoli to both signs with the mean on $B_{2\rho}$ subtracted:
 \[
@@ -782,7 +965,12 @@ Set $q_i=2\chi^i$, $R_i=R/2+R/2^{i+1}$. Iterating,
  \le\prod_{i=0}^j\left(\frac{C\,4^{i+2}(1+q_i^2)}{R^2}\right)^{1/q_i}
  \|u\|_{L^2(B_R)}.
 \]
-Take logarithms. Since $\sum 1/q_i=n/4$ and $\sum i/q_i<\infty$, the product tends to $C_0R^{-n/2}$. Passing to the limit proves the assertion. In dimension two use a finite Sobolev exponent greater than two on the rescaled unit ball.
+For the product $P_j$ on the right,
+\[
+ \log P_j=\sum_{i=0}^j\frac{\log C+(i+2)\log4+\log(1+4\chi^{2i})}{2\chi^i}
+ -2\log R\sum_{i=0}^j\frac1{2\chi^i}.
+\]
+The first series converges by comparison with $\sum (i+1)\chi^{-i}$. The second sum tends to $\chi/(2(\chi-1))=n/4$. Thus $P_j\to C_0R^{-n/2}$. Passing to the limit proves the assertion. In dimension two use a finite Sobolev exponent greater than two on the rescaled unit ball.
 \end{pf}
 For a positive supersolution take $p<-1$, so $q=p+1<0$. The negative sign of $p$ reverses the energy inequality back, and raising to $1/q$ reverses the final inequality. Iterating $q_i=q_0\chi^i$ gives
 \[
@@ -791,7 +979,7 @@ For a positive supersolution take $p<-1$, so $q=p+1<0$. The negative sign of $p$
 Indeed, for $S=\esssup_E u<\infty$ the positive power mean is at most $S$ and at least $(S-\eps)(|\{u>S-\eps\}|/|E|)^{1/q}$. Let $q\to\infty$ and then $\eps\to0$. Apply this to $1/u$ for negative powers.
 
 \section{Bounded mean oscillation}
-To join the positive and negative powers suppose $u>0$ solves the homogeneous equation. Test with $\eta^2/u$, whose gradient is $2\eta D\eta/u-\eta^2Du/u^2$. Thus
+To join the positive and negative powers let $u$ be a positive solution of the homogeneous equation. Throughout the calculation one may use $u+\eps$ in place of $u$ to keep reciprocal powers bounded on compact subsets, with estimates independent of $\eps>0$. Test with $\eta^2/u$, whose gradient is $2\eta D\eta/u-\eta^2Du/u^2$. Thus
 \[
  \int\eta^2|D\log u|^2\le C\int\eta|D\log u||D\eta|
  \le\frac12\int\eta^2|D\log u|^2+C\int|D\eta|^2.
@@ -835,18 +1023,28 @@ Divide $Q$ into $2^n$ equal cubes. Stop on every cube of average greater than $a
 \begin{fig}
 \foreach \s in {0,4.1}{
 \begin{scope}[xshift=\s cm]
-\fill[pine!20](1.15,1.15)rectangle(2.3,2.3);
+\fill[pine!20](0,0)rectangle(1.15,1.15);
 \draw(0,0)rectangle(2.3,2.3)(1.15,0)--(1.15,2.3)(0,1.15)--(2.3,1.15);
 \end{scope}}
-\node at (1.72,1.72){$Q_j$};\draw[->](2.65,1.15)--(3.75,1.15);
+\node at (.575,.575){$Q_j$};\draw[->](2.65,1.15)--(3.75,1.15);
 \draw(5.825,1.15)--(5.825,2.3)(5.25,1.725)--(6.4,1.725);
-\fill[pine!65](5.825,1.725)rectangle(6.4,2.3);
+
+\fill[pine!40](5.825,1.725)rectangle(6.4,2.3);
+\node at (4.675,.575){$Q_j$};
+\draw[->,rust](7.3,2.4)node[right]{$Q_k$}--(6.15,2.03);
 \end{fig}
 \end{pf}
 \begin{pf}[Proof of John--Nirenberg]
 Normalize $\|w\|_{*,Q_0}=1$, fix $a>1$ and apply the lemma to $|w-w_Q|$. The first generation has total measure at most $|Q|/a$, and $|w_{Q_j}-w_Q|\le2^na$. On each $Q_j$ repeat with $|w-w_{Q_j}|$. Outside the second generation, the triangle inequality gives $|w-w_Q|\le 2\cdot2^na$ and the remaining cubes have total measure at most $a^{-2}|Q|$.
 
-After $k$ generations the corresponding bounds are $k2^na$ and $a^{-k}|Q|$. For $k2^na\le t<(k+1)2^na$ the level set has measure at most
+Let $E_k$ be the union of the cubes stopped at generation $k$, $E_0=Q$. Summing the measure bound separately over their disjoint parents gives
+$|E_{k+1}|\le a^{-1}|E_k|\le a^{-k-1}|Q|$.
+For a.e.\ $x\in E_j\setminus E_{j+1}$, the chain $Q=Q^0\supset\cdots\supset Q^j\ni x$ satisfies
+\[
+ |w(x)-w_Q|\le |w(x)-w_{Q^j}|+
+ \sum_{i=1}^j|w_{Q^i}-w_{Q^{i-1}}|\le a+j2^na.
+\]
+Thus $|w-w_Q|\le k2^na$ a.e.\ outside $E_k$. For $k2^na\le t<(k+1)2^na$ the level set has measure at most
 \[
  a^{-k}|Q|\le a\exp\left(-\frac{\log a}{2^na}t\right)|Q|.
 \]
@@ -908,17 +1106,28 @@ Consider
 \[
  Lu=-\partial_j(a^{ij}u_{x_i}+d^ju)+b^iu_{x_i}+cu .
 \]
-The coefficients are bounded and the principal part is uniformly elliptic. Denote by $Q(x_0,\rho)$ the cube of side $\rho$ centered at $x_0$.
+The coefficients are bounded and the principal part is uniformly elliptic. Denote by $Q(x_0,\rho)$ the cube of side $\rho$ centered at $x_0$. Suprema and infima are essential unless a continuous representative has been chosen.
 \begin{thm}{Harnack inequality with lower order terms}
-If $u\ge0$ is a local weak solution of $Lu=0$ on a domain $\Om$, then for each $G\cc\Om$,
-$\sup_Gu\le K\inf_Gu$, with $K$ depending on the coefficients, ellipticity, $G$ and $\Om$, independently of $u$.
+If $u\ge0$ is a local weak solution of $Lu=0$ on a domain $\Om$, then for each nonempty open $G\cc\Om$,
+$\esssup_Gu\le K\essinf_Gu$, with $K$ depending on the coefficients, ellipticity, $G$ and $\Om$, independently of $u$.
 \end{thm}
-\begin{pf}[Sketch]
-For $v=u^p$, test the original equation with $\eta^2u^{2p-1}$. In the principal term the coefficient multiplying $\int\eta^2 a^{ij}v_{x_i}v_{x_j}$ is $(2p-1)/p^2$. For $p>1/2$ or $p<0$, moving the remaining terms to the other side and using Cauchy's inequality gives
+\begin{pf}[Proof sketch]
+First let $U_\eps=u+\eps$ with $\eps>0$ and set $v=U_\eps^p$. Test with $\eta^2 U_\eps^{2p-1}$, using bounded truncations for positive powers. With $t=u/U_\eps\in[0,1]$ the expansion is
+\[
+\begin{aligned}
+ \frac{2p-1}{p^2}\int\eta^2a^{ij}v_{x_i}v_{x_j}
+={}&-\frac2p\int\eta v a^{ij}v_{x_i}\eta_{x_j}
+ -2\int t\eta v^2d^j\eta_{x_j}\\
+ &-\frac{2p-1}{p}\int t\eta^2v d^j v_{x_j}
+ -\frac1p\int\eta^2v b^iv_{x_i}
+ -\int tc\eta^2v^2 .
+\end{aligned}
+\]
+ In the principal term the coefficient multiplying $\int\eta^2 a^{ij}v_{x_i}v_{x_j}$ is $(2p-1)/p^2$. For $p>1/2$ or $p<0$, moving the remaining terms to the other side and using Cauchy's inequality gives
 \[
  \int\eta^2|Dv|^2\le C(p)\int (\eta^2+|D\eta|^2)v^2 .
 \]
-Sobolev gives the reverse H\"older estimates and hence the two power bounds. For $w=\log u$ the test $\eta^2/u$ gives $\int_{Q_\rho}|Dw|^2\le C\rho^{n-2}$ for small interior cubes. Thus $\int_{Q_\rho}|w-w_{Q_\rho}|^2\le C\rho^n$. John--Nirenberg bridges the two estimates as above.
+In particular $C(p)$ can be bounded polynomially in $1+|p|+|2p-1|^{-1}$ on the iteration sequences starting at $1$ and at a fixed negative exponent. Sobolev and iteration therefore yield the two power bounds. The estimate for small positive exponents follows by interpolation on radii as before. For $w=\log U_\eps$ the test $\eta^2/U_\eps$ gives $\int_{Q_\rho}|Dw|^2\le C\rho^{n-2}$ for small interior cubes. Thus $\int_{Q_\rho}|w-w_{Q_\rho}|^2\le C\rho^n$. John--Nirenberg bridges the two estimates as above, uniformly in $\eps$. Let $\eps\downarrow0$ and use a finite chain of interior cubes.
 \end{pf}
 \begin{thm}{Divergence data}
 Suppose additionally that $a^{ij}$ are uniformly continuous. Let $u\ge0$ solve $Lu=\partial_if^i$ with $f^i\in L^p$, $p>n$. On sufficiently small cubes $Q_\rho$ with $Q_{2\rho}\cc\Om$,
@@ -932,7 +1141,17 @@ Solve $Lw=\partial_i f^i$ with zero boundary values on a slightly larger ball or
 \[
  \|w\|_\infty\le C\rho^{1-n/p}\sum_i\|f^i\|_p.
 \]
-For constant principal coefficients the gradient estimate comes from singular integrals. For continuous coefficients freeze them on the small cube and absorb the resulting error. The difference $v=u-w$ is homogeneous with nonnegative boundary values, hence nonnegative by comparison on a sufficiently small domain. Apply the homogeneous inequality to $v$ and use $\sup u\le\sup v+\|w\|_\infty$, $\inf v\le\inf u+\|w\|_\infty$.
+To make the scaling explicit, put $W(y)=w(x_0+\rho y)$, $F^i(y)=\rho f^i(x_0+\rho y)$. The principal coefficients become $a^{ij}(x_0+\rho y)$, the first order coefficients acquire a factor $\rho$ and $c$ a factor $\rho^2$. The zero-trace estimate on the fixed cube reads
+\[
+ \|W\|_\infty\le C\|D_yW\|_p\le C\sum_i\|F^i\|_p
+ = C\rho^{1-n/p}\sum_i\|f^i\|_{L^p(Q_{2\rho})}.
+\]
+The local estimate underlying this argument, for $-\Div(A Du)=g+\Div F$, is
+\[
+ \|Du\|_{L^p(V)}\le C\big(\|F\|_{L^p(U)}
+ +\|g\|_{L^{np/(n+p)}(U)}+\|Du\|_{L^2(U)}\big),\quad V\cc U,
+\]
+for $p>n$, $n\ge2$ and uniformly elliptic, locally uniformly continuous $A$. For constant principal coefficients the gradient estimate comes from singular integrals. For continuous coefficients freeze them on the small cube and absorb the resulting error. The difference $v=u-w$ is homogeneous with nonnegative boundary values, hence nonnegative by comparison on a sufficiently small domain. Apply the homogeneous inequality to $v$ and use $\sup u\le\sup v+\|w\|_\infty$, $\inf v\le\inf u+\|w\|_\infty$.
 \begin{fig}
 \draw plot[smooth cycle]coordinates{(-2,0)(-1,.98)(.2,.89)(1.8,1)(2.1,-.38)(.6,-1.1)(-1.6,-.84)};
 \draw[pine](0,0)circle(.76);\fill(0,0)circle(1.5pt)node[below]{$x_0$};
@@ -967,7 +1186,13 @@ For $L$ annihilating constants and divergence data, applying the estimates to $M
  \omega(\rho)\le\frac{K-1}{K+1}\omega(2\rho)
        +C\rho^{1-n/p}\sum_i\|f^i\|_p.
 \]
-Since $1-n/p>0$, iteration gives $\omega(\rho)\le C\rho^\alpha$ for some $\alpha>0$.
+Write $\delta=(K-1)/(K+1)$, $\beta=1-n/p$ and $r_j=2^{-j}R$. Choose $0<\alpha<\beta$ with $2^\alpha\delta<1$. Then
+\[
+ \frac{\omega(r_j)}{r_j^\alpha}\le
+ 2^\alpha\delta\,\frac{\omega(r_{j-1})}{r_{j-1}^\alpha}
+ +C R^{\beta-\alpha}\sum_i\|f^i\|_{L^p(Q_R)}.
+\]
+Summing the geometric series and using monotonicity between consecutive radii gives $\omega(\rho)\le C\rho^\alpha$.
 
 % ------------------------------------------------------------------
 % Original pp. 131--147
@@ -1086,7 +1311,11 @@ For continuous $w$, extend by $w(x)=x$ outside $B_1$ and set $w_1=\eta_\eps*w$ u
 Every continuous $F:\bar B_1\to\bar B_1$ has a fixed point.
 \end{thm}
 \begin{pf}
-Otherwise draw the ray from $F(x)$ through $x$ and denote its last intersection with the sphere by $w(x)$. This gives a continuous retraction with $w(x)=x$ on the boundary, a contradiction.
+Otherwise draw the ray from $F(x)$ through $x$ and denote its last intersection with the sphere by $w(x)$. Put $d=x-F(x)\ne0$. Solving $|x+td|^2=1$ for the larger root gives
+\[
+ w(x)=x+\frac{-x\cdot d+\sqrt{(x\cdot d)^2+(1-|x|^2)|d|^2}}{|d|^2}\,d .
+\]
+This is continuous. For $|x|=1$ we have $x\cdot d=1-x\cdot F(x)\ge0$, so $w(x)=x$. This contradicts the preceding theorem.
 \begin{fig}
 \draw (0,0)circle(1.34);\draw[pine] (1.34,0)circle(.32);\draw[dashed](0,0)circle(.74);
 \draw[->](0,0)--(1.34,0)node[below right]{$x$};\node at(-1.9,.8){$B_2$};
@@ -1118,6 +1347,14 @@ Then $I[w]\ge a\|Dw\|_q^q-b|U|$. The linear growth of the area integrand corresp
 If $u_k\weak u$ in $W^{1,q}(U)$, one requires
 $I[u]\le\liminf_{k\to\infty}I[u_k]$.
 \end{defn}
+The distinction already occurs on the real line. At a downward jump in the value at a single point $x_0$, the inequality $f(x_0)\le\liminf f(x_j)$ for $x_j\to x_0$ can hold even though continuity fails.
+\begin{fig}
+\draw[->](-2,0)--(2,0)node[right]{$x$};
+\draw[pine,thick](-1.75,1.3)--(0,.84)--(1.75,1.3);
+\draw[fill=white,pine](0,.84)circle(2.4pt);
+\fill[rust](0,.28)circle(2.2pt)node[right]{$f(x_0)$};
+\node[below]at(0,0){$x_0$};
+\end{fig}
 \begin{thm}{Weak lower semicontinuity}
 Suppose $L$ is smooth, bounded below and convex in $p$ for each $(z,x)$. Then $I$ is sequentially weakly lower semicontinuous in $W^{1,q}(U)$.
 \end{thm}
@@ -1131,7 +1368,16 @@ Since $|U\setminus G_\eps|\to0$, it suffices to estimate the integral on $G_\eps
  I[u_k]\ge\int_{G_\eps} L(Du,u_k,x)\dd
  +\int_{G_\eps}D_pL(Du,u_k,x)\cdot(Du_k-Du)\dd .
 \]
-The first term converges by uniform continuity on the bounded range. In the second term the coefficient converges strongly in $L^{q'}$, while $Du_k-Du\weak0$ in $L^q$. Thus $\liminf I[u_k]\ge\int_{G_\eps} L(Du,u,x)$. Let $\eps\downarrow0$, using Fatou along a sequence with summable exceptional measures.
+The first term converges by uniform continuity on the bounded range. For the second write $a_k={\bf1}_{G_\eps}D_pL(Du,u_k,x)$ and $a={\bf1}_{G_\eps}D_pL(Du,u,x)$. Uniform convergence on $G_\eps$ gives $\|a_k-a\|_{q'}\to0$. Then
+\[
+ \left|\int_U a_k\cdot(Du_k-Du)\right|
+ \le\|a_k-a\|_{q'}\|Du_k-Du\|_q+
+ \left|\int_U a\cdot(Du_k-Du)\right|\to0,
+\]
+by boundedness of the gradients and weak convergence, respectively. It follows that
+\[
+ \liminf_{k\to\infty} I[u_k]\ge\int_{G_\eps} L(Du,u,x)\dd.
+\] Let $\eps\downarrow0$, using Fatou along a sequence with summable exceptional measures.
 \end{pf}
 \begin{thm}{Existence of a minimizer}
 Under coercivity and convexity in $p$, if $\mathcal A$ contains a finite-energy competitor, $I$ attains its minimum on $\mathcal A$.
@@ -1199,6 +1445,7 @@ Conversely, if $L$ is jointly convex in $(p,z)$, the supporting plane inequality
 \]
 for a weak solution, because $w-u$ has zero trace. Without joint convexity a critical point need not minimize the energy.
 
+\newpage
 \section{Polyconvexity}
 For $w:U\to\R^m$ the preceding existence and first variation statements apply componentwise with $D_pL:Dv$ and $D_zL\cdot v$. Convexity in the whole matrix is restrictive in elasticity. Translations leave $Dw$ unchanged, while $\det Dw$ measures the local oriented change of volume.
 \begin{fig}
@@ -1219,7 +1466,13 @@ For a fixed row $i$ (no sum in $i$), expansion and the Piola identity give
  \qquad
  \int_U\varphi\det Dw=-\sum_j\int_U\varphi_{x_j}w^i(\operatorname{cof}Dw)_{ij}.
 \]
-The identity extends by approximation. Morrey and Arzel\`a--Ascoli give uniform convergence after extraction. For $n=2$ the cofactors are linear and hence converge weakly. In general repeat the divergence argument for minors of decreasing size, starting from weak convergence of first derivatives. This yields weak convergence of the cofactors in $L^{q/(n-1)}$. Pass to the limit in the displayed formula. Since $|\det Du_k|\le C|Du_k|^n$, boundedness in the reflexive space $L^{q/n}$ identifies every weak limit.
+The identity extends by approximation. Morrey and Arzel\`a--Ascoli give uniform convergence after extraction. For $n=2$ the cofactors are linear and hence converge weakly. For an $r\times r$ minor $M_{I,J}$, expand along its first row. The same cancellation of mixed derivatives gives
+\[
+ \int_U\varphi M_{I,J}(Du_k)
+ =-\sum_{s=1}^r(-1)^{1+s}\int_U \varphi_{x_{j_s}}u_k^{i_1}
+ M_{I\setminus\{i_1\},J\setminus\{j_s\}}(Du_k).
+\]
+For $r=1$ the desired convergence is the weak convergence of the first derivatives. By induction the minors on the right converge weakly in $L^{q/(r-1)}$ for $r\ge2$, while the other factors converge strongly in its dual. Since the $r$-minors are bounded in $L^{q/r}$ and $q/r>1$, density identifies their weak limits. In particular the cofactors converge weakly in $L^{q/(n-1)}$ for $n\ge2$. Taking $r=n$ identifies the determinant. Each subsequence has a further subsequence with the same weak limit, which proves convergence of the whole sequence.
 \end{pf}
 \newpage
 \begin{defn}{Polyconvexity in the determinant case}
@@ -1312,13 +1565,18 @@ For all $w\in\mathcal A$,
 $\int_U Du\cdot D(w-u)\dd\ge\int_U f(w-u)\dd$.
 \end{thm}
 \begin{pf}
-For $0\le\tau\le1$, $u+\tau(w-u)=(1-\tau)u+\tau w\in\mathcal A$. The right derivative of $I[u+\tau(w-u)]$ at zero is nonnegative, giving the inequality.
+For $0\le\tau\le1$, $u+\tau(w-u)=(1-\tau)u+\tau w\in\mathcal A$. Set $v=w-u$. For $0<\tau\le1$,
+\[
+ 0\le\frac{I[u+\tau v]-I[u]}{\tau}
+ =\int_U(Du\cdot Dv-fv)\dd+\frac\tau2\int_U|Dv|^2\dd.
+\]
+Let $\tau\downarrow0$. Only the right derivative is available because the opposite variation can cross the obstacle.
 \end{pf}
 \step{Contact and noncontact sets} With a continuous representative set
 \[
  O=\{x:u(x)>h(x)\},\qquad C=\{x:u(x)=h(x)\}.
 \]
-The regularity argument in the lecture is a sketch. Penalize the integrand by a smooth $\beta_\eps(w-h)$, zero on $[0,\infty)$ and large for fixed negative arguments as $\eps\downarrow0$. The equation is
+We sketch the regularity argument. Penalize the integrand by a smooth $\beta_\eps(w-h)$, zero on $[0,\infty)$ and large for fixed negative arguments as $\eps\downarrow0$. The equation is
 $-\Delta u_\eps-f+\beta_\eps'(u_\eps-h)=0$. Estimates for the penalty by a maximum principle lead to local $W^{2,p}$ estimates for smooth data.
 
 For $v\in C_c^\infty(O)$ both $u+sv$ and $u-sv$ are admissible for small $s>0$. Thus $\int Du\cdot Dv=\int fv$ and $-\Delta u=f$ in $O$. For $v\in C_c^\infty(U)$ with $v\ge0$, $u+v$ is admissible and $-\Delta u-f\ge0$ in distributions. Hence the multiplier $\lambda=-\Delta u-f$ is a nonnegative measure supported on $C$. Where the functions are differentiable at an interior contact point $Du=Dh$. The free boundary is $\partial O\cap U$.
@@ -1344,7 +1602,12 @@ Formally the multiplier is $\lambda(x)$ with $-\Delta u=\lambda u$. To justify t
  -\frac{(u+\tau v)((u+\tau v)\cdot v)}{|u+\tau v|^3},\qquad
  \partial_\tau w_\tau|_0=v-(u\cdot v)u.
 \]
-Hence $0=\int_U Du:D(v-(u\cdot v)u)$. The terms with $D(u\cdot v)$ vanish because $u\cdot\partial_i u=0$. The remaining term gives the identity.
+Hence $0=\int_U Du:D(v-(u\cdot v)u)$. The terms with $D(u\cdot v)$ vanish because $u\cdot\partial_i u=0$. In detail,
+\[
+ Du:D((u\cdot v)u)
+ =\sum_i \partial_i(u\cdot v)(u\cdot\partial_i u)+(u\cdot v)|Du|^2.
+\]
+The denominator is bounded below by $1/2$ and $v$ is bounded, so the differentiated energy density is dominated by $C_v(|Du|^2+|Dv|^2)$. This justifies differentiation under the integral and gives the identity.
 \end{pf}
 
 \section{Incompressibility and the Stokes system}
@@ -1363,17 +1626,24 @@ for every compactly supported $H^1$ vector field $v$.
 \begin{pf}
 The direct method gives $u$. For $v\in\mathcal A$, $u+\tau v$ is admissible for both signs of $\tau$, hence $\int_U(Du:Dv-f\cdot v)=0$. Formally take $v=\operatorname{curl}\zeta$ to get $\operatorname{curl}(-\Delta u-f)=0$. The missing gradient is the pressure term.
 
+\newpage
 For the local argument mollify in $V\cc U$, a smooth simply connected subdomain. For $\eps<\dist(V,\partial U)$, convolution of a compactly supported solenoidal test field with a symmetric kernel remains solenoidal. Moving the convolution to $u,f$ gives
 \[
  \int_V (\Delta u^\eps+f^\eps)\cdot v=0 .
 \]
-Taking $v=\operatorname{curl}\zeta$ gives $\operatorname{curl}(\Delta u^\eps+f^\eps)=0$, hence $Dp^\eps=\Delta u^\eps+f^\eps$. Normalize $\int_Vp^\eps=0$. Solve $\Delta\phi^\eps=p^\eps$, $\partial_\nu\phi^\eps=0$ and put $v^\eps=D\phi^\eps$. Then $\Div v^\eps=p^\eps$, $v^\eps\cdot\nu=0$, and $\|v^\eps\|_{H^1(V)}\le C\|p^\eps\|_2$. In the integration by parts for the Laplacian one needs control of the full trace. For this step choose a zero-trace right inverse of divergence on $V$ \cite{Galdi}, giving $\Div v^\eps=p^\eps$ with the same bound and $v^\eps\in H_0^1(V;\R^3)$. Now
+Taking $v=\operatorname{curl}\zeta$ gives $\operatorname{curl}(\Delta u^\eps+f^\eps)=0$, hence $Dp^\eps=\Delta u^\eps+f^\eps$. Normalize $\int_Vp^\eps=0$. Solve $\Delta\phi^\eps=p^\eps$, $\partial_\nu\phi^\eps=0$ and put $v^\eps=D\phi^\eps$. Then $\Div v^\eps=p^\eps$, $v^\eps\cdot\nu=0$, and $\|v^\eps\|_{H^1(V)}\le C\|p^\eps\|_2$. In the integration by parts for the Laplacian one needs control of the full trace. In fact the boundary contribution would be $\int_{\partial V}\partial_\nu u^\eps\cdot v^\eps\ds$, and $v^\eps\cdot\nu=0$ alone does not make it vanish. For this step choose a zero-trace right inverse of divergence on $V$ \cite{Galdi}, giving $\Div v^\eps=p^\eps$ with the same bound and $v^\eps\in H_0^1(V;\R^3)$. Now
 \[
  \int_V|p^\eps|^2=-\int_V Dp^\eps\cdot v^\eps
  =\int_V(Du^\eps:Dv^\eps-f^\eps\cdot v^\eps)
  \le C\big(\|u\|_{H^1(U)}+\|f\|_2\big)\|p^\eps\|_2.
 \]
-Extract a weak $L^2(V)$ limit and pass to the limit in the identity. On connected overlaps the pressures differ by constants, since their gradients agree. Continue the local pressures along paths, adjusting these constants on overlaps. Simple connectivity makes the result independent of the path.
+Thus, after extraction, $p^\eps\weak p_V$ in $L^2(V)$, while $u^\eps\to u$ in $H^1(V)$ and $f^\eps\to f$ in $L^2(V)$. For every fixed $\zeta\in C_c^\infty(V;\R^3)$,
+\[
+ \int_Vp_V\Div\zeta
+ =\lim_{\eps\downarrow0}\int_Vp^\eps\Div\zeta
+ =\int_V(Du:D\zeta-f\cdot\zeta).
+\]
+Density extends this identity to $H^1_0(V;\R^3)$. On connected overlaps the pressures differ by constants, since their gradients agree. Continue the local pressures along paths, adjusting these constants on overlaps. Simple connectivity makes the result independent of the path.
 \end{pf}
 
 % ------------------------------------------------------------------
@@ -1391,7 +1661,7 @@ For $a(p)=|p|^{q-2}p$ this is the $q$-Laplacian associated with the functional $
  \int_0^1D^2F(q+t(p-q))[p-q,p-q]\dt\ge0.
 \]
 \begin{defn}{Monotonicity}
-A vector field $a:\R^n\to\R^n$ is monotone if $(a(p)-a(q))\cdot(p-q)\ge0$ for every $p,q$. This condition does not require $a$ to be a gradient.
+A vector field $a:\R^n\to\R^n$ is monotone if $(a(p)-a(q))\cdot(p-q)\ge0$ for every $p,q$. This condition does not require $a$ to be a gradient. For a gradient field of class $C^1$ the additional symmetry $\partial_j a_i=\partial_i a_j$ follows from the equality of mixed derivatives.
 \end{defn}
 Assume $a$ continuous, monotone and
 \[
@@ -1414,7 +1684,11 @@ Choose an orthonormal basis $w_k$ of $\HH$ for $(u,v)_H=\int_U Du\cdot Dv$, for 
 For $f\in L^2(U)$ these equations have a solution for each $m$ and $\|u_m\|_H\le C(1+\|f\|_2)$ independently of $m$.
 \end{prop}
 \begin{pf}
-Define $V_k(d)=\int_U(a(\sum_jd_jDw_j)\cdot Dw_k-fw_k)$. The growth bound and continuity give continuity of $V$. Since $\|Du_m\|_2=|d|$,
+Define $V_k(d)=\int_U(a(\sum_jd_jDw_j)\cdot Dw_k-fw_k)$. If $d_\ell\to d$ in $\R^m$, choose $M$ with $|d_\ell|\le M$. The absolute value of the integrand is bounded by
+\[
+ C\left(1+M\sum_{j=1}^m|Dw_j|\right)|Dw_k|+|fw_k|\in L^1(U).
+\]
+Dominated convergence gives continuity of $V$. Since $\|Du_m\|_2=|d|$,
 \[
  V(d)\cdot d\ge\alpha|d|^2-\beta|U|-\sum_{j=1}^md_j(f,w_j)_{L^2}.
 \]
@@ -1443,7 +1717,12 @@ Fix $w\in\HH$. Monotonicity gives
  \end{split}
 \]
 Pass to the limit, using $\int fu=\int\xi\cdot Du$. Thus
-$\int(\xi-a(Dw))\cdot(Du-Dw)\ge0$. Take $w=u-tv$, divide by $t>0$ and let $t\downarrow0$. Dominated convergence gives $\int(\xi-a(Du))\cdot Dv\ge0$. Replacing $v$ by $-v$ gives equality, which is exactly what is needed for the weak equation.
+$\int(\xi-a(Dw))\cdot(Du-Dw)\ge0$. Take $w=u-tv$ and divide by $0<t\le1$:
+\[
+ 0\le\int_U (\xi-a(Du-tDv))\cdot Dv,\qquad
+ |a(Du-tDv)\cdot Dv|\le C(1+|Du|+|Dv|)|Dv|.
+\]
+The right-hand majorant is integrable. Letting $t\downarrow0$, dominated convergence gives $\int(\xi-a(Du))\cdot Dv\ge0$. Replacing $v$ by $-v$ gives equality, which is exactly what is needed for the weak equation.
 \end{pf}
 \begin{thm}{Uniqueness}
 If $(a(p)-a(q))\cdot(p-q)\ge\theta|p-q|^2$ for $\theta>0$, then the weak solution is unique.
@@ -1459,6 +1738,7 @@ Consider $-\Delta u=f(u)$ on a bounded smooth domain with zero boundary data. As
 A subsolution $\underline u\in H^1(U)$ satisfies
 $\int_U D\underline u\cdot Dv\le\int_U f(\underline u)v$ for all nonnegative $v\in\HH$. The reversed inequality defines a supersolution $\bar u$. A solution in $\HH$ satisfies equality for all $v\in\HH$.
 \end{defn}
+For a smooth function the weak inequality is equivalent to the corresponding pointwise inequality, by integration by parts and nonnegative test functions. Direct iteration of $-\Delta u_{k+1}=f(u_k)$ need not preserve order when $f$ decreases. A shift on both sides restores comparison.
 \begin{thm}{Ordered barriers}
 If $\underline u\le\bar u$ a.e.\ and $\underline u\le0\le\bar u$ on the boundary in the trace sense, there is a weak solution $\underline u\le u\le\bar u$.
 \end{thm}
@@ -1486,7 +1766,14 @@ Similarly if $u_k\le\bar u$, use $v=(u_{k+1}-\bar u)^+$ in the difference with t
  \|u_{k+1}\|_{H^1_0}\le C\|g(u_k)\|_2
  \le C'(1+\|\bar u\|_2+\|\underline u\|_2)
 \]
-gives a weakly convergent subsequence in $\HH$ with the same limit. Since $g(u_k)\to g(u)$ in $L^2$, passage to the limit cancels the $\lambda u$ terms.
+gives a weakly convergent subsequence in $\HH$ with the same limit. For each $v\in\HH$,
+\[
+ \left|\int_U(g(u_k)-g(u))v\right|
+ \le(\|f'\|_\infty+\lambda)\|u_k-u\|_2\|v\|_2\to0.
+\]
+Using weak convergence on the gradient term we obtain
+$\int_U(Du\cdot Dv+\lambda uv)=\int_U(f(u)+\lambda u)v$.
+Canceling the common term gives the equation. The inequalities pass to the a.e.\ limit.
 \end{pf}
 
 % Original pp. 212--229
@@ -1504,7 +1791,7 @@ If one ball covers all of $K$, use its center for $P_\eps$. Otherwise the denomi
 \[
  \|P_\eps u-u\|\le\frac{\sum_i d_i(u)\|u_i-u\|}{\sum_i d_i(u)}\le\eps.
 \]
-Brouwer applied to $P_\eps A:K_\eps\to K_\eps$ gives $u_\eps=P_\eps Au_\eps$. Thus $\|u_\eps-Au_\eps\|\le\eps$. By compactness, along $\eps_j\downarrow0$ a subsequence tends to $u\in K$, and continuity gives $u=Au$.
+Brouwer applied to $P_\eps A:K_\eps\to K_\eps$ gives $u_\eps=P_\eps Au_\eps$. Thus $\|u_\eps-Au_\eps\|\le\eps$. The set $K_\eps$ is compact because it is the image of the finite-dimensional closed simplex under $(t_i)\mapsto\sum_i t_iu_i$. By compactness of $K$, along $\eps_j\downarrow0$ a subsequence tends to $u\in K$, and continuity gives $u=Au$.
 \end{pf}
 \begin{defn}{Compact operator}
 An operator $A:X\to X$ is compact if the image of every bounded sequence has a convergent subsequence.
@@ -1517,8 +1804,13 @@ Choose $M$ strictly larger than the a priori bound. Define
 \[
  \widehat Au=\begin{cases}Au,&\|Au\|\le M,\\ M Au/\|Au\|,&\|Au\|>M.\end{cases}
 \]
-The closed convex hull $K$ of $\widehat A(\bar B_M)$ is compact and contained in $\bar B_M$. Indeed, a finite $\eps$-net for the image approximates its convex hull by the compact convex hull of the net. Thus $K$ is totally bounded and complete. Schauder gives $u=\widehat Au$. If $\|Au\|>M$, then $u=\lambda Au$ with $\lambda=M/\|Au\|<1$ and $\|u\|=M$, contradicting the choice of $M$. Therefore $u=Au$.
+The closed convex hull $K$ of $\widehat A(\bar B_M)$ is compact and contained in $\bar B_M$. Indeed, a finite $\eps$-net for the image approximates its convex hull by the compact convex hull of the net. Indeed, write $z=\sum_i t_i z_i$ for a convex combination of image points and take net points $y_i$ with $\|z_i-y_i\|<\eps$. Then
+\[
+ \left\|z-\sum_i t_i y_i\right\|\le\sum_i t_i\|z_i-y_i\|<\eps.
+\]
+A finite $\eps$-net for the convex hull of the net therefore gives a $2\eps$-cover of the convex hull of the image. Taking the closure proves that $K$ is totally bounded and complete. Schauder gives $u=\widehat Au$. If $\|Au\|>M$, then $u=\lambda Au$ with $\lambda=M/\|Au\|<1$ and $\|u\|=M$, contradicting the choice of $M$. Therefore $u=Au$.
 \end{pf}
+\newpage
 \begin{ex}{Gradient dependence}
 Let $b:\R^n\to\R$ be Lipschitz, $|b(p)|\le C(1+|p|)$. For sufficiently large $\mu$, the problem
 \[
@@ -1527,7 +1819,15 @@ Let $b:\R^n\to\R$ be Lipschitz, $|b(p)|\le C(1+|p|)$. For sufficiently large $\m
 has a solution.
 \end{ex}
 \begin{pf}
-Define $Au=w$ by $-\Delta w+\mu w=-b(Du)$ with zero trace. The estimate $\|w\|_{H^2}\le C\|b(Du)\|_2\le C'(1+\|u\|_{H^1})$ implies compactness into $\HH$. If $u_k\to u$ in $\HH$, Lipschitz continuity gives $b(Du_k)\to b(Du)$ in $L^2$, so $A$ is continuous.
+Define $Au=w$ by $-\Delta w+\mu w=-b(Du)$ with zero trace. The estimate $\|w\|_{H^2}\le C\|b(Du)\|_2\le C'(1+\|u\|_{H^1})$ implies compactness into $\HH$. If $u_k\to u$ in $\HH$, Lipschitz continuity gives $b(Du_k)\to b(Du)$ in $L^2$, so $A$ is continuous. More explicitly, $w_k=Au_k$ and $w=Au$ satisfy
+\[
+ -\Delta(w_k-w)+\mu(w_k-w)=-b(Du_k)+b(Du).
+\]
+Testing with $w_k-w$ and using Poincar\'e gives
+\[
+ \|w_k-w\|_{H^1_0}\le C\|b(Du_k)-b(Du)\|_2
+ \le C\operatorname{Lip}(b)\|Du_k-Du\|_2.
+\]
 
 If $u=\lambda Au$, then $-\Delta u+\mu u=-\lambda b(Du)$. Testing with $u$ yields
 \[
@@ -1546,7 +1846,7 @@ Let
 \[
  Lu=-a^{ij}u_{x_ix_j}+b^iu_{x_i}+cu
 \]
-be uniformly elliptic in nondivergence form with bounded coefficients. We denote the outward unit normal by $\nu$.
+be uniformly elliptic in nondivergence form with bounded coefficients. At a point of tangency we use $\nu$ for the outward unit normal of the interior ball. For a smooth boundary this agrees with the outward normal of the domain.
 \begin{lem}{Hopf}
 Let $u\in C^2(U)\cap C^1(\bar U)$, $Lu\le0$, $c\ge0$. Suppose $u(x_0)>u(x)$ for all $x\in U$, $x_0\in\partial U$, and an interior ball is tangent at $x_0$. If $u(x_0)\ge0$ or $c=0$, then $\partial_\nu u(x_0)>0$.
 \end{lem}
@@ -1578,33 +1878,51 @@ Since $a^{ij}x_ix_j\ge\theta r^2/4$, $Lv<0$ for large $\lambda$. On the inner sp
 \end{pf}
 At a corner the ball hypothesis can fail. The harmonic function $r^2\sin(2\theta)=2x_1x_2$ in a quadrant is positive inside, vanishes on the axes and has zero gradient at the vertex.
 \begin{thm}{Strong maximum principle}
-Let $U$ be bounded and connected and $c\ge0$. If $Lu\le0$ and $u$ attains a nonnegative maximum in the interior, then $u$ is constant. For $Lu\ge0$ the analogous conclusion holds at a nonpositive minimum. When $c=0$ the sign restrictions are unnecessary.
+Let $U$ be bounded and connected, $u\in C^2(U)\cap C(\bar U)$ and $c\ge0$. If $Lu\le0$ and $u$ attains a nonnegative maximum in the interior, then $u$ is constant. For $Lu\ge0$ the analogous conclusion holds at a nonpositive minimum. When $c=0$ the sign restrictions are unnecessary.
 \end{thm}
 \begin{pf}
-Let $M=\max_{\bar U}u$, $C=\{u=M\}\cap U$, $V=\{u<M\}\cap U$. If $V$ is nonempty, choose $y\in V$ sufficiently near $C$ that $r=\dist(y,C)<\dist(y,\partial U)$. Then $B_r(y)\subset V$ touches $C$ at an interior point $x_0$. Hopf's lemma gives $\partial_\nu u(x_0)>0$, whereas $Du(x_0)=0$ at the maximum. Apply this argument to $-u$ for the minimum.
+Let $M=\max_{\bar U}u$, $C=\{u=M\}\cap U$, $V=\{u<M\}\cap U$. If $V$ is nonempty, choose $y\in V$ sufficiently near $C$ that $r=\dist(y,C)<\dist(y,\partial U)$. Then $B_r(y)\subset V$ touches $C$ at an interior point $x_0$. Hopf's lemma gives $\partial_\nu u(x_0)>0$, whereas $Du(x_0)=0$ at the maximum. For a minimum apply the same argument to $-u$.
+\end{pf}
 \begin{fig}
 \draw (0,0)ellipse(2.6 and 1.18);\draw[fill=pine!14,pine](-.98,0)ellipse(.82 and .66);
 \node at(-.98,0){$C$};\draw(.68,0)circle(.84);\fill(.68,0)circle(1.5pt)node[right]{$y$};
-\draw[dashed](.68,0)--(-.16,0)node[above]{$x_0$};\node at(1.96,0){$V$};
+\draw[dashed](.68,0)--(-.16,0);\fill[rust](-.16,0)circle(1.7pt);\draw[rust,thin](-.16,0)--(-.14,.65)node[above,inner sep=1pt]{$x_0$};\node at(1.96,0){$V$};
 \end{fig}
-\end{pf}
-\begin{lem}{Refined Hopf lemma}
-Let $V$ be a domain, $c\in L^\infty(V)$ of arbitrary sign, $v\ge0$, $v\not\equiv0$ and $-\Delta v+cv\ge0$. Then $v>0$ in $V$, and $\partial_\nu v<0$ at a boundary zero satisfying the interior ball condition, assuming the indicated classical regularity.
+\begin{lem}{Hopf's lemma without a sign condition on $c$}
+Let $V\subset\R^n$ be a domain, $c\in L^\infty(V)$ and $v\in C^2(V)\cap C^1(\bar V)$. Suppose
+\[
+ -\Delta v+cv\ge0\quad\text{in }V,\qquad v\ge0\quad\text{in }V,\qquad v\not\equiv0.
+\]
+Then $v>0$ in $V$. If $x_0\in\partial V$, $v(x_0)=0$ and $B_r(y)\subset V$ is tangent at $x_0$, then
+$\partial_\nu v(x_0)<0$, where $\nu=(x_0-y)/r$ is the outward unit normal to the ball at $x_0$.
 \end{lem}
 \begin{pf}
-Write $v=e^{\lambda x_1}w$. Then
+Choose $\lambda>0$ with $\lambda^2\ge\|c\|_{L^\infty(V)}$ and set $w(x)=e^{-\lambda x_1}v(x)$. Since $w\ge0$,
 \[
- -\Delta w-2\lambda w_{x_1}+(c-\lambda^2)w\ge0 .
+ -\Delta w-2\lambda w_{x_1}
+ =e^{-\lambda x_1}(-\Delta v+cv)+(\lambda^2-c)w\ge0.
 \]
-For $\lambda^2\ge\|c\|_\infty$, $-\Delta w-2\lambda w_{x_1}\ge0$. Apply the strong principle and Hopf lemma to $-w$. At a boundary zero $\partial_\nu v=e^{\lambda x_1}\partial_\nu w$.
+The left side is continuous, so this inequality holds everywhere in $V$. If $w$ vanished at an interior point, the strong maximum principle applied to $-w$ on a ball about that point would give $w=0$ on the ball. Thus $\{w=0\}$ is both open and closed in $V$. Since $V$ is connected and $w\not\equiv0$, we have $w>0$ and hence $v>0$ in $V$.
+
+Now $w(x_0)=e^{-\lambda x_{0,1}}v(x_0)=0$, where $x_{0,1}$ is the first coordinate of $x_0$. Thus $-w(x)<-w(x_0)=0$ for every $x\in B_r(y)$. By Hopf's lemma,
+$\partial_\nu(-w)(x_0)>0$. Differentiating $v=e^{\lambda x_1}w$ in the direction $\nu$ gives
+\[
+ \begin{aligned}
+ \partial_\nu v(x_0)
+ &=e^{\lambda x_{0,1}}\bigl(\partial_\nu w(x_0)+\lambda(\nu\cdot e_1)w(x_0)\bigr)\\
+ &=e^{\lambda x_{0,1}}\partial_\nu w(x_0)<0 .
+ \end{aligned}
+ \qedhere
+\]
 \end{pf}
+\newpage
 \section{Symmetry of positive solutions on a ball}
 Consider $u\in C^2(\bar B_1)$, $u>0$ in $B_1$, $u=0$ on $\partial B_1$, $-\Delta u=f(u)$, where $f$ is Lipschitz on the range of $u$.
 \begin{lem}{Boundary behavior at the north pole}
 At $x_0=e_n$ either $u_{x_n}<0$, or $u_{x_n}=0$ and $u_{x_nx_n}>0$.
 \end{lem}
 \begin{pf}
-If $f(0)\ge0$, take $c(x)=-(f(u)-f(0))/u$, bounded by the Lipschitz constant. Then $-\Delta u+cu=f(0)\ge0$, so the refined lemma gives $u_{x_n}(x_0)<0$.
+If $f(0)\ge0$, take $c(x)=-(f(u)-f(0))/u$, bounded by the Lipschitz constant. For $f\in C^1$ this is equivalently $c(x)=-\int_0^1 f'(su(x))\,ds$. Then $-\Delta u+cu=f(0)\ge0$, so Lemma~7.3 gives $u_{x_n}(x_0)<0$.
 
 If $f(0)<0$, positivity gives $u_{x_n}(x_0)\le0$. In the equality case parametrize the boundary by $x_n=\gamma(x')=(1-|x'|^2)^{1/2}$. Differentiate $u(x',\gamma(x'))=0$ twice:
 \[
@@ -1635,16 +1953,48 @@ Write $P_\lambda=\{x_n=\lambda\}$, $\Sigma_\lambda=B_1\cap\{x_n>\lambda\}$, $x^\
 Start near the north pole. In the first case of the lemma $u_n<0$ in a neighborhood. In the second, $u_{nn}>0$ nearby and $u_n\le0$ along the upper boundary, hence $u_n<0$ immediately below it. Therefore $u(x^\lambda)>u(x)$ in the cap for $\lambda$ close to one.
 
 \newpage
-Let $\lambda_0$ be the infimum of those $\lambda$ for which strict comparison holds for every $\mu\in(\lambda,1)$. Suppose $\lambda_0>0$. Set $w(x)=u(x^{\lambda_0})-u(x)$. By continuity $w\ge0$ and
+Let $\lambda_0$ be the infimum of those $\lambda\in[0,1)$ for which strict comparison holds for every $\mu\in(\lambda,1)$. Suppose $\lambda_0>0$. Set $w(x)=u(x^{\lambda_0})-u(x)$. By continuity $w\ge0$ and
 \[
  -\Delta w+c(x)w=0,\qquad
  c(x)=-\frac{f(u(x^{\lambda_0}))-f(u(x))}{u(x^{\lambda_0})-u(x)},
 \]
 where the quotient can be set to zero when $w=0$. On the curved boundary away from the plane $w>0$. Hence $w>0$ in the cap and the outward normal derivative on its flat face is negative. There $\partial_\nu w=2u_n$, so $u_n<0$.
 
-To continue the plane, a sequence of failed comparisons with $\lambda_j\uparrow\lambda_0$ from below could only accumulate on the plane, by strict positivity elsewhere. At interior points of the plane the derivative excludes this by the mean value theorem. At the rim use the boundary argument after rotation: either the outward derivative is negative, or the gradient vanishes and the normal second derivative is positive. In the latter case the Hessian is normal there, since the tangential derivatives of the normal derivative vanish at its maximum zero. As $\nu_n=\lambda_0>0$, $u_{nn}>0$ nearby and the same vertical comparison applies. This contradicts the definition of $\lambda_0$.
+\step{Continuation of the plane} If comparison cannot be continued, there are $\lambda_j<\lambda_0$ tending to $\lambda_0$ and points $x_j\in\Sigma_{\lambda_j}$ with
+\[
+ u(x_j^{\lambda_j})-u(x_j)\le0.
+\]
+Pass to a subsequence with $x_j\to z\in\bar\Sigma_{\lambda_0}$. Then $w(z)\le0$. Strict positivity in the cap and on its curved boundary away from the plane forces $z_n=\lambda_0$. The mean value theorem gives a point $s_j$ strictly between $2\lambda_j-x_{j,n}$ and $x_{j,n}$ with
+\[
+ 0\ge u(x_j^{\lambda_j})-u(x_j)
+ =-2(x_{j,n}-\lambda_j)u_n(x'_j,s_j).
+\]
+Thus $u_n(x'_j,s_j)\ge0$ and $(x'_j,s_j)\to z$. If $|z|<1$, this contradicts the strict derivative inequality on the flat face.
 
-Consequently $\lambda_0=0$. Starting from the opposite side gives the reverse inequality at zero, hence symmetry about $x_n=0$. Rotate the coordinates to get symmetry about every plane through the origin. The derivative inequality on the moving planes yields $V'(r)<0$.
+\newpage
+\step{The rim} Suppose $|z|=1$. At a boundary point $Du=(\partial_\nu u)\nu$ and $\partial_\nu u\le0$. Since $\nu(z)\cdot e_n=\lambda_0>0$, a strictly negative normal derivative again gives a contradiction. In the remaining case $Du(z)=0$.
+\begin{fig}
+\draw[blueink](0,0)circle(1.45);
+\draw[pine](-1.9,.87)--(1.92,.87)node[right]{$P_{\lambda_0}$};
+\draw[dashed](0,0)--(1.16,.87);
+\draw[rust,->](1.16,.87)--(1.96,1.47)node[right]{$\nu$};
+\draw[->](1.16,.87)--(1.16,1.88)node[above]{$e_n$};
+\fill(1.16,.87)circle(1.8pt)node[below right]{$z$};
+\draw[rust,->](.84,.63)--(.84,1.18);
+\end{fig}
+ For every tangent vector $\tau$ differentiate the identity $Du=(\partial_\nu u)\nu$ along the sphere. The tangential derivative of $\partial_\nu u$ is zero at its maximum $0$, hence $D^2u(z)\tau=0$. Consequently
+\[
+ D^2u(z)=u_{\nu\nu}(z)\nu\otimes\nu,\qquad
+ u_{nn}(z)=\lambda_0^2u_{\nu\nu}(z)>0
+\]
+by the north pole lemma after rotation. In a neighborhood of $z$ we have $u_{nn}>0$. For large $j$, the upper boundary point $(x'_j,\gamma(x'_j))$ lies in this neighborhood, as does the whole vertical segment from $(x'_j,s_j)$ to it. Hence
+\[
+ u_n(x'_j,s_j)=u_n(x'_j,\gamma(x'_j))-
+ \int_{s_j}^{\gamma(x'_j)}u_{nn}(x'_j,t)\,dt<0.
+\]
+This excludes the last possible limit point.
+
+Consequently $\lambda_0=0$. Starting from the opposite side gives the reverse inequality at zero, hence symmetry about $x_n=0$. Rotate the coordinates to get symmetry about every plane through the origin. For each $0<r<1$, apply Lemma~7.3 to $u(x^r)-u(x)$ in the cap at the flat boundary point $re_n$. Then $2V'(r)=2u_n(re_n)<0$. Differentiability and symmetry give $V'(0)=0$.
 \begin{fig}
 \draw(0,0)circle(1.05);\draw[->](-1.4,0)--(1.4,0);\draw[dashed](0,-1.26)--(0,1.26);
 \draw[<->,pine](-.61,.48)--(.61,.48);
@@ -1683,14 +2033,19 @@ Choose $0<\delta<\min(\eps,\sigma^2/2)$ and set
  A=\{|I-c|\ge\eps\},\quad B=\{|I-c|\le\delta\},\quad
  g(u)=\frac{\dist(u,A)}{\dist(u,A)+\dist(u,B)}.
 \]
-If one of the sets is empty use the corresponding constant cutoff. On bounded balls $I$ is Lipschitz by integration of $I'$ along segments. Thus for $u_1\in A,u_2\in B$ in such a ball, $\eps-\delta\le C_R\|u_1-u_2\|$. Approximating both distances by points in a larger ball gives a positive lower bound for the denominator on bounded sets. Consequently $g$ is locally Lipschitz, zero on $A$ and one on $B$.
+If one of the sets is empty use the corresponding constant cutoff. On bounded balls $I$ is Lipschitz by integration of $I'$ along segments. Thus for $u_1\in A,u_2\in B$ in such a ball, $\eps-\delta\le C_R\|u_1-u_2\|$. For $u\in\bar B_R$ either the sum of the two distances is at least one, or we can choose approximations $a\in A$, $b\in B$ in $B_{R+2}$ with
+\[
+ \frac{\eps-\delta}{C_{R+2}}\le\|a-b\|
+ \le\|u-a\|+\|u-b\|\le\dist(u,A)+\dist(u,B)+2\tau
+\]
+for arbitrarily small $\tau>0$. Thus the denominator is bounded away from zero on each bounded ball. Consequently $g$ is locally Lipschitz, zero on $A$ and one on $B$.
 
 Let $h(s)=1$ for $0\le s\le1$ and $h(s)=1/s$ otherwise. Solve the ordinary differential equation in $H$
 \[
  \dot\eta_t=V(\eta_t),\quad\eta_0=u,\qquad
  V(z)=-g(z)h(\|I'[z]\|)I'[z].
 \]
-The field is locally Lipschitz and $\|V\|\le1$. The flow exists up to time one, fixes $A$, and satisfies
+The field is locally Lipschitz and $\|V\|\le1$. The bound $\|\eta_t-\eta_s\|\le |t-s|$ gives a limit at any finite endpoint of the interval of existence. Local existence there extends the trajectory. Continuous dependence gives continuity of the flow, and uniqueness fixes every point of $A$ because $V$ vanishes there. The chain rule gives
 \[
  \frac d{dt} I[\eta_t]=-g(\eta_t)h(\|I'[\eta_t]\|)\|I'[\eta_t]\|^2\le0 .
 \]
@@ -1749,7 +2104,13 @@ Write
 For $v\ne0$, $I[tv]\le t^2\|v\|^2/2-at^{p+1}\int|v|^{p+1}\to-\infty$. Hence there is no global minimizer.
 
 \step{Differentiability}
-Let $K:H^{-1}(U)\to H$ be the solution operator $-\Delta w=\ell$. Then $(K\ell,v)_H=\langle\ell,v\rangle$. Since $p+1<2^*=2n/(n-2)$, $f(u)$ belongs to $L^{(2^*)'}$ and hence to $H^{-1}$. The identity
+Let $K:H^{-1}(U)\to H$ be the solution operator $-\Delta w=\ell$. Then $(K\ell,v)_H=\langle\ell,v\rangle$ and $\|K\ell\|_H=\|\ell\|_{H^{-1}}$ for the dual of the gradient norm. Since $p+1<2^*=2n/(n-2)$, $f(u)$ belongs to $L^{(2^*)'}$ and hence to $H^{-1}$. Indeed, $(2^*)'=2n/(n+2)$ and $p(2^*)'<2^*$. Hence
+\[
+ \left|\int_U f(u)v\right|
+ \le\|f(u)\|_{(2^*)'}\|v\|_{2^*}
+ \le C\big(1+\|u\|_{2^*}^p\big)\|v\|_H .
+\]
+The identity
 \[
  I_1[u+h]=I_1[u]+(u,h)_H+\tfrac12\|h\|^2
 \]
@@ -1758,12 +2119,21 @@ gives $I'_1[u]=u$. For $I_2$ use Taylor's formula with integral remainder:
  I_2[u+h]-I_2[u]-\int_U f(u)h=
  \int_U h^2\int_0^1(1-s)f'(u+sh)\,ds\dd .
 \]
-Its absolute value is bounded by $C\int(1+|u|^{p-1}+|h|^{p-1})|h|^2$, hence by $C(1+\|u\|^{p-1}+\|h\|^{p-1})\|h\|^2$. Therefore $I'[u]=u-K(f(u))$. Similarly,
+Its absolute value is bounded by $C\int(1+|u|^{p-1}+|h|^{p-1})|h|^2$, hence by $C(1+\|u\|^{p-1}+\|h\|^{p-1})\|h\|^2$. Therefore $I'[u]=u-K(f(u))$. For $\|\varphi\|_H\le1$, the fundamental theorem of calculus and H\"older with exponents $(p+1)/(p-1),p+1,p+1$ give
+\[
+\begin{aligned}
+ \left|\int_U(f(u)-f(v))\varphi\right|
+ &\le C\int_U(1+|u|^{p-1}+|v|^{p-1})|u-v||\varphi|\\
+ &\le C(1+\|u\|_{p+1}^{p-1}+\|v\|_{p+1}^{p-1})
+ \|u-v\|_{p+1}\|\varphi\|_{p+1}.
+\end{aligned}
+\]
+Taking the supremum and using the embedding yields
 \[
  \|f(u)-f(v)\|_{H^{-1}}
- \le C\big(1+\|u\|^{p-1}+\|v\|^{p-1}\big)\|u-v\|_{p+1}
+ \le C\big(1+\|u\|^{p-1}+\|v\|^{p-1}\big)\|u-v\|_{p+1}.
 \]
-by H\"older and Sobolev. This proves Lipschitz continuity on bounded sets.
+This proves Lipschitz continuity on bounded sets.
 
 \step{Palais--Smale}
 Suppose $|I[u_k]|\le C$, $\|I'[u_k]\|\to0$. Using $F(z)\le\gamma zf(z)$,
@@ -1771,7 +2141,12 @@ Suppose $|I[u_k]|\le C$, $\|I'[u_k]\|\to0$. Using $F(z)\le\gamma zf(z)$,
  \left(\tfrac12-\gamma\right)\|u_k\|^2
  \le I[u_k]-\gamma(I'[u_k],u_k)_H\le C+o(1)\|u_k\|.
 \]
-Thus $u_k$ is bounded, so a subsequence converges weakly in $H$ and strongly in $L^{p+1}$ to $u$. The last Lipschitz estimate gives $f(u_k)\to f(u)$ in $H^{-1}$. Since $u_k=I'[u_k]+K(f(u_k))$, we get strong convergence in $H$.
+In fact, subtracting the two terms in the middle leaves
+\[
+ (\tfrac12-\gamma)\|u_k\|^2+
+ \int_U\big(\gamma u_kf(u_k)-F(u_k)\big),
+\]
+where the integral is nonnegative. Thus $u_k$ is bounded, so a subsequence converges weakly in $H$ and strongly in $L^{p+1}$ to $u$. The last Lipschitz estimate gives $f(u_k)\to f(u)$ in $H^{-1}$. Since $u_k=I'[u_k]+K(f(u_k))$, we get strong convergence in $H$.
 
 \step{Geometry} On $\|u\|=r$,
 \[
@@ -1779,12 +2154,13 @@ Thus $u_k$ is bounded, so a subsequence converges weakly in $H$ and strongly in 
 \]
 for small $r$. A large multiple of a nonzero function has negative energy. The mountain pass theorem gives $I'[u]=0$ and $I[u]>0$. Thus $u\ne0$ and $\int Du\cdot Dv=\int f(u)v$ for every $v\in H$.
 \end{pf}
+\newpage
 \section{The Pohozaev identity}
 \begin{defn}{Star-shaped domain}
 $U$ is star-shaped with respect to $0\in U$ if $\lambda x\in U$ for $x\in U$, $0\le\lambda\le1$. A convex domain containing the origin is star-shaped.
 \end{defn}
 \begin{fig}
-\draw[fill=pine!8,pine] plot[smooth cycle,tension=.68] coordinates{(2.1,0)(1.02,.58)(.74,1.53)(-.22,.82)(-1.6,1.1)(-1.25,0)(-1.6,-1.23)(-.25,-.89)(.84,-1.24)(1.11,-.52)};
+\draw[pine,fill=pine!8] plot[smooth cycle,tension=.68] coordinates{(2.1,0)(1.02,.58)(.74,1.53)(-.22,.82)(-1.6,1.1)(-1.25,0)(-1.6,-1.23)(-.25,-.89)(.84,-1.24)(1.11,-.52)};
 \fill(0,0)circle(1.5pt)node[below]{$0$};\draw[->](0,0)--(1.61,.12)node[below]{$x$};
 \draw[dashed](1.61,.12)--(2.1,0);\draw[->,rust](2.1,0)--(3,0)node[right]{$\nu$};
 \end{fig}
@@ -1794,9 +2170,8 @@ For a $C^1$ star-shaped domain, $x\cdot\nu(x)\ge0$ on $\partial U$.
 \begin{pf}
 The limiting directions of points $y\in\bar U$ approaching $x$ lie in the closed inner tangent half-space. Take $y=\lambda x$, $\lambda\uparrow1$. Then $(y-x)/|y-x|=-x/|x|$, giving the sign.
 \end{pf}
-\newpage
 \begin{thm}{Supercritical nonexistence}
-For $n>2$ and $p>(n+2)/(n-2)$ a sufficiently regular solution of $-\Delta u=|u|^{p-1}u$ with zero trace on a bounded smooth star-shaped domain must vanish.
+For $n>2$ and $p>(n+2)/(n-2)$ a solution $u\in C^2(\bar U)$ of $-\Delta u=|u|^{p-1}u$ with zero trace on a bounded smooth star-shaped domain must vanish.
 \end{thm}
 \begin{pf}
 Test with $x\cdot Du$. Since $Du=(\partial_\nu u)\nu$ on the boundary, integration by parts gives
@@ -1809,7 +2184,16 @@ Test with $x\cdot Du$. Since $Du=(\partial_\nu u)\nu$ on the boundary, integrati
  -\frac12\int_{\partial U}|Du|^2 x\cdot\nu\ds .
  \end{split}
 \]
-On the other hand $\int_U |u|^{p-1}u(x\cdot Du)=-(n/(p+1))\int_U|u|^{p+1}$ by the zero boundary condition. Hence
+For the right-hand side, $\Div x=n$ gives
+\[
+ \begin{aligned}
+ \int_U |u|^{p-1}u(x\cdot Du)
+ &=\frac1{p+1}\int_U x\cdot D(|u|^{p+1})\\
+ &=\frac1{p+1}\int_{\partial U}|u|^{p+1}x\cdot\nu\ds
+ -\frac n{p+1}\int_U |u|^{p+1}.
+ \end{aligned}
+\]
+The boundary term vanishes by the zero trace. Hence
 \[
  \frac{n-2}2\int_U |Du|^2+\frac12\int_{\partial U}|Du|^2(x\cdot\nu)\ds
  =\frac n{p+1}\int_U|u|^{p+1}.
@@ -1851,6 +2235,12 @@ Set $V=\HH$, $H=L^2(U)$, $V^*=H^{-1}(U)$. Use $(\cdot,\cdot)$ in $H$ and $\langl
 \[
  g^0=f-b^iu_{x_i}-cu,\qquad g^j=a^{ij}u_{x_i}.
 \]
+Testing against $v\in V$ shows the sign in the duality pairing:
+\[
+ \langle u_t,v\rangle=\int_U(g^0v-g^jv_{x_j})\dd,\qquad
+ |\langle u_t,v\rangle|\le
+ \left(\sum_{j=0}^n\|g^j\|_2^2\right)^{1/2}\|v\|_{H^1}.
+\]
 Thus $\|u_t\|_{V^*}\le C(\|u\|_V+\|f\|_H)$, explaining the natural space for the time derivative.
 \begin{defn}{Parabolic weak solution}
 A function $u\in L^2(0,T;V)$, $u'\in L^2(0,T;V^*)$ is a weak solution if
@@ -1877,7 +2267,15 @@ Choose $s$ with $\|w(s)\|_H^2\le T^{-1}\int_0^T\|w\|_H^2$. By Cauchy--Schwarz,
 \[
  \sup_t\|w(t)\|_H^2\le T^{-1}\|w\|_{L^2(H)}^2+2\|w'\|_{L^2(V^*)}\|w\|_{L^2(V)}\to0.
 \]
-Thus the mollifications converge uniformly in $H$ to a continuous representative. Passing to the limit in the integrated identity for $u^\eps$ gives the derivative formula. The same choice of $s$ yields the estimate.
+Thus the mollifications converge uniformly in $H$ to a continuous representative. Since $u^\eps\to u$ in $L^2(V)$ and $(u^\eps)'\to u'$ in $L^2(V^*)$, we have
+\[
+ \begin{aligned}
+ &\int_0^T|\langle (u^\eps)',u^\eps\rangle-\langle u',u\rangle|\dt\\
+ &\quad\le\|(u^\eps)'-u'\|_{L^2(V^*)}\|u^\eps\|_{L^2(V)}
+ +\|u'\|_{L^2(V^*)}\|u^\eps-u\|_{L^2(V)}\to0 .
+ \end{aligned}
+\]
+The integrated identity passes to the limit on every time interval. Absolute continuity of the integral gives the derivative formula. The same choice of $s$ yields the estimate.
 \end{pf}
 
 \section{Galerkin approximation}
@@ -1915,7 +2313,11 @@ Use $\beta\|u_m\|_V^2\le B[u_m,u_m;t]+\gamma\|u_m\|_H^2$ and $2(f,u_m)\le\|f\|_H
 \[
  y'(t)+2\beta\|u_m(t)\|_V^2\le C_1y(t)+C_2\|f(t)\|_H^2.
 \]
-By Gronwall, $y(t)\le e^{C_1t}(\|g\|_H^2+C_2\int_0^t\|f\|_H^2)$. Integrate the previous inequality and use this bound:
+Multiply by $e^{-C_1t}$ and discard the nonnegative gradient term. Bessel's inequality and integration yield
+\[
+ y(0)=\sum_{k\le m}|(g,w_k)|^2\le\|g\|_H^2,\qquad
+ y(t)\le e^{C_1t}\left(\|g\|_H^2+C_2\int_0^t\|f\|_H^2\,ds\right).
+\] Integrate the previous inequality and use this bound:
 \[
  2\beta\int_0^T\|u_m\|_V^2\le y(0)+C_1T\max_t y(t)+C_2\int_0^T\|f\|_H^2.
 \]
@@ -1931,18 +2333,30 @@ Take the supremum over $v$, square and integrate in time.
 For the stated data there exists exactly one weak solution.
 \end{thm}
 \begin{pf}
-The estimates give a subsequence $u_m\weak u$ in $L^2(0,T;V)$, $u_m'\weak u'$ in $L^2(0,T;V^*)$, where testing against time derivatives identifies the second limit. Fix $N$ and take $v(t)=\sum_{k=1}^N\eta_k(t)w_k$ with $\eta_k\in C^1([0,T])$. For $m\ge N$,
+The estimates give a subsequence $u_m\weak u$ in $L^2(0,T;V)$, $u_m'\weak z$ in $L^2(0,T;V^*)$. To identify $z$, take $\varphi\in C_c^\infty(0,T)$ and $\psi\in V$. Then
+\[
+ \int_0^T\langle z,\psi\rangle\varphi\dt
+ =\lim_m\int_0^T(u_m',\psi)\varphi\dt
+ =-\lim_m\int_0^T(u_m,\psi)\varphi'\dt
+ =-\int_0^T(u,\psi)\varphi'\dt.
+\]
+This is exactly $z=u'$ in $L^2(0,T;V^*)$. Fix $N$ and take $v(t)=\sum_{k=1}^N\eta_k(t)w_k$ with $\eta_k\in C^1([0,T])$. For $m\ge N$,
 \[
  \int_0^T\left(\langle u_m',v\rangle+B[u_m,v;t]\right)\dt=\int_0^T(f,v)\dt.
 \]
-Pass to the limit and use density in $L^2(0,T;V)$ to recover the weak equation.
+For fixed $v$, the map $w\mapsto\int_0^T B[w,v;t]\dt$ is continuous and linear on $L^2(0,T;V)$ by the uniform coefficient bound. Hence both terms on the left pass to the limit weakly. Such finite sums are dense in $L^2(0,T;V)$, so the identity holds for all tests in that space. In particular testing with $\varphi(t)w_k$ yields the equation a.e.\ for each $k$. Take the union of these countably many exceptional null sets and then use density in $V$.
 
 \step{Initial value} Let $v\in C^1([0,T];V)$ vanish at $T$. Integration by parts in time gives
 \[
  \int_0^T\big[-(u,v')+B[u,v;t]\big]\dt
  =\int_0^T(f,v)\dt+(u(0),v(0)).
 \]
-For tests in the Galerkin space we have the same formula for $u_m$, where $u_m(0)=\sum_{k=1}^m(g,w_k)w_k\to g$ in $H$. Passing to the limit and comparing gives $(u(0)-g,v(0))=0$ on a dense set, hence $u(0)=g$.
+For tests in the Galerkin space we have the same formula for $u_m$, where $u_m(0)=\sum_{k=1}^m(g,w_k)w_k\to g$ in $H$. For each fixed finite sum $v$ vanishing at $T$ we therefore obtain
+\[
+ \int_0^T\big[-(u,v')+B[u,v;t]\big]\dt
+ =\int_0^T(f,v)\dt+(g,v(0)).
+\]
+Comparing the two formulas with $v(t)=(1-t/T)w_k$ gives $(u(0)-g,v(0))=0$ on a dense set, hence $u(0)=g$.
 
 \step{Uniqueness} Apply the equation to the difference with zero data. Test with $u(t)$, use the continuity theorem and the energy estimate:
 \[
@@ -1957,7 +2371,11 @@ For the heat equation $u_t-\Delta u=f$ on $\R^n$, expand the square and integrat
  \int_{\R^n}(|u_t|^2+|\Delta u|^2)\dd
  +\frac d{dt}\int_{\R^n}|Du|^2\dd=\int_{\R^n}|f|^2\dd.
 \]
-Integrating in time and using $\|D^2u\|_2=\|\Delta u\|_2$ gives the model higher estimate.
+Here $-2\int u_t\Delta u=2\int Du_t\cdot Du$. Integrating in time and using $\|D^2u\|_2=\|\Delta u\|_2$ gives, for smooth rapidly decreasing data,
+\[
+ \int_0^t\big(\|u_s\|_2^2+\|D^2u\|_2^2\big)\,ds+\|Du(t)\|_2^2
+ =\int_0^t\|f(s)\|_2^2\,ds+\|Dg\|_2^2.
+\]
 \begin{thm}{Parabolic regularity}
 For smooth coefficients and boundary, $g\in V$ and $f\in L^2(U_T)$, the weak solution satisfies
 \[
@@ -1993,12 +2411,11 @@ The sign of the principal part matters. Compare $u_{tt}-\Delta u=0$ with $u_{tt}
 % ------------------------------------------------------------------
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{References}
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{99}
-\bibitem{Bonn} J.~J.~L. Vel\'azquez, \emph{Nonlinear Partial Differential Equations I}, University of Bonn, winter semester 2024/25. Lecture notes taken by Jiaxin Liu.
+\begin{thebibliography}{9}\raggedright
 \bibitem{Evans} L.~C. Evans, \emph{Partial Differential Equations}, 2nd ed., Graduate Studies in Mathematics 19, American Mathematical Society, 2010.
 \bibitem{GM} M. Giaquinta and L. Martinazzi, \emph{An Introduction to the Regularity Theory for Elliptic Systems, Harmonic Maps and Minimal Graphs}, 2nd ed., Edizioni della Normale, 2012.
 \bibitem{Brezis} H. Brezis, \emph{Functional Analysis, Sobolev Spaces and Partial Differential Equations}, Springer, 2011.
 \bibitem{Galdi} G.~P. Galdi, \emph{An Introduction to the Mathematical Theory of the Navier--Stokes Equations}, 2nd ed., Springer, 2011, Chapter III.
 \end{thebibliography}
-\medskip{\small\textcolor{pine}{\textbf{Cover photograph.}} \emph{Atonement} (2007), directed by Joe Wright. Film still via TMDB, \href{https://kinow.net/en/film/4347/fonds-ecran}{Kinow, image 25}.}
+\medskip{\small\textcolor{pine}{\textbf{Cover image.}} Cecilia and Robbie on the steps in \emph{Atonement} (2007), directed by Joe Wright. Digitally enhanced with AI.}
 \end{document}
