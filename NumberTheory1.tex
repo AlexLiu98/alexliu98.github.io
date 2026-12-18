@@ -1,0 +1,1792 @@
+% !TeX program = pdflatex
+% Run pdfLaTeX twice with NumberTheory1-cover.png in this directory.
+\documentclass[a4paper,12pt,oneside]{book}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,txfonts,graphicx,tikz,tcolorbox,titlesec}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\tcbuselibrary{skins,breakable}
+\usepackage[margin=23mm,top=24mm,bottom=25mm,footskip=11mm]{geometry}
+\usepackage[unicode,bookmarksnumbered,pdfauthor={Jiaxin Liu},pdftitle={Number Theory I}]{hyperref}
+\definecolor{blueink}{HTML}{3E7094}
+\definecolor{pine}{HTML}{3D7461}
+\definecolor{sea}{HTML}{197D94}
+\definecolor{rust}{HTML}{B74424}
+\definecolor{berry}{HTML}{864864}
+\definecolor{ink}{HTML}{172C29}
+\definecolor{sage}{HTML}{DCECD9}
+\hypersetup{colorlinks,linkcolor=berry,citecolor=pine,urlcolor=blueink}
+\pagestyle{plain}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{4pt plus 1pt minus 1pt}
+\setlength\emergencystretch{2em}
+\allowdisplaybreaks[2]
+\titleformat{\chapter}[hang]{\centering\color{blueink}\bfseries\fontsize{25}{29}\selectfont}{Chapter \thechapter}{.65em}{}
+\titlespacing*{\chapter}{0pt}{9pt}{16pt}
+\titleformat{\section}{\color{blueink}\fontsize{18}{21}\selectfont\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\color{blueink}\large\bfseries}{\thesubsection}{.6em}{}
+\setcounter{tocdepth}{1}
+\makeatletter
+\let\plainchapterentry\l@chapter
+\renewcommand*\l@chapter[2]{\begingroup
+  \renewcommand*\numberline[1]{\makebox[5.5em][l]{Chapter~##1}}%
+  \plainchapterentry{#1}{#2}\endgroup}
+\makeatother
+\newcounter{result}[chapter]
+\renewcommand\theresult{\thechapter.\arabic{result}}
+\newcommand{\statement}[3]{\newenvironment{#1}[1]{%
+\refstepcounter{result}\begin{tcolorbox}[enhanced,unbreakable,boxrule=.5pt,arc=1mm,colback=#3!5!white,colframe=#3!88!white,colbacktitle=#3,
+attach boxed title to top left={xshift=4.4mm,yshift=-2.6mm},
+boxed title style={sharp corners,boxrule=0pt,left=2mm,right=2mm,top=.65mm,bottom=.65mm,boxsep=0pt},
+title={\textbf{#2 \theresult}\enspace(##1)},fonttitle=\fontsize{14}{16}\selectfont,
+before skip=14pt,after skip=6pt,left=4.5mm,right=4.5mm,top=4.1mm,bottom=2mm,boxsep=.65mm]}{\end{tcolorbox}}}
+\statement{defn}{Definition}{pine}
+\statement{thm}{Theorem}{blueink}
+\statement{lem}{Lemma}{berry}
+\statement{prop}{Proposition}{sea}
+\statement{cor}{Corollary}{pine}
+\statement{ex}{Example}{rust}
+\newenvironment{pf}[1][Proof]{\par\noindent\pushQED{\qed}\textbf{\color{rust}#1.}\enspace\ignorespaces}{\popQED\par}
+\newcommand{\rem}{\par\textbf{\color{blueink}Remark.}\enspace}
+\newcommand{\step}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\avint}{\mathop{\mathchoice{\mkern2mu\vrule height .56ex depth -.45ex width .87em\mkern-15mu\int}{\mkern2mu\vrule height .56ex depth -.45ex width .69em\mkern-12mu\int}{\int}{\int}}\nolimits}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\weak}{\rightharpoonup}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\cc}{\Subset}
+\newcommand{\dd}{\,dx}
+\newcommand{\dt}{\,dt}
+\newcommand{\ds}{\,dS}
+\newcommand{\f}[2]{\frac{#1}{#2}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\xx}{x_0}
+\newcommand{\HH}{H^1_0(U)}
+\newcommand{\Lp}{L^p}
+\newcommand{\Wp}{W^{1,p}}
+\newcommand{\DG}{\mathrm{DG}}
+\newenvironment{fig}{\par\begin{center}\begin{tikzpicture}[>=Stealth,thick,draw=blueink,font=\small,text=ink]}{\end{tikzpicture}\end{center}}
+\newcommand{\captext}[1]{\par{\centering\small\color{pine}#1\par}\medskip}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\del}{\delta}
+\newcommand{\la}{\lambda}
+\newcommand{\La}{\Lambda}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\vx}{\vec{x}}
+\newcommand{\vy}{\vec{y}}
+\newcommand{\vz}{\vec{z}}
+\newcommand{\va}{\vec{a}}
+\newcommand{\vb}{\vec{b}}
+\newcommand{\vv}{\vec{v}}
+\newcommand{\vw}{\vec{w}}
+\newcommand{\vu}{\vec{u}}
+\newcommand{\vo}{\vec{0}}
+\newcommand{\vr}{\vec{r}}
+\newcommand{\vj}{\vec{j}}
+\newcommand{\vX}{\vec{X}}
+\newcommand{\vY}{\vec{Y}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\eqn}[1]{\[\begin{aligned}#1\end{aligned}\]}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{pine}#1}\par\nobreak}
+\definecolor{lemon}{HTML}{FFF9C9}
+\definecolor{grass}{HTML}{D9EFCB}
+\newcommand{\LI}{\text{linearly independent}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\B}{\mathcal B}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dx}{\,dx}
+\newcommand{\dy}{\,dy}
+\newcommand{\sg}{\sigma}
+\newcommand{\ddet}{\operatorname{det}}
+\newcommand{\diameter}{\operatorname{diam}}
+\newcommand{\atno}[1]{\setcounter{result}{\numexpr#1-1\relax}}
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)},every node/.style={inner sep=0pt,anchor=base west,text=ink}]
+\shade[top color=lemon,bottom color=grass] (0,0) rectangle (210,297);
+% Fine botanical linework on the title page, in millimetres.
+\begin{scope}[line cap=round,line join=round]
+\colorlet{stem}{pine!74!sage}
+\colorlet{leafink}{pine!57!sage}
+\def\sprig#1#2#3#4#5{%
+  \begin{scope}[shift={(#1,#2)},rotate=#3,scale=#4]
+    \draw[stem,line width=.34pt] (0,0) ..controls (1,.08) and (1.55,-.16).. (2.1,-.38);
+    \path[draw=leafink,fill=pine!#5!sage,line width=.29pt]
+      (2.1,-.38) ..controls (2.9,-2.16) and (5.5,-1.7).. (7.5,-2.18)
+       ..controls (6.2,-.92) and (4.72,1.22).. (2.1,-.38);
+    \draw[stem,line width=.22pt] (2.1,-.38) ..controls (3.56,-.63) and (5.05,-.85).. (6.82,-1.83);
+  \end{scope}}
+% A descending stem with two curled tendrils.
+\draw[stem,line width=.54pt] (211,12) ..controls (199,18) and (204,30)..(197,40)
+ ..controls (190,50) and (196,58).. (190,71)
+ ..controls (184,84) and (171,80)..(162,92)
+ ..controls (154,102.67) and (146,96)..(137,103)
+ ..controls (130,108.44) and (127,102)..(130,100.8)
+ ..controls (131.85,100.06) and (132.6,102.5)..(131,102.5);
+\draw[stem,line width=.37pt] (197,40) ..controls (191,48) and (182,46).. (183,38)
+ ..controls (183.9,30.8) and (175,31.8)..(176,36)
+ ..controls (176.7,38.94) and (180.75,37.4)..(179.1,35.6);
+\draw[stem,line width=.35pt] (190,71) ..controls (188,77) and (193,82)..(190,88)
+ ..controls (187,94) and (180,94).. (180.1,98)
+ ..controls (180.17,100.8) and (185,100.6)..(183.4,97.7);
+\sprig{201.765}{26.197}{-64}{.95}{21}
+\sprig{200.091}{33.509}{-165}{1.15}{34}
+\sprig{197.000}{40.000}{-36}{1.13}{26}
+\sprig{185.887}{44.524}{165}{.91}{17}
+\sprig{193.233}{51.602}{-145}{1.14}{28}
+\sprig{193.019}{57.839}{-49}{1.37}{27}
+\sprig{192.829}{60.525}{-133}{.98}{18}
+\sprig{190.000}{71.000}{-174}{1.02}{32}
+\sprig{190.799}{81.616}{-28}{1.03}{21}
+\sprig{188.322}{90.434}{-80}{.86}{19}
+\sprig{179.252}{80.964}{-193}{1.17}{19}
+\sprig{173.703}{83.303}{-69}{1.02}{27}
+\sprig{162.000}{92.000}{-89}{1.1}{29}
+\sprig{156.613}{96.909}{-215}{1.04}{22}
+\sprig{144.959}{99.535}{-65}{.83}{18}
+% A second, lighter stem below the author block.
+\draw[stem,line width=.53pt] (-1,188) ..controls (13,200) and (2,214)..(20,224)
+ ..controls (38,234) and (33,244)..(52,244)
+ ..controls (71,244) and (66,254)..(87,249)
+ ..controls (93.3,247.5) and (97,251).. (100.3,250.1)
+ ..controls (106,248.54) and (103,243.5)..(100.5,245)
+ ..controls (98.88,245.97) and (100.2,248.2)..(101.6,246.8);
+\draw[stem,line width=.36pt] (20,224) ..controls (27,227.9) and (34,222)..(40,224)
+ ..controls (48,226.67) and (49,218)..(44.6,217.9)
+ ..controls (41.3,217.82) and (41.45,222.8)..(44.25,221);
+\draw[stem,line width=.34pt] (30,231.25) ..controls (40,243) and (21,244)..(25,251)
+ ..controls (27,254.5) and (33,250.7)..(29.3,248)
+ ..controls (27.4,246.61) and (26.77,250.1)..(28.7,249.63);
+\sprig{7.604}{204.717}{6}{1.06}{24}
+\sprig{10.238}{214.224}{-98}{1.14}{24}
+\sprig{14.063}{219.647}{24}{1.32}{31}
+\sprig{20.000}{224.000}{-78}{.94}{20}
+\sprig{29.685}{224.859}{46}{.95}{24}
+\sprig{40.000}{224.000}{-40}{1.01}{18}
+\sprig{34.157}{236.056}{-92}{1.02}{23}
+\sprig{36.939}{239.126}{29}{1.15}{32}
+\sprig{42.380}{242.631}{-83}{1.02}{26}
+\sprig{52.000}{244.000}{37}{1.16}{21}
+\sprig{60.433}{244.877}{-73}{1.2}{29}
+\sprig{65.423}{246.674}{10}{.89}{21}
+\sprig{76.527}{250.392}{-51}{.91}{18}
+\sprig{87.000}{249.000}{21}{.86}{24}
+\end{scope}
+\draw[pine,line width=.9pt] (18,24)--(192,24) (18,262)--(192,262) (18,137)--(30,137);
+\node at (18,19){\small\textsc{University of Bonn}};
+\node[anchor=base east] at (192,19){\small Academic Year 2025/2026};
+\node at (18,56){\fontsize{39}{43}\selectfont Number Theory I};
+\node at (18,73){\fontsize{20}{24}\selectfont Geometry of Numbers and};
+\node at (18,83){\fontsize{20}{24}\selectfont Diophantine Approximation};
+\node[text=pine] at (18,102){\fontsize{17}{20}\selectfont\itshape Lecture Notes};
+\fill[pine!43!grass] (90,132) rectangle (191.6,199.7333);
+\node[anchor=north west] at (88,130){\includegraphics[width=101.6mm]{NumberTheory1-cover.png}};
+\node at (18,147){\small\textsc{Author}};
+\node at (18,157){\fontsize{20}{22}\selectfont Jiaxin Liu};
+\node at (18,177){\small\textsc{Lecturer}};
+\node at (18,187){\fontsize{15}{17}\selectfont Shuntaro Yamagishi};
+\node at (18,270){\small M.Sc.\ in Mathematics};
+\node[anchor=base east] at (192,270){\small Summer Semester 2026};
+\end{tikzpicture}
+\end{titlepage}
+\fontsize{13.5}{19}\selectfont
+\pagenumbering{roman}\hypersetup{pageanchor=true}
+{\hypersetup{linkcolor=black}\fontsize{12.7}{16.2}\selectfont\setlength{\parskip}{1pt}\tableofcontents}
+\clearpage\pagenumbering{arabic}
+% 1--4
+\chapter{Introduction}
+\section{Rational approximation}
+Write $\Z_{\pr}^2=\{(x,y)\in\Z^2:\gcd(x,y)=1\}$. Throughout, $\floor{u}$ is the greatest integer at most $u$ and $\{u\}=u-\floor{u}$.
+\begin{thm}{Dirichlet, 1842}
+Let $\alpha\in\R$. For every integer $Q\ge2$ there exists $(x,y)\in\Z_{\pr}^2$ such that
+\[
+ 0<y\le Q,\qquad |x-\alpha y|\le\frac1Q.
+\]
+\end{thm}
+\begin{pf}
+Consider the $Q+1$ numbers
+\[
+ 0,\quad\alpha-\floor\alpha,\quad2\alpha-\floor{2\alpha},\quad
+ \ldots,\quad Q\alpha-\floor{Q\alpha}.
+\]
+Each belongs to $[0,1)$. Partition this interval into $Q$ half-open intervals of length $1/Q$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\fill[sage](4.4,-.14)rectangle(6.6,.98);
+\draw[ink](0,0)--(11,0);
+\foreach \x/\lab in {0/0,1/{1/Q},2/{2/Q},3/{3/Q},4/{(Q-1)/Q},5/1}{
+\draw[ink](2.2*\x,-.12)--(2.2*\x,.14)node[below=7pt]{$\lab$};}
+\foreach \x in {0,2.376,4.752,7.128,9.504,0.88}{\fill[blueink](\x,.36)circle(2.3pt);}
+\fill[rust](0,.36)circle(2.4pt);\fill[rust](.88,.36)circle(2.4pt);
+\draw[<->,rust](0,.7)--(.88,.7);
+\node[above, text=rust]at(.45,.76){$\{5\alpha\}$};
+\draw[pine,decorate,decoration={brace,amplitude=4pt}](4.4,1)--(6.6,1)node[above=5pt,midway]{$1/Q$};
+\end{fig}
+\captext{For $Q=5$ and $\alpha=1.216$, the first and sixth fractional parts fall in the first interval. Subtracting them removes an integer.}\end{minipage}\par
+There are $0\le i<j\le Q$ for which
+\eqn{\frac1Q&\ge|(j\alpha-\floor{j\alpha})-(i\alpha-\floor{i\alpha})|\\
+ &=|(j-i)\alpha-(\floor{j\alpha}-\floor{i\alpha})|.}
+Put $\hat y=j-i$, $\hat x=\floor{j\alpha}-\floor{i\alpha}$ and $d=\gcd(\hat y,\hat x)$. Dividing through by $d$ gives $y=\hat y/d$, $x=\hat x/d$ with $\gcd(x,y)=1$, $0<y\le Q$ and $|y\alpha-x|\le1/(dQ)\le1/Q$.
+\end{pf}
+
+\begin{cor}{Irrational numbers}
+For $\alpha\in\R\setminus\Q$ there are infinitely many $(x,y)\in\Z_{\pr}^2$ with $y>0$ and $|\alpha-x/y|\le 1/y^2$.
+\end{cor}
+\begin{pf}
+For each $Q\ge2$ take $(x_Q,y_Q)$ as in Theorem 1.1. Then
+\[
+ \left|\alpha-\frac{x_Q}{y_Q}\right|\le\frac1{Qy_Q}\le\frac1{y_Q^2}.
+\]
+If $S=\{(x_Q,y_Q):Q\ge2\}$ were finite, a single pair $(x_0,y_0)$ would recur along $Q_1<Q_2<\cdots$. Hence $|\alpha-x_0/y_0|\le1/Q_i$ for all $i$. Letting $i\to\infty$ would give $\alpha=x_0/y_0\in\Q$.
+\end{pf}
+Can one improve the exponent $2$ to $2+\delta$ for some $\delta>0$ and still have infinitely many approximations? There are such real numbers, but no real algebraic number has this property.
+\begin{thm}{Roth, 1955}
+For $\alpha\in\Qb\cap\R$ and $\delta>0$, the set
+\[
+ \left\{(x,y)\in\Z_{\pr}^2:y>0,\quad
+ \left|\alpha-\frac xy\right|\le\frac1{y^{2+\delta}}\right\}
+\]
+is finite.
+\end{thm}
+\begin{thm}{Thue, 1909}
+Let $F\in\Z[X,Y]$ be a binary form of degree $d$ such that $\deg F(X,1)=d$ and $F(X,1)$ has at least three distinct complex zeros. For $m\in\Z\setminus\{0\}$ the set $\{(x,y)\in\Z^2:F(x,y)=m\}$ is finite.
+\end{thm}
+
+\section{Further questions}
+\topic{B\"uchi's problem}
+Suppose $0<x_1<\cdots<x_5$ are integers with
+\[
+ x_{i+1}^2-2x_i^2+x_{i-1}^2=2\qquad(2\le i\le4).
+\]
+Must there be $x_0\in\Z$ with $x_i=x_0+i$ for all $1\le i\le5$? The five-squares assertion and its connection with Hilbert's tenth problem are discussed by Stanley Yao Xiao \cite{Xiao}. The proposed consequence concerns the nonexistence of an algorithm deciding integral solubility for arbitrary systems of diagonal quadratic equations
+\[
+ A(x_1^2,\ldots,x_n^2)^T=\vb .
+\]
+\topic{Geometry of numbers and the subspace theorem}
+The geometry of numbers translates approximation problems into questions about lattice points in convex bodies. Schmidt's subspace theorem places Roth's theorem in a higher-dimensional setting. For these two themes see Cassels \cite{Cassels} and Schmidt \cite{Schmidt}, respectively.
+
+
+
+% 4--16
+\chapter{Geometry of Numbers}
+\section{Discrete subgroups and lattices}
+Let $n\ge2$. Vectors $\vx_1,\ldots,\vx_r\in\R^n$ are linearly independent over $\R$ if $\sum c_i\vx_i\ne\vo$ whenever $(c_1,\ldots,c_r)\in\R^r\setminus\{\vo\}$. We use the Euclidean metric on $\R^n$ and the induced subspace topology.
+
+A subset $\La$ of $\R^n$ is \emph{discrete} here if $\La\cap B$ is finite for every bounded $B\subset\R^n$. It is a discrete subgroup if also $\vo\in\La$ and $c_1\vx_1+c_2\vx_2\in\La$ whenever $\vx_1,\vx_2\in\La$, $c_1,c_2\in\Z$. The rank is the maximal number $r$ of linearly independent vectors in $\La$. A basis is a linearly independent system $\vv_1,\ldots,\vv_r$ such that
+$\La=\{c_1\vv_1+\cdots+c_r\vv_r:c_i\in\Z\}$.
+
+\begin{lem}{A triangular basis}
+Let $\La$ be a discrete subgroup of rank $r\ge1$ and let $\vw_1,\ldots,\vw_r\in\La$ be linearly independent. There is a basis $\vv_1,\ldots,\vv_r$ of $\La$ such that for $1\le k\le r$
+\[
+ \vv_k=\alpha_{k1}\vw_1+\cdots+\alpha_{kk}\vw_k,\qquad
+ \alpha_{kj}\in[0,1],\quad \alpha_{kk}\ne0.
+\]
+\end{lem}
+\begin{pf}
+For each $k$ put
+\[
+ S_k=\left\{\sum_{i=1}^k\alpha_i\vw_i:0\le\alpha_i\le1,\ \alpha_k>0\right\}.
+\]
+It is bounded and $\vw_k\in S_k\cap\La$, so $0<\#(S_k\cap\La)<\infty$. Choose $\vv_k$ in this intersection with minimal last coefficient $\alpha_{kk}$. The change of vectors is triangular with nonzero diagonal, hence the $\vv_k$ are independent.
+Let $M_k=\La\cap\Span_\R(\vw_1,\ldots,\vw_k)$, $M_0=\{\vo\}$. By maximality $M_r=\La$. We prove $M_k=\Span_\Z(\vv_1,\ldots,\vv_k)$ by induction.
+
+For $k=0$ this is clear. Write $\vx=\sum_{j=1}^k\beta_j\vw_j\in M_k$ and let $z_k=\floor{\beta_k/\alpha_{kk}}$. Then
+$0\le\beta_k-z_k\alpha_{kk}<\alpha_{kk}$. Subtract integer multiples of the first $k-1$ vectors $\vw_j$:
+\eqn{\vx-z_k\vv_k&=\sum_{j<k}\floor{\beta_j-z_k\alpha_{kj}}\vw_j+\vu,\\
+ \vu&=\sum_{j<k}\{\beta_j-z_k\alpha_{kj}\}\vw_j+
+       (\beta_k-z_k\alpha_{kk})\vw_k\in\La.}
+A positive last coefficient would put $\vu$ in $S_k$ and contradict minimality. Thus $\beta_k-z_k\alpha_{kk}=0$ and $\vx-z_k\vv_k\in M_{k-1}$. The induction hypothesis gives the assertion.
+\end{pf}
+
+A \emph{full lattice} in $\R^n$ is a discrete subgroup of rank $n$. Define
+$\det(\La)=|\det[\vv_1\ \cdots\ \vv_n]|$ for a basis of $\La$.
+Recall that $\GL_n(\Z)$ consists of the integer matrices of determinant $\pm1$.
+
+\begin{lem}{Independence of the determinant}
+If $\vv_1,\ldots,\vv_n$ and $\vw_1,\ldots,\vw_n$ are bases of $\La$, then $\vw_i=\sum_{j=1}^nu_{ij}\vv_j$ with $U=[u_{ij}]\in\GL_n(\Z)$. Their absolute determinants agree.
+\end{lem}
+\begin{pf}
+The coefficients $u_{ij}$ are integers. Conversely $\vv_i=\sum_j\tilde u_{ij}\vw_j$ with $\tilde u_{ij}\in\Z$. Thus $\tilde U=U^{-1}$ and both $\det U$ and $1/\det U$ are integers. Hence $\det U=\pm1$ and the determinant formula follows.
+\end{pf}
+For lattices $M\subseteq L$ with bases $\vw_i$ and $\vv_i$ respectively, write
+$[\vw_1\ \cdots\ \vw_n]=[\vv_1\ \cdots\ \vv_n]U_0$. Here $U_0$ is integral. Define the index
+$[L:M]=|\det U_0|=|\det M/\det L|$, independent of the two bases.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[scale=.83]
+\fill[sage](0,0)rectangle(2,2);
+\draw[step=1,thin,blueink!25](-1,-1)grid(5,3);
+\draw[->](-1.25,0)--(5.5,0);\draw[->](0,-1.25)--(0,3.55);
+\foreach \x in {-1,...,5}{\foreach \y in {-1,...,3}{\fill[ink](\x,\y)circle(1.7pt);}}
+\foreach \x in {0,2,4}{\foreach \y in {0,2}{\draw[rust,very thick](\x-.11,\y-.11)rectangle(\x+.11,\y+.11);}}
+\end{scope}
+\node[anchor=west]at(5.7,2.1){$\Lambda_0=\Span_\Z\left\{\binom10,\binom01\right\}$};
+\node[anchor=west,text=rust]at(5.7,.85){$\Lambda=\Span_\Z\left\{\binom20,\binom02\right\}$};
+\node[anchor=west]at(5.7,-.3){$[\Lambda_0:\Lambda]=4/1=4$};
+\end{fig}
+\captext{Black points form $\Lambda_0$. The red squares mark the sublattice $\Lambda$. Its shaded fundamental square has four times the area of a unit cell.}\end{minipage}\par
+
+\section{Convex bodies and volume}
+A set $C\subset\R^n$ is convex if $t\vx+(1-t)\vy\in C$ for $\vx,\vy\in C$ and $0\le t\le1$. A centrally symmetric convex body is a closed bounded convex set with $\vo$ in its interior and $\vx\in C\Rightarrow-\vx\in C$.
+Recall that a norm is nonnegative, vanishes precisely at zero, satisfies the triangle inequality and obeys $\norm{a\vx}=|a|\norm{\vx}$. Its closed unit ball $B_{\norm\cdot}=\{\vx:\norm\vx\le1\}$ is such a body. Write $\lambda C=\{\lambda\vx:\vx\in C\}$.
+
+\begin{lem}{The norm of a body}
+For a centrally symmetric convex body $C$,
+$\norm\vx_C=\min\{\lambda\ge0:\vx\in\lambda C\}$
+is well defined, defines a norm and satisfies
+$\lambda C=\{\vx:\norm\vx_C\le\lambda\}$ for $\lambda\ge0$.
+\end{lem}
+\begin{pf}[Proof of well-definedness]
+Clearly $\norm\vo_C=0$. Let $\vx\ne\vo$. There is $\delta>0$ with $\{\vy:\norm\vy_2\le\delta\}\subset C$. Since $\delta\vx/\norm\vx_2\in C$, the set $S=\{\lambda\ge0:\vx\in\lambda C\}$ is nonempty. Put $\mu=\inf S$. The dilates are nested by convexity and $\vo\in C$, so $\vx\in(\mu+1/m)C$ for all $m\ge1$. Boundedness gives $\mu>0$. By closedness $(\mu+1/m)^{-1}\vx\to\mu^{-1}\vx\in C$, i.e.\ $\mu\in S$.
+\end{pf}
+The two remaining assertions are exercises.
+
+\topic{Volume and a fundamental parallelepiped}
+We use $n$-dimensional Lebesgue measure $\vol(S)\in[0,\infty]$. Open and closed sets are measurable, bounded measurable sets have finite volume, and $\vol(S)=\int_S1\,dx_1\cdots dx_n$ when the Riemann integral exists. Complements and countable unions of measurable sets are measurable. For a disjoint countable union the volumes add. Also
+\[
+ \vol(\va+S)=\vol(S),\qquad \vol(\varphi(S))=|\det\varphi|\vol(S)
+\]
+for a linear isomorphism $\varphi$. A singular linear image lies in a null subspace.
+
+For a basis $\vv_1,\ldots,\vv_n$ of $\La$ put
+\[
+ F=\left\{\sum_{i=1}^n\alpha_i\vv_i:0\le\alpha_i<1\right\}.
+\]
+Writing each real coefficient as its integer and fractional parts gives $\R^n=\bigsqcup_{\va\in\La}(\va+F)$. Uniqueness follows since two coefficients in $[0,1)$ differing by an integer agree. Changing variables $\vx=[\vv_1\ \cdots\ \vv_n]\vec\alpha$ gives
+$\vol(F)=\int_{[0,1)^n}|\det[\vv_1\ \cdots\ \vv_n]|\,d\vec\alpha=\det\La$.
+
+\section{Minkowski's first convex body theorem}
+\begin{thm}{Minkowski's first theorem}
+Let $C$ be a centrally symmetric convex body and $\Lambda$ a lattice in $\R^n$. If $\vol(C)\ge2^n\det\La$, then
+$C\cap(\La\setminus\{\vo\})\ne\varnothing$.
+\end{thm}
+\begin{pf}
+First assume strict inequality. Then $\vol(\frac12 C)>\det\La$. Set
+\[
+ S_{\va}=\tfrac12 C\cap(\va+F),\qquad
+ T_{\va}=-\va+S_{\va}=(-\va+\tfrac12C)\cap F.
+\]
+The pieces $S_{\va}$ partition $\frac12 C$. Hence
+$\sum_{\va\in\La}\vol(T_{\va})=\sum_{\va\in\La}\vol(S_{\va})>\vol(F)$.
+If the $T_{\va}$ were pairwise disjoint, this sum would be at most $\vol(F)$. Thus $\vu\in T_{\va}\cap T_{\vb}$ for some $\va\ne\vb$. Choose $\vx,\vy\in\frac12 C$ with $\vu=\vx-\va=\vy-\vb$. Then
+\[
+ \vx-\vy=\va-\vb\in\La\setminus\{\vo\},\qquad
+ \vx-\vy=\tfrac12(2\vx)+\tfrac12(-2\vy)\in C
+\]
+by symmetry and convexity.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[scale=1.55]
+\draw[step=1,blueink!40,thin](-2,-1)grid(2,1);
+\fill[pine,opacity=.13](0,0)ellipse(1.32 and .71);
+\draw[pine](0,0)ellipse(1.32 and .71);
+\foreach \a in {-2,...,2}{\foreach \b in {-1,0,1}{\fill[ink](\a,\b)circle(1.15pt);}}
+\draw[rust,->,very thick](-.65,.24)--(.35,.24);
+\fill[rust](-.65,.24)circle(1.55pt)node[above]{$\vy$};
+\fill[rust](.35,.24)circle(1.55pt)node[above]{$\vx$};
+\node[below]at(0,-1){$\tfrac12 C$};
+\end{scope}
+\draw[->](3.55,0)--(5.18,0)node[midway,above]{$\bmod\,\La$};
+\begin{scope}[shift={(5.7,-1.55)},scale=3.1]
+\draw(0,0)rectangle(1,1);
+\begin{scope}\clip(0,0)rectangle(1,1);
+\fill[pine,opacity=.22](0,0)ellipse(1.32 and .71);
+\fill[blueink,opacity=.22](1,0)ellipse(1.32 and .71);
+\draw[pine](0,0)ellipse(1.32 and .71);\draw[blueink](1,0)ellipse(1.32 and .71);
+\end{scope}
+\fill[rust](.35,.24)circle(1pt)node[above]{$\vu$};\node[below]at(.5,0){$F$};
+\end{scope}
+\end{fig}
+\captext{For $\La=\Z^2$ the two points differ by $(1,0)$. Translating their pieces back to the same unit cell places both at $\vu$. The darker region belongs to both translated pieces.}\end{minipage}\par
+If $\vol(C)=2^n\det\La$, apply the strict case to $(1+1/m)C$. The resulting nonzero points $\vx_m$ belong to the finite set $2C\cap\La$. Some $\vx_0$ occurs for $m_1<m_2<\cdots$. Since $(1+1/m_i)^{-1}\vx_0\in C$, closedness gives $\vx_0\in C$.
+\end{pf}
+
+
+
+% 17--31
+\begin{lem}{Counting lattice points}
+As $X\to\infty$,
+\[
+ \#(XC\cap\La)=\frac{\vol(C)}{\det(\La)}X^n+O(X^{n-1}).
+\]
+\end{lem}
+\begin{pf}
+Put $N(X)=\#(XC\cap\La)$ and $S=\bigsqcup_{\vu\in XC\cap\La}(\vu+F)$. Then $\vol(S)=N(X)\det\La$. Choose $\sigma>0$ with $\norm\vy_C\le\sigma$ for all $\vy\in F$. For $X>\sigma$ we claim
+\[
+ (X-\sigma)C\subseteq S\subseteq(X+\sigma)C .
+\]
+Indeed write $\vx=\vu+\vy$, $\vu\in\La$, $\vy\in F$. For $\vx\in(X-\sigma)C$ we have $\norm\vu_C\le\norm\vx_C+\norm\vy_C\le X$. Conversely, if $\vu\in XC$, then $\norm\vx_C\le X+\sigma$. Taking volumes gives $(X-\sigma)^n\vol(C)\le N(X)\det\La\le(X+\sigma)^n\vol(C)$ and the result follows.
+\end{pf}
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[scale=.83]
+\foreach \x in {-4,...,4}{\foreach \y in {-4,...,4}{
+\pgfmathtruncatemacro{\yes}{4*\x*\x+4*\y*\y<=49?1:0}
+\ifnum\yes=1
+\filldraw[fill=sage,draw=white,thin](\x-.5,\y-.5)rectangle(\x+.5,\y+.5);
+\fi
+\fill[ink!66](\x,\y)circle(1pt);}}
+\draw[rust,thick](0,0)circle(3.5);
+\draw[blueink,dashed](0,0)circle(2.79);\draw[blueink,dashed](0,0)circle(4.21);
+\draw[blueink](24:4.21)--(5.15,2.1)node[right]{$(X+\sigma)C$};
+\draw[rust](4:3.5)--(5.15,.42)node[right]{$XC$};
+\draw[blueink](-28:2.79)--(5.15,-1.7)node[right]{$(X-\sigma)C$};
+\end{scope}
+\end{fig}
+\captext{Here $C$ is the Euclidean unit disk and the fundamental squares are centred at their lattice points. The discrepancy between the green union and the disk lies in a bounded-width annulus.}\end{minipage}\par
+
+\topic{A second proof of Theorem 2.4}
+For $\vol(C)>2^n\det\La$, take a large integer $m$ and divide $\La$ into $(2m)^n$ congruence classes
+\[
+ \La_{\va}=\left\{\sum x_i\vv_i:x_i\in\Z,\ x_i\equiv a_i\pmod{2m}\right\},
+ \qquad \va\in\{0,\ldots,2m-1\}^n .
+\]
+By Lemma 2.5,
+$\#(mC\cap\La)=m^n\vol(C)/\det\La+O(m^{n-1})>(2m)^n$.
+Two distinct points $\vu,\vv$ lie in the same class. Then $(\vu-\vv)/(2m)$ is a nonzero lattice point, and it lies in $C$ because $(\vu-\vv)/2\in mC$. The equality case follows as before.
+
+\begin{cor}{Linear forms}
+Let $L_i(\vx)=\alpha_{i1}x_1+\cdots+\alpha_{in}x_n$, $1\le i\le n$, and $A_i>0$. If
+$0<|\det[\alpha_{ij}]|\le A_1\cdots A_n$,
+then some $\vx\in\Z^n\setminus\{\vo\}$ satisfies $|L_i(\vx)|\le A_i$ for all $i$.
+\end{cor}
+\begin{pf}
+Use $B=[-1,1]^n$ and $\La=\{(L_1(\vx)/A_1,\ldots,L_n(\vx)/A_n):\vx\in\Z^n\}$. The columns of $[\alpha_{ij}/A_i]$ are a basis and $\det\La=|\det[\alpha_{ij}]|/(A_1\cdots A_n)\le1$. Since $\vol(B)=2^n$, Theorem 2.4 gives the desired point.
+\end{pf}
+\begin{cor}{Simultaneous approximation}
+Let $\alpha_1,\ldots,\alpha_n\in\R$ with at least one irrational. There are infinitely many $(x_1,\ldots,x_n,y)\in\Z^{n+1}_{\pr}$ with $y>0$ such that
+\[
+ |\alpha_i-x_i/y|\le y^{-1-1/n}\qquad(1\le i\le n).
+\]
+Here primitive means that the gcd of all $n+1$ coordinates is one.
+\end{cor}
+\begin{pf}
+For $Q>1$ take the forms $x_i-\al_i y$ and $y$, with matrix
+$\left(\begin{smallmatrix}I_n&-\vec\alpha\\0&1\end{smallmatrix}\right)$ of determinant one. Set $A_1=\cdots=A_n=Q^{-1/n}$ and $A_{n+1}=Q$. Their product is one, so Corollary 2.6 gives a nonzero vector with $|x_i-\alpha_i y|\le Q^{-1/n}$ and $|y|\le Q$. If $y=0$, all $|x_i|<1$, an impossibility. Change signs if necessary and divide by the gcd. Then
+\[
+ 0<y\le Q,\qquad |\alpha_i-x_i/y|\le Q^{-1/n}/y\le y^{-1-1/n}.
+\]
+A fixed primitive vector recurring along $Q\to\infty$ would give $\alpha_i=x_i/y$ for all $i$, as in Corollary 1.2.
+\end{pf}
+For $\alpha\in\R$ write $\norm\alpha=\min_{n\in\Z}|\alpha-n|$. Applying the corollary for $n=2$ gives infinitely many $y\in\N$ with $\norm{\alpha_i y}\le y^{-1/2}$ for $i=1,2$ and hence $y\norm{\alpha_1 y}\norm{\alpha_2 y}\le1$. For rational $\alpha_1,\alpha_2$ use common multiples of the denominators.
+\topic{Littlewood's conjecture}
+Given $\alpha_1,\alpha_2\in\R$ and $\eps>0$, there exists $y\in\N$ with $y\norm{\alpha_1 y}\norm{\alpha_2 y}<\eps$.
+
+\section{Successive minima}
+For a lattice $\La$ and a centrally symmetric convex body $C$ set
+\[
+ \lambda_i=\min\{\lambda\ge0:\dim\Span_\R(\La\cap\lambda C)\ge i\},
+ \qquad 1\le i\le n.
+\]
+\begin{lem}{Attainment}
+The minima are well defined, $0<\lambda_1\le\cdots\le\lambda_n<\infty$, and there exist independent $\vv_1,\ldots,\vv_n\in\La$ with $\vv_i\in\lambda_iC$.
+\end{lem}
+\begin{pf}
+List $\La\setminus\{\vo\}=\{\vx_1,\vx_2,\ldots\}$ in nondecreasing order of $\norm{\vx_j}_C$. This is possible since every $mC$ is bounded and meets $\La$ in finitely many points. Equivalently, if $\norm\vx_2\le K$ on $C$, the shell $m-1<\norm\vx_C\le m$ is contained in the Euclidean ball of radius $mK$. Put
+\[
+ k_i=\min\{k\in\N:\dim\Span_\R(\vx_1,\ldots,\vx_k)=i\},
+ \quad\vv_i=\vx_{k_i}.
+\]
+These indices exist because $\La$ has rank $n$. The $\vv_i$ are independent. If $0<\lambda<\norm{\vv_i}_C$, all points of $\lambda C\cap\La$ lie in the span of the points of index less than $k_i$. Its dimension is less than $i$. At $\norm{\vv_i}_C$ the dimension is at least $i$, as required.
+\end{pf}
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[x=1.46cm,y=1.46cm]
+\fill[sage!90](0,0)ellipse(2 and 1);
+\draw[pine,very thick](0,0)ellipse(2 and 1);
+\draw[blueink,very thick](0,0)ellipse(1 and .5);
+\foreach \x in {-2,...,2}{\foreach \y in {-1,0,1}{\fill[ink](\x,\y)circle(1.45pt);}}
+\draw[->,rust,very thick](0,0)--(1,0)node[below right]{$\vv_1$};
+\draw[->,rust,very thick](0,0)--(0,1)node[above]{$\vv_2$};
+\draw[blueink](.8,.3)--(2.46,.7)node[right]{$\lambda_1 C$};
+\draw[pine](1.6,-.6)--(2.46,-.75)node[right]{$\lambda_2 C$};
+\end{scope}
+\end{fig}
+\captext{For $C=\{x_1^2/4+x_2^2\le1\}$ and $\La=\Z^2$, $\lambda_1=1/2$ and $\lambda_2=1$. The points $(\pm2,0)$ do not add a direction. The points $(0,\pm1)$ do.}\end{minipage}\par
+
+\begin{thm}{Minkowski's second convex body theorem}
+With the above notation,
+\[
+ \frac{2^n}{n!}\frac{\det\La}{\vol(C)}
+ \le\lambda_1\cdots\lambda_n\le 2^n\frac{\det\La}{\vol(C)}.
+\]
+\end{thm}
+\topic{Example 1. The Euclidean ball}
+For $B=\{\vx:\norm\vx_2\le1\}$ choose the independent $\vx_i$ from Lemma 2.8, so $\norm{\vx_i}_2=\lambda_i$. They need not be a basis of $\La$. Thus
+\[
+ \prod_{i=1}^n\norm{\vx_i}_2\le\frac{2^n\det\La}{V_n},\qquad
+ V_n=\vol(B)=\begin{cases}2&n=1,\\\pi&n=2,\\(2\pi/n)V_{n-2}&n\ge3.\end{cases}
+\]
+\topic{Example 2. Sharpness of the upper bound}
+Take $\La=\Z^n$, $0<\lambda_1\le\cdots\le\lambda_n$ arbitrary and $C=\{\vx:|x_i|\le1/\lambda_i,\ 1\le i\le n\}$. Then $\vol(C)=2^n/(\lambda_1\cdots\lambda_n)$. The vectors $\ve e_1,\ldots,\ve e_j$ lie in $\lambda_j C$. For $\lambda<\lambda_j$ and $\vy\in\Z^n\cap\lambda C$, we have $|y_k|\le\lambda/\lambda_k<1$ whenever $k\ge j$, so $y_j=\cdots=y_n=0$. Hence $\lambda_j$ is precisely the $j$th minimum and equality holds on the right.
+\topic{Example 3. Sharpness of the lower bound}
+Let $C=\{\vx:\sum|x_i|\le1\}$, $\La=\Z^n$. All standard basis vectors lie in $C$ and $\lambda C\cap\Z^n=\{\vo\}$ for $0\le\lambda<1$. Thus all minima equal one. In the positive orthant let $V_k^+$ be the volume of $\sum_{i=1}^kx_i\le1$, $x_i\ge0$. Since $V_1^+=1$ and
+\[
+ V_k^+=\int_0^1(1-t)^{k-1}V_{k-1}^+\,dt=V_{k-1}^+/k,
+\]
+the volume of $C$ is $2^n/n!$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \j/\name in {0/{2},5.1/{\pi},10.2/{4}}{
+\begin{scope}[shift={(\j,0)},scale=1.5]
+\draw[->](-1.28,0)--(1.38,0);\draw[->](0,-1.27)--(0,1.35);
+\ifdim\j pt<1pt\draw[pine,fill=pine,fill opacity=.12](1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+\else\ifdim\j pt<6pt\draw[pine,fill=pine,fill opacity=.12](0,0)circle(1);
+\else\draw[pine,fill=pine,fill opacity=.12](-1,-1)rectangle(1,1);\fi\fi
+\foreach \x in {-1,0,1}{\foreach \y in {-1,0,1}{\fill[ink](\x,\y)circle(1.4pt);}}
+\foreach \x/\y in {0/1,1/0}{\draw[rust,very thick,->](0,0)--(\x,\y);}
+\node at (0,-1.58){$\vol(C)=\name$};
+\end{scope}}
+\end{fig}
+\captext{All three bodies have successive minima $1,1$ for $\Z^2$. The diamond and the square attain the two endpoints of Minkowski's inequality.}\end{minipage}\par
+
+\begin{lem}{The smallest symmetric convex set}
+For $\vw_1,\ldots,\vw_r\in\R^n$, the smallest convex set symmetric about $\vo$ containing these vectors is
+\[
+ C(\vw_1,\ldots,\vw_r)=
+ \left\{\sum_{i=1}^rx_i\vw_i:x_i\in\R,\ \sum_{i=1}^r|x_i|\le1\right\}.
+\]
+\end{lem}
+\begin{pf}
+Taking $x_k=1$ and the remaining coefficients zero includes $\vw_k$. Simultaneous negation of the coefficients proves symmetry. For two admissible coefficient lists and $0\le t\le1$,
+$\sum|tx_i+(1-t)y_i|\le t\sum|x_i|+(1-t)\sum|y_i|\le1$, proving convexity.
+If $S$ is any symmetric convex set containing the $\vw_i$, it contains $\pm\vw_i$ and their midpoint $\vo$. Put $M=\sum|x_i|\le1$. Then
+$\sum x_i\vw_i=\sum|x_i|(\sgn(x_i)\vw_i)+(1-M)\vo$ is a convex combination of points of $S$. This proves minimality.
+\end{pf}
+
+\begin{pf}[Proof of Theorem 2.9, lower bound]
+Take $\vv_i\in\La\cap\lambda_iC$ as in Lemma 2.8. Lemma 2.10 gives
+$D=C(\lambda_1^{-1}\vv_1,\ldots,\lambda_n^{-1}\vv_n)\subseteq C$.
+The linear map $\varphi(\ve e_i)=\lambda_i^{-1}\vv_i$ sends the body $B_1$ of Example 3 onto $D$. For the sublattice $\tilde\La=\Span_\Z(\vv_1,\ldots,\vv_n)$,
+\[
+ \vol(C)\ge\vol(D)=|\det\varphi|\vol(B_1)
+ =\frac{\det\tilde\La}{\lambda_1\cdots\lambda_n}\frac{2^n}{n!}.
+\]
+Since $\det\tilde\La=[\La:\tilde\La]\det\La\ge\det\La$, rearrangement gives the lower bound.
+\end{pf}
+
+
+
+% 32--40
+\section{Volume modulo a lattice}
+\begin{lem}{A basis adapted to the successive minima}
+There is a basis $\vb_1,\ldots,\vb_n$ of $\La$ such that if $\vx=\sum u_i\vb_i\in\La$, $u_i\in\Z$, and $\norm\vx_C<\lambda_{j+1}$, then $\vx=\sum_{i=1}^j u_i\vb_i$ for $0\le j<n$.
+\end{lem}
+\begin{pf}
+Write the distinct minima as $\mu_1<\cdots<\mu_s$, with $\mu_i=\lambda_{k_{i-1}+1}=\cdots=\lambda_{k_i}$, $k_0=0$, $k_s=n$. No nonzero lattice vector has norm less than $\mu_1$. Choose independent $\va_1,\ldots,\va_{k_1}$ with norms at most $\mu_1$. Every lattice vector of norm less than $\mu_2$ lies in their real span, for otherwise the dimension would increase before $\mu_2$.
+Continue as in Lemma 2.8, extending at each stage. For each $i$, the first $k_{i-1}$ vectors span all lattice vectors of norm less than $\mu_i$. Lemma 2.1 gives a basis $\vb_i=\beta_{i1}\va_1+\cdots+\beta_{ii}\va_i$ with nonzero diagonal. The desired property of this basis is left as an exercise.
+\end{pf}
+For $t>0$ let
+\[
+ S(t)=S_F(t)=\{\vec\eta\in F:\vec\eta+\vx\in tC
+                       \text{ for some }\vx\in\La\}.
+\]
+It measures the part of the fundamental domain covered by $tC$ modulo $\La$. Equivalently $S(t)=F\cap\bigcup_{\vy\in\La}(tC+\vy)$ since $-\La=\La$.
+
+\begin{thm}{Volume of the covered part}
+For the successive minima of $C$ with respect to $\La$,
+\[
+ \vol(S(t))\ge\vol(C)
+ \begin{cases}
+ t^n,&t\le\lambda_1/2,\\
+ \dfrac{\lambda_1}2\cdots\dfrac{\lambda_J}2\,t^{n-J},
+   &\lambda_J/2\le t\le\lambda_{J+1}/2,\ 1\le J<n,\\
+ \dfrac{\lambda_1}2\cdots\dfrac{\lambda_n}2,&t\ge\lambda_n/2.
+ \end{cases}
+\]
+\end{thm}
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \h/\a/\b/\title in {0/.29/.36/{small $t$},-4.25/.55/.68/{larger $t$}}{
+\begin{scope}[shift={(0,\h)},scale=1.48]
+\draw[step=1,thin,blueink!65](-1,-1)grid(1,1);
+\filldraw[fill=sage,draw=pine](0,\b)--(\a,0)--(0,-\b)--(-\a,0)--cycle;
+\foreach \x in {-1,0,1}{\foreach \y in {-1,0,1}{\fill[ink](\x,\y)circle(1.3pt);}}
+\node[left]at(-1.16,0){\title};
+\draw[->](1.25,0)--(2.42,0)node[midway,above]{$\bmod\,\Z^2$};
+\end{scope}
+\begin{scope}[shift={(4.2,\h-1.48)},scale=2.96]
+\begin{scope}\clip(0,0)rectangle(1,1);
+\foreach \x in {0,1}{\foreach \y in {0,1}{
+\filldraw[draw=pine,fill=pine,fill opacity=.26](\x,\y+\b)--(\x+\a,\y)--(\x,\y-\b)--(\x-\a,\y)--cycle;}}
+\end{scope}
+\draw[ink](0,0)rectangle(1,1);
+\ifdim\a pt>.5pt
+\draw[->,rust](1.21,.67)--(.98,.51);
+\node[right]at(1.16,.73){overlap};
+\else
+\node[right]at(1.12,.53){disjoint};
+\fi
+\end{scope}}
+\end{fig}
+\captext{For $\La=\Z^2$ the four pieces of the diamond return to the corners of $F$. Above, the covered area equals $\vol(tC)$. Below, darker overlaps are counted only once, so $\vol(S(t))<\vol(tC)$.}\end{minipage}\par
+
+\begin{pf}[Upper bound in Theorem 2.9 from Theorem 2.12]
+Use $t=\lambda_n/2$. Then
+\[
+ \vol(C)\,\frac{\lambda_1\cdots\lambda_n}{2^n}
+ \le\vol(S(\lambda_n/2))\le\vol(F)=\det\La .
+\]
+\end{pf}
+\begin{pf}[Proof of Theorem 2.12]
+Pass to the coordinates of the basis in Lemma 2.11. This reduces to $\La=\Z^n$, $F=[0,1)^n$ (the change of basis is an exercise). For $1\le J<n$ and $t<\lambda_{J+1}/2$, if $\vx_1,\vx_2\in tC$ and $\vx_1-\vx_2\in\Z^n$, then
+\[
+ \norm{\vx_1-\vx_2}_C\le\norm{\vx_1}_C+\norm{\vx_2}_C\le2t<\lambda_{J+1}.
+ \tag{1}
+\]
+The basis property gives $\vx_1-\vx_2\in\Z^J\times\{\vo\}$.
+
+\step{Slicing}
+For $\vz\in\R^{n-J}$ put
+\[
+ S_J(t,\vz)=\{\vy\in[0,1)^J:\exists\,\ve m\in\Z^J,\
+                             \norm{(\vy+\ve m,\vz)}_C\le t\}.
+\]
+For each $\vec\eta\in S(t)$ the last $n-J$ coordinates of an integer translate taking $\vec\eta$ into $tC$ are unique by (1). Partition according to this tail. Translating the tail of each part back into its original cell and using Fubini gives
+\eqn{\vol(S(t))&=\sum_{\ve m'\in\Z^{n-J}}
+ \int_{\ve m'+[0,1)^{n-J}}\vol_J(S_J(t,\vz))\,d\vz\\
+ &=\int_{\R^{n-J}}\vol_J(S_J(t,\vz))\,d\vz .\qquad\text{(2)}}
+\step{Growth along the last coordinates}
+For $\alpha\ge1$ we claim
+$\vol_J(S_J(\alpha t,\alpha\vz))\ge\vol_J(S_J(t,\vz))$.
+If the right-hand set is empty there is nothing to show. Otherwise fix $\vy_0\in\R^J$ with $\norm{(\vy_0,\vz)}_C\le t$. For every $\vy$ satisfying the same bound,
+\[
+ \norm{(\vy+(\alpha-1)\vy_0,\alpha\vz)}_C
+ \le\norm{(\vy,\vz)}_C+(\alpha-1)\norm{(\vy_0,\vz)}_C
+ \le\alpha t .\tag{3}
+\]
+Let $\{\vy\}=(y_1-\floor{y_1},\ldots,y_J-\floor{y_J})$. Then
+$S_J(t,\vz)=\{\{\vy\}:\norm{(\vy,\vz)}_C\le t\}$.
+Translation by $(\alpha-1)\vy_0$ modulo $\Z^J$ preserves volume, so
+\[
+ W=\{\{\vy+(\alpha-1)\vy_0\}:\norm{(\vy,\vz)}_C\le t\}
+\]
+has the same volume as $S_J(t,\vz)$. By (3), $W\subseteq S_J(\alpha t,\alpha\vz)$. For $0<t\le\alpha t<\lambda_{J+1}/2$, changing variables in (2) now gives
+\eqn{\vol(S(\alpha t))
+ &=\alpha^{n-J}\int_{\R^{n-J}}\vol_J(S_J(\alpha t,\alpha\vz))\,d\vz\\
+ &\ge\alpha^{n-J}\vol(S(t)).\qquad\text{(4)}}
+\step{Induction over the minima}
+For $t<\lambda_1/2$ no two points of $tC$ can differ by a nonzero lattice vector by the same norm estimate. Hence $\vol(S(t))=t^n\vol(C)$. Monotonicity and passage from below give the asserted bound at $t=\lambda_1/2$.
+Suppose the estimate is known through $\lambda_J/2$. For $\lambda_J/2\le t<\lambda_{J+1}/2$ put $t_0=\lambda_J/2$ and $\alpha=t/t_0$. Then
+\[
+ \vol(S(t))\ge\alpha^{n-J}\vol(S(t_0))
+ \ge \left(\frac{t}{t_0}\right)^{n-J}
+       \left(\prod_{i=1}^J\frac{\lambda_i}2\right)t_0^{n-J}\vol(C).
+\]
+Take the limit from below at the right endpoint. When two consecutive minima agree the endpoint expressions coincide. This proves the middle range. For $t\ge\lambda_n/2$ use $S(\lambda_n/2)\subseteq S(t)$.
+\end{pf}
+
+
+
+% pp. 40--48
+\section{The dual lattice}
+For a lattice $\La\subset\R^n$ define
+$\La^*=\{\vx\in\R^n:\pair{\vx}{\vy}\in\Z\ \forall\vy\in\La\}$.
+If $A=[\vv_1\ \cdots\ \vv_n]$ is a basis matrix, then
+\eqn{\La^*&=\{\vx:\pair{\vx}{A\vz}\in\Z\ \forall\vz\in\Z^n\}\\
+ &=\{\vx:\pair{A^T\vx}{\vz}\in\Z\ \forall\vz\in\Z^n\}
+ =\{\vx:A^T\vx\in\Z^n\}=(A^T)^{-1}\Z^n.}
+Thus $\det\La^*=|\det((A^T)^{-1})|=(\det\La)^{-1}$.
+\begin{thm}{Transference}
+Let $\lambda_1,\ldots,\lambda_n$ and $\lambda_1^*,\ldots,\lambda_n^*$ be the successive minima of $\La$ and $\La^*$ with respect to $B=\{\vx:\norm{\vx}_2\le1\}$. Then
+\[
+ 1\le\lambda_i\lambda_{n+1-i}^*\le c(n)\quad(1\le i\le n),
+\]
+where $c(n)$ depends only on $n$.
+\end{thm}
+\begin{pf}
+By Lemma 2.8 take independent $\vv_k\in\La$ with $\norm{\vv_k}_2=\lambda_k$, and similarly independent $\vv_j^*\in\La^*$ with $\norm{\vv_j^*}_2=\lambda_j^*$. Fix $i$. The space
+\[
+ V_i=\{\vx\in\R^n:\pair{\vv_k}{\vx}=0,\ 1\le k\le i\}
+\]
+has dimension $n-i$. Hence some $\vv_{j_0}^*$ among the first $n+1-i$ does not lie in $V_i$. For some $k_0\le i$, $\pair{\vv_{k_0}}{\vv_{j_0}^*}$ is a nonzero integer. Thus
+\[
+ 1\le|\pair{\vv_{k_0}}{\vv_{j_0}^*}|
+ \le\norm{\vv_{k_0}}_2\norm{\vv_{j_0}^*}_2
+ =\lambda_{k_0}\lambda_{j_0}^*\le\lambda_i\lambda_{n+1-i}^* .
+\]
+Minkowski's second theorem gives
+\[\prod\lambda_i\le2^n\det\La/\vol(B),\qquad
+\prod\lambda_i^*\le2^n\det\La^*/\vol(B).\]
+Multiply and divide by the other $n-1$ factors, each at least one, to get
+$\lambda_i\lambda_{n+1-i}^*\le4^n/\vol(B)^2=c(n)$.
+\end{pf}
+The absence of short nonzero vectors in $\La^*$ implies good approximation in $\R^n$ by $\La$.
+\begin{cor}{A covering bound}
+If $0<R\le\lambda_1^*$, for any $\vb\in\R^n$ there is an $\vx\in\La$ such that
+$\norm{\vx-\vb}_2\le n c(n)/(2R)$.
+\end{cor}
+\begin{pf}
+By Theorem 2.13, $\lambda_n\le c(n)/R$. For the vectors above write $\vb=\sum_i\beta_i\vv_i$. Choose $m_i\in\Z$ with $|\beta_i-m_i|\le1/2$. Then $\vx=\sum_i m_i\vv_i\in\La$ and
+\[
+ \norm{\vx-\vb}_2=\norm{\sum_i(m_i-\beta_i)\vv_i}_2
+ \le\tfrac12\sum_i\norm{\vv_i}_2\le\frac{nc(n)}{2R}.
+\]
+\end{pf}
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \i in {-1,...,1}{\foreach \j in {-1,...,1}{
+\begin{scope}[shift={({3.1*\i+.85*\j},{1.4*\j})}]
+\draw[pine!65,fill=sage!45] (-1.975,-.7)--(1.125,-.7)--(1.975,.7)--(-1.125,.7)--cycle;
+\fill (0,0) circle (1.7pt);\end{scope}}}
+\draw[->,blueink] (0,0)--(3.1,0) node[midway,below]{$\vv_1$};
+\draw[->,blueink] (0,0)--(.85,1.4) node[midway,left]{$\vv_2$};
+\draw[->,rust] (0,0) node[below]{$\vx$}--(1.49,.5) node[right]{$\vb$};
+\end{fig}\captext{Rounding the two coefficients puts the error in the centred parallelogram. The chosen independent vectors may generate only a sublattice.}\end{minipage}\par
+\begin{thm}{Approximation with a shift}
+Let $\alpha_1,\ldots,\alpha_n,\theta_1,\ldots,\theta_n\in\R$. Suppose $1,\alpha_1,\ldots,\alpha_n$ are linearly independent over $\Q$. For any $\eps>0$ there are infinitely many $(x_1,\ldots,x_n,y)\in\Z^{n+1}$ with
+\[
+ |\alpha_i y-x_i-\theta_i|\le\eps\qquad(1\le i\le n).
+\]
+\end{thm}
+This is the shifted analogue of Corollary 2.7. The independence assumption cannot be removed for arbitrary shifts.
+\begin{pf}
+Let $M$ be a large integer, $\ve{\alpha}=(\alpha_i)_i$, $\ve{\theta}=(\theta_i)_i$ and
+\[
+ A=\begin{pmatrix}I_n&-\ve{\alpha}\\0&M^{-1}\end{pmatrix},
+ \qquad\La_M=A\Z^{n+1},\qquad
+ \vb=\binom{-\ve{\theta}}{2\eps}.
+\]
+We seek $\vz=(x_1,\ldots,x_n,y)^T\in\Z^{n+1}$ with $\norm{A\vz-\vb}_2\le\eps$. Indeed,
+\[
+ \norm{A\vz-\vb}_2^2=\sum_{i=1}^n(x_i-\alpha_i y+\theta_i)^2+(M^{-1}y-2\eps)^2 .
+\]
+This gives the required inequalities and $M\eps\le y\le3M\eps$. Thus unbounded $M$ give infinitely many solutions.
+Now
+\[
+ A^T=\begin{pmatrix}I_n&0\\-\ve{\alpha}^T&M^{-1}\end{pmatrix},
+ \quad(A^T)^{-1}=\begin{pmatrix}I_n&0\\M\ve{\alpha}^T&M\end{pmatrix},
+\]
+so the dual vectors are $(x_1,\ldots,x_n,M(\sum_i\alpha_i x_i+y))$ for integral $x_i,y$. Put
+\[
+ R=\frac{(n+1)c(n+1)}{2\eps},\quad
+ S=\{(\vx,y)\in\Z^{n+1}\setminus\{\vo\}: |x_i|<R,\ |\textstyle\sum_i\alpha_i x_i+y|\le1\}.
+\]
+This set is finite. If it is nonempty then $\mu=\min_S|\sum_i\alpha_i x_i+y|>0$ by independence. Take $M>R$ and also $M>R/\mu$ when applicable. Every nonzero dual vector has length
+\[
+ \sqrt{x_1^2+\cdots+x_n^2+M^2(\alpha_1x_1+\cdots+\alpha_nx_n+y)^2}\ge R.
+\]
+Indeed either some $|x_i|\ge R$, or $(\vx,y)\in S$, or the last linear form has modulus greater than one. Apply Corollary 2.14 in dimension $n+1$ to get the bound $(n+1)c(n+1)/(2R)=\eps$.
+\end{pf}
+\section{Lagrange's four-square theorem}
+\begin{thm}{Lagrange, 1770}
+For each $n\in\N$ there are nonnegative integers $a,b,c,d$ with $n=a^2+b^2+c^2+d^2$.
+\end{thm}
+We give a proof using the geometry of numbers.
+\begin{lem}{A congruence}
+For every prime $p$ there exist $a,b\in\Z$ such that $a^2+b^2\equiv-1\pmod p$.
+\end{lem}
+\begin{pf}
+For $p=2$ take $a=1,b=0$. Otherwise let
+\[
+ \A=\{a^2\bmod p:0\le a\le p/2\},\quad
+ \B=\{-1-b^2\bmod p:0\le b\le p/2\}.
+\]
+For distinct $a,a'$ in the range, $p$ divides neither $a-a'$ nor $a+a'$ since $0<a+a'<p$. Thus the squares are distinct. Similarly for $\B$. Each set has $(p+1)/2$ elements, so they intersect by the pigeonhole principle.
+\end{pf}
+\begin{lem}{Linear congruences}
+Let $k_1,\ldots,k_m$ be positive integers and $L_1,\ldots,L_m$ integral linear forms in $n$ variables. Then
+\[
+ \La=\{\vx\in\Z^n:L_j(\vx)\equiv0\pmod{k_j},\ 1\le j\le m\}
+\]
+is a lattice with $\det\La\le k_1\cdots k_m$.
+\end{lem}
+\step{Exercise}Prove Lemma 2.18.
+\begin{pf}[Proof of Theorem 2.16]
+Write $n=m^2p_1\cdots p_r$ with distinct primes. Multiplying the four variables by $m$ reduces the problem to squarefree $n=p_1\cdots p_r$. For each $p\mid n$ take $a_p,b_p$ from Lemma 2.17. Define $\La\subset\Z^4$ by
+\[
+ u_1-a_pu_3-b_pu_4\equiv u_2-b_pu_3+a_pu_4\equiv0\pmod p
+ \qquad(p\mid n).
+\]
+Lemma 2.18 gives $\det\La\le n^2$. For sufficiently small $\eps>0$ let $C=\{\vx\in\R^4:\norm{\vx}_2\le\sqrt{2(n-\eps)}\}$. Then
+\[
+ \vol(C)=\tfrac{\pi^2}2(2(n-\eps))^2=2\pi^2(n-\eps)^2>2^4n^2\ge2^4\det\La .
+\]
+Minkowski's first theorem supplies $\vo\ne\vu\in\La\cap C$. Thus $0<\sum_i u_i^2\le 2(n-\eps)<2n$. For each $p\mid n$,
+\eqn{\sum_i u_i^2&\equiv(a_pu_3+b_pu_4)^2+(b_pu_3-a_pu_4)^2+u_3^2+u_4^2\\
+ &\equiv(a_p^2+b_p^2+1)(u_3^2+u_4^2)\equiv0\pmod p.}
+Since $n$ is squarefree, $n\mid\sum_i u_i^2$. The only possibility is $\sum_i u_i^2=n$. Take absolute values of the coordinates.
+\end{pf}
+
+
+% pp. 49--63
+\section{Short vectors in a lattice}
+Finding a shortest nonzero vector is difficult in general. This problem also occurs in lattice cryptography, where the dimension can be several hundred or even several thousand. The LLL algorithm finds a short vector with a guarantee depending on the dimension.
+\topic{Reduced bases}
+Let $\vb_1,\ldots,\vb_n$ be independent vectors in $\R^n$. Gram--Schmidt gives orthogonal vectors
+\[
+ \vb_1'=\vb_1,\quad \vb_2'=\vb_2-\mu_{21}\vb_1',\quad
+ \vb_i'=\vb_i-\sum_{j=1}^{i-1}\mu_{ij}\vb_j',
+ \qquad\mu_{ij}=\frac{\pair{\vb_i}{\vb_j'}}{\pair{\vb_j'}{\vb_j'}} .
+\]
+The sum is the projection onto $\Span_\R(\vb_1,\ldots,\vb_{i-1})$. At every stage $\Span_\R(\vb_1,\ldots,\vb_i)=\Span_\R(\vb_1',\ldots,\vb_i')$.
+A basis of $\La$ is \emph{reduced} if
+\begin{enumerate}
+\item[(i)] $|\mu_{ij}|\le1/2$ for $1\le j<i\le n$,
+\item[(ii)] $\norm{\vb_i'+\mu_{i,i-1}\vb_{i-1}'}_2^2\ge\tfrac34\norm{\vb_{i-1}'}_2^2$ for $2\le i\le n$.
+\end{enumerate}
+One can use any fixed constant in $(1/4,1)$ in place of $3/4$, with corresponding changes to the estimates. In
+\[
+ \vb_i=\underbrace{\vb_i'+\mu_{i,i-1}\vb_{i-1}'}_{\text{orthogonal component}}
+       +\underbrace{\sum_{j=1}^{i-2}\mu_{ij}\vb_j'}_{\text{projection onto the first }i-2\text{ directions}},
+\]
+(ii) compares the first component with $\vb_{i-1}'$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw[->] (0,0)--(4.16,0) node[below]{$\vb_{i-1}'$};
+\draw[->,pine] (0,0)--(0,3.2) node[above]{$\vb_i'$};
+\draw[dashed] (0,3.2)--(2,3.2)--(2,0);
+\draw[->,rust] (0,0)--(2,3.2) node[right]{$\vb_i'+\mu_{i,i-1}\vb_{i-1}'$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-.12)--(2,-.12) node[midway,below=5pt]{$\mu_{i,i-1}\vb_{i-1}'$};
+\draw (0,.25)--(.25,.25)--(.25,0);
+\end{fig}\captext{After projection away from the first $i-2$ directions, the two squared components add. Condition (ii) bounds the squared diagonal from below.}\end{minipage}\par
+\begin{prop}{Estimates for a reduced basis}
+For a reduced basis $\vb_1,\ldots,\vb_n$ of $\La$,
+\eqn{(1)\quad&\norm{\vb_i}_2^2\le2^{i-1}\norm{\vb_i'}_2^2\quad(1\le i\le n),\\
+ (2)\quad&\det\La\le\prod_{i=1}^n\norm{\vb_i}_2\le2^{n(n-1)/4}\det\La,\\
+ (3)\quad&\norm{\vb_1}_2\le2^{(n-1)/4}(\det\La)^{1/n}.}
+\end{prop}
+\begin{pf}
+For $i=1$ the first assertion is clear. For $i\ge2$ orthogonality and (ii) give
+\[
+ \norm{\vb_i'}_2^2+\mu_{i,i-1}^2\norm{\vb_{i-1}'}_2^2\ge\tfrac34\norm{\vb_{i-1}'}_2^2 .
+\]
+By (i), $\norm{\vb_i'}_2^2\ge\tfrac12\norm{\vb_{i-1}'}_2^2$. Iteration gives
+\[
+ \norm{\vb_\ell'}_2^2\le2^{i-\ell}\norm{\vb_i'}_2^2\qquad(1\le\ell\le i).\tag{*}
+\]
+Now
+\eqn{\norm{\vb_\ell}_2^2&=\norm{\vb_\ell'}_2^2+\sum_{j<\ell}\mu_{\ell j}^2\norm{\vb_j'}_2^2\\
+ &\le\norm{\vb_\ell'}_2^2\left(1+\tfrac14\sum_{j<\ell}2^{\ell-j}\right)
+ \le2^{\ell-1}\norm{\vb_\ell'}_2^2\le2^{i-1}\norm{\vb_i'}_2^2.}
+Take $\ell=i$. For (2), Hadamard gives the first inequality. Column operations and orthogonality give $\det\La=|\det[\vb_1'\ \cdots\ \vb_n']|=\prod_i\norm{\vb_i'}_2$. Multiplying (1) after taking square roots gives the other inequality since $\sum_i(i-1)/2=n(n-1)/4$. Finally take $\ell=1$ in (*) and multiply over $i$ to get $\norm{\vb_1}_2^n\le2^{n(n-1)/4}\det\La$.
+\end{pf}
+\begin{prop}{Comparison with a shortest vector}
+For a reduced basis and every $\vo\ne\vx\in\La$,
+$\norm{\vb_1}_2^2\le 2^{n-1}\norm{\vx}_2^2$.
+\end{prop}
+\begin{pf}
+Write $\vx=\sum_jm_j\vb_j=\sum_j\alpha_j\vb_j'$ with $m_j\in\Z$ and $\alpha_j\in\R$. Let $j_0$ be the largest index with $m_{j_0}\ne0$. Triangularity gives $\alpha_{j_0}=m_{j_0}$ and $\alpha_j=0$ for $j>j_0$. Thus
+\[
+ \norm{\vx}_2^2\ge\alpha_{j_0}^2\norm{\vb_{j_0}'}_2^2
+ \ge\norm{\vb_{j_0}'}_2^2\ge2^{-(j_0-1)}\norm{\vb_1}_2^2 .
+\]
+\end{pf}
+\begin{prop}{Independent vectors}
+Let $\vb_1,\ldots,\vb_n$ be a reduced basis and $\vx_1,\ldots,\vx_\ell\in\La$ independent over $\R$, $1\le\ell\le n$. For $1\le i\le\ell$,
+$\norm{\vb_i}_2^2\le2^{n-1}\max_{h\le\ell}\norm{\vx_h}_2^2$.
+\end{prop}
+\begin{pf}
+Write $\vx_i=\sum_jm_{ij}\vb_j=\sum_j\alpha_{ij}\vb_j'$ and let $j_0(i)$ be the largest $j$ with $m_{ij}\ne0$. As before, $\alpha_{i,j_0(i)}=m_{i,j_0(i)}$ and all later coefficients vanish, so
+$\norm{\vx_i}_2^2\ge\norm{\vb_{j_0(i)}'}_2^2$.
+Relabel the $\vx_i$ so that $j_0(1)\le\cdots\le j_0(\ell)$. We claim $i\le j_0(i)$. Indeed the first $i$ vectors lie in $\Span_\R(\vb_1,\ldots,\vb_{j_0(i)})$ and are independent. Using (*) and (1) of Proposition 2.19,
+\[
+ \norm{\vx_i}_2^2\ge2^{-(j_0(i)-i)}\norm{\vb_i'}_2^2
+ \ge2^{-(j_0(i)-1)}\norm{\vb_i}_2^2 .
+\]
+Taking the maximum removes the relabelling.
+\end{pf}
+\section{The LLL algorithm}
+Lenstra, Lenstra and Lovász \cite{LLL} turn a basis into a reduced one. By Proposition 2.20 this also gives a short vector. For $2\le k\le n+1$ let $\mathrm{Prop}(k)$ denote (i) and (ii) restricted to $i<k$. Every basis satisfies $\mathrm{Prop}(2)$, and $\mathrm{Prop}(n+1)$ means reduced. Start with $\B_0=(\vb_1,\ldots,\vb_n)$ and $k=2$. In the sequence $\B_0,\B_1,\ldots,\B_N$, the index changes by one at each stage. For $k=1$ simply return to $2$. Otherwise, while $k\le n$, proceed as follows.
+\step{Initial step}Ensure $|\mu_{k,k-1}|\le1/2$ by replacing $\vb_k$ by $\ve c_k=\vb_k-r\vb_{k-1}$, with $r$ a nearest integer to $\mu_{k,k-1}$. The first $k-1$ vectors are unchanged. In fact
+\[
+ \ve c_k'=\ve c_k-\sum_{j<k}\frac{\pair{\ve c_k}{\vb_j'}}{\norm{\vb_j'}_2^2}\vb_j'
+ =\ve c_k-\sum_{j<k}(\mu_{kj}-r\mu_{k-1,j})\vb_j'=\vb_k',
+\]
+with $\mu_{k-1,k-1}=1$. Thus the last coefficient becomes $\mu_{k,k-1}-r$.
+\step{Case 1}If
+$\norm{\vb_k'+\mu_{k,k-1}\vb_{k-1}'}_2^2<\tfrac34\norm{\vb_{k-1}'}_2^2$,
+interchange $\vb_k$ and $\vb_{k-1}$, keeping all other vectors fixed. Call the resulting basis $(\ve c_1,\ldots,\ve c_n)$. Nothing changes through index $k-2$, so $\mathrm{Prop}(k-1)$ holds. Projecting $\ve c_{k-1}=\vb_k$ orthogonally off the first $k-2$ directions gives
+\[
+ \ve c_{k-1}'=\vb_k'+\mu_{k,k-1}\vb_{k-1}',\qquad
+ \norm{\ve c_{k-1}'}_2^2<\tfrac34\norm{\vb_{k-1}'}_2^2 .
+\]
+Decrease $k$ by one.
+\step{Case 2}If the reverse weak inequality holds, take the largest $\ell<k$ with $|\mu_{k\ell}|>1/2$, if any. Necessarily $\ell<k-1$. Replace $\vb_k$ by $\vb_k-r\vb_\ell$ with $|\mu_{k\ell}-r|\le1/2$. This subtracts $r$ from $\mu_{k\ell}$ and may change earlier coefficients, but leaves all later ones and the test in (ii) unchanged. Repeating in descending order achieves (i) for row $k$. We now have $\mathrm{Prop}(k+1)$ and increase $k$ by one.
+\topic{Termination}
+Put $B_i=[\vb_1\ \cdots\ \vb_i]$, and similarly $B_i'$ for the orthogonal vectors. Define
+\[
+ D_i=\det(B_i^TB_i)=\det((B_i')^TB_i')=\prod_{j=1}^i\norm{\vb_j'}_2^2,
+ \quad \Delta=\Delta(\vb_1,\ldots,\vb_n)=D_1\cdots D_n .
+\]
+In its span the lattice $\La_i=B_i\Z^i$ has $D_i=(\det\La_i)^2$, in particular $D_n=(\det\La)^2$. Subtracting an integral multiple of an earlier vector leaves each $D_i$ unchanged. In Case 1 only $D_{k-1}$ changes, from $D_{k-2}\norm{\vb_{k-1}'}_2^2$ to $D_{k-2}\norm{\ve c_{k-1}'}_2^2$ (set $D_0=1$). Thus $\Delta_{\rm new}<\tfrac34\Delta_{\rm old}$.
+% The manuscript numbers both the proposition and this lemma 2.21.
+\begin{lem}{A positive lower bound}
+Let $m(\La)=\min_{\vx\in\La\setminus\{\vo\}}\pair{\vx}{\vx}$ and $V_i$ be the unit ball volume in dimension $i$. For any basis,
+\[
+ \Delta(\vb_1,\ldots,\vb_n)\ge
+ m(\La)^{n(n+1)/2}\prod_{i=1}^n\frac{V_i^2}{4^i}.
+\]
+\end{lem}
+\step{Exercise sheet 5}Prove the lemma.
+The bound depends only on the lattice and the dimension. Hence $k$ decreases only finitely often and eventually reaches $n+1$. For an integral input basis with $\norm{\vb_i}_2\le B$, $B\ge2$, the arithmetic operation count is $O(n^4\log B)$ with the usual bookkeeping. The running time is polynomial in the input size.
+\topic{Example: simultaneous approximation}
+Let $\alpha_1,\ldots,\alpha_n\in\R$, at least one irrational, and $0<\eps<1$. We seek $q\in\N$, $x_i\in\Z$ with
+$|q\alpha_i-x_i|\le\eps$ for $1\le i\le n$. The estimate used in Corollary 2.7 gives $0<q\le Q$ and errors at most $Q^{-1/n}$ for $Q>1$. Taking $Q^{-1/n}=\eps$ gives $q\le\eps^{-n}$.
+Consider instead
+\[
+ \La=\begin{pmatrix}I_n&-\ve\alpha\\0&\delta\end{pmatrix}\Z^{n+1}
+ =\{(x_1-q\alpha_1,\ldots,x_n-q\alpha_n,\delta q):(\vx,q)\in\Z^{n+1}\}
+\]
+with $\delta>0$. For a reduced basis, Proposition 2.19(3) gives
+$\norm{\vb_1}_2\le2^{n/4}\delta^{1/(n+1)}$.
+Set $\delta=\eps^{n+1}2^{-n(n+1)/4}$ so that the right side equals $\eps$. Changing sign if necessary, take $q\ge0$. Then
+\[
+ \sqrt{(x_1-q\alpha_1)^2+\cdots+(x_n-q\alpha_n)^2+(\delta q)^2}\le\eps .
+\]
+If $q=0$, integrality and $\eps<1$ force $\vx=\vo$, impossible. Thus we get the desired errors and
+$0<q\le\eps/\delta=2^{n(n+1)/4}\eps^{-n}$.
+The extra factor compared to the first estimate depends only on $n$.
+
+
+% pp. 63--73
+\chapter{The Bombieri--Pila determinant method}
+We turn from lattice points in centrally symmetric convex bodies to lattice points on a curve.
+\begin{thm}{Bombieri--Pila, 1989, refined by Pila}
+Let $F\in\R[x,y]$ be irreducible over $\R$, of degree $d\ge2$. For $N$ sufficiently large in terms of $d$ alone,
+\[
+ \#\{(x,y)\in[1,N]^2\cap\Z^2:F(x,y)=0\}\le(\log N)^{O(d)}N^{1/d}.
+\]
+\end{thm}
+The implied constant in $O(d)$ is absolute, in particular independent of the coefficients. The exponent of $N$ is best possible, up to logarithms, as $F(x,y)=y-x^d$ shows. The method originates in \cite{BP}. The logarithmic factor in this form is due to Pila \cite{Pila}. See also \cite{BL}.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\draw (0,0) rectangle (6,4);
+\node[below left] at (0,0){$(1,1)$};\node[above right] at (6,4){$(N,N)$};
+\foreach \x in {0.5,1,...,5.5}{\foreach \y in {.5,1,...,3.5}{\fill[blueink!38] (\x,\y) circle (.72pt);}}
+\foreach \x in {0.5,1,...,5}{\pgfmathsetmacro{\y}{1+.37*\x+.6*sin(80*\x-65)}
+\draw[berry!70] (\x-.25,\y-.36) rectangle (\x+.25,\y+.36);}
+\draw[very thick,pine,domain=.25:5.25,samples=90] plot (\x,{1+.37*\x+.6*sin(80*\x-65)}) node[right]{$F=0$};
+\draw[->,dashed] (4.6,1.8)--(7.7,1);
+\begin{scope}[xshift=8cm,yshift=.7cm]
+\fill[sage] (0,0) rectangle (3.4,2.7);
+\draw[very thick,pine] (0,.25) .. controls (1,.45) and (2,1.25) .. (3.4,2.5);
+\draw[berry,dashed] (0,.05)--(3.4,2.35);
+\draw[<->] (0,-.25)--(3.4,-.25) node[midway,below]{$I$};
+\node at (1.3,2.25){$y=f(x)$};
+\end{scope}
+\end{fig}\captext{Cut the curve into short graphs with controlled derivatives. On a sufficiently short interval the lattice points satisfy an additional polynomial equation.}\end{minipage}\par
+\section{An auxiliary polynomial}
+For a finite set of monomials $\M=\{x^{j_1}y^{j_2}:(j_1,j_2)\in S\}$ write $S(\M)=S\subset\Z_{\ge0}^2$ and $J_i=J_i(\M)=\sum_{\vj\in S(\M)}j_i$ for $i=1,2$. Write $V(P)=\{(x,y)\in\R^2:P(x,y)=0\}$.
+\begin{lem}{The determinant estimate}
+Let $D=|\M|\ge2$, let $I\subseteq[0,N]$ be a closed interval and $f\in C^{D-1}(I)$. Suppose $X>0$, $\delta\ge1/N$ and
+\[
+ \max_{x\in I}\left|\frac{f^{(i)}(x)}{i!}\right|\le X\delta^i\qquad(0\le i<D).
+\]
+If $|I|<\tfrac14\delta^{-1}((2N)^{J_1}(DX)^{J_2})^{-1/\binom D2}$, then
+$\{(x,f(x)):x\in I\}\cap\Z^2\subseteq V(P)$ for some $0\ne P\in\Span_\R\M$.
+\end{lem}
+With fewer than $D$ points this follows by linear algebra. The point here is to control the polynomial and interval even without an a priori bound on the number of points.
+\begin{lem}{Rank criterion}
+Let $\vz_1,\ldots,\vz_t\in\R^2$. If the matrix $[\vz_i^{\vj}]_{1\le i\le t,\ \vj\in S(\M)}$ has rank less than $\#\M$, all points lie on $V(P)$ for some $0\ne P\in\Span_\R\M$.
+\end{lem}
+\begin{pf}
+Write the rank as $r$. After reordering choose the first $r$ rows and columns indexed by $\mathcal N\subset\M$ of size $r$ giving a nonzero minor. Choose $x^{k_1}y^{k_2}\in\M\setminus\mathcal N$. Put
+\[
+ P(x,y)=\det A(x,y)=
+ \det\begin{bmatrix}
+ (x^{j_1}y^{j_2})_{\vj\in S(\mathcal N)}&x^{k_1}y^{k_2}\\
+ [\vz_i^{\vj}]_{1\le i\le r,\ \vj\in S(\mathcal N)}&[\vz_i^{\ve k}]_{1\le i\le r}
+ \end{bmatrix}.
+\]
+Expansion along the first row gives a linear combination of these monomials, with coefficient of $x^{k_1}y^{k_2}$ equal up to sign to the chosen minor. At each of the first $r$ points there is a repeated row. At any remaining point a nonzero determinant would raise the rank to at least $r+1$.
+\end{pf}
+\topic{Divided differences}
+For distinct $x_1,\ldots,x_n\in I$, $f_1,\ldots,f_n\in C^{n-1}(I)$ and $1\le i,j\le n$, there is $\xi_{ij}\in I$ with
+\[
+ \frac{f_j^{(i-1)}(\xi_{ij})}{(i-1)!}
+ =\sum_{\ell=1}^i f_j(x_\ell)\prod_{\substack{m\le i\\m\ne\ell}}\frac1{x_\ell-x_m} .\tag{*}
+\]
+Indeed the interpolation polynomial
+$g(z)=\sum_{\ell=1}^i f_j(x_\ell)\prod_{m\le i,\ m\ne\ell}(z-x_m)/(x_\ell-x_m)$
+has degree $<i$ and $g(x_\ell)=f_j(x_\ell)$. Repeated Rolle applied to $g-f_j$ gives $(g-f_j)^{(i-1)}(\xi_{ij})=0$. Reading off the leading coefficient gives (*).
+\begin{lem}{A determinant of function values}
+Suppose $n\ge1$, $I$ is closed, $f_j\in C^{n-1}(I)$ and
+$\max_I|f_j^{(i-1)}|/(i-1)!\le A_{ij}$ for $1\le i,j\le n$. For $x_1,\ldots,x_n\in I$,
+\[
+ |\det[f_j(x_i)]|\le\prod_{i>m}|x_i-x_m|
+ \sum_{\sigma\in S_n}\prod_{i=1}^n A_{i,\sigma(i)},
+\]
+where $S_n$ is the set of permutations of $\{1,\ldots,n\}$.
+\end{lem}
+\begin{pf}
+Repeated points give a zero determinant. Otherwise let
+\[G_{\ell i}=(i-1)!\prod_{m\le i,\ m\ne\ell}(x_\ell-x_m)^{-1}\quad(\ell\le i),\qquad G_{\ell i}=0\quad(\ell>i).\] By (*),
+\[
+ [f_j^{(i-1)}(\xi_{ij})]_{ij}=
+ \begin{pmatrix}G_{11}&0&\ldots\\G_{12}&G_{22}&\ldots\\ \vdots&\vdots&\ddots\end{pmatrix}
+ [f_j(x_i)]_{ij}.
+\]
+Taking determinants and expanding the left side gives
+\eqn{|\det[f_j(x_i)]|
+ &\le\prod_i|G_{ii}|^{-1}\sum_{\sigma\in S_n}\prod_i|f_{\sigma(i)}^{(i-1)}(\xi_{i,\sigma(i)})|\\
+ &\le\prod_i\frac{\prod_{m<i}|x_i-x_m|}{(i-1)!}
+ \sum_{\sigma\in S_n}\prod_i (i-1)!\,A_{i,\sigma(i)} .}
+Cancel the factorials.
+\end{pf}
+\begin{lem}{Derivatives of monomials}
+Let $k\ge1$, $I\subseteq[0,N]$ closed and $f\in C^k(I)$ with $\max_I|f^{(i)}|/i!\le X\delta^i$ for $0\le i\le k$, $X>0$, $\delta\ge1/N$. For $\vj=(j_1,j_2)\in\Z_{\ge0}^2$, put $f_{\vj}(x)=x^{j_1}f(x)^{j_2}$. Then
+\[
+ \max_I\left|\frac{f_{\vj}^{(i-1)}}{(i-1)!}\right|\le(2N)^{j_1}((k+1)X)^{j_2}\delta^{i-1}
+ \quad(1\le i\le k+1).
+\]
+\end{lem}
+\step{Exercise sheet 6}Prove Lemma 3.5.
+\begin{pf}[Proof of Lemma 3.2]
+List the lattice points as $\vz_1,\ldots,\vz_t$, with $\vz_i=(x_i,f(x_i))$. By Lemma 3.3 it suffices to show $\rk A<D$ for $A=[\vz_i^{\vj}]$. Otherwise take the first $D$ rows, after relabelling, giving a nonzero determinant $\Delta$. It is integral, so $|\Delta|\ge1$. But Lemma 3.5 with $k=D-1$ gives $A_{i,\vj}=(2N)^{j_1}(DX)^{j_2}\delta^{i-1}$. By Lemma 3.4, writing $b=\binom D2$,
+\eqn{1\le|\Delta|&=|\det[f_{\vj}(x_i)]|\le\prod_{i>m}|x_i-x_m|\sum_{\sigma}\prod_i A_{i,\sigma(i)}\\
+ &\le |I|^b D!\,(2N)^{J_1}(DX)^{J_2}\delta^b,}
+where $\sigma$ runs over bijections from $\{1,\ldots,D\}$ to $S(\M)$. Hence
+\[
+ |I|\ge D^{-D/b}\delta^{-1}((2N)^{J_1}(DX)^{J_2})^{-1/b}.
+\]
+Since $D^{-2/(D-1)}\ge1/4$ this contradicts the hypothesis.
+\end{pf}
+\topic{Lemma 3.2$^*$}
+Under the derivative hypotheses of Lemma 3.2 the lattice points on the graph lie in the union of at most
+\[
+ 4\delta|I|\big((2N)^{J_1}(DX)^{J_2}\big)^{1/\binom D2}+1
+\]
+curves $V(P)$ with $0\ne P\in\Span_\R\M$. This improves on the trivial $|I|+1$ when the coefficient of $|I|$ is small.
+\begin{pf}
+Order the points by $x_1<\cdots<x_t$ and set $n_0=1$, assuming $t>0$. Starting at $n_\ell$, choose the largest $n_{\ell+1}$ such that all $\vz_i$ with $n_\ell\le i<n_{\ell+1}$ are covered by one such curve. Stop at $n_{T+1}=t+1$. There are $T+1$ curves. For $\ell<T$ the block including $\vz_{n_{\ell+1}}$ cannot be so covered. Lemma 3.2 gives
+\[
+ |I|\ge\sum_{\ell=0}^{T-1}(x_{n_{\ell+1}}-x_{n_\ell})
+ \ge\tfrac T4\delta^{-1}((2N)^{J_1}(DX)^{J_2})^{-1/\binom D2}.
+\]
+Rearrange to bound $T$.
+\end{pf}
+\begin{thm}{Bézout}
+For nonconstant $F,G\in\R[x,y]$ with no common nonconstant factor, the number of common real zeros, counted with intersection multiplicities, is at most $\deg F\deg G$. In particular this applies if $F$ is irreducible and $F\nmid G$.
+\end{thm}
+
+
+% pp. 74--80
+\section{Partitioning an algebraic graph}
+\begin{lem}{Level sets of derivatives}
+Let $F$ be real irreducible of degree $d$ with $F_y\not\equiv0$. On a closed interval $I$ let $f\in C^\infty(I)$ satisfy $F(x,f(x))=0$. If $k\ge1$ and $f$ is not a polynomial of degree at most $k$, then for each $c\in\R\setminus\{0\}$,
+$\#\{x\in I:f^{(k)}(x)=c\}\le2kd^2$.
+\end{lem}
+\begin{pf}
+We show inductively that for some polynomial $H_k$ of degree at most $D_k=(k-1)(2d-3)+d-1$,
+\[
+ H_k(x,f(x))+F_y(x,f(x))^{2k-1}f^{(k)}(x)=0 .\tag{*}
+\]
+For $k=1$ use $F_x+F_y f'=0$, so $H_1=F_x$. Differentiate (*) along the graph to obtain
+\eqn{0={}&(H_k)_x+(H_k)_yf'+F_y^{2k-1}f^{(k+1)}\\
+ &+(2k-1)F_y^{2k-2}f^{(k)}(F_{xy}+F_{yy}f').}
+Multiply by $F_y^2$ and substitute $F_y f'=-F_x$ and $F_y^{2k-1}f^{(k)}=-H_k$. This gives (*) at $k+1$ with
+\[
+ H_{k+1}=F_y^2(H_k)_x-F_yF_x(H_k)_y
+ -(2k-1)H_k(F_{xy}F_y-F_{yy}F_x).
+\]
+Its degree is at most $D_k+2d-3=D_{k+1}$.
+Let $R_c=H_k+cF_y^{2k-1}$, of degree at most $2kd$. If $f^{(k)}(x)=c$ then $R_c(x,f(x))=0$. Provided $F\nmid R_c$, Bézout bounds the number by $d\cdot2kd$. If $F\mid R_c$, then
+\[
+ 0=R_c(x,f(x))=F_y(x,f(x))^{2k-1}(c-f^{(k)}(x)).
+\]
+As $F_y\not\equiv0$ has lower degree, its zeros on the graph number at most $d(d-1)$ by Bézout. Hence $f^{(k)}=c$ except at finitely many points, and everywhere by continuity. This would make $f$ a polynomial of degree at most $k$.
+\end{pf}
+\begin{lem}{Partition at prescribed thresholds}
+Let $F$ be real irreducible of degree $d\ge2$ and $F(x,f(x))=0$ on a closed interval $I$, with $f\in C^\infty(I)$. For $k\ge1$ and $A_1,\ldots,A_k>0$, partition $I$ into $O(k^2d^2)$ intervals $I_\nu$ such that for each $1\le i\le k$ on each interval either $|f^{(i)}|\le A_i$ throughout or $|f^{(i)}|\ge A_i$ throughout.
+\end{lem}
+\begin{pf}
+If $f$ is not a polynomial of degree at most $k$, order the interior points of
+$\bigcup_{1\le i\le k}\{x:f^{(i)}(x)=\pm A_i\}$ as $x_1<\cdots<x_R$. Here $F_y\not\equiv0$ since a nonzero polynomial in $x$ alone cannot vanish on an interval. Lemma 3.7 gives $R\le\sum_i4id^2=O(k^2d^2)$. With $I=[x_0,x_{R+1}]$ use $I_\nu=[x_\nu,x_{\nu+1}]$ and continuity. If $f$ has degree $h\le k$, derivatives above $h$ vanish and the $h$th is constant. Apply the argument only through $h-1$.
+\end{pf}
+On intervals with small derivatives we use Lemma 3.2$^*$ and Bézout. Otherwise we show the interval is short.
+\begin{lem}{Small derivatives}
+Let $\ell\ge d\ge2$, $I\subseteq[0,N]$ closed, $f\in C^\infty(I)$ and $F(x,f(x))=0$ for a real irreducible polynomial of degree $d$. Suppose $\delta\ge1/|I|$ and
+\[
+ \max_I|f^{(i)}|/i!\le N\delta^i\qquad (0\le i<k=d(\ell-d+1)).
+\]
+For an absolute $c>0$ and $N\ge1$,
+\[
+ \#(\{(x,f(x)):x\in I\}\cap\Z^2)\ll(d\ell)^c N^{(\ell+d)/(k-1)}\delta|I|.
+\]
+For $\ell\ge2d$ the exponent is $1/d+O(1/\ell)$.
+\end{lem}
+\begin{pf}
+Take $i_0$ largest with $x^{d-i_0}y^{i_0}$ occurring in $F$. Put
+\[
+ \M=\{x^{j_1}y^{j_2}:d\le j_1+j_2\le\ell,\ x^{d-i_0}y^{i_0}\nmid x^{j_1}y^{j_2}\}.
+\]
+At degree $h$ we have $j_2=h-j_1$ and either $0\le j_1<d-i_0$ or $h-i_0<j_1\le h$. These give $d-i_0+i_0=d$ choices. Therefore
+\eqn{\#\M&=\sum_{h=d}^\ell d=d(\ell-d+1)=k,\\
+ J_1+J_2&=\sum_{h=d}^\ell dh=\frac{k(\ell+d)}2,\qquad
+ \frac{J_1+J_2}{\binom k2}=\frac{\ell+d}{k-1}.}
+For $\ell\ge2d$ this ratio is $1/d+O(1/\ell)$. This is where we use the range $\ell\ge2d$.
+For $0\ne P\in\Span_\R\M$ one has $F\nmid P$. Otherwise write $P=FG$, let $d'=\deg G$ and take $i'_0$ maximal at degree $d'$ in $G$. Then the term $x^{d+d'-i_0-i'_0}y^{i_0+i'_0}$ cannot cancel, but is divisible by the excluded monomial.
+By Lemma 3.2$^*$ the lattice points are covered by at most
+\[
+ 4\delta|I|\big((2N)^{J_1}(kN)^{J_2}\big)^{1/\binom k2}+1
+ \ll\delta|I|(kN)^{(\ell+d)/(k-1)}
+\]
+such curves. Each meets $V(F)$ in at most $d\ell$ points by Bézout. Since $(\ell+d)/(k-1)\le4$, summing gives the stated bound.
+\end{pf}
+\begin{lem}{A large derivative forces a short interval}
+Let $k\ge1$, $0<\delta<1$, $X>0$, $I$ a closed bounded interval and $f\in C^k(I)$. If $\max_I|f^{(i)}|/i!\le X\delta^i$ for $0\le i<k$ and $\min_I|f^{(k)}|/k!\ge X\delta^k$, then $|I|\le2/\delta$.
+\end{lem}
+\begin{pf}
+Write $I=[a,b]$. For some $\xi\in I$, Taylor gives
+\[
+ f(b)-f(a)=\sum_{i=1}^{k-1}\frac{f^{(i)}(a)}{i!}(b-a)^i+
+ \frac{f^{(k)}(\xi)}{k!}(b-a)^k .
+\]
+Thus $X\delta^k|I|^k\le2X+X\sum_{i=1}^{k-1}\delta^i|I|^i$. Set $\lambda=\delta|I|$. If $\lambda>2$, then
+$\lambda^k\le2+(\lambda^k-\lambda)/(\lambda-1)\le2+\lambda^k-\lambda$, a contradiction.
+\end{pf}
+
+
+% pp. 81--90
+\section{Number of lattice points on a curve}
+\begin{thm}{Graphs of bounded slope}
+Let $d\ge2$, $N$ sufficiently large in terms of $d$, $I=[0,N]$ and $f\in C^\infty(I)$ with $|f'|\le1$. Suppose $F(x,f(x))=0$ on $I$ for a real irreducible $F$ of degree $d$. Then
+\[
+ \#(\{(x,f(x)):x\in I\}\cap\Z^2)\le(\log N)^{O(d)}N^{1/d}.
+\]
+\end{thm}
+\begin{pf}
+For real $N>1$ let $g(N)$ be the supremum of this count over closed intervals $I\subseteq[0,N]$ of length at least one and all such graphs of degree $d$. Use the maximum of this supremum and $2$ to include shorter intervals, and set $g(N)=2$ for $0\le N\le1$.
+\step{Claim 1}For each integer $\ell\ge2d$ there is $K=K(d,\ell)$ with $2\le K\le\ell^{O(1)}$ such that
+\[
+ g(N)\le K^{O(d)}N^{1/d+O(1/\ell)}+K g(K^{-2d}N).
+\]
+The implied constants are absolute.
+\step{Iteration}First suppose the claim. Write $K\le\ell^{c_0}$ and the first term as $K^{c_1d}N^a$ with $a=1/d+c_2/\ell$, $c_i>0$ absolute. Take $\ell=\lceil\log N\rceil\ge2d$ and keep it fixed. Applying the claim twice gives
+\[
+ g(N)\le K^{c_1d}N^a(1+K^{1-2da})+K^2g(K^{-4d}N).
+\]
+Inductively,
+\[
+ g(N)\le K^{c_1d}N^a\sum_{j=0}^{n-1}K^{j(1-2da)}+K^ng(K^{-2nd}N).
+\]
+The ratio is at most $1/2$. Choose $n$ minimal with $K^{2nd}\ge N$, so $K^{2nd}<K^{2d}N$ and $K^n<K N^{1/(2d)}$. Consequently
+\[
+ g(N)\le2K^{c_1d}N^a+2K N^{1/(2d)}
+ \ll\ell^{O(d)}N^{1/d+c_2/\ell}\ll(\log N)^{O(d)}N^{1/d}.
+\]
+\step{Proof of Claim 1}Let $X=|I|\ge1$. Translating $f$ by an integer does not change the lattice count or the degree and irreducibility of its equation. Since the oscillation is at most $X$, we can arrange $\max_I|f|\le X$ by centring the range to within $1/2$. Translate the left endpoint horizontally by its integer part when needed, so $I\subseteq[0,X+1]$.
+Put $k=d(\ell-d+1)$ and fix $1/X<\delta<1$ for now. Apply Lemma 3.8 with $A_i=X\delta^i i!$ for $1\le i<k$. This gives $O(k^2d^2)$ intervals $I_\nu$. For each $i<k$, either $|f^{(i)}|/i!\le X\delta^i$ throughout $I_\nu$ or the reverse inequality holds throughout. The first alternative always holds at $i=0$.
+\begin{enumerate}
+\item If $|I_\nu|\ge1/\delta$ and every derivative satisfies the upper bound, Lemma 3.9 with $N$ there replaced by $X+1\le2X$ gives a count
+$\ll(d\ell)^c X^{1/d+O(1/\ell)}\delta|I_\nu|$.
+\item Otherwise $|I_\nu|<1/\delta$, or there is a least $1\le k_0<k$ where the upper bound fails. In the latter case the first $k_0$ bounds and the lower bound at $k_0$ give $|I_\nu|\le2/\delta$ by Lemma 3.10.
+\end{enumerate}
+For a short interval translate horizontally by the integer part of its left endpoint. It lies in $[0,2/\delta+1]\subset[0,3/\delta]$. Summing and taking $K$ an integer of size $c_1' d^4\ell^2$ large enough to dominate the number of pieces gives
+\[
+ \#(\{(x,f(x)):x\in I\}\cap\Z^2)
+ \ll(d\ell)^c X^{1/d+O(1/\ell)}\delta X+K g(3/\delta).
+\]
+Here the coefficient of $g$ can be taken to be exactly $K$. If $3K^{2d}<X$, choose $\delta=3K^{2d}/X$. This bounds the count by
+$K^{O(d)}N^{1/d+O(1/\ell)}+K g(N/K^{2d})$.
+If $X\le3K^{2d}$ use the trivial bound $X+1\le3K^{2d}+1$. This proves the claim.
+\end{pf}
+\step{Exercise}Deduce the same bound on any closed subinterval of $[0,N]$.
+\topic{Components of a real algebraic curve}
+Let $V=V(F)$, $F$ real irreducible of degree $d\ge2$. Assume both $F_x,F_y$ are nonzero polynomials. If, for instance, $F_y\equiv0$, the count is
+$(\floor N+1)\#\{x\in[0,N]\cap\Z:F(x)=0\}=0$
+by irreducibility. Put
+\[
+ \operatorname{Sing}(V)=\{(x,y):F(x,y)=F_x(x,y)=F_y(x,y)=0\}.
+\]
+By the implicit function theorem and finiteness of the components of a real algebraic set and its semialgebraic smooth locus,
+$V\setminus\operatorname{Sing}(V)=\bigsqcup_i C_i$
+with each $C_i$ diffeomorphic to $\R$ or $S^1$. Thus in the square we count the singular points and the pieces $C_i\cap[0,N]^2$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[scale=.84]
+\draw[fill=sage!45] (0,0) rectangle (4,3);
+\draw[thick,pine] (-.5,.4) ..controls (1.1,2.4) and (1.8,.4)..(4.5,2.7);
+\fill[rust] (0,.912) circle(2pt);
+\node at (2,-.55){boundary};
+\end{scope}
+\begin{scope}[xshift=5.84cm]
+\draw[->,thin] (-1.75,1.3)--(1.75,1.3);
+\draw[->,thin] (0,0)--(0,2.7);
+\draw[pine,domain=-1.52:1.52,samples=60] plot (\x,{1.3+.64*\x+.11*\x*\x});
+\draw[berry,domain=-1.52:1.52,samples=60] plot (\x,{1.3-.64*\x+.11*\x*\x});
+\draw[rust] (0,1.3) circle (.56);\fill[rust] (0,1.3) circle (2pt);
+\node at (0,-.46){singular point};
+\end{scope}
+\begin{scope}[shift={(9.08,0)}]
+\draw[fill=sage!45] (0,0) rectangle (3.36,2.52);
+\draw[pine] (1.68,1.26) ellipse (1.26 and .8);
+\draw[berry,dashed] (.42,.33)--(.42,2.2);
+\fill[rust] (.42,1.26) circle (2pt);\node at (1.68,-.46){interior loop};
+\end{scope}
+\end{fig}\captext{Three ways a component can meet the square. A small circle counts branches through a singularity. A vertical tangent detects a closed loop.}\end{minipage}\par
+\step{Local fact}For $\ve p\in V$ there are at most $2d$ indices $i$ with $\ve p\in\overline{C_i}$. Translate $\ve p$ to the origin and expand $F=F_d+F_{d-1}+\cdots+F_r$ in homogeneous parts, $F_r$ the lowest nonzero term. For instance $F_r=(x-y)y$ gives the tangent directions $y=x$ and $y=0$. Each incident component meets every sufficiently small circle around $\ve p$ by connectedness. Choose such a circle with no common component with $F$. Bézout gives at most $2d$ intersections.
+\par
+For components meeting the square, count the following possibilities.
+\begin{enumerate}
+\item The closure meets the boundary. The four sides meet $V$ in at most $4d$ points, giving $\le8d^2$ indices.
+\item A component ends at a singularity. Bézout gives $\#\operatorname{Sing}(V)\le d(d-1)$, hence at most $2d^3$ indices.
+\item A component is a loop in the interior. At a coordinate extremum $F_x$ or $F_y$ vanishes. The count is at most $2d(d(d-1)+d(d-1))\le4d^3$.
+\end{enumerate}
+A component whose closure avoids the boundary and singularities and stays inside the square is compact and thus a loop. The total is $O(d^3)$.
+\begin{pf}[Proof of Theorem 3.1]
+Take such a component, say $C_1$. Remove its points on $V(F_x)\cup V(F_y)$, of cardinality $O(d^2)$. If $F_x\pm F_y$ are nonzero polynomials, also remove their zero sets on $C_1$. By Bézout this removes at most $2d(d-1)$ additional points. An identically zero combination gives equality of the absolute values, requiring no cut. Each remaining arc satisfies throughout either $|F_x|\le|F_y|$ or $|F_x|\ge|F_y|$.
+Consider the first case, interchanging variables for the other. The implicit function theorem gives locally $y=f_j(x)$ with
+\[
+ f_j'(x)=-\frac{F_x(x,f_j(x))}{F_y(x,f_j(x))},\qquad |f_j'(x)|\le1 .
+\]
+On a connected arc the tangent $(F_y,-F_x)$ has both coordinates of fixed nonzero sign. Thus projection onto $x$ is one-to-one and the local graphs form one monotone graph. Its restriction to the square has interval domain. For an open endpoint apply Theorem 3.11 on a compact subinterval containing all the finitely many lattice points under consideration. Each of the $O(d^2)$ arcs contributes at most $(\log N)^{O(d)}N^{1/d}$. Including the removed points and singularities gives
+\[
+ \ll d^2+d^3\big(O(d^2)+d^2(\log N)^{O(d)}N^{1/d}\big)
+ \ll d^5(\log N)^{O(d)}N^{1/d}.
+\]
+Absorb the polynomial factor for $N$ sufficiently large in terms of $d$.
+\end{pf}
+\begin{thm}{Bombieri--Pila for strictly convex graphs}
+Let $k\ge2$, $D=(k+1)(k+2)/2$ and $f:[0,N]\to[0,N]$ be strictly convex. If $f\in C^D([0,N])$ and $f^{(D)}(x)\ne0$ throughout, then
+\[
+ \#(\{(x,f(x)):x\in[0,N]\}\cap\Z^2)
+ \ll_k N^{1/2+8/(3(k+3))+o(1)} .
+\]
+The implied constant depends only on $k$.
+\end{thm}
+\step{Exercise}The proof is left to the next exercise sheet.
+
+
+% pp. 91--101
+\chapter{Roth's theorem on Diophantine approximation}
+\begin{thm}{Roth, 1955}
+Let $\alpha\in\R$ be algebraic. For each $\delta>0$ the set
+\[
+ \left\{(a,q)\in\Z^2_{\pr}:q>0,\quad\left|\alpha-\frac aq\right|<\frac1{q^{2+\delta}}\right\}
+\]
+is finite.
+\end{thm}
+\begin{pf}[Reduction to algebraic integers]
+Let $f(T)=a_nT^n+\cdots+a_0\in\Z[T]$ be a primitive minimal polynomial of $\alpha$. Then $a_n\alpha$ is a root of
+$T^n+\sum_{j=0}^{n-1}a_n^{n-1-j}a_jT^j$ and hence an algebraic integer. For $q$ sufficiently large,
+\[
+ \left|\alpha-\frac aq\right|<q^{-2-2\eps}\quad\Longrightarrow\quad
+ \left|a_n\alpha-\frac{a_na}{q}\right|<|a_n|q^{-2-2\eps}<q^{-2-\eps}.
+\]
+Reducing the fraction only decreases the denominator, and multiplication by $a_n$ preserves distinctness. Take $2\eps=\delta$.
+\end{pf}
+\section{The index of a polynomial}
+For a real algebraic integer $\alpha$ with minimal polynomial $T^n+a_{n-1}T^{n-1}+\cdots+a_0$, put $H(\alpha)=\max\{1,|a_{n-1}|,\ldots,|a_0|\}$. Write
+\[
+ J=J(r_1,\ldots,r_m)=\{0,\ldots,r_1\}\times\cdots\times\{0,\ldots,r_m\},
+\]
+\[
+ P(x_1,\ldots,x_m)=\sum_{\vj\in J}c(\vj)x_1^{j_1}\cdots x_m^{j_m},
+ \qquad\norm P=\max_{\vj\in J}|c(\vj)|,\quad c(\vj)\in\R .
+\]
+For $\ve k=(k_1,\ldots,k_m)\in\Z_{\ge0}^m$, set
+\[
+ P^{[\ve k]}=\frac1{k_1!\cdots k_m!}
+ \frac{\partial^{k_1+\cdots+k_m}P}{\partial x_1^{k_1}\cdots\partial x_m^{k_m}} .
+\]
+In particular $P(\vx+\vy)=\sum_{\ve k\in J}P^{[\ve k]}(\vx)y_1^{k_1}\cdots y_m^{k_m}$.
+\begin{lem}{Normalized derivatives}
+For every $\ve k\in\Z_{\ge0}^m$ the following hold.
+\begin{enumerate}
+\item If $P\in\Z[x_1,\ldots,x_m]$ then $P^{[\ve k]}\in\Z[x_1,\ldots,x_m]$.
+\item $\deg_{x_i}P^{[\ve k]}\le\deg_{x_i}P-k_i$ when $k_i\le\deg_{x_i}P$, and the derivative vanishes otherwise. We use $\deg0=-\infty$.
+\item $\norm{P^{[\ve k]}}\le2^{r_1+\cdots+r_m}\norm P$.
+\end{enumerate}
+\end{lem}
+\step{Exercise}Use differentiation and binomial coefficients. In (2) equality need not hold for mixed derivatives, since another differentiation can kill a term of maximal $x_i$-degree.
+\par
+For $\ve\alpha\in\R^m$ and $\ve s=(s_1,\ldots,s_m)\in\N^m$ the \emph{index} of $0\ne P$ at $\ve\alpha$ is
+\[
+ \operatorname{ind}_{\ve s}(P,\ve\alpha)=\operatorname{ind}_{\ve s}(P)
+ =\min\left\{\sum_{i=1}^m\frac{k_i}{s_i}:P^{[\ve k]}(\ve\alpha)\ne0,\ \ve k\in J\right\}.
+\]
+The zero polynomial has index $+\infty$.
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\begin{scope}[xscale=1.03,yscale=.91]
+\fill[sage] (0,0)--(6,0)--(0,3)--cycle;
+\draw[->] (-.25,0)--(7,0) node[below]{$k_1$};
+\draw[->] (0,-.25)--(0,4.7) node[left]{$k_2$};
+\foreach \x in {0,...,6}{\foreach \y in {0,...,4}{
+\pgfmathtruncatemacro{\s}{\x+2*\y}
+\ifnum\s<6 \draw[pine,fill=white] (\x,\y) circle (2pt);\else\fill[blueink!45] (\x,\y) circle(1.45pt);\fi}}
+\draw[berry] (0,3)--(6,0);
+\fill[rust] (2,2) circle (3pt);
+\draw[<-,rust] (2.12,2.1)--(3.2,3.55) node[right]{$P^{[(2,2)]}(\ve\alpha)\ne0$};
+\node[left] at (0,3){$3$};\node[below] at (6,0){$6$};
+\end{scope}
+\end{fig}\captext{For $\ve s=(6,3)$ each open circle denotes a vanishing Taylor coefficient. The marked term has weight $2/6+2/3=1$, so the index is exactly one.}\end{minipage}\par
+\newcommand{\ind}{\operatorname{ind}}
+\begin{lem}{Rules for the index}
+At a fixed point and for $\ve s\in\N^m$,
+\eqn{(i)\quad &\ind_{\ve s}(P^{[\ve k]})\ge\ind_{\ve s}(P)-\sum_i k_i/s_i,\\
+(ii)\quad &\ind_{\ve s}(P_1+P_2)\ge\min\{\ind_{\ve s}(P_1),\ind_{\ve s}(P_2)\},\\
+(iii)\quad &\ind_{\ve s}(P_1P_2)=\ind_{\ve s}(P_1)+\ind_{\ve s}(P_2).}
+\end{lem}
+\step{Exercise sheet}Prove these assertions.
+\begin{lem}{Powers of an algebraic integer}
+Let $\alpha$ be an algebraic integer of degree $n$. For every $\ell\ge0$,
+\[
+ \alpha^\ell=\sum_{j=0}^{n-1}a_j^{(\ell)}\alpha^j,\qquad
+ a_j^{(\ell)}\in\Z,\quad |a_j^{(\ell)}|\le(H(\alpha)+1)^\ell .
+\]
+\end{lem}
+\begin{pf}[Beginning of the proof]
+Since $\alpha^n=-a_{n-1}\alpha^{n-1}-\cdots-a_0$, the assertion holds for $0\le\ell\le n$. Complete the induction as an exercise.
+\end{pf}
+\begin{lem}{Counting small weights}
+For $r_1,\ldots,r_m\in\N$ and $\lambda>0$,
+\[
+ \#\left\{\ve k\in J:\sum_{i=1}^m\frac{k_i}{r_i}\le\tfrac12(m-\lambda)\right\}
+ \le\frac{\sqrt{2m}}{\lambda}(r_1+1)\cdots(r_m+1).
+\]
+\end{lem}
+\step{Exercise}Use induction on $m$.
+\section{Construction of the auxiliary polynomial}
+\begin{thm}{A high index at the algebraic point}
+Let $0<\eps<1$, $\alpha$ an algebraic integer of degree $n$, $m>8n^2\eps^{-2}$ an integer and $r_1,\ldots,r_m\in\N$. There exists $0\ne P\in\Z[x_1,\ldots,x_m]$ with $\deg_{x_h}P\le r_h$ such that
+\[
+ \ind_{\vr}(P,(\alpha,\ldots,\alpha))\ge\tfrac m2(1-\eps),\qquad
+ \norm P\le(4(H(\alpha)+1))^{r_1+\cdots+r_m}.
+\]
+\end{thm}
+\begin{pf}
+Write $P=\sum_{\vj\in J}c(\vj)x_1^{j_1}\cdots x_m^{j_m}$ with $N=\#J=\prod_i(r_i+1)$ unknown integers $c(\vj)$. Require $P^{[\ve k]}(\alpha,\ldots,\alpha)=0$ whenever $\sum_i k_i/r_i\le(m-m\eps)/2$. By Lemma 4.4,
+\eqn{P^{[\ve k]}(\alpha,\ldots,\alpha)
+ &=\sum_{\vj\ge\ve k}\binom{j_1}{k_1}\cdots\binom{j_m}{k_m}c(\vj)
+ \alpha^{(j_1-k_1)+\cdots+(j_m-k_m)}\\
+ &=\sum_{h=0}^{n-1}\alpha^h
+ \underbrace{\sum_{\vj\ge\ve k}\left(\prod_i\binom{j_i}{k_i}\right)c(\vj)
+ a_h^{(\sum_i(j_i-k_i))}}_{Q_{\ve k,h}} .}
+All sums are over $J$ with coordinatewise inequalities. Independence of $1,\alpha,\ldots,\alpha^{n-1}$ over $\Q$ makes the vanishing equivalent to $Q_{\ve k,0}=\cdots=Q_{\ve k,n-1}=0$. Since $\binom{j_i}{k_i}\le2^{r_i}$ and $\sum_i(j_i-k_i)\le\sum_i r_i$, the integral coefficients are bounded by $H=(2(H(\alpha)+1))^{r_1+\cdots+r_m}$.
+Lemma 4.5 with $\lambda=m\eps$ bounds the number of such $\ve k$ by
+\[
+ \frac{\sqrt{2m}}{m\eps}N=\frac{\sqrt2}{\sqrt m\,\eps}N<\frac N{2n}.
+\]
+Each gives $n$ equations, so the total $M$ is less than $N/2$. Apply Theorem 4.7 below to obtain a nonzero solution with
+\[
+ 0<\max_{\vj\in J}|c(\vj)|\le(NH)^{M/(N-M)}\le NH
+ \le(4(H(\alpha)+1))^{r_1+\cdots+r_m},
+\]
+using $r_i+1\le2^{r_i}$. This gives the desired index and coefficient bound.
+\end{pf}
+\begin{thm}{Siegel's lemma}
+Let $N>M$, $A=(a_{ij})\in M_{M\times N}(\Z)$ with $\max|a_{ij}|\le H$, $H\ge1$. There is $\vx\in\Z^N$ such that $A\vx=0$ and $0<\max_i|x_i|\le(NH)^{M/(N-M)}$.
+\end{thm}
+\begin{pf}
+For $i\le M$ set $L_i(\vx)=\sum_j a_{ij}x_j$, $-C_i=\sum_j\min(a_{ij},0)$ and $D_i=\sum_j\max(a_{ij},0)$. Thus $0\le C_i+D_i\le NH$. For $\vy\in[0,B]^N\cap\Z^N$, $B\in\N$, we have $-C_iB\le L_i(\vy)\le D_iB$. There are at most
+$\prod_i(D_iB+C_iB+1)\le(NHB+1)^M$
+possible images. Take $B=\floor{(NH)^{M/(N-M)}}$. Then $(B+1)^{N-M}>(NH)^M$ and hence $(B+1)^N>(NHB+1)^M$. Two distinct points $\vy_1,\vy_2$ have equal images. Take $\vx=\vy_1-\vy_2\in[-B,B]^N$.
+\end{pf}
+\section{Transferring the index to rational points}
+Keep the notation $J$, $P^{[\ve k]}$, $\norm P$ and $\ind_{\vr}$ from above. In particular the weights here are $k_h/r_h$.
+\begin{thm}{Lower bound for the index}
+Let $0<\delta<1/20$, $0<\eps<\delta/100$ and $\alpha$ an algebraic integer of degree $n$. Suppose $a_h/q_h\in\Q$, $q_h>0$, satisfy
+\[
+ \left|\alpha-\frac{a_h}{q_h}\right|<q_h^{-2-\delta},\qquad
+ q_h^\eps>64(H(\alpha)+1)\max\{1,|\alpha|\}.
+\]
+If $m>8n^2\eps^{-2}$ and $r_h\in\N$ satisfy
+$r_1\log q_1\le r_h\log q_h\le(1+\eps)r_1\log q_1$ for every $h$, then the polynomial of Theorem 4.6 satisfies
+\[
+ \ind_{\vr}\left(P,\left(\frac{a_1}{q_1},\ldots,\frac{a_m}{q_m}\right)\right)\ge\frac{\delta m}{8}.
+\]
+\end{thm}
+\begin{pf}
+Write $\ve\alpha=(\alpha,\ldots,\alpha)$, $\vz=(a_1/q_1,\ldots,a_m/q_m)$ and $R=r_1+\cdots+r_m$. Fix $\ve k$ with $\sum_h k_h/r_h<\delta m/8$ and let $T=P^{[\ve k]}$. It suffices to show $T(\vz)=0$. By Lemma 4.2 and Theorem 4.6, $T$ is integral, $\deg_{x_h}T\le r_h$ and $\norm T\le(8H(\alpha)+8)^R$. For $\ve i\in J$,
+\eqn{|T^{[\ve i]}(\ve\alpha)|&\le2^R\norm{T^{[\ve i]}}\max(1,|\alpha|)^R\\
+ &\le\big[(32H(\alpha)+32)\max(1,|\alpha|)\big]^R .}
+By Lemma 4.3,
+\[
+ \ind_{\vr}(T,\ve\alpha)\ge\ind_{\vr}(P,\ve\alpha)-\sum_h k_h/r_h
+ >\tfrac m2(1-\eps-\delta/4)>\tfrac m2(1-\delta/3).
+\]
+Put $\beta_h=\alpha-a_h/q_h$. Taylor expansion gives
+\[
+ T(\vz)=\sum_{\substack{\ve i\in J\\\sum i_h/r_h>m(1-\delta/3)/2}}
+ T^{[\ve i]}(\ve\alpha)(-\beta_1)^{i_1}\cdots(-\beta_m)^{i_m}.
+\]
+For any nonzero product here, putting $D=q_1^{r_1}\cdots q_m^{r_m}$,
+\eqn{-\log|\beta_1^{i_1}\cdots\beta_m^{i_m}|
+ &>(2+\delta)\sum_h(i_h/r_h)(r_h\log q_h)\\
+ &>(1+\delta/2)(1-\delta/3)m r_1\log q_1\\
+ &\ge\frac{(1+\delta/2)(1-\delta/3)}{1+\eps}\log D
+ >(1+\eps)\log D .}
+The last step uses $\delta<1/20$, $\eps<\delta/100$. Thus each product has modulus less than $D^{-1-\eps}$. As $\#J\le2^R$,
+\[
+ |D T(\vz)|\le 2^R\big[(32H(\alpha)+32)\max(1,|\alpha|)\big]^R D^{-\eps}<1 .
+\]
+But $DT(\vz)\in\Z$ by the degree bounds. Hence it vanishes.
+\end{pf}
+
+
+% pp. 101--115
+\section{Wronskians and an upper bound for the index}
+Write $\Delta=\partial_{x_1}^{i_1}\cdots\partial_{x_m}^{i_m}$ and $\operatorname{ord}(\Delta)=i_1+\cdots+i_m$. For $\operatorname{ord}(\Delta_i)\le i-1$ and sufficiently differentiable functions $\varphi_1,\ldots,\varphi_h$ of $x_1,\ldots,x_m$, the determinant $\det[\Delta_i\varphi_j]_{1\le i,j\le h}$ is a \emph{generalized Wronskian}.
+\begin{prop}{A nonzero Wronskian}
+Let $m\ge1$, $h\ge1$ and $\varphi_j\in\Q(x_1,\ldots,x_m)$ be linearly independent over $\Q$. Then there exist operators as above with $\det[\Delta_i\varphi_j]\ne0$.
+\end{prop}
+\begin{pf}
+Induct on $m$. For $m=1$ the ordinary Wronskian with $\Delta_i=d^{i-1}/dx_1^{i-1}$ is nonzero (exercise). Assume the result for $m-1$ and use induction on $h$ in $m$ variables. The case $h=1$ uses the identity operator.
+First we can assume $\varphi_1=1$. Indeed put $\widehat\varphi_j=\varphi_j/\varphi_1$. Each $\Delta_i\widehat\varphi_j$ is a linear combination of derivatives of $\varphi_j$ of order at most $i-1$, with rational function coefficients depending on $\varphi_1$ but independent of $j$. By multilinearity in the rows a nonzero determinant for the quotients forces a nonzero summand for the original functions.
+\par
+If all functions are independent of $x_1$, apply the hypothesis for $m-1$. Otherwise relabel the variables and the functions after the first so that $\partial_{x_1}\varphi_h\ne0$. If
+$\partial_{x_1}(c_2\varphi_2+\cdots+c_h\varphi_h)=0$
+for rational $c_j$ not all zero, arrange $c_2=1$ by relabelling and scaling. Replace $\varphi_2$ by this combination. The determinant is unchanged by the column addition. Continuing, choose a basis with
+\[
+ \partial_{x_1}\varphi_1=\cdots=\partial_{x_1}\varphi_{k_1}=0
+\]
+and with the derivatives of the remaining functions independent over $\Q$. Here $1\le k_1<h$. The first $k_1$ functions are rational functions of $x_2,\ldots,x_m$. By induction obtain operators $\widehat\Delta_i$ of orders at most $i-1$ on this block with
+$W_1=\det[\widehat\Delta_i\varphi_j]_{i,j\le k_1}\ne0$.
+For the remaining block use induction on $h$ to choose operators of orders at most $i-k_1-1$ with
+$W_2=\det[\widehat\Delta_i\partial_{x_1}\varphi_j]_{i,j>k_1}\ne0$.
+Put $\Delta_i=\widehat\Delta_i$ on the first block and $\Delta_i=\widehat\Delta_i\partial_{x_1}$ on the second. Their orders are at most $i-1$ and the lower left block is zero. The determinant is $W_1W_2\ne0$.
+\end{pf}
+\rem
+For a nonreal algebraic number $\alpha=\lambda+i\beta$, $\beta\ne0$, finiteness in Roth's theorem is immediate from $|\beta|\le|\alpha-a/q|<q^{-2-\delta}$.
+\begin{thm}{Upper bound for the index}
+Let $m\in\N$, $0<\eps<1/12$ and
+\[
+ \omega=\omega(m,\eps)=24\cdot2^{-m}\left(\frac{\eps}{12}\right)^{2^{m-1}} .
+\]
+Let $r_h,q_h\in\N$ satisfy $\omega r_h\ge r_{h+1}$ for $h<m$ and
+$q_h^{r_h}\ge q_1^{r_1}$, $q_h^\omega\ge2^{3m}$ for $1\le h\le m$.
+If $0\ne P\in\Z[x_1,\ldots,x_m]$ has $\deg_{x_h}P\le r_h$ and $\norm P\le q_1^{\omega r_1}$, then for $\gcd(a_h,q_h)=1$,
+\[
+ \ind_{\vr}\left(P,\left(\frac{a_1}{q_1},\ldots,\frac{a_m}{q_m}\right)\right)\le\eps .
+\]
+\end{thm}
+\topic{Idea in two variables}
+Write $P=\varphi_0(x_2)+\varphi_1(x_2)x_1+\cdots+\varphi_r(x_2)x_1^r$. After taking independent factors, form a nonzero determinant $W=U(x_2)V(x_1)$ from Wronskians of the coefficient functions and the corresponding polynomials in $x_1$. A large order of vanishing for $P$ forces a large order for $W$, hence for $V$ at $a_1/q_1$ or $U$ at $a_2/q_2$. In the first case $(q_1x_1-a_1)^\nu\mid V$. If $\norm V<q_1^\nu$, this forces $V=0$, a contradiction.
+\begin{pf}[Proof of Theorem 4.10]
+Induct on $m$. For $m=1$ let $t$ be the multiplicity at $a_1/q_1$, allowing $t=0$. Thus the derivatives of order $<t$ vanish and that of order $t$ does not. Write
+\[
+ P(x)=(x-a_1/q_1)^tT(x)=(q_1x-a_1)^t(q_1^{-t}T(x)),\qquad T\in\Q[x].
+\]
+Gauss's lemma gives $q_1^{-t}T\in\Z[x]$. The leading coefficient then gives $q_1^t\le\norm P\le q_1^{\omega r_1}$. Since $\omega(1,\eps)=\eps$, the index $t/r_1\le\eps$.
+\step{Separation of variables}Let $m\ge2$ and assume the result in fewer variables. Write
+\[
+ P=\sum_{j=1}^k\varphi_j(x_1,\ldots,x_{m-1})\psi_j(x_m)
+\]
+with rational polynomials and $k$ minimal. Taking the powers of $x_m$ gives $k\le r_m+1$. The $\varphi_j$ are independent over $\Q$. Indeed, if $\varphi_k=\sum_{j<k}c_j\varphi_j$, replace $\psi_j$ by $\psi_j+c_j\psi_k$ for $j<k$ to get a shorter expression. The same argument for the $\psi_j$ is an exercise. Proposition 4.9 gives
+\[
+ U_1(x_m)=\det[\psi_j^{(i-1)}(x_m)]\ne0,\quad
+ V_1(x_1,\ldots,x_{m-1})=\det[\widehat\Delta_i\varphi_j]\ne0,
+\]
+where $\widehat\Delta_i$ has multi-index $\ve\tau(i)=(i_1,\ldots,i_{m-1})$ of order at most $i-1$. Put
+\[
+ W_1=\det[\widehat\Delta_i\partial_{x_m}^{j-1}P]_{1\le i,j\le k}.
+\]
+Its $(i,j)$ entry is $\sum_h(\widehat\Delta_i\varphi_h)\psi_h^{(j-1)}$. Thus the matrix is the product of the matrix defining $V_1$ and the transpose of the one defining $U_1$. Consequently $W_1=V_1U_1\ne0$. Normalize the rows and columns to obtain
+\[
+ W=\det[P^{[(\ve\tau(i),j-1)]}]_{i,j\le k}
+ =\frac{W_1}{\prod_{i=1}^k\ve\tau(i)!\prod_{j=1}^k(j-1)!},
+ \qquad\ve\tau(i)!=i_1!\cdots i_{m-1}!.
+\]
+By Lemma 4.2 this is integral. By Gauss's lemma absorb rational constants into the factors so that $W=U(x_m)V(x_1,\ldots,x_{m-1})$ with $U,V$ integral.
+\step{Degree and coefficient bounds}We have $\deg_{x_h}W\le kr_h$, hence $\deg_{x_h}V\le kr_h$ for $h<m$ and $\deg U\le kr_m$. Write $R=\sum_h r_h$. Each entry has at most $2^R$ terms and norm at most $2^R\norm P$. Expanding the determinant gives
+\eqn{\norm W&\le k!\left(2^R\max_{i,j}\norm{P^{[(\ve\tau(i),j-1)]}}\right)^k
+ \le k!(4^R q_1^{\omega r_1})^k\\
+ &\le(8^R q_1^{\omega r_1})^k
+ \le 8^{mr_1k}q_1^{\omega r_1k}\le q_1^{2\omega r_1k}.}
+Here $k!\le2^{kr_m}$ since $k\le r_m+1$, and $q_1^\omega\ge2^{3m}$. The variables are disjoint, so each product of a coefficient of $U$ with one of $V$ occurs without cancellation. Thus $\norm U,\norm V\le\norm W$.
+\step{Index of $V$}Put $\eps_0=\eps^2/12$. Then $2\omega=\omega(m-1,\eps_0)$ and
+$\norm V\le q_1^{\omega(m-1,\eps_0)kr_1}$.
+Apply induction in $m-1$ variables with weights $kr_1,\ldots,kr_{m-1}$. The inequalities on the weights persist because $2\omega\ge\omega$. The denominator inequalities persist on raising to the $k$th power, and $q_h^{2\omega}\ge2^{3(m-1)}$. Writing $\vz=(a_1/q_1,\ldots,a_m/q_m)$ and omitting unused variables, we get
+\[
+ \ind_{k\vr}(V,\vz)\le\eps_0,\qquad
+ \ind_{\vr}(V,\vz)\le k\eps^2/12 .
+\]
+\step{Index of $U$}Since $2\omega\le2\omega(2,\eps)=\omega(1,\eps_0)$,
+\[
+ \norm U\le q_1^{2\omega r_1k}\le q_m^{2\omega r_mk}
+ \le q_m^{\omega(1,\eps_0)r_mk}.
+\]
+Use the one-variable result with weight $kr_m$. This gives $\ind_{r_m}(U,a_m/q_m)\le k\eps^2/12$. Lemma 4.3 now yields
+$\ind_{\vr}(W,\vz)\le k\eps^2/6$.
+\step{Recovering the index of $P$}Put $I=\ind_{\vr}(P,\vz)$. By Lemma 4.3 the index of entry $(i,j)$ is at least
+\eqn{I-\sum_{h<m}\frac{i_h}{r_h}-\frac{j-1}{r_m}
+ &\ge I-\frac{i_1+\cdots+i_{m-1}}{r_{m-1}}-\frac{j-1}{r_m}\\
+ &\ge I-\frac{r_m}{r_{m-1}}-\frac{j-1}{r_m}
+ \ge I-\frac{\eps^2}{24}-\frac{j-1}{r_m},}
+since $\sum_{h<m}i_h\le i-1\le k-1\le r_m$ and $\omega\le\omega(2,\eps)=\eps^2/24$. In each determinant product every column occurs once. Taking the minimum over the permutations, we obtain
+\eqn{\frac{k\eps^2}{6}\ge\ind_{\vr}(W,\vz)
+ &\ge\sum_{j=1}^k\max\left(I-\frac{\eps^2}{24}-\frac{j-1}{r_m},0\right)\\
+ &\ge-\frac{k\eps^2}{24}+\sum_{j=1}^k\max\left(I-\frac{j-1}{r_m},0\right).}
+Consequently
+\[
+ \frac1k\sum_{j=1}^k\max\left(I-\frac{j-1}{r_m},0\right)
+ \le\frac{5\eps^2}{24}<\frac{\eps^2}{4}.
+\]
+If $I\ge(k-1)/r_m$, the average is $I-(k-1)/(2r_m)\ge I/2$, so $I<\eps^2/2<\eps$. Otherwise put $b=\floor{Ir_m}$. The average is now
+\[
+ \frac{b+1}k\left(I-\frac b{2r_m}\right)\ge\frac{I^2r_m}{2k}\ge\frac{I^2}4,
+\]
+using $k\le r_m+1\le2r_m$. Thus $I\le\eps$ in either case.
+\end{pf}
+
+
+% pp. 115--120
+\section{Completion of Roth's theorem}
+\begin{pf}[Proof of Theorem 4.1]
+By the reduction at the start it suffices to treat a real algebraic integer $\alpha$ of degree $n$ and $0<\delta<1/20$. Take $0<\eps<\delta/100$. Suppose
+\[
+ R=\left\{\frac aq\in\Q:\left|\alpha-\frac aq\right|<q^{-2-\delta},
+ \ q>0,\ \gcd(a,q)=1\right\}
+\]
+is infinite. Fix $m>8n^2\eps^{-2}$ and let $\omega=\omega(m,\eps)$ be as in Theorem 4.10. Since bounded denominators give only finitely many such fractions, choose $a_1/q_1\in R$ with
+\eqn{(1)\quad &q_1^\eps>64(H(\alpha)+1)\max\{1,|\alpha|\},\\
+ (2)\quad &q_1^\omega\ge2^{3m},\\
+ (3)\quad &q_1^\omega\ge4^m(H(\alpha)+1)^m.}
+Then choose $a_2/q_2,\ldots,a_m/q_m\in R$ successively with
+\[
+ (4)\qquad\tfrac12\omega\log q_{h+1}\ge\log q_h\qquad(1\le h<m).
+\]
+In particular $q_{h+1}>q_h$. Take $r_1\in\N$ with $\eps r_1\log q_1\ge\log q_m$, and set
+\[
+ r_h=\floor{\frac{r_1\log q_1}{\log q_h}}+1\qquad(2\le h\le m).
+\]
+\step{Checking Theorem 4.8}By (1), $q_h^\eps\ge q_1^\eps$ exceeds the required threshold. Also
+\[
+ r_1\log q_1\le r_h\log q_h\le r_1\log q_1+\log q_h\le(1+\eps)r_1\log q_1.
+\]
+Thus we obtain a nonzero integral polynomial $P$ of the indicated degrees with index at least $\delta m/8$ at $\vz=(a_1/q_1,\ldots,a_m/q_m)$.
+\step{Checking Theorem 4.10}By (2), $q_h^\omega\ge q_1^\omega\ge2^{3m}$. The left inequality above gives $q_h^{r_h}\ge q_1^{r_1}$. Moreover
+\[
+ \frac{r_{h+1}}{r_h}\le
+ \frac{2r_1\log q_1/\log q_{h+1}}{r_1\log q_1/\log q_h}
+ =\frac{2\log q_h}{\log q_{h+1}}\le\omega .
+\]
+Finally by (3),
+\[
+ \norm P\le(4H(\alpha)+4)^{r_1+\cdots+r_m}
+ \le(4H(\alpha)+4)^{mr_1}\le q_1^{\omega r_1}.
+\]
+Thus $\delta m/8\le\ind_{\vr}(P,\vz)\le\eps<\delta/100$, impossible for $m\ge1$. Hence $R$ is finite.
+\end{pf}
+\topic{Effectivity}
+The argument rules out $m$ good approximations with $q_1\ge Q_0(\delta,\alpha,m)$ and sufficiently large gaps between consecutive denominators. As given, it does not count all the solutions or provide an effectively computable $Q_{\rm eff}$ such that every good approximation has $q\le Q_{\rm eff}$. See also \cite{Roth}.
+\topic{Thue's argument before Roth}
+\begin{pf}[Sketch]
+For $\deg\alpha=n$ consider
+\[
+ R=\left\{\frac aq\in\Q:\left|\alpha-\frac aq\right|<q^{-\gamma},
+ \ q>0,\ \gcd(a,q)=1\right\},\qquad \gamma>\frac{n+2}{2}.
+\]
+Fix a small $\eps>0$. As in Theorem 4.6 one constructs an integral polynomial
+$P(x_1,x_2)=P_1(x_1)x_2+P_0(x_1)$, nonzero, with
+\[
+ \partial_{x_1}^jP(\alpha,\alpha)=0\quad(0\le j<L),\quad
+ \norm P\le C(\alpha,\eps)^L,\quad
+ \deg_{x_1}P\le(1+\eps)\tfrac n2 L .
+\]
+Suppose $R$ is infinite. Choose $a_1/q_1\in R$ with $q_1$ sufficiently large in terms of $\alpha,\eps$, then $a_2/q_2\in R$ with $q_2$ sufficiently large relative to $q_1$. Put $\vz=(a_1/q_1,a_2/q_2)$. The coefficient bound controls vanishing at $\vz$. With $L$ chosen so that $\log q_2/\log q_1=L+O(1)$, one obtains for some $0\le j_1\le\eps L$ a polynomial $Q=P^{[(j_1,0)]}$ satisfying
+\[
+ Q(\vz)\ne0,\quad\partial_{x_1}^jQ(\alpha,\alpha)=0\quad(0\le j<L-j_1),
+ \quad\deg_{x_1}Q\le(1+\eps)\tfrac n2L,
+\]
+with $\norm Q\le C'(\alpha,\eps)^L$. Clearing denominators and expanding at $(\alpha,\alpha)$ give, respectively,
+\eqn{q_1^{-(1+\eps)nL/2}q_2^{-1}
+ &\le |Q(\vz)|\\
+ &\le C''(\alpha,\eps)^L\left(q_1^{-\gamma(1-\eps)L}+q_2^{-\gamma}\right).}
+The $q_2^{-1}$ in the lower bound comes from the linear dependence on $x_2$. Taking logarithms, dividing by $L\log q_1$, and letting first $L$, then $q_1$ grow gives $\gamma(1-\eps)\le(1+\eps)n/2+1$. Letting $\eps$ decrease to zero contradicts $\gamma>(n+2)/2$.
+\end{pf}
+For details see Guth \cite{Guth}. Roth uses $m$ simultaneous approximations with $m$ arbitrarily large, allowing the much stronger vanishing conditions on $P$.
+
+
+% pp. 120--129
+\chapter{Schmidt's subspace theorem}
+\section{Two forms of the theorem}
+Here $|\vx|=\max(|x_1|,\ldots,|x_n|)$. A rational subspace is a real subspace spanned by vectors with rational coordinates.
+We take $n\ge2$ in the subspace theorems.
+\begin{thm}{Schmidt's subspace theorem}
+Suppose $L_1(\vx),\ldots,L_n(\vx)$ are independent linear forms in $\vx=(x_1,\ldots,x_n)$ with real algebraic coefficients. Given $\delta>0$, there are finitely many proper rational subspaces $T_1,\ldots,T_N\subsetneq\R^n$ such that
+\[
+ \{\vx\in\Z^n\setminus\{\vo\}:|L_1(\vx)\cdots L_n(\vx)|<|\vx|^{-\delta}\}
+ \subseteq\bigcup_{i=1}^N T_i.
+\]
+\end{thm}
+\begin{thm}{The strong subspace theorem}
+Let $L_1,\ldots,L_n$ be as above and $c_i\in\R$ with $\sum_i c_i=0$. Given $Q>0$, set
+\[
+ \Pi(Q)=\{\vx\in\R^n:|L_j(\vx)|\le Q^{c_j},\ 1\le j\le n\}.
+\]
+Let $\lambda_1(Q),\ldots,\lambda_n(Q)$ be the successive minima of $\Z^n$ with respect to $\Pi(Q)$. Suppose for some $\delta>0$, $1\le d\le n-1$ and unbounded $\mathcal N\subset\R_{>0}$,
+\[
+ \lambda_d(Q)<\lambda_{d+1}(Q)Q^{-\delta}\qquad(Q\in\mathcal N).
+\]
+Then there exist a rational subspace $S_0\subseteq\R^n$ of dimension $d$ and an unbounded subset $\mathcal N_0\subseteq\mathcal N$ such that, for every $Q\in\mathcal N_0$, the first $d$ minima are attained by points in $S_0$.
+\end{thm}
+\par\noindent\begin{minipage}{\linewidth}\begin{fig}
+\foreach \w/\h/\p/\lab in {1.35/1.35/0/1,2.025/.9/6.4/{3/2}}{
+\begin{scope}[xshift=\p cm,scale=.99]
+\filldraw[fill=sage,draw=pine] (-\w,-\h) rectangle (\w,\h);
+\draw[->,thin] (-2.47,0)--(2.57,0) node[right]{$x_1$};
+\draw[->,thin] (0,-1.69)--(0,1.73) node[above]{$x_2$};
+\foreach \x in {-2,...,2}{\foreach \y in {-1,...,1}{\fill[ink] (\x,\y) circle(1.5pt);}}
+\draw[rust,very thick,->] (0,0)--(1,0);
+\node at (0,-2.05){$Q=\lab$};
+\end{scope}}
+\end{fig}\captext{For $L_i(\vx)=x_i/1.35$ and $(c_1,c_2)=(1,-1)$ the rectangles have the same area. On the right every enclosed lattice point lies on the horizontal axis.}\end{minipage}\par
+\begin{cor}{Separate inequalities}
+For the forms and exponents of Theorem 5.2 and $\delta>0$, there exist finitely many proper rational subspaces $T_i$ whose union contains every $\vo\ne\vx\in\Z^n$ satisfying
+\[
+ |L_i(\vx)|\le|\vx|^{c_i-\delta}\qquad(1\le i\le n).\tag{*}
+\]
+\end{cor}
+\begin{pf}
+Suppose the solutions are not contained in any such finite union. Choose $n$ independent solutions $\vx_1,\ldots,\vx_n$ and continue recursively, avoiding the spans of every $n-1$ earlier vectors. Then any $n$ of the sequence are independent over $\Q$. In particular the norms are unbounded.
+For $Q=|\vx_j|$ large choose independent $\ve g_i\in\Z^n\cap\lambda_i(Q)\Pi(Q)$ and set $S_i(Q)=\Span_\R(\ve g_1,\ldots,\ve g_i)$. Since
+\[
+ |L_i(\vx_j)|\le|\vx_j|^{c_i-\delta}=Q^{-\delta}Q^{c_i},
+\]
+we have $\vx_j\in Q^{-\delta}\Pi(Q)$ and $\lambda_1(Q)\le Q^{-\delta}$. The volume of $\Pi(Q)$ is constant because $\sum_i c_i=0$. Minkowski's second theorem gives
+$1\ll\lambda_1(Q)\cdots\lambda_n(Q)\ll1$.
+Thus $\lambda_n(Q)>1$ for large $Q$, since otherwise the product is at most $Q^{-\delta}$.
+Let $k$ be least with $\vx_j\in S_k(Q)$. Then $\vx_j$ together with the first $k-1$ vectors is independent. More explicitly, if $s$ is the largest index with $\lambda_s(Q)\le Q^{-\delta}$, every lattice vector in $Q^{-\delta}\Pi(Q)$ lies in $S_s(Q)$, since otherwise it would give an $(s+1)$st independent vector there. Hence $k\le s<n$ and $\lambda_k(Q)\le Q^{-\delta}$.
+\par
+For some $k\le d<n$ we must have $\lambda_d(Q)<\lambda_{d+1}(Q)Q^{-\delta/n}$. Otherwise multiplication gives $\lambda_k(Q)\ge\lambda_n(Q)Q^{-(n-k)\delta/n}>Q^{-\delta}$. Pass to a subsequence $\vx_{j_i}$ with the same $d$. Apply Theorem 5.2 to the unbounded set $\mathcal N=\{|\vx_{j_i}|:i\ge1\}$ with exponent $\delta/n$. On the resulting unbounded subset the strict gap forces $S_d(Q)=S_0$, since the span of all vectors at the $d$th minimum or below has dimension exactly $d$. Thus infinitely many $\vx_{j_i}$ lie in $S_k(Q)\subseteq S_0$, contradicting independence.
+\end{pf}
+\begin{pf}[Deduction of Theorem 5.1]
+First consider $L_1(\vx)\cdots L_n(\vx)=0$.
+\step{Exercise}For each $j$ find a proper rational subspace $\widehat T_j$ containing $\{\vx\in\Z^n:L_j(\vx)=0\}$. Use an integral basis of $\Q(\alpha_{j1},\ldots,\alpha_{jn})$ for $L_j(\vx)=\sum_i\alpha_{ji}x_i$.
+\par
+For nonzero product and sufficiently large $|\vx|$ there is $C>0$ with
+$|\vx|^{-C}\le |L_j(\vx)|<|\vx|^2$ for every $j$.
+For the lower bound clear fixed denominators in a common number field. The nonzero integral norm has modulus at least one, while each other conjugate is $O(|\vx|)$. The upper bound follows from linearity. Bounded exceptional points can be covered by finitely many rational lines.
+Partition $[-C,2)$ into finitely many intervals $[a_t,b_t)$ with $0<b_t-a_t\le\delta/(2n)$. Fix an $n$-tuple of intervals and consider points with
+\[
+ |\vx|^{a_{t_j}}\le |L_j(\vx)|<|\vx|^{b_{t_j}}\qquad(1\le j\le n).
+\]
+The product inequality forces $\sum_j a_{t_j}<-\delta$, so $\sum_j b_{t_j}<-\delta/2$. Set
+\[
+ c_j=b_{t_j}-\frac1n\sum_{i=1}^n b_{t_i}.
+\]
+Then $\sum_jc_j=0$ and $b_{t_j}\le c_j-\delta/(2n)$. Thus $|L_j(\vx)|\le|\vx|^{c_j-\delta/(2n)}$. Apply Corollary 5.3 with exponent $\delta/(2n)$ to each of the finitely many tuples and take the union.
+\end{pf}
+\section{Index with respect to linear forms}
+Let $n,m\in\N$. Group the variables into $m$ blocks
+\[
+ (\vx_1;\ldots;\vx_m)=(x_{11},\ldots,x_{1n};\ldots;x_{m1},\ldots,x_{mn}).
+\]
+For $1\le h\le m$ let $L_h(\vx_h)$ be a nonzero real linear form in its own block. Given $\vr=(r_1,\ldots,r_m)\in\N^m$ and $c\ge0$, let $I(c)$ be the ideal of $\R[\vx_1,\ldots,\vx_m]$ generated by
+\[
+ \left\{L_1^{i_1}\cdots L_m^{i_m}:(i_1,\ldots,i_m)\in\Z_{\ge0}^m,\
+ \frac{i_1}{r_1}+\cdots+\frac{i_m}{r_m}\ge c\right\}.
+\]
+For $P\ne0$, $\Ind_{\vr}(P,\ve L)$ is the largest $c$ with $P\in I(c)$. Set $\Ind_{\vr}(0,\ve L)=+\infty$.
+\begin{lem}{Sums and products}
+\eqn{\Ind_{\vr}(P+Q,\ve L)&\ge\min\{\Ind_{\vr}(P,\ve L),\Ind_{\vr}(Q,\ve L)\},\\
+ \Ind_{\vr}(PQ,\ve L)&=\Ind_{\vr}(P,\ve L)+\Ind_{\vr}(Q,\ve L).}
+\end{lem}
+\step{Exercise}Prove both assertions.
+\newcommand{\ui}{\underline i}
+For $\ui=(\ve i_1;\ldots;\ve i_m)=(i_{11},\ldots,i_{1n};\ldots;i_{m1},\ldots,i_{mn})$, write
+\[
+ |\ui/\vr|_1=\sum_{h=1}^m\frac{i_{h1}+\cdots+i_{hn}}{r_h},
+ \qquad P^{[\ui]}=\frac1{\ve i_1!\cdots\ve i_m!}
+ \frac{\partial^{i_{11}+\cdots+i_{mn}}P}
+ {\partial x_{11}^{i_{11}}\cdots\partial x_{mn}^{i_{mn}}}.
+\]
+\begin{lem}{Derivatives and restriction}
+We have
+$\Ind_{\vr}(P^{[\ui]},\ve L)\ge\Ind_{\vr}(P,\ve L)-|\ui/\vr|_1$.
+If $|\ui/\vr|_1<\Ind_{\vr}(P,\ve L)$, then $P^{[\ui]}$ vanishes identically on the $(mn-m)$-dimensional subspace $T$ given by $L_1=\cdots=L_m=0$.
+\end{lem}
+\begin{pf}
+The first assertion follows as before, since a derivative in block $h$ lowers the exponent of $L_h$ by at most one. After permuting coordinates assume $L_h(\vx_h)=\sum_{j=1}^n\alpha_{hj}x_{hj}$ with $\alpha_{h1}\ne0$ for every $h$. Substitute
+\[
+ x_{h1}=\frac1{\alpha_{h1}}(L_h-\alpha_{h2}x_{h2}-\cdots-\alpha_{hn}x_{hn}).
+\]
+Writing $\va_h=(a_{h2},\ldots,a_{hn})$ gives the unique expansion
+\[
+ P^{[\ui]}=\sum C^{[\ui]}(j_1,\va_1;\ldots;j_m,\va_m)
+ \prod_{h=1}^m L_h^{j_h}x_{h2}^{a_{h2}}\cdots x_{hn}^{a_{hn}} .\tag{1}
+\]
+The index is the minimum of $\sum_h j_h/r_h$ over the terms with nonzero coefficient. If this minimum is positive, each such term has at least one $j_h\ge1$. Thus every term is divisible by some $L_h$ and vanishes on $T$.
+\end{pf}
+\begin{lem}{Attainment of the index}
+For $P\ne0$ there is $\ui$ with $|\ui/\vr|_1=\Ind_{\vr}(P,\ve L)$ and $P^{[\ui]}|_T\not\equiv0$. If all $\alpha_{h1}\ne0$, we may take $\ui=(i_1,\vo;\ldots;i_m,\vo)$.
+\end{lem}
+\begin{pf}[Proof hint]
+Make the same substitutions in $P$ as in Lemma 5.5 and use the definition of the index. The details are an exercise.
+\end{pf}
+For $P=\sum c(\vj_1;\ldots;\vj_m)x_{11}^{j_{11}}\cdots x_{mn}^{j_{mn}}$ set $\norm P=\max_{\vj_1,\ldots,\vj_m}|c(\vj_1;\ldots;\vj_m)|$.
+\begin{lem}{Integral coefficients}
+If $P\in\Z[\vx_1,\ldots,\vx_m]$, then $P^{[\ui]}$ is integral. If in addition $P$ is homogeneous of degree $r_h$ in $\vx_h$ for each $h$, then
+$\norm{P^{[\ui]}}\le2^{r_1+\cdots+r_m}\norm P$.
+\end{lem}
+\step{Exercise}Argue as in Lemma 4.2.
+\section{Coefficients in a number field}
+Let $\alpha_1,\ldots,\alpha_n$ be algebraic integers, not all zero. Let $K=\Q(\alpha_1,\ldots,\alpha_n)$, $\Delta=[K:\Q]$, and take an integral basis $\beta_1,\ldots,\beta_\Delta$ of $K$. Write
+\[
+ \beta_i\beta_j=\sum_{k=1}^\Delta C_{ijk}\beta_k,\qquad
+ C_{ijk}\in\Z,\qquad A=\max_{i,j,k}|C_{ijk}|.
+\]
+Every $\gamma\in K$ has a unique representation $\gamma=\sum_{k=1}^\Delta d_k\beta_k$ with $d_k\in\Q$. Define the basis-dependent quantity
+$\norm\gamma=A\Delta^2\max_k|d_k|$.
+\begin{lem}{Two inequalities}
+For $\gamma_1,\gamma_2\in K$,
+\[
+ \norm{\gamma_1+\gamma_2}\le\norm{\gamma_1}+\norm{\gamma_2},\qquad
+ \norm{\gamma_1\gamma_2}\le\norm{\gamma_1}\norm{\gamma_2}.
+\]
+\end{lem}
+\step{Exercise}Prove both inequalities.
+\begin{lem}{Substitution in a multihomogeneous polynomial}
+Let $P(\vx_1;\ldots;\vx_m)=\sum c(\vj_1;\ldots;\vj_m)x_{11}^{j_{11}}\cdots x_{mn}^{j_{mn}}$ be real and homogeneous of degree $r_h$ in each block $\vx_h$. Put $\ui=(i_1,\vo;\ldots;i_m,\vo)$ and
+\[
+ P^*=P^{[\ui]}\left(
+ \begin{array}{l}
+ -\alpha_2x_{12}-\cdots-\alpha_nx_{1n},\alpha_1x_{12},\ldots,\alpha_1x_{1n};\\
+ \hfill\ldots\,;\\
+ -\alpha_2x_{m2}-\cdots-\alpha_nx_{mn},\alpha_1x_{m2},\ldots,\alpha_1x_{mn}
+ \end{array}\right).
+\]
+Every coefficient of $P^*$ is a linear form in the $c(\vj_1;\ldots;\vj_m)$ with algebraic integer coefficients $\gamma\in K$ satisfying
+\[
+ \norm\gamma\le(4^nB)^{r_1+\cdots+r_m},\qquad
+ B=\max(\norm{\alpha_1},\ldots,\norm{\alpha_n}).
+\]
+\end{lem}
+\begin{pf}
+For each block $j$, substitute
+\[
+ x'_{j1}=-\alpha_2x_{j2}-\cdots-\alpha_nx_{jn},\qquad
+ x'_{j2}=\alpha_1x_{j2},\quad\ldots,\quad x'_{jn}=\alpha_1x_{jn}
+\]
+in $P^{[\ui]}$ and collect the coefficients of the monomials in the remaining variables.
+\end{pf}
+
+
+\cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{References}
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{9}\raggedright
+\bibitem{Xiao} S.~Y. Xiao, Hilbert's tenth problem for systems of diagonal quadratic forms, and Büchi's problem, preprint (2024), \href{https://arxiv.org/abs/2412.16740}{arXiv:2412.16740}.
+\bibitem{Cassels} J.~W.~S. Cassels, \emph{An Introduction to the Geometry of Numbers}, Springer, 1997, reprint of the 1959 edition.
+\bibitem{Schmidt} W.~M. Schmidt, \emph{Diophantine Approximation}, Lecture Notes in Mathematics, vol.~785, Springer, 1980.
+\bibitem{LLL} A.~K. Lenstra, H.~W. Lenstra, Jr., and L. Lovász, Factoring polynomials with rational coefficients, \emph{Mathematische Annalen} \textbf{261} (1982), 515--534.
+\bibitem{BP} E. Bombieri and J. Pila, The number of integral points on arcs and ovals, \emph{Duke Mathematical Journal} \textbf{59} (1989), 337--357.
+\bibitem{Pila} J. Pila, Density of integer points on plane algebraic curves, \emph{International Mathematics Research Notices} \textbf{1996}, no.~18, 903--912.
+\bibitem{BL} T.~F. Bloom and J. Duker Lichtman, The Bombieri--Pila determinant method, \emph{Essential Number Theory} \textbf{4} (2025), no.~2, \href{https://doi.org/10.2140/ent.2025.4.327}{doi:10.2140/ent.2025.4.327}.
+\bibitem{Roth} K.~F. Roth, Rational approximations to algebraic numbers, \emph{Mathematika} \textbf{2} (1955), 1--20.
+\bibitem{Guth} L. Guth, \emph{Polynomial Methods in Combinatorics}, University Lecture Series, vol.~64, American Mathematical Society, 2016.
+\end{thebibliography}
+\medskip{\small\textcolor{pine}{\textbf{Cover image.}} Still from \emph{A Rainy Day in New York} (2019), directed by Woody Allen.}
+
+\end{document}
