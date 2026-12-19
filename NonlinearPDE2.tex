@@ -38,7 +38,7 @@
 \refstepcounter{result}\begin{tcolorbox}[enhanced,unbreakable,boxrule=.5pt,arc=1mm,colback=#3!5!white,colframe=#3!88!white,colbacktitle=#3,
 attach boxed title to top left={xshift=4.4mm,yshift=-2.6mm},
 boxed title style={sharp corners,boxrule=0pt,left=2mm,right=2mm,top=.65mm,bottom=.65mm,boxsep=0pt},
-title={\textbf{#2 \theresult}\enspace(##1)},fonttitle=\fontsize{14}{16}\selectfont,
+title={\textbf{#2 \theresult}\if\relax\detokenize{##1}\relax\else\enspace(##1)\fi},fonttitle=\fontsize{14}{16}\selectfont,
 before skip=14pt,after skip=6pt,left=4.5mm,right=4.5mm,top=4.1mm,bottom=2mm,boxsep=.65mm]}{\end{tcolorbox}}}
 \statement{defn}{Definition}{pine}
 \statement{thm}{Theorem}{blueink}
@@ -241,6 +241,16 @@ For $x\cdot Du+f(Du)=u$, try $u=a\cdot x+Q$. Substitution gives $Q=f(a)$. The ma
 \end{ex}
 \begin{ex}{The eikonal equation}
 For $|Du|=1$ the linear solution $a\cdot x$, $a\in S^{n-1}$, has only $n-1$ parameters. Add $b\in\R$ and write $u=a\cdot x+b$. By rotation take $a=e_1$. In the chart $a_1=(1-a_2^2-\cdots-a_n^2)^{1/2}$, $\partial_{a_k}a_1=-a_k/a_1=0$ at this point. In coordinates $(b,a_2,\ldots,a_n)$ the rows are $(1,0,\ldots,0)$ and $(x_k,e_k^T)$, $2\le k\le n$. They are independent.
+In particular, at $a=e_1$ the rank test reads
+\[
+ \left(\begin{array}{c|c|ccc}
+ 1&0&0&\cdots&0\\
+ x_2&0&1&\cdots&0\\
+ \vdots&\vdots&\vdots&\ddots&\vdots\\
+ x_n&0&0&\cdots&1
+ \end{array}\right).
+\]
+Deleting the zero column gives a triangular matrix with determinant one. Rotation supplies such a chart at every direction.
 \end{ex}
 \begin{ex}{Hamilton--Jacobi equation}
 For $u_t+H(D_xu)=0$ in $n+1$ variables put $u=a\cdot x+Qt+b$. Then $Q=-H(a)$. The $n+1$ rows for $a\cdot x-tH(a)+b$ are independent already in the columns corresponding to $u$ and $D_xu$.
@@ -266,7 +276,7 @@ Suppose $u(\cdot,a)$ solves $F(Du,u,x)=0$ for all $a$. If $\phi$ is $C^1$ and $D
 At $(x,\phi(x))$ the chain rule gives $v_{x_i}=u_{x_i}+\sum_j u_{a_j}\phi^j_{x_i}=u_{x_i}$. Substitution gives $F(Dv(x),v(x),x)=0$.
 \end{pf}
 \topic{A rotationally invariant equation}
-Consider $u^2(1+|Du|^2)=1$. For $u(x)=\vphi(r)$, $r=|x|$, one obtains
+Consider $u^2(1+|Du|^2)=1$. For $u(x)=\vphi(r)$, $r=|x|$, we have $u_{x_i}=\vphi'(r)x_i/r$ for $r>0$. Thus $|Du|^2=(\vphi')^2$ and $\vphi^2(1+(\vphi')^2)=1$. On an interval where $0<|\vphi|<1$, separate the variables to get
 \[
  (\vphi')^2=\frac{1-\vphi^2}{\vphi^2},\qquad
  \frac d{dr}\sqrt{1-\vphi^2}=-\frac{\vphi\vphi'}{\sqrt{1-\vphi^2}}=\mp1 .
@@ -388,12 +398,16 @@ Write $p_i(0)=q_i$. Then $p_i=q_ie^s$ and
 \[
  x_1=q_2(e^s-1),\quad x_2=r+q_1(e^s-1),\quad z=r^2+q_1q_2(e^{2s}-1).
 \]
-The tangential derivative gives $q_2=2r$. From $q_1q_2=r^2$ we get $q_1=r/2$ for $r\ne0$. Thus $x_1=2r(e^s-1)$, $x_2=r(1+e^s)/2$ and $z=r^2e^{2s}$. Elimination gives
+The tangential derivative gives $q_2=2r$. From $q_1q_2=r^2$ we get $q_1=r/2$ for $r\ne0$. Thus $x_1=2r(e^s-1)$, $x_2=r(1+e^s)/2$ and $z=r^2e^{2s}$. Subtract and add $x_1/4$ to $x_2$ to obtain $x_2-x_1/4=r$ and $x_2+x_1/4=re^s$. On the image of the nondegenerate characteristic chart this gives
 \[
  r=\frac{4x_2-x_1}4,\quad e^s=\frac{4x_2+x_1}{4x_2-x_1},\qquad
  u=\frac{(x_1+4x_2)^2}{16}.
 \]
-The parameterization degenerates at $r=0$. The polynomial itself solves the equation everywhere by substitution.
+The parameterization degenerates at $r=0$. The polynomial itself solves the equation everywhere since
+\[
+ u_{x_1}u_{x_2}=\frac{x_1+4x_2}{8}\frac{x_1+4x_2}{2}
+ =u,\qquad u(0,r)=r^2.
+\]
 
 \section{Noncharacteristic data}
 In a time-dependent problem $u_t+a(x,t)\cdot D_xu=0$, take the time variable as one of the coordinates. Then $\dot t=1$, $\dot x=a(x,t)$, $\dot z=0$. With initial time zero, $t=s$.
@@ -480,6 +494,11 @@ For a scalar conservation law $u_t+\Div F(u)=0$ in $\R^n$, $F:\R\to\R^n$, the sm
  u=g(y),\qquad x=y+tF'(g(y)),\qquad u(x,t)=g(x-tF'(u(x,t))).
 \]
 For $Q(z)=z-g(x-tF'(z))$ the derivative is $1+tDg(x-tF'(z))\cdot F''(z)$. A uniform bound on the product gives local solvability for small times. If two projected characteristics carry different values to the same point, a classical solution cannot continue there. For Burgers' equation $g(y)=1/(1+y^2)$ gives a concrete example since $1+tg'(y)$ becomes negative somewhere.
+Indeed $g'(y)=-2y/(1+y^2)^2$ and $g''(y)=2(3y^2-1)/(1+y^2)^3$. The least value of $g'$ is $-3\sqrt3/8$ at $y=1/\sqrt3$. Before $t_*=8/(3\sqrt3)$, differentiation of $u(y+tg(y),t)=g(y)$ gives
+\[
+ u_x(y+tg(y),t)=\frac{g'(y)}{1+tg'(y)}.
+\]
+At the minimizing label this tends to $-\infty$ as $t\uparrow t_*$. For $t>t_*$ the map $y\mapsto y+tg(y)$ decreases near this label but increases in both tails, so it is no longer one-to-one.
 
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
 \foreach \s in {0,6}{\begin{scope}[xshift=\s cm]
@@ -507,12 +526,18 @@ For $u_{x_1}+u u_{x_2}=0$, $u(r,0)=g(r)$, we get $(x_1,x_2)=(r+s,sg(r))$. If $g(
 \end{fig}
 \captext{The paired rays from $r$ and $-r$ separate above the axis on the left. On the right each pair meets at a red point. Rays on the same side may also intersect.}\end{minipage}\par
 
+\newpage
 \topic{Hamilton--Jacobi characteristics}
 For $u_t+H(D_xu,x)=0$ take $G(p,p_{n+1},z,x,t)=p_{n+1}+H(p,x)$. Then $\dot t=1$, $\dot p_{n+1}=0$ and
 \[
  \dot x=D_pH,\qquad \dot p=-D_xH,\qquad \dot z=p\cdot D_pH-H.
 \]
 For $H=p^2/2$, $p=g'(y)$ is constant, $x=y+tg'(y)$. If $g$ is convex the map is increasing for $t>0$. For $H=(p^2+x^2)/2$, Hamilton's equations give $\dot x=p$, $\dot p=-x$. Thus the graph $(y,g'(y))$ rotates clockwise in the phase plane and its projection need not remain one-to-one.
+Solving $\ddot x=-x$ with $(x(0),p(0))=(y,g'(y))$ gives
+\[
+ x=y\cos t+g'(y)\sin t,\qquad p=-y\sin t+g'(y)\cos t .
+\]
+For $g'(y)=c y^3$ with $c>0$ at $t=2\pi/3$, the equation $x=0$ becomes $y(c\sqrt3\,y^2-1)=0$. The three labels $0,\pm(c\sqrt3)^{-1/2}$ give distinct momenta, since the phase-space rotation is invertible.
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
 \draw[->](-2.25,0)--(2.35,0)node[right]{$x$};\draw[->](0,-1.96)--(0,2.1)node[above]{$p$};
 \foreach \r in {.7,1.35,1.86}{\draw[blueink!35](0,0)circle(\r);}
@@ -521,9 +546,9 @@ For $H=p^2/2$, $p=g'(y)$ is constant, $x=y+tg'(y)$. If $g$ is convex the map is 
 \draw[rust,very thick,domain=-1.52:1.52,smooth]plot({.38*\x*\x*\x},{-\x})node[below]{$p_{\pi/2}$};
 \begin{scope}[xshift=6cm]
 \draw[->](-2.25,0)--(2.35,0)node[right]{$x$};\draw[->](0,-1.96)--(0,2.1)node[above]{$p$};
-\draw[rust,very thick,domain=-1.55:1.55,samples=60]plot({-.5*\x+.866*.38*\x*\x*\x},{-.866*\x-.5*.38*\x*\x*\x});
+\draw[rust,very thick,domain=-1.55:1.55,samples=60]plot({-.5*\x+.8660254*.38*\x*\x*\x},{-.866*\x-.5*.38*\x*\x*\x});
 \draw[dashed](0,-1.85)--(0,1.85);
-\foreach \y in {-1.42,0,1.42}{\fill[blueink](0,\y)circle(2pt);}
+\foreach \y in {-1.4233,0,1.4233}{\fill[blueink](0,\y)circle(2pt);}
 \node at (1.35,1.32){$t=2\pi/3$};
 \end{scope}
 \end{fig}
@@ -644,7 +669,11 @@ For fixed $y$, the path $w(s)=y+s(x-y)/t$ has cost equal to the expression in br
 \]
 To see that the infimum is attained, use $g(y)\ge g(0)-K|y|$. For $M>K$, superlinearity gives $tL((x-y)/t)\ge M|x-y|$ for large $|y|$. The continuous cost goes to infinity.
 \end{pf}
-Where $g,L$ are differentiable at the relevant points, stationarity gives $DL((x-y)/t)=Dg(y)$. If $H$ is smooth with positive definite Hessian then $DL=(DH)^{-1}$: differentiating $L(v)=G(v)\cdot v-H(G(v))$ with $G=(DH)^{-1}$ cancels the $DG$ terms. Thus $x=y+tDH(Dg(y))$, exactly the characteristic relation. As long as the classical characteristic map is invertible, the formula agrees with the classical solution.
+Where $g,L$ are differentiable at the relevant points, stationarity gives $DL((x-y)/t)=Dg(y)$. If $H$ is smooth with positive definite Hessian then $DL=(DH)^{-1}$: write $G=(DH)^{-1}$ and $L(v)=G(v)\cdot v-H(G(v))$. For any direction $\xi$,
+\[
+ DL(v)\cdot\xi=G(v)\cdot\xi+
+ (v-DH(G(v)))\cdot DG(v)\xi=G(v)\cdot\xi .
+\] Thus $x=y+tDH(Dg(y))$, exactly the characteristic relation. As long as the classical characteristic map is invertible, the formula agrees with the classical solution.
 
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
 \draw[->](-.25,0)--(5.5,0)node[right]{$x$};\draw[->](0,-.22)--(0,3.2)node[above]{$t$};
@@ -687,6 +716,9 @@ The competitor $y=x$ gives $u(x,t)-g(x)\le tL(0)$. For the reverse bound,
 \eqn{u(x,t)-g(x)&\ge t\inf_q\{L(q)-K|q|\}\\
  &=-t\sup_{|p|\le K}\sup_q\{p\cdot q-L(q)\}=-t\max_{|p|\le K}H(p).}
 Thus $|S_tg-g|\le Ct$. Apply this to $S_sg$ whose Lipschitz constant is at most $K$, and use the semigroup property. The spatial bound finishes the proof.
+Explicitly, for $t\ge s$ put $f=S_sg$. Then
+\eqn{|u(x,t)-u(y,s)|&\le |S_{t-s}f(x)-f(x)|+|f(x)-f(y)|\\
+ &\le C(t-s)+K|x-y|.}
 \end{pf}
 By Rademacher's theorem $u$ is differentiable almost everywhere.
 \begin{thm}{Equation at differentiability points}
@@ -741,6 +773,12 @@ A continuous function $g$ is semiconcave with constant $C\ge0$ if
 \]
 \end{defn}
 Equivalently $g-C|x|^2/2$ is concave. Indeed the second difference of the quadratic is $C|h|^2$ and midpoint concavity implies concavity by dyadic subdivision and continuity. For $C^2$ functions this condition reads $D^2g\le CI$: divide by $s^2$ with $h=s\xi$ and pass to zero, or integrate the second derivative on the segment. Downward corners are allowed. The distributional second derivatives of $|x|$ and $-|x|+ax^2$ in dimension one are $2\delta_0$ and $2a-2\delta_0$, respectively.
+For the converse in the smooth case, apply the fundamental theorem of calculus twice to $a(s)=g(x+sh)$. This gives
+\[
+ \Delta_h^2g(x)=\int_{-1}^1(1-|s|)\,h^T D^2g(x+sh)h\,ds
+ \le C|h|^2\int_{-1}^1(1-|s|)\,ds=C|h|^2.
+\]
+At a corner the sign matters. At $x=0$ the two second differences for $|x|$ and $-|x|+ax^2$ are $2|h|$ and $-2|h|+2ah^2$, respectively. Only the latter admits a quadratic upper bound near zero.
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
 \foreach \s/\lab in {0/{|x|},4.5/{-|x|},9/{-|x|+ax^2}}{
 \begin{scope}[xshift=\s cm]
@@ -755,7 +793,10 @@ Equivalently $g-C|x|^2/2$ is concave. Indeed the second difference of the quadra
 If $g$ is semiconcave with constant $C$, the same bound holds for $S_tg$.
 \end{lem}
 \begin{pf}
-Take a minimizer $y$ for $u(x,t)$ and use $y\pm h$ as competitors at $x\pm h$. The three velocities are equal, hence $\Delta_h^2 u(x,t)\le\Delta_h^2g(y)\le C|h|^2$.
+Take a minimizer $y$ for $u(x,t)$ and use $y\pm h$ as competitors at $x\pm h$. The three velocities are equal. More precisely,
+\eqn{u(x+h,t)+u(x-h,t)&\le 2tL((x-y)/t)+g(y+h)+g(y-h),\\
+ 2u(x,t)&=2tL((x-y)/t)+2g(y).}
+Subtracting gives $\Delta_h^2 u(x,t)\le\Delta_h^2g(y)\le C|h|^2$.
 \end{pf}
 For comparison the heat flow is
 \[
@@ -778,6 +819,11 @@ Choose $p_i$ attaining $L(q_i)=p_i\cdot q_i-H(p_i)$. Test $L((q_1+q_2)/2)$ with 
 \eqn{&\tfrac12(L(q_1)+L(q_2))-L((q_1+q_2)/2)\\
  &\quad\le\tfrac14(p_1-p_2)\cdot(q_1-q_2)-\tfrac\theta8|p_1-p_2|^2
  \le \frac{|q_1-q_2|^2}{8\theta}.}
+To see the last estimate, put $a=p_1-p_2$ and $b=q_1-q_2$. Completing the square gives
+\[
+ \tfrac14 a\cdot b-\tfrac\theta8|a|^2
+ =\frac{|b|^2}{8\theta}-\frac{\theta}{8}|a-b/\theta|^2.
+\]
 The last maximum occurs at $p_1-p_2=(q_1-q_2)/\theta$. Now use the same minimizing $y$ at $x$ as competitor at $x\pm h$. With $q_{1,2}=(x\pm h-y)/t$ we obtain
 \[
  \Delta_h^2u\le t\{L(q_1)+L(q_2)-2L((q_1+q_2)/2)\}
@@ -839,7 +885,11 @@ Differentiation of the moving integral yields for a.e.\ $t$
 \eqn{E'(t)&=-\int_{\pp B(t)}(R+b^\eps\cdot\nu)v\ds
  +\int_{B(t)}(v\Div b^\eps+(b^\eps-b)\cdot Dv)\dx\\
  &\le C_R(1+t^{-1})E(t)+\int_{B(t)}(b^\eps-b)\cdot Dv\dx .}
-The boundary term is nonpositive. On any interval away from zero the error tends to zero by dominated convergence. Thus $E'(t)\le C_R(1+t^{-1})E(t)$ a.e.
+Here the radial velocity of the boundary contributes $-R\int_{\pp B(t)}v\ds$, while the divergence theorem contributes $-\int_{\pp B(t)}v b^\eps\cdot\nu\ds$. Their sum is nonpositive since $v\ge0$ and $|b^\eps|\le R$. Integrate from $\delta$ to $t$ before taking the limit. The error integrand is bounded by $2R|Dv|$, integrable on this truncated cone, and tends to zero a.e. Thus
+\[
+ E(t)-E(\delta)\le C_R\int_\delta^t (1+s^{-1}) E(s)\,ds .
+\]
+This holds on every such subinterval, and $E$ is locally absolutely continuous. Hence $E'(t)\le C_R(1+t^{-1})E(t)$ a.e.
 \step{Avoiding the singular initial time}
 An inequality $E'\le\alpha E/t$ with $E(0)=0$ alone permits $E=t^\alpha$. Instead choose $\phi=\phi_\delta$ vanishing exactly on $[-2M\delta,2M\delta]$ and positive outside. Since $|w(x,\delta)|\le2M\delta$, $E(\delta)=0$. Gronwall now gives
 \[
@@ -860,7 +910,7 @@ $\frac{|y|}t+1-\frac{x\cdot y}{t|y|}>0$. Therefore
 The two gradients agree at $|x|=t$. Outside the cone the initial momentum points radially outwards. Inside, $|p|<1$ and the minimizing path starts at zero. One can approximate $|x|$ by $\sqrt{|x|^2+\eps^2}$ with gradient $x/\sqrt{|x|^2+\eps^2}$.
 
 \step{The downward corner $g(y)=-|y|$}
-Now $x=y(1-t/|y|)$. For $x\ne0$, the parallel candidate $y=(1+t/|x|)x$ has cost $-|x|-t/2$. When $|x|<t$ an antiparallel candidate $y=-(t-|x|)x/|x|$ has cost $|x|-t/2$. Zero has nonnegative cost. At $x=0$ every $|y|=t$ minimizes. Hence $u(x,t)=-|x|-t/2$ everywhere.
+Now $x=y(1-t/|y|)$. For $x\ne0$, the parallel candidate $y=(1+t/|x|)x$ has cost $-|x|-t/2$. Indeed $|x-y|=t$ and $|y|=|x|+t$, so the cost is $t/2-(|x|+t)$. When $|x|<t$ an antiparallel candidate $y=-(t-|x|)x/|x|$ has cost $|x|-t/2$. In this case $|x-y|=t$ again but $|y|=t-|x|$, giving $t/2-(t-|x|)$, larger by $2|x|$. Zero has nonnegative cost. At $x=0$ every $|y|=t$ minimizes. Hence $u(x,t)=-|x|-t/2$ everywhere.
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
 \foreach \s/\sign in {0/1,6.45/-1}{
 \begin{scope}[xshift=\s cm]
@@ -987,7 +1037,10 @@ At $t=1$ this entire interval of characteristics arrives at $x=1$. For $t>1$ the
 \end{fig}
 \captext{The green rays focus at $(1,1)$. The initial ramp (blue dashes) steepens as its width $1-t$ shrinks. The red discontinuity then travels with speed $1/2$.}\end{minipage}\par
 
-\rem A related blow-up test uses $I(t)=\int_\R x u(x,t)\dx$ for smooth compactly supported Burgers data. While the solution is classical with support in $[-R,R]$, integration by parts gives $I'=\frac12\int u^2\dx$. Cauchy--Schwarz yields $I'\ge3I^2/(4R^3)$. A positive initial moment is incompatible with a global smooth solution under this support bound.
+\rem A related blow-up test uses $I(t)=\int_\R x u(x,t)\dx$ for smooth compactly supported Burgers data. While the solution is classical with support in $[-R,R]$, integration by parts gives $I'=\frac12\int u^2\dx$. Indeed
+\eqn{I'&=-[xu^2/2]_{-R}^R+\tfrac12\int_{-R}^R u^2\dx,\\
+ I^2&\le\int_{-R}^R x^2\dx\int_{-R}^R u^2\dx=\tfrac{4R^3}3 I'.}
+If $I(0)>0$, then $I(t)\ge I(0)$ and integration of $(1/I)'=-I'/I^2$ gives $0<1/I(t)\le 1/I(0)-3t/(4R^3)$. A positive initial moment is incompatible with a global smooth solution under this support bound.
 
 \step{Two integral solutions for the same increasing step}
 For $g=0$ on $x<0$, $g=1$ on $x>0$, no initial ray reaches $0<x<t$. Placing a jump at $t/2$ satisfies Rankine--Hugoniot. Filling the gap continuously gives the rarefaction
@@ -1045,6 +1098,11 @@ Indeed the derivative has limits by the integrated equation and these must be ze
                   F'(\pR)<\si<F'(\pL).
 \]
 For $F''>0$ this is equivalent to $\pL>\pR$. The graph lies strictly below the chord in between, so $\phi'<0$ and the orbit connects the states, approaching each only at infinite distance.
+In detail, let $H(a)=F(a)-F(\pR)-\si(a-\pR)$. Choose $a_0\in(\pR,\pL)$ and set $\phi(0)=a_0$. Separation of variables gives
+\[
+ z=\int_{a_0}^{\phi(z)}\frac{da}{H(a)}.
+\]
+At either endpoint $u_i$ we have $H(a)=(F'(u_i)-\si)(a-u_i)+o(|a-u_i|)$. The integral diverges logarithmically to $+\infty$ at $\pR$ and to $-\infty$ at $\pL$, as required.
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
 \begin{scope}[x=1.4cm,y=.73cm]
 \fill[sage](.45,.10125)--(2.55,3.25125)--plot[domain=2.55:.45](\x,{.5*\x*\x})--cycle;
@@ -1125,7 +1183,12 @@ By strict convexity, writing $K(a)=tL(a/t)$,
 Since $K(x_1-y_1)-K(x_1-y)\le h(y)-h(y_1)$, the competitor $y_1$ beats $y$ at $x_2$. Thus every minimizer at $x_2$ is at least every minimizer at $x_1$. If there are two minimizers $a<b$ at $x$, the smallest selection is at most $a$ there but at least $b$ immediately to the right. A monotone function has only countably many discontinuities.
 
 \step{Differentiation}
-At a unique minimizer $y$, minimizers $y_\delta$ at $x+\delta$ tend to $y$ by local compactness and continuity of the cost. The increment of $w$ is bounded below by $K(x+\delta-y_\delta)-K(x-y_\delta)$ and above by $K(x+\delta-y)-K(x-y)$. Both equal $\delta L'((x-y)/t)+o(|\delta|)$. This avoids differentiating $h$ at a corner. Equivalently, where the composite derivatives exist, the terms from moving the minimizer cancel by stationarity of $z\mapsto K(x-y(z,t))+h(y(z,t))$ at $z=x$. Here $h(y(z,t))$ is locally of bounded variation since $h(a)+\Lip(h)a$ is nondecreasing.
+At a unique minimizer $y$, minimizers $y_\delta$ at $x+\delta$ tend to $y$ by local compactness and continuity of the cost. The increment of $w$ is bounded below by $K(x+\delta-y_\delta)-K(x-y_\delta)$ and above by $K(x+\delta-y)-K(x-y)$. Both equal $\delta L'((x-y)/t)+o(|\delta|)$. This avoids differentiating $h$ at a corner. Equivalently, where the composite derivatives exist, the terms from moving the minimizer cancel by stationarity of $z\mapsto K(x-y(z,t))+h(y(z,t))$ at $z=x$. More explicitly, set $Y(z)=y(z,t)$. Wherever $Y$ and $h\circ Y$ are differentiable, minimality at $x$ gives
+\[
+ 0=\left.\frac{d}{dz}\big[K(x-Y(z))+h(Y(z))\big]\right|_{z=x}
+  =-K'(x-Y(x))Y'(x)+(h\circ Y)'(x).
+\]
+Differentiating $w(x,t)=K(x-Y(x))+h(Y(x))$ therefore leaves precisely $K'(x-Y(x))$. Here $h(y(z,t))$ is locally of bounded variation since $h(a)+\Lip(h)a$ is nondecreasing.
 \end{pf}
 
 For Burgers' flux $K(x-y)=(x-y)^2/(2t)$. The decreasing step gives $h(y)=\min(y,0)$. For $0<x<t$ the two candidates $x-t$ and $x$ have costs $x-t/2$ and $0$. The first wins for $x<t/2$, the second for $x>t/2$ (also outside the overlap). For the increasing step $h(y)=\max(y,0)$ and the minimizer is $x$ for $x<0$, zero for $0\le x\le t$, and $x-t$ for $x>t$.
@@ -1200,7 +1263,13 @@ Let $w=u-\tilde u$ for solutions with the same data. The difference of fluxes eq
 Given $\psi\in C_c^\infty(\R\times(0,T))$, we want $v_t+bv_x=\psi$. The coefficient is only measurable.
 
 \step{Regularization}
-Smooth $u,\tilde u$ by nonnegative space-time kernels of mass one, sampling times in $[t,t+\eps]$ so the upper derivative bound is preserved even near zero. Write $u^\eps,\tilde u^\eps$ and define $b_\eps$ by the same average. These functions are smooth, bounded uniformly and converge almost everywhere to their counterparts. The difference inequality gives $u_x^\eps,\tilde u_x^\eps\le C(1+1/t)$. Since $F''\ge0$ on the bounded range,
+Smooth $u,\tilde u$ by nonnegative space-time kernels of mass one, sampling times in $[t,t+\eps]$ so the upper derivative bound is preserved even near zero. Write $u^\eps,\tilde u^\eps$ and define $b_\eps$ by the same average. These functions are smooth, bounded uniformly and converge almost everywhere to their counterparts. Indeed, writing $\rho_\eps$ for a kernel supported where $0<s<\eps$, for $h>0$ we have
+\[
+ \frac{u^\eps(x+h,t)-u^\eps(x,t)}h
+ \le \iint \rho_\eps(y,s)C\left(1+\frac1{t+s}\right)\dy\,ds
+ \le C(1+1/t).
+\]
+Letting $h\downarrow0$ and repeating this calculation for $\tilde u$ gives $u_x^\eps,\tilde u_x^\eps\le C(1+1/t)$. Since $F''\ge0$ on the bounded range,
 \[
  (b_\eps)_x=\int_0^1 F''(ru^\eps+(1-r)\tilde u^\eps)
  (ru_x^\eps+(1-r)\tilde u_x^\eps)\,dr\le C_T/t.
@@ -1238,7 +1307,10 @@ Choose $\tau>0$ with $\psi=0$ for $0\le t\le\tau$. For $t\le\tau$ and any partit
  \sum_i|v^\eps(x_i,t)-v^\eps(x_{i-1},t)|
  \le\int_\R |v_x^\eps(y,\tau)|\dy\le D.
 \]
-Here $D$ is independent of $\eps$ by the preceding estimate and common support. Alternatively insert the characteristic formula, sum the successive separations and telescope. For endpoints in the support interval this bounds the sum by $T\norm{\psi_x}_\infty(x_N-x_0+2T\norm{b_\eps}_\infty)$. Taking the supremum gives the desired $L^1$ bound.
+Here $D$ is independent of $\eps$ by the preceding estimate and common support. Alternatively put $X_i(s)=X(s;x_i,t)$. Since $X_i(s)\ge X_{i-1}(s)$, the characteristic formula gives
+\eqn{\sum_{i=1}^N |v^\eps(x_i,t)-v^\eps(x_{i-1},t)|
+ &\le \norm{\psi_x}_\infty\int_\tau^T \sum_{i=1}^N(X_i-X_{i-1})(s)\,ds\\
+ &=\norm{\psi_x}_\infty\int_\tau^T(X_N-X_0)(s)\,ds.} For endpoints in the support interval this bounds the sum by $T\norm{\psi_x}_\infty(x_N-x_0+2T\norm{b_\eps}_\infty)$. Taking the supremum gives the desired $L^1$ bound.
 
 \step{Passage to the limit}
 Testing with $v^\eps$ gives $\iint w\psi=-\iint w(b-b_\eps)v_x^\eps$. On $[\delta,T]$ the right side is bounded in modulus by $C_\delta\norm w_\infty\iint_K|b-b_\eps|\to0$ for a fixed compact cylinder $K$. On $(0,\delta)$, for $\delta<\tau$, it is at most $2\norm w_\infty\sup_\eps\norm{b_\eps}_\infty D\delta$. First send $\eps\to0$, then $\delta\downarrow0$. This gives $\iint w\psi=0$ for every $\psi$, proving equality almost everywhere.
@@ -1273,7 +1345,13 @@ Let $g\in L^1(\R)\cap L^\infty(\R)$, $F$ smooth and uniformly convex, $F(0)=0$. 
  v(x,t)=\frac{1}{\sqrt{4\pi t}}\int_\R e^{-(x-y)^2/(4t)}g(y)\dy,
  \qquad \norm{v(\cdot,t)}_\infty\le\frac{\norm g_1}{\sqrt{4\pi t}}.
 \]
-At the scale $x=O(\sqrt t)$ its leading profile is the Gaussian of mass $\int g$. For the conservation law the same decay exponent occurs, with different profiles. The zero state travels with speed $\sigma$. Passing to $\phi(X,t)=u(X+\sigma t,t)$ replaces $F(v)$ by $F(v)-\sigma v$. We retain $X=x-\sigma t$ below.
+At the scale $x=O(\sqrt t)$ its leading profile is the Gaussian of mass $\int g$. Indeed, writing $x=\xi\sqrt t$ gives
+\[
+ \sqrt t\,v(\xi\sqrt t,t)=\frac{1}{\sqrt{4\pi}}\int_\R
+ e^{-(\xi-y/\sqrt t)^2/4}g(y)\dy
+ \longrightarrow\frac{e^{-\xi^2/4}}{\sqrt{4\pi}}\int_\R g(y)\dy .
+\]
+The integrand is dominated by $|g(y)|$. For the conservation law the same decay exponent occurs, with different profiles. The zero state travels with speed $\sigma$. Passing to $\phi(X,t)=u(X+\sigma t,t)$ replaces $F(v)$ by $F(v)-\sigma v$. We retain $X=x-\sigma t$ below.
 \begin{thm}{Supremum bound}
 For the entropy solution, $\norm{u(\cdot,t)}_\infty\le C/\sqrt t$ for every $t>0$.
 \end{thm}
@@ -1351,7 +1429,7 @@ The cost expansion holds uniformly whenever $|X-y|\le C\sqrt t$.
 \step{Locating the footpoint}
 Suppose $\supp g\subset[-R,R]$. Write $h=h_-$ on $y\le-R$, $h=h_+$ on $y\ge R$, and choose $z\in[-R,R]$ with $h(z)=m=\min h$. Then
 $m=h_--p/2=h_+-q/2$.
-Put $\eta=A/\sqrt t$ with $A$ fixed sufficiently large, $t$ large enough that $\eta<1/2$.
+To check both signs, note that $\int_{-\infty}^y g=h(y)-h_-$ and $\int_y^\infty g=h_+-h(y)$. The minimum of the first and the maximum of the second therefore occur at the same $z$. Put $\eta=A/\sqrt t$ with $A$ fixed sufficiently large, $t$ large enough that $\eta<1/2$.
 
 For $X<-R-\sqrt{pdt(1+\eta)}$ the point $y=X$ gives cost $h_-$. Among $y\le-R$ it is uniquely optimal. If a minimizer lay to the right of $-R$, its cost would be at least
 \[
@@ -1376,10 +1454,16 @@ $m+p(1-\eta)/2+Ct^{-1/2}<h_-$. No minimizer there lies to the left of $-R$. By o
 \end{fig}
 \captext{The inner and outer estimates differ only on narrow bands near the two edges. The large interior has smaller pointwise error.}\end{minipage}\par
 
+\newpage
 \step{Integration}
 In the inner region $|y|\le R$, so $|u-N|\le C/t$ over length $O(\sqrt t)$. Both profiles vanish in the exterior. Each intervening strip has width at most
 $2R+\sqrt{pdt}(\sqrt{1+\eta}-\sqrt{1-\eta})=O(1)$
-or its analogue with $q$. There $|u-N|\le C/\sqrt t$. Adding the bounds gives the assertion, including when a lobe vanishes. If both vanish the two exterior bounds leave just $[-R,R]$ in the moving frame. For bounded times the footpoint estimate confines $u$ to $|X|\le R+C\sqrt t$, and boundedness of $u$ and the fixed $L^1$ norm of $N$ finish the proof.
+or its analogue with $q$. There $|u-N|\le C/\sqrt t$. Indeed $\sqrt{1+\eta}-\sqrt{1-\eta}=2\eta/(\sqrt{1+\eta}+\sqrt{1-\eta})$. Thus, denoting the inner interval by $I$ and the two strips together by $J$,
+\[
+ \int_\R|u-N|\dx\le \frac{C}{t}|I|+\frac{C}{\sqrt t}|J|
+ \le\frac{C'}{\sqrt t}.
+\]
+Adding the bounds gives the assertion, including when a lobe vanishes. If both vanish the two exterior bounds leave just $[-R,R]$ in the moving frame. For bounded times the footpoint estimate confines $u$ to $|X|\le R+C\sqrt t$, and boundedness of $u$ and the fixed $L^1$ norm of $N$ finish the proof.
 \end{pf}
 
 
@@ -1421,7 +1505,11 @@ A bounded vector field $U$ with bounded flux solves the Cauchy problem with data
 \]
 for every $V\in C_c^\infty(\R\times[0,\infty);\R^m)$.
 \end{defn}
-As in the scalar calculation, integrate on both sides of $x=s(t)$, with normal $(\nu_x,\nu_t)=(1,-s')/\sqrt{1+(s')^2}$. Tests supported away from zero leave the interface integral of $([F]\nu_x+[U]\nu_t)\cdot V$. Allowing each component separately yields
+As in the scalar calculation, integrate on both sides of $x=s(t)$, with normal $(\nu_x,\nu_t)=(1,-s')/\sqrt{1+(s')^2}$. Tests supported away from zero leave the interface integral of $([F]\nu_x+[U]\nu_t)\cdot V$. More precisely, choosing $V=\zeta e_j$ cancels the normalizing factor against the arclength element. The two outward normals are opposite, giving, up to an overall sign,
+\[
+ 0=\int \big([F_j]-s'(t)[U_j]\big)\zeta(s(t),t)\dt .
+\]
+The trace of $\zeta$ can be prescribed locally by using a spatial cutoff equal to one near the interface. Varying $j$ yields
 \[
  F(U_{\rm R})-F(U_{\rm L})=\sigma(U_{\rm R}-U_{\rm L}),\quad \sigma=s'(t).
 \]
@@ -1475,7 +1563,12 @@ The derivative in $(r,\lambda)$ is the bordered matrix
 \[
  M=\begin{pmatrix}B(z_0)-\lambda_0 I&-r_0\\2r_0^T&0\end{pmatrix}.
 \]
-By an orthogonal change take $r_0=e_m$. Replace the upper block by $B_\eps=B(z_0)-(\lambda_0+\eps)I$. For small nonzero $\eps$ it is invertible and $B_\eps^{-1}r_0=-r_0/\eps$. Block elimination gives
+By an orthogonal change take $r_0=e_m$. Replace the upper block by $B_\eps=B(z_0)-(\lambda_0+\eps)I$. For small nonzero $\eps$ it is invertible and $B_\eps^{-1}r_0=-r_0/\eps$. Multiplication on the left by a block triangular matrix of determinant one gives
+\[
+ \begin{pmatrix}I&0\\-2r_0^TB_\eps^{-1}&1\end{pmatrix} M_\eps
+ =\begin{pmatrix} B_\eps&-r_0\\0&2r_0^TB_\eps^{-1}r_0\end{pmatrix}.
+\]
+The factor $-\eps$ in $\det B_\eps$ cancels the pole in the lower right entry. Thus
 \[
  \det M_\eps=\det B_\eps\,2r_0^TB_\eps^{-1}r_0
  =2\prod_{j\ne k}(\lambda_j(z_0)-\lambda_0-\eps).
@@ -1491,7 +1584,12 @@ For the $p$-system,
 \]
 Thus with this sign convention strict hyperbolicity requires $p'(a)>0$, and $\lambda_{1,2}=\mp\sqrt{p'(a)}$.
 
-For Euler, expand mass conservation as $\rho_t+v\rho_x+\rho v_x=0$. Subtract $v$ times this equation from momentum to get $\rho(v_t+vv_x)+p_x=0$. Energy becomes
+For Euler, expand mass conservation as $\rho_t+v\rho_x+\rho v_x=0$. Subtract $v$ times this equation from momentum to get $\rho(v_t+vv_x)+p_x=0$. Indeed, for any scalar $f$ the product rule and mass conservation give
+\[
+ (\rho f)_t+(\rho vf)_x
+ =f\{\rho_t+(\rho v)_x\}+\rho(f_t+vf_x)=\rho(f_t+vf_x).
+\]
+Taking $f=E=e+v^2/2$ and expanding $(pv)_x$ in the energy balance gives
 $\rho(E_t+vE_x)+vp_x+pv_x=0$. Subtract $v$ times the reduced momentum equation to obtain $\rho(e_t+ve_x)+pv_x=0$. In primitive variables $(\rho,v,e)$ the resulting matrix is
 \[
  B=\begin{pmatrix}
@@ -1532,7 +1630,11 @@ Write $V(w_{\rm L})=U_{\rm L}$, $V(w_{\rm R})=U_{\rm R}$. Orient $r_k$ so $F_k''
  U_{\rm R}&\xi\ge\lambda_k(U_{\rm R}).
  \end{cases}
 \]
-It satisfies the system in each smooth region. No jump terms occur at the continuous edges. Reversing the speed inequality would make the rays converge.
+Inside the fan put $w=(F_k')^{-1}(\xi)$. Then $w_x=1/(tF_k''(w))$, $w_t=-\xi w_x$ and
+\[
+ U_t+DF(U)U_x=r_k(V(w))\big(-\xi+\lambda_k(V(w))\big)w_x=0.
+\]
+At either edge $w$ tends to the corresponding endpoint by continuity of the inverse. No jump terms occur at the continuous edges. Reversing the speed inequality would make the rays converge.
 \end{pf}
 
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
@@ -1585,7 +1687,10 @@ For the rarefaction $V'=r_k(V)$, $DF(V)V'=\lambda_k(V)V'$. Differentiate this id
 \[
  D^2F(z_0)[r,r]+(A-\lambda I)V''(0)=(D\lambda_k(z_0)r)r.
 \]
-Subtract and multiply by $\ell_k(z_0)$. Since $\ell_k r\ne0$, $2\sigma'(0)=D\lambda_k(z_0)r$. Taylor's formula and $|\phi(t)-z_0|\asymp|t|$ give the claimed expansion.
+Subtract and multiply by $\ell_k(z_0)$. Since $\ell_k r\ne0$, $2\sigma'(0)=D\lambda_k(z_0)r$. Taylor expansion on the two curves gives
+\eqn{2\sigma(t)&=2\lambda+tD\lambda_k(z_0)r+O(t^2),\\
+ \lambda_k(\phi(t))&=\lambda+tD\lambda_k(z_0)r+O(t^2).}
+Subtracting gives $2\sigma(t)-\lambda_k(\phi(t))-\lambda=O(t^2)$. Since $\phi(t)-z_0=tr+O(t^2)$ with $r\ne0$, the error is $O(|\phi(t)-z_0|^2)$.
 \end{pf}
 
 \section{Contacts and admissibility}
@@ -1653,7 +1758,10 @@ At $s=0$ all states equal $z_0$. With only $s_k$ nonzero we have $\Phi(s)=z_0+s_
 \]
 This is a basis matrix. The inverse function theorem supplies locally unique small strengths $s$ with $\Phi(s)=U_{\rm R}$.
 
-For $s_k>0$ in a genuinely nonlinear field insert the fan between $\lambda_k(z_{k-1})$ and $\lambda_k(z_k)$ given by the inverse of $F_k'$ in the curve parameter. For $s_k<0$ place the jump at $\xi=\sigma(z_k,z_{k-1})$. A linearly degenerate wave is a contact at $\lambda_k(z_{k-1})$ for either sign. Omit zero waves. Each speed stays close to $\lambda_k(z_0)$. By strict hyperbolicity we can take disjoint intervals about these $m$ speeds and shrink the data neighbourhood until all waves lie in their corresponding intervals. Fill the intervening sectors by $z_k$, the far left by $U_{\rm L}$ and the far right by $U_{\rm R}$. Each piece solves the equation and every jump satisfies Rankine--Hugoniot. The bounded solution has the prescribed trace.
+For $s_k>0$ in a genuinely nonlinear field insert the fan between $\lambda_k(z_{k-1})$ and $\lambda_k(z_k)$ given by the inverse of $F_k'$ in the curve parameter. For $s_k<0$ place the jump at $\xi=\sigma(z_k,z_{k-1})$. A linearly degenerate wave is a contact at $\lambda_k(z_{k-1})$ for either sign. Omit zero waves. Each speed stays close to $\lambda_k(z_0)$. By strict hyperbolicity we can take disjoint intervals about these $m$ speeds and shrink the data neighbourhood until all waves lie in their corresponding intervals. Fill the intervening sectors by $z_k$, the far left by $U_{\rm L}$ and the far right by $U_{\rm R}$. Each piece solves the equation and every jump satisfies Rankine--Hugoniot. If $M$ bounds the absolute values of all speeds, the solution equals the initial step outside $[-Mt,Mt]$. Thus for any bounded interval $I$,
+\[
+ \int_I |U(x,t)-g(x)|\dx\le 2Mt\big(\norm U_\infty+\norm g_\infty\big)\longrightarrow0 .
+\]
 \end{pf}
 
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
@@ -1738,6 +1846,20 @@ The mass equation gives
 $\frac d{dt}\int_a^b\rho\dx=(\rho v)(a,t)-(\rho v)(b,t)$.
 In higher dimensions $\rho_t+\Div J=0$ yields
 $\frac d{dt}\int_D\rho\dx=-\int_{\pp D}J\cdot\nu\ds$.
+For integrable densities with vanishing flux at infinity, letting $a\to-\infty$ and $b\to+\infty$ in the time-integrated balance shows that the total mass is conserved.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{fig}
+\filldraw[fill=sage!60,draw=pine,thick] (0,0) ellipse (2.1 and 1.15);
+\node at (0,0) {$D$};
+\draw[->,thick,rust] (-2.85,.22)--(-1.35,.22)node[above right]{$J$};
+\draw[->,thick,rust] (.52,.56)--(1.62,1.66)node[right]{$J$};
+\draw[->,thick,rust] (.95,-.35)--(2.84,-.81)node[right]{$J$};
+\draw[->,thick,blueink] (2.1,0)--(3.21,0) node[right]{$\nu$};
+\draw[->,thick,blueink] (0,-1.15)--(0,-1.88) node[right]{$\nu$};
+\node[right]at(3.96,.5){$J\cdot\nu>0$ \quad outflow};
+\node[right]at(3.96,-.5){$J\cdot\nu<0$ \quad inflow};
+\end{fig}
+\captext{The normal points out of the region. Outflow decreases the mass in $D$, which accounts for the minus sign in the boundary integral.}\end{minipage}\par
 We look for further scalar laws associated with a system.
 \begin{defn}{Entropy pair}
 A convex function $\eta:\Om\to\R$ and a scalar flux $Q:\Om\to\R$ form an entropy pair for $U_t+F(U)_x=0$ if
@@ -1746,6 +1868,11 @@ $D\eta(z)DF(z)=DQ(z)$.
 For smooth solutions,
 $\eta(U)_t=D\eta(U)U_t=-D\eta(U)DF(U)U_x=-Q(U)_x$.
 For nonsmooth solutions the corresponding requirement is an inequality.
+\rem The logarithmic expression $S=-\rho\log\rho$ illustrates the role of the flux. For smooth $\rho>0$ satisfying $\rho_t+(\rho v)_x=0$,
+\[
+ S_t+(vS)_x=-(1+\log\rho)(\rho_t+v\rho_x)-\rho\log\rho\,v_x=\rho v_x .
+\]
+Thus transport of $S$ in conservation form requires an extra condition, for instance $v_x=0$. With the convex convention the sign is reversed, since $(\rho\log\rho)''=1/\rho$.
 \begin{defn}{Entropy solution}
 An integral solution with initial trace $g$ in $L^1_{\loc}$ is an entropy solution if for every entropy pair
 \[
@@ -1770,7 +1897,7 @@ Write $H_\eps$ for the last quadratic form without its factor $-\eps$. For $v\ge
 \eqn{\iint\left(\eta(U^\eps)v_t+Q(U^\eps)v_x\right)\dx\dt
  &=\eps\iint(H_\eps v-\eta(U^\eps)v_{xx})\dx\dt\\
  &\ge-\eps\iint\eta(U^\eps)v_{xx}\dx\dt.}
-The last term vanishes by boundedness, while dominated convergence applies to the left. The same identity bounds the local nonnegative dissipation $\eps\iint H_\eps v$. In the original vector equation, integrating the diffusion term twice transfers both derivatives to the test function. The resulting term $\eps\iint U^\eps\cdot V_{xx}$ tends to zero, and the term containing $g$ is unchanged.
+Indeed $H_\eps\ge0$ by convexity, and $|\eps\iint\eta(U^\eps)v_{xx}|\le\eps\sup|\eta(U^\eps)|\,\norm{v_{xx}}_1$. This bound tends to zero, while dominated convergence applies to the left. The same identity bounds the local nonnegative dissipation $\eps\iint H_\eps v$. In the original vector equation, integrating the diffusion term twice transfers both derivatives to the test function. The resulting term $\eps\iint U^\eps\cdot V_{xx}$ tends to zero, and the term containing $g$ is unchanged.
 \end{pf}
 
 \section{Constructing pairs}
@@ -1787,6 +1914,7 @@ Equality of mixed partials yields $\eta_{aa}-p'(a)\eta_{bb}=0$. Try $\eta=G_1(a)
 \[
  \eta(a,b)=\frac{b^2}{2}+\int_0^a p(s)\,ds,\qquad Q(a,b)=-p(a)b .
 \]
+To recover the flux, integrate $Q_b=-p(a)$ to obtain $Q=-bp(a)+C(a)$. Substitution in $Q_a=-bp'(a)$ gives $C'(a)=0$.
 The Hessian has diagonal entries $p'(a),1$. It is positive definite in the strictly hyperbolic region $p'>0$.
 
 \section{Travelling waves and the Lax condition}

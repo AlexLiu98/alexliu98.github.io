@@ -145,9 +145,9 @@ before skip=13pt,after skip=6pt,left=4mm,right=4mm,top=4mm,bottom=2mm,boxsep=.65
 \chapter{Some measure theory}
 \section{Probability and topological spaces}
 A family $\U=\{A_\la\}_{\la\in I}$ of subsets of a space $\Om$, with arbitrary index set $I$, is a \emph{class} on $\Om$.
-\begin{ubox}{Algebras and $\si$-algebras}{sea}
+\begingroup\renewcommand{\theresult}{1.0}\renewcommand{\theHresult}{supp.1.0}\begin{defn}{Algebras and $\si$-algebras}
 An algebra contains $\Om$ and is closed under complements and finite unions. It is a $\si$-algebra if $A_n\in\U$ for all $n\in\N$ also implies $\bigcup_{n\ge1}A_n\in\U$.
-\end{ubox}
+\end{defn}\addtocounter{result}{-1}\endgroup
 \step{Why the converse fails}On $X=\N=\{1,2,\ldots\}$ take
 \[
  \A=\{A\subseteq\N:A\text{ is finite or }A^c\text{ is finite}\}.
@@ -239,8 +239,17 @@ Every Borel probability $\P$ on a compact metrizable Hausdorff space $\Om$ is ti
 Then $\P(B)<\P(K)+\eps$, so it suffices to show $\A=\B(\Om)$.
 \pic{\filldraw[fill=blueink!9](0,0)ellipse(2.5 and 1.05);\filldraw[pine,fill=sage](.1,0)ellipse(1.7 and .78);\filldraw[rust,fill=white](.25,0)ellipse(.82 and .43);\node at (.25,0){$K$};\node at(-1.1,.1){$B$};\node at(-2,0){$G$};\node[right]at(2.9,0){$\P(G\setminus K)<2\eps$};}{Approximate the same event from inside and outside.}
 \step{1. Algebra}$\Om\in\A$. Complementation gives $G^c\subseteq B^c\subseteq K^c$ and interchanges the two errors. For $B_i$, $i=1,2$, take errors below $\eps/2$ and use $\bigcup K_i$ and $\bigcup G_i$. For example $(\bigcup B_i)\setminus(\bigcup K_i)\subseteq\bigcup(B_i\setminus K_i)$. The outer error has the analogous bound.
+In detail, for $K\subseteq B\subseteq G$ we have
+\[
+ B^c\setminus G^c=G\setminus B,\qquad K^c\setminus B^c=B\setminus K .
+\]
+Here $G^c$ is compact because the ambient space is compact, and $K^c$ is open. For unions, a point of $(G_1\cup G_2)\setminus(B_1\cup B_2)$ belongs to some $G_i$ and to neither $B_i$. Thus its probability is bounded by $\sum_{i=1}^2\P(G_i\setminus B_i)<\eps$.
 
 \step{2. Countable unions}For $B=\bigcup_{n\ge1}B_n$ choose errors below $\eps/2^{n+1}$. Then $G=\bigcup_nG_n$ has outer error below $\eps/2$. For $L=\bigcup_nK_n$, $\P(B\setminus L)<\eps/2$. This union need not be compact. Since $L_N=\bigcup_{n\le N}K_n\uparrow L$, finiteness gives $\P(L\setminus L_N)<\eps/2$ for some $N$. Use the compact $L_N$.
+\eqn{\P(B\setminus L_N)
+ &=\P(B\setminus L)+\P(L\setminus L_N)\\
+ &\le\sum_{n\ge1}\P(B_n\setminus K_n)+\P(L\setminus L_N)
+ <\frac{\eps}{2}+\frac{\eps}{2}=\eps.}
 
 \step{3. Generators}For closed nonempty $K$ use $G_n=\{x:\rho(x,K)<1/n\}$. Then $G_n\downarrow K$ and continuity from above gives $\P(G_n\setminus K)\to0$. The empty set is immediate. Thus $\A$ contains all closed sets, hence all Borel sets.\end{pf}
 \section{\texorpdfstring{$E$}{E}-valued random variables}
@@ -258,9 +267,9 @@ $\si(f)$ is the smallest $\si$-algebra making $f$ measurable. It equals $\{f^{-1
  f^{-1}(A)=f^{-1}(A\cap\{y_1,\ldots,y_n\})=\bigcup_{i:y_i\in A}A_i.
 \]
 Indeed $f(\om)$ already lies in the finite set, and membership in the intersection implies membership in $A$. Each singleton is Borel, so the two inclusions give $\si(f)=\si(A_1,\ldots,A_n)$ with at most $2^n$ elements.
-\begin{ubox}{Dynkin's $\pi$--$\la$ theorem}{sea}
+\begingroup\renewcommand{\theresult}{1.14a}\renewcommand{\theHresult}{supp.1.14a}\begin{thm}{Dynkin's $\pi$--$\la$ theorem}
 A $\pi$-system is closed under finite nonempty intersections. A $\la$-system contains $\Om$, contains $A\setminus B$ for $B\subseteq A$ in the system and is closed under increasing countable unions. If a $\la$-system $\G$ contains a $\pi$-system $\C$, then $\si(\C)\subseteq\G$.
-\end{ubox}
+\end{thm}\addtocounter{result}{-1}\endgroup
 \rem See Evans and Gariepy \cite{EG} for measure-theoretic background. The following functional version will be used for conditional expectation.
 \begin{thm}{Monotone class theorem}
 Let $\HH$ be a vector space of bounded real functions containing $1$. Assume $0\le f_n\uparrow f$ pointwise with $f_n\in\HH$ and $f$ bounded implies $f\in\HH$. If $S$ is a $\pi$-system and $\one_A\in\HH$ for all $A\in S$, then every bounded $\si(S)$-measurable function belongs to $\HH$.
@@ -270,7 +279,12 @@ Let $\HH$ be a vector space of bounded real functions containing $1$. Assume $0\
 For measurable $0\le f\le K$ put
 \eqn{D(n,\ell)&=\{\ell2^{-n}\le f<(\ell+1)2^{-n}\},\\
 f_n&=\sum_{\ell=0}^{\lfloor K2^n\rfloor}\ell2^{-n}\one_{D(n,\ell)}.}
-Each interval is Borel, so $D(n,\ell)\in\si(S)$ and $f_n\in\HH$. The next subdivision replaces $\ell$ by $2\ell$ or $2\ell+1$. Thus $f_{n+1}\ge f_n$ and $0\le f-f_n<2^{-n}$. This proves $f\in\HH$. For signed $f$ use $f=f^+-f^-$.\end{pf}
+Each interval is Borel, so $D(n,\ell)\in\si(S)$ and $f_n\in\HH$. For a fixed $\om$ with $f(\om)\in[\ell2^{-n},(\ell+1)2^{-n})$, the next subdivision replaces $\ell$ by $2\ell$ or $2\ell+1$. In particular
+\[
+ D(n,\ell)=D(n+1,2\ell)\mathbin{\dot\cup}D(n+1,2\ell+1),
+ \qquad f_{n+1}(\om)-f_n(\om)\in\{0,2^{-n-1}\}.
+\]
+Thus $f_{n+1}\ge f_n$ and $0\le f-f_n<2^{-n}$. This proves $f\in\HH$. For signed $f$ use $f=f^+-f^-$.\end{pf}
 \pic{\foreach \i in {0,...,4}{\draw[dotted,pine](2*\i,0)--++(0,1.9);\node[below]at(2*\i,0){$\i/4$};}\draw[blueink](0,0)--(8,0);\foreach \i in {0,...,3}{\draw[rust,very thick](2*\i,.5*\i+.3)--++(2,0);\draw[pine,very thick](2*\i,.5*\i+.3)--++(1,0) (2*\i+1,.5*\i+.55)--++(1,0);}\draw[black,thin](0,.3)--(8,2.3);\node at(9.6,1.95){$f(x)=x$};}{On a dyadic interval the left endpoint stays fixed or increases by half the mesh.}
 
 
@@ -286,15 +300,19 @@ A family $\varphi$ of random variables is uniformly integrable (u.i.) if for eve
 $\E[|X|\one_{\{|X|>K\}}]<\eps$ for all $X\in\varphi$.
 \end{defn}
 \rem Taking $\eps=1$ and splitting the expectation at $K$ gives $\sup_{X\in\varphi}\E|X|\le K+1$. The converse fails.
-\begin{ubox}{Two examples}{sea}
+\begingroup\renewcommand{\theresult}{1.16a}\renewcommand{\theHresult}{supp.1.16a}\begin{ex}{Two examples of tail expectations}
 Let $X_n=n$ with probability $1/n$ and $0$ otherwise. Then $\E|X_n|=1$ but $\E[|X_n|\one_{\{|X_n|>K\}}]=\one_{\{n>K\}}$. The supremum over $n$ stays equal to one.
 
 Let $Y_n$ take the values $1,\sqrt n$ with weights $1-1/n,1/n$. For $0<K<1$ the tail expectation is $1-1/n+1/\sqrt n\ge1$. For $K\ge1$ it is zero when $n\le K^2$, and $1/\sqrt n<1/K$ otherwise. Thus $(Y_n)$ is u.i.
-\end{ubox}
+\end{ex}\addtocounter{result}{-1}\endgroup
 \atno{17}\begin{thm}{Convergence in mean}
 For integrable $X_n,X$, the convergence $X_n\to X$ in $L^1$ is equivalent to convergence in probability together with uniform integrability of $(X_n)$.
 \end{thm}
-\begin{pf} Suppose $\E|X_n-X|\to0$. Markov's inequality gives $\P(|X_n-X|>\del)\le\E|X_n-X|/\del$. Put $X_0=X$. Given $\eps>0$, choose $n_0$ so that $\E|X_n-X|<\eps$ for $n>n_0$. Choose $K$ controlling the tails of $X_0,\ldots,X_{n_0}$ to within $\eps$. For $n>n_0$, on $\{|X_n|>2K,\ |X|\le K\}$ the reverse triangle inequality gives $|X_n-X|>K$. Hence
+\begin{pf} Suppose $\E|X_n-X|\to0$. Markov's inequality gives $\P(|X_n-X|>\del)\le\E|X_n-X|/\del$. Put $X_0=X$. Given $\eps>0$, choose $n_0$ so that $\E|X_n-X|<\eps$ for $n>n_0$. Choose $K$ controlling the tails of $X_0,\ldots,X_{n_0}$ to within $\eps$. For $n>n_0$, on $\{|X_n|>2K,\ |X|\le K\}$ the reverse triangle inequality gives $|X_n-X|>K$. More explicitly, let $A_n=\{|X_n|>2K\}$ and $B=\{|X|>K\}$. Then
+\eqn{\E[|X|\one_{A_n}]&=\E[|X|\one_{A_n\cap B}]+\E[|X|\one_{A_n\cap B^c}]\\
+ &\le\E[|X|\one_B]+K\P(|X_n-X|>K),\\
+ K\P(|X_n-X|>K)&\le\E|X_n-X|<\eps.}
+Hence
 \eqn{\E[|X_n|\one_{\{|X_n|>2K\}}]
  &\le \E|X_n-X|+\E[|X|\one_{\{|X_n|>2K\}}]\\
  &\le\eps+\E[|X|\one_{\{|X|>K\}}]+K\P(|X_n-X|>K)<3\eps.}
@@ -306,7 +324,21 @@ Conversely, adjoining $X_0=X$ preserves uniform integrability. Choose $K$ making
  \begin{cases}-K&x<-K,\\ x&|x|\le K,\\ K&x>K.\end{cases}
 \]
 \pic{\draw[->](-3.6,0)--(3.6,0)node[right]{$x$};\draw[->](0,-1.9)--(0,2)node[above]{$\varphi_K$};\draw[dashed,gray](-2,-2)--(2,2);\foreach \i in {-1,1}{\draw[densely dotted](1.3*\i,0)--(1.3*\i,1.3*\i)--(0,1.3*\i);}\draw[very thick,rust](-3.4,-1.3)--(-1.3,-1.3)--(1.3,1.3)--(3.4,1.3);\node[below]at(1.3,0){$K$};\node[above]at(-1.3,0){$-K$};}{Truncation preserves distances inside the interval and contracts them across either endpoint.}
-Indeed $|x-\varphi_K(x)|=(|x|-K)^+\le |x|\one_{\{|x|>K\}}$. For $x\le y$, $\varphi_K(y)-\varphi_K(x)$ equals the length of $[x,y]\cap[-K,K]$, hence lies in $[0,y-x]$. Splitting according to $|X_n-X|\le\del$ yields
+Indeed $|x-\varphi_K(x)|=(|x|-K)^+\le |x|\one_{\{|x|>K\}}$. For $x\le y$, $\varphi_K(y)-\varphi_K(x)$ equals the length of $[x,y]\cap[-K,K]$, hence lies in $[0,y-x]$. Writing out the cases gives
+\[
+ \varphi_K(y)-\varphi_K(x)=
+ \begin{cases}
+ 0,&y\le-K\ \text{or}\ x\ge K,\\
+ y-x,&-K\le x\le y\le K,\\
+ y+K,&x<-K\le y\le K,\\
+ K-x,&-K\le x\le K<y,\\
+ 2K,&x<-K,\ y>K.
+ \end{cases}
+\]
+Insert both truncations before taking expectations:
+\eqn{\E|X_n-X| \le{}&\E|X_n-\varphi_K(X_n)|+\E|\varphi_K(X_n)-\varphi_K(X)|\\
+ &+\E|\varphi_K(X)-X|.}
+The first and last terms are each below $\eps$. For the middle term use $|\varphi_K(X_n)-\varphi_K(X)|\le\min(|X_n-X|,2K)$. Splitting according to $|X_n-X|\le\del$ yields
 \eqn{\E|X_n-X|&\le 2\eps+\E|\varphi_K(X_n)-\varphi_K(X)|\\
  &\le 2\eps+\del+2K\P(|X_n-X|>\del).}
 Take $\limsup_n$ at fixed $K,\del$, then let $\del$ and $\eps$ decrease to zero.\end{pf}
@@ -361,10 +393,10 @@ $\int_B h_0\,d\mu=\mu(A\cap B)/n\le\psi(A\cap B)\le\psi(B)$ for every $B$. Hence
 \]
 After a null remainder use empty sets. Set $M_n=\bigcup_jB_{j,n}$. If $\mu(M_n^c)>0$, there exists $D\in D_n(M_n^c)$ of positive measure. Each $B_{j,n}$ would have mass at least $\mu(D)/2$, impossible by disjointness and finiteness. Thus $\mu(M_n^c)=0$ and $\psi(M_n)\le\mu(\Om)/n$. For $M=\bigcap_n M_n$, $\mu(M^c)=0$ and $\psi(M)=0$, as required.
 \step{Localizing}Intersect two countable finite-measure partitions to obtain pieces finite for both measures. Apply the construction on each piece. The local densities paste to a member of $\HH$ by countable additivity, and dominate any member a.e.\ piece by piece. Sum the local remainders, supported on a countable union of null sets. This avoids subtracting two infinite measures.\end{pf}
-\begin{ubox}{Another criterion for uniform integrability}{sea}
+\begingroup\renewcommand{\theresult}{1.23a}\renewcommand{\theHresult}{supp.1.23a}\begin{prop}{Another criterion for uniform integrability}
 A family $\varphi$ is u.i.\ exactly when (i) $\sup_{X\in\varphi}\E|X|<\oo$ and (ii) for every $\eps>0$ some $\del>0$ satisfies
 $\P(A)<\del\Rightarrow\E[|X|\one_A]<\eps$ simultaneously for $X\in\varphi$.
-\end{ubox}
+\end{prop}\addtocounter{result}{-1}\endgroup
 \atno{24}\begin{thm}{Lebesgue decomposition}
 For $\si$-finite $\nu,\mu$ there is a unique decomposition
 $\nu=\nu_c+\nu_s$ with $\nu_c\ll\mu$ and $\nu_s\perp\mu$.
@@ -373,7 +405,7 @@ $\nu=\nu_c+\nu_s$ with $\nu_c\ll\mu$ and $\nu_s\perp\mu$.
 \[
  \nu_s(E)=\nu_s(E\cap N)=\nu(E\cap N)=\widetilde\nu_s(E\cap N)=\widetilde\nu_s(E).
 \]
-In fact their common mass on $E$ is concentrated on $E\cap S\cap\widetilde S$. On $E\setminus N$ both continuous parts equal $\nu$, and on $N$ both vanish.\end{pf}
+In fact their common mass on $E$ is concentrated on $E\cap S\cap\widetilde S$. Indeed $\nu_s(E\cap S\setminus\widetilde S)=\nu(E\cap S\setminus\widetilde S)=\widetilde\nu_s(E\cap S\setminus\widetilde S)=0$, and the same argument applies with the supports interchanged. On $E\setminus N$ both continuous parts equal $\nu$, and on $N$ both vanish.\end{pf}
 \begin{pf}[Proof of Theorem 1.19]
 If $\nu\ll\mu$, then $\psi\le\nu$ in Lemma 1.23 vanishes on its own $\mu$-null support. Hence $\psi=0$. Conversely, $\int_A f\,d\mu=0$ on every $\mu$-null set. For uniqueness, let $g,\widetilde g$ be densities. On $A_n=\{g<\widetilde g\le n\}$ intersected with any set $E$ of finite $\mu$-measure, both integrals equal $\nu(A_n\cap E)<\oo$. Their positive difference forces $\mu(A_n\cap E)=0$. Both densities are finite a.e.\ by $\si$-finiteness of $\nu$. Take countable unions and interchange the densities.
 \end{pf}
@@ -461,7 +493,11 @@ identifies the restricted density as $\E(X\mid\G)$, and likewise $d\nu_\G/d\P_\G
 \eqn{\int_A Y\E(X\mid\G)\,d\P
  &=\int_A Y\,d\mu_\G=\int_A Y\,d\mu\\
  &=\int_A YX\,d\P=\int_A\E(XY\mid\G)\,d\P.}
-The middle equality uses measurability of $Y$ with respect to the smaller $\si$-algebra. Now apply uniqueness.\end{pf}
+The middle equality uses measurability of $Y$ with respect to the smaller $\si$-algebra. Now apply uniqueness. For unbounded nonnegative $X$ the bounded case gives
+\[
+ \E(X_nY\mid\G)=Y\E(X_n\mid\G)\uparrow Y\E(X\mid\G)
+\]
+while the left side increases to $\E(XY\mid\G)$. For signed variables apply this identity to each of $X^\pm Y^\pm$ and $X^\pm Y^\mp$. All four products are integrable since $Y$ is bounded.\end{pf}
 \subsection{Conditional expectation and independence}
 \atno{7}\begin{lem}{Independence}
 $\G_1,\G_2$ are independent exactly when $\E(X\mid\G_1)=\E X$ a.s.\ for all integrable $\G_2$-measurable $X$.
@@ -569,7 +605,27 @@ If $P$ is such a regular conditional probability, then for every integrable $\F$
  \E(X\mid\G)(\om)=\int_\Om X(\widetilde\om)P(\om,d\widetilde\om)\quad\text{a.s.}
 \]
 \end{thm}
-\begin{pf} Here $\om$ fixes the probability measure and $\widetilde\om$ is the integration variable. For $X=\one_A$ the integral equals $P(\om,A)$, which is the required version. The bounded functions for which the integral is measurable and satisfies the formula form a vector space containing $1$. For $0\le X_n\uparrow X$, conditional monotone convergence applies on the left. On the right, ordinary monotone convergence applies for each fixed $\om$. Outside the union of the exceptional sets for the $X_n$ and the exceptional set for the conditional limit, all equalities hold simultaneously, hence pass to the limit. The bounded monotone class theorem now gives every bounded measurable function. Truncate nonnegative $X$ and then subtract the formulas for the positive and negative parts of integrable $X$.\end{pf}
+\begin{pf} Here $\om$ fixes the probability measure and $\widetilde\om$ is the integration variable. For a bounded measurable $X$ write
+\[
+ KX(\om)=\int_\Om X(\widetilde\om)\,P(\om,d\widetilde\om).
+\]
+Let $\HH$ consist of those bounded measurable $X$ for which $KX$ is $\G$-measurable and $KX=\E(X\mid\G)$ almost surely.
+\step{Indicators}For $A\in\F$,
+\[
+ K\one_A(\om)=\int_A P(\om,d\widetilde\om)=P(\om,A)
+              =\P(A\mid\G)(\om)\quad\text{a.s.}
+\]
+Measurability follows from the kernel property. Thus $\one_A\in\HH$, including $1$ when $A=\Om$.
+\step{Linear combinations}For $X,Y\in\HH$ and $a,b\in\R$,
+\[
+ K(aX+bY)=aKX+bKY=a\E(X\mid\G)+b\E(Y\mid\G)=\E(aX+bY\mid\G)
+\]
+almost surely, so $\HH$ is a vector space.
+\step{Increasing limits}Suppose $0\le X_n\uparrow X$ with $X_n\in\HH$ and $X$ bounded. Ordinary monotone convergence for $P(\om,\cdot)$ gives $KX_n(\om)\uparrow KX(\om)$ for every $\om$, so $KX$ is measurable. Write $N_n$ for the null set where the identity for $X_n$ fails and $N_0$ for the exceptional set in conditional monotone convergence. For $\om\notin\bigcup_{n\ge0}N_n$,
+\[
+ KX(\om)=\lim_n KX_n(\om)=\lim_n\E(X_n\mid\G)(\om)=\E(X\mid\G)(\om).
+\]
+This union is countable and hence null. The monotone class theorem gives every bounded measurable function. For $X\ge0$ use $X\wedge n\uparrow X$ and repeat the limit argument. Finally apply the result to $X^+$ and $X^-$. For $X\in L^1$ both integrals are finite almost surely, so their difference is defined there.\end{pf}
 
 
 % pp. 56--60
@@ -595,7 +651,11 @@ A process is equivalently a measurable map $X:(\Om,\F)\to(S^I,\B^I)$, $X(\om)=(X
 \atno{3}\begin{lem}{Product information}
 Let $\B^I$ be generated by $C(A,t)=\{x\in S^I:x_t\in A\}$ for $A\in\B$, $t\in I$. It is the smallest $\si$-algebra making every $\pi_t$ measurable. On $\Om$, $\si(X_t:t\in I)$ is the smallest one making $X$ measurable into $(S^I,\B^I)$.
 \end{lem}
-\begin{pf} Since $\pi_t^{-1}(A)=C(A,t)$, measurability of all projections requires and suffices for inclusion of every generator. On $\Om$, $X^{-1}(C(A,t))=\{\om:X_t(\om)\in A\}$. Inverse images commute with complements and countable unions, so the same reasoning applies.\end{pf}
+\begin{pf} Since $\pi_t^{-1}(A)=C(A,t)$, measurability of all projections requires and suffices for inclusion of every generator. On $\Om$, $X^{-1}(C(A,t))=\{\om:X_t(\om)\in A\}$. Inverse images commute with complements and countable unions, so the same reasoning applies. More explicitly, set $\G=\si(X_t:t\in I)$ and
+\[
+ \mathcal H=\{B\subseteq S^I:X^{-1}(B)\in\G\}.
+\]
+This is a $\si$-algebra containing all $C(A,t)$, hence $\B^I\subseteq\mathcal H$. Thus $X^{-1}(\B^I)\subseteq\G$. Conversely $X_t^{-1}(A)=X^{-1}(\pi_t^{-1}(A))$ belongs to $X^{-1}(\B^I)$ for every generator of $\G$.\end{pf}
 \aside{Distinguish the two spaces. The product $\si$-algebra lives on $S^I$, while $\si(X_t:t\in I)=X^{-1}(\B^I)$ lives on $\Om$.}
 \atno{4}\begin{defn}{Cylinder sets}
 For finite $J\subseteq I$ and $A\in\B^J$, let $C(A,J)=\{x\in S^I:x_J\in A\}$. This is a cylinder with base $J$. If $A=\prod_{t\in J}A_t$, $A_t\in\B$, it is called a special cylinder.
@@ -612,9 +672,11 @@ Can one prescribe these laws? For a Markov chain $(X_0,X_1,\ldots)$ on $\Z$, tak
 For transition probabilities this leads to the Chapman--Kolmogorov equation.
 \pic{\foreach \i in {0,...,6}{\draw(1.45*\i,.1)--++(0,-.2)node[below]{$\i$};}\draw[->](0,0)--(9.4,0)node[right]{$t$};\foreach \i in {1,3,6}{\fill[pine](1.45*\i,0)circle(2pt);\draw[dashed](1.45*\i,0)--++(0,1.35)node[above]{$X_{\i}$};}\draw[rust,->](1.45,.65)to[bend left=22](4.35,.65);\draw[rust,->](4.35,.65)to[bend left=18](8.7,.65);\draw[pine,->](1.45,-.66)to[bend right=16]node[below]{sum over $x_3$}(8.7,-.66);}{Passing from three coordinates to two leaves the same marginal law.}
 % pp. 61--65
+\begingroup\renewcommand{\theresult}{\thechapter.\arabic{result}a}
 \atno{6}\begin{lem}{Decreasing cylinders}
 Under the compactness and consistency assumptions below, let $B_n$ be decreasing cylinders. If $\mu_0(B_n)\ge2\eps>0$ for every $n$, then $\bigcap_nB_n\ne\varnothing$.
 \end{lem}
+\endgroup
 \renewcommand{\theHresult}{thm.\thechapter.\arabic{result}}
 \atno{6}\begin{thm}{Daniell--Kolmogorov}
 Let $S$ be compact metrizable, $\B=\B(S)$ and $I$ any index set. Suppose probability measures $\mu^J$ on $(S^J,\B^J)$ satisfy
@@ -629,7 +691,7 @@ There is a unique probability $\mu$ on $(S^I,\B^I)$ with $\mu\circ\pi_J^{-1}=\mu
  \mu_0(B_1\cup B_2)=\mu^J(A_1\cup A_2)=\mu^J(A_1)+\mu^J(A_2)=\mu_0(B_1)+\mu_0(B_2)
 \]
 for disjoint cylinders.
-\step{Continuity at the empty set}If $G_n\downarrow\varnothing$ but $\mu_0(G_n)$ does not decrease to zero, it stays above some $2\eps>0$, contradicting Lemma 3.6. For disjoint cylinders with union in the algebra, the remainders after the first $n$ terms decrease to the empty set. Subtract their masses to obtain countable additivity. Theorem 1.9 extends $\mu_0$ uniquely. On $\pi_J^{-1}(A)$ the extension equals $\mu^J(A)$ by construction.\end{pf}
+\step{Continuity at the empty set}If $G_n\downarrow\varnothing$ but $\mu_0(G_n)$ does not decrease to zero, it stays above some $2\eps>0$, contradicting Lemma 3.6a. For disjoint cylinders with union in the algebra, the remainders after the first $n$ terms decrease to the empty set. Subtract their masses to obtain countable additivity. Theorem 1.9 extends $\mu_0$ uniquely. On $\pi_J^{-1}(A)$ the extension equals $\mu^J(A)$ by construction.\end{pf}
 \rem The conclusion extends to Polish $S$, and more generally to Hausdorff spaces under suitable inner regularity by compact sets for the finite-dimensional laws. Examples include Gaussian processes, discrete-time Markov processes and point processes.
 \aside{On an uncountable time set, every product-measurable event depends on at most countably many coordinates. Indeed such events form a $\si$-algebra containing the cylinders. On $\R^{[0,1]}$ a continuous path can be changed at one unobserved point to a discontinuous path. Thus continuity cannot be inferred as a measurable path event there. A space of continuous paths with the uniform topology addresses this problem.}
 % pp. 66--71
@@ -741,10 +803,21 @@ Iteration forces the joint probability to equal
 \[
  \int_S P_{t_{r-1},t_r}(x,dy)P_{t_r,t_{r+1}}(y,B)=P_{t_{r-1},t_{r+1}}(x,B).
 \]
-This is Lemma 3.17. A terminal kernel integrates to one, and an initial deletion uses the same composition from zero. Repetition gives exactly the law on $J$. Rectangles determine these measures. Daniell--Kolmogorov yields the process, and the formula tested on past rectangles gives Definition 3.15 by Theorem 2.3.
+This is Lemma 3.17. A terminal kernel integrates to one, and an initial deletion uses the same composition from zero. Repetition gives exactly the law on $J$. Rectangles determine these measures. Daniell--Kolmogorov yields the process, and it remains to recover the one-step property. For $F=\bigcap_{j=0}^t\{X_j\in A_j\}$, keep the last kernel inside the integral over the past. This gives
+\eqn{\P(F\cap\{X_{t+1}\in A\})
+ &=\int_{A_0}P_0^{\rm init}(dx_0)\cdots
+ \int_{A_t}P_{t-1}(x_{t-1},dx_t)P_t(x_t,A)\\
+ &=\E[\one_F P_t(X_t,A)].}
+For $t=0$ only the initial integral is needed. The two sides are finite measures in $F$ agreeing on a generating $\pi$-system for $\F_t$. They agree on $\F_t$, and $P_t(X_t,A)$ is $\F_t$-measurable. This proves Definition 3.15.
 \end{pf}
 \topic{Two examples}
 For independent $X_k$, set $S_0=0$ and $S_n=\sum_{k\le n}X_k$. Then $S_t=S_{t-1}+X_t$, and $X_t$ is independent of the past sums. Given $S_{t-1}=x$ the kernel is $P_{t-1}(x,A)=\P(x+X_t\in A)$.
+In fact, for $F\in\si(S_0,\ldots,S_{t-1})$ and $\mu_t$ the law of $X_t$, independence gives
+\[
+ \E[\one_F\one_A(S_t)]
+ =\E\!\left[\one_F\int\one_A(S_{t-1}+y)\,\mu_t(dy)\right]
+ =\E[\one_F P_{t-1}(S_{t-1},A)].
+\]
 
 If $S_{-1}=a,S_0=b$ and the law of $S_t$ given the past is $p(S_{t-2},S_{t-1},z)$ at $z$ on a discrete space, $S_t$ need not be Markov. Enlarge the state to $Z_t=(S_{t-1},S_t)$, $Z_0=(a,b)$. Its kernel is
 \[
@@ -755,7 +828,7 @@ The shared coordinate is forced, and the new pair retains exactly the memory nee
 \section{Point processes}
 \subsection{Poisson point processes}
 \pic{\draw(0,0)rectangle(6,3);\node at(5.6,2.65){$D$};\draw[rust,fill=rust!6](1.65,1.05)ellipse(1.05 and .75);\node at(1.55,1.41){$A$};\draw[pine,fill=pine!7](4.1,1.85)ellipse(.82 and .95);\node at(4.32,2.34){$B$};\foreach \x/\y in {.3/.6,.7/2.5,1.1/.9,1.9/1,2/.63,3/2.4,3.8/2,4.5/1.53,5.2/.51,5.5/1.8,2.93/.27,2.3/2.6}{\fill[blueink](\x,\y)circle(1.9pt);}}{Disjoint windows have independent Poisson counts. The realization shows three points in $A$ and two in $B$.}
-\atno{18}\begin{defn}{Poisson point process (PPP)}
+\atno{18}\begin{defn}{Poisson point process, PPP}
 For $\nu(dx)=\nu(x)\,dx$ on $\R^d$ finite on bounded sets, a random counting measure $\xi$ is a PPP with intensity $\nu$ if $\xi(A)\sim\Pois(\nu(A))$ for each bounded Borel $A$ and counts on pairwise disjoint bounded Borel sets are independent.
 \end{defn}
 The coordinates are indexed by bounded Borel sets and take values in $\N_0$. An unbounded set may have infinitely many points. A process is simple if almost surely $\xi(\{x\})\le1$ simultaneously for every $x$.
@@ -854,7 +927,12 @@ The term at $n=0$ is one.
  \sum_{z_1,\ldots,z_n}\prod_k\varphi(z_k)
  \E\left[\sum_{i_1,\ldots,i_n\ {\rm distinct}}\prod_k\one_{\{x_{i_k}=z_k\}}\right].
 \]
-The bracket equals $\rho^{(n)}(z_1,\ldots,z_n)$ after expectation. In general integrate against $H_n$ and use $\E H_n=M_n$. Absolute integrability justifies the exchanges.\end{pf}
+The bracket equals $\rho^{(n)}(z_1,\ldots,z_n)$ after expectation. For a general state space, the same count gives, on each configuration,
+\[
+ \sum_{i_1<\cdots<i_n}\prod_{k=1}^n\varphi(x_{i_k})
+ =\frac{1}{n!}\int_{\La^n}\prod_{k=1}^n\varphi(z_k)\,H_n(dz).
+\]
+Taking expectations replaces $H_n$ by $M_n$, whose density is $\rho^{(n)}$. Absolute integrability justifies the exchanges.\end{pf}
 \topic{Gap probabilities}
 For $\varphi=\one_A$, the product is one exactly when $A$ is empty of points. With the same convergence condition and Lebesgue reference measure,
 \[
@@ -944,7 +1022,11 @@ Treat $X_n$ as the stock price on day $n$. Hold either one share or none. Buy be
  C_n=\one_{\{C_{n-1}=0\}}\one_{\{X_{n-1}<a\}}+
  \one_{\{C_{n-1}=1\}}\one_{\{X_{n-1}\le b\}} .
 \]
-This is previsible. A completed trade earns at least $b-a$, including any repeated visits below $a$ before the sale. An open trade bought below $a$ is worth at least $X_N-a$, so
+This is previsible. A completed trade earns at least $b-a$, including any repeated visits below $a$ before the sale. In detail, if a purchase at $s$ is followed by a sale at $t$, its contribution is
+\[
+ \sum_{k=s+1}^t(X_k-X_{k-1})=X_t-X_s>b-a.
+\]
+Use the last visit below $a$ before that sale as the start of the corresponding upcrossing. No intermediate value is below $a$ or above $b$, and each completed upcrossing produces exactly one sale. An open trade bought below $a$ is worth at least $X_N-a$, so
 \[
  (C\cdot X)_N\ge (b-a)U_N(X,[a,b])-(a-X_N)^+ .
 \]
@@ -1051,9 +1133,11 @@ For martingales the inequality becomes equality.
 \]
 Thus $|X_0|+MT$ is an integrable majorant. In both cases dominated convergence yields $\E X_T=\lim_n\E X_{T\wedge n}\le\E X_0$. Apply the same argument to $-X$ for equality.\end{pf}
 \renewcommand{\theHresult}{lemfour.\thechapter.\arabic{result}}
+\begingroup\renewcommand{\theresult}{\thechapter.\arabic{result}a}
 \atno{23}\begin{lem}{A sufficient condition for finite mean}
 Suppose there exist $N\in\N$ and $\eps>0$ such that $\P(T<n+N\mid\F_n)\ge\eps$ a.s.\ for every $n\ge0$. Then $\E T<\oo$.
 \end{lem}
+\endgroup
 \begin{pf} Since $\{T>(k-1)N\}\in\F_{(k-1)N}$,
 \eqn{\P(T>kN)&=\E\big[\one_{\{T>(k-1)N\}}\P(T>kN\mid\F_{(k-1)N})\big]\\
  &\le(1-\eps)\P(T>(k-1)N)\le(1-\eps)^k.}
@@ -1166,7 +1250,11 @@ For $n\ge0$,
  \qquad \E\langle M\rangle_n=\Var(M_n).
 \]
 \end{lem}
-\begin{pf} Expand the square. The conditional cross term is $-2M_{k-1}\E(M_k\mid\F_{k-1})=-2M_{k-1}^2$. Adding $M_{k-1}^2$ leaves $\E(M_k^2\mid\F_{k-1})-M_{k-1}^2$, precisely the increment prescribed by Theorem 4.28. Since $\E N_n=\E N_0=0$ and $\E M_n=\E M_0=0$, taking expectations proves the second claim.\end{pf}
+\begin{pf} Since $M_{k-1}$ is $\F_{k-1}$-measurable and $M$ is a martingale,
+\eqn{\E[(M_k-M_{k-1})^2\mid\F_{k-1}]
+ &=\E(M_k^2\mid\F_{k-1})-2M_{k-1}\E(M_k\mid\F_{k-1})+M_{k-1}^2\\
+ &=\E(M_k^2\mid\F_{k-1})-M_{k-1}^2.}
+The last difference is precisely the increment prescribed by Theorem 4.28. Sum from $k=1$ to $n$ and use $\langle M\rangle_0=0$. Since $\E N_n=\E N_0=0$ and $\E M_n=\E M_0=0$, taking expectations proves the second claim.\end{pf}
 \topic{Local time at zero}
 Let $X_n=\sum_{k=1}^n\xi_k$ be the simple symmetric random walk starting at zero, with $\F_n=\si(\xi_1,\ldots,\xi_n)$. Write $|X|=M+A$. For positive $X_{k-1}$ the absolute value changes by $\xi_k$, for negative $X_{k-1}$ by $-\xi_k$, and at zero $|X_k|=1$. Therefore
 \[
@@ -1193,7 +1281,7 @@ Dividing the conditional expectation by the deterministic product gives $\E(L_n\
 
 % pp. 117--122
 \subsection{Central limit theorem for martingales}
-\begin{ubox}{Theorem (CLT for martingales)}{sea}
+\atno{32}\begin{thm}{CLT for martingales}
 Let $M$ be a square-integrable martingale with $M_0=0$. Write $\Delta M_k=M_k-M_{k-1}$ and $s_n^2=\sum_{k=1}^n\E[(\Delta M_k)^2]$, positive for all sufficiently large $n$. Suppose
 \begin{enumerate}[label=\arabic*)]
 \item no term dominates, $\displaystyle\max_{1\le k\le n}\frac{\E[(\Delta M_k)^2]}{s_n^2}\to0$,
@@ -1204,7 +1292,7 @@ Let $M$ be a square-integrable martingale with $M_0=0$. Write $\Delta M_k=M_k-M_
 \item $\langle M\rangle_n/s_n^2\to1$ in probability.
 \end{enumerate}
 Then $M_n/s_n$ converges in distribution to $\mathcal N(0,1)$.
-\end{ubox}
+\end{thm}
 \rem For independent centered increments $X_k$ and their natural filtration, $\langle M\rangle_n=s_n^2$. Condition 2 becomes the deterministic condition $s_n^{-2}\sum_{k\le n}\E[X_k^2\one_{\{|X_k|\ge\eps s_n\}}]\to0$.
 \aside{The sum of the variances is $s_n^2$. The normalization of the random variable itself uses its square root $s_n$. Throughout each row of the argument the denominator stays fixed, even for the partial sums with $k<n$.}
 \begin{pf} Fix $u\in\R$ and abbreviate $a=u^2/2$. For $k\le n$ define
@@ -1243,14 +1331,28 @@ On the small part the square is at most $\eps^2$ and the cube in absolute value 
  &\le |u|^3\eps\si_k^2/6+u^2R_k.}
 Thus $|D_k|\le c_1(u,C)\eps\si_k^2+c_2(u,C)R_k$ with constants independent of $n,k,\eps$. Since $0\le\sum_kR_k\le V_n\le C$, condition 2 and dominated convergence imply $\E\sum_k R_k\to0$. Consequently
 $\limsup_n II\le e^{aC}c_1(u,C)\eps C$. Let $\eps\downarrow0$.
+\newpage
 \step{Case II. Removing the bound}Fix $C>1$. Let $A_k=\{V_k\le C\}$ within the current row. These events decrease with $k$ and $A_k\in\F_{k-1}$, so $Z_k=\widetilde X_k\one_{A_k}$ satisfies
 $\E(Z_k\mid\F_{k-1})=\one_{A_k}\E(\widetilde X_k\mid\F_{k-1})=0$.
-The new bracket $\sum_{k\le n}\si_k^2\one_{A_k}$ stops just before the first crossing of $C$. It is at most $C$ and agrees with $V_n$ on $A_n$. As $\P(A_n^c)\to0$ by condition 3, it still converges in probability to one. The conditional tail sum can only decrease. Case I applies to $\sum_{k=1}^nZ_k$. Finally
+The new bracket $\sum_{k\le n}\si_k^2\one_{A_k}$ stops just before the first crossing of $C$. It is at most $C$ and agrees with $V_n$ on $A_n$. As $\P(A_n^c)\to0$ by condition 3, it still converges in probability to one. Indeed, writing $W_n=\sum_{k\le n}\si_k^2\one_{A_k}$, for any $\eta>0$ we have
+\[
+ \P(|W_n-1|>\eta)\le \P(A_n^c)+\P(|V_n-1|>\eta)\longrightarrow0.
+\]
+As $\one_{A_k}$ is known at time $k-1$, the conditional tail sum can only decrease:
+\[
+ \sum_{k=1}^n\E[Z_k^2\one_{\{|Z_k|\ge\eps\}}\mid\F_{k-1}]
+ =\sum_{k=1}^n\one_{A_k}\E[\widetilde X_k^2\one_{\{|\widetilde X_k|\ge\eps\}}\mid\F_{k-1}]
+ \le \sum_{k=1}^n R_k .
+\] Case I applies to $\sum_{k=1}^nZ_k$. Finally
 \[
  \left|\E e^{iu\widetilde M_n}-\E\exp\left(iu\sum_{k=1}^nZ_k\right)\right|
  \le 2\P(A_n^c)\longrightarrow0,
 \]
-because the sums coincide on $A_n$. The characteristic function convergence theorem now gives the claim.\end{pf}
+Indeed $V_k\le V_n$ for $k\le n$, so on $A_n$ all the factors $\one_{A_k}$ are one. On $A_n^c$ both exponentials have modulus one, so
+\[
+ \left|e^{iu\widetilde M_n}-\exp\left(iu\sum_{k\le n}Z_k\right)\right|
+ \le 2\one_{A_n^c}.
+\] The characteristic function convergence theorem now gives the claim.\end{pf}
 
 
 % pp. 122--125
@@ -1394,7 +1496,10 @@ For an unbounded candidate the same finite-time computation uses integrability o
 \step{Sufficiency}The proposed formula vanishes outside $D$ and is finite since $|f(x)|\le\norm g_\oo\E_x T$. From $x\in D$ the first step yields
 \eqn{Pf(x)&=\int_D P(x,dy)\,\E_y\left[\sum_{s=0}^{T-1}g(X_s)\right]+\int_{D^c}P(x,dy)\,0\\
  &=\E_x\sum_{s=1}^{T-1}g(X_s)=f(x)-g(x).}
-Here and below $\norm g_\oo=\sup_D|g|$. By the Markov property the absolute expected remaining cost at $n\wedge T$ is bounded by $\norm g_\oo\E_x[(T-n)^+]\to0$. This verifies the terminal condition as well.\end{pf}
+Here and below $\norm g_\oo=\sup_D|g|$. On $\{T\le n\}$ the stopped value vanishes. On $\{T>n\}$ restart at $X_n$ and apply the Markov property to the remaining sum. With an empty sum interpreted as zero this gives
+\eqn{f(X_{n\wedge T})&=\E_x\left[\sum_{s=n}^{T-1}g(X_s)\,\middle|\,\F_n\right],\\
+ \E_x|f(X_{n\wedge T})|&\le\norm g_\oo\,\E_x[(T-n)^+]\longrightarrow0,}
+since $(T-n)^+\le T$ and $\E_x T<\oo$. This verifies the terminal condition as well.\end{pf}
 \aside{For merely measurable $g$, the same argument works if $\E_x\sum_{t<T}|g(X_t)|<\oo$ for each $x$. Finiteness of each mean exit time by itself does not give a uniform bound on the solution over $D$.}
 \atno{13}\begin{thm}{General exterior values}
 With the same assumptions, let $h$ be bounded and measurable on $D^c$. The problem $-Lf=g$ in $D$, $f=h$ on $D^c$, has the solution
@@ -1429,7 +1534,7 @@ Let $h\ge0$ be finite and harmonic, so $h(X_t)$ is a martingale for fixed $X_0=x
 The right side equals one for $Y=1$, since $\E[h(X_t)\mid\F_0]=h(X_0)$.
 \topic{Exiting through a chosen set}
 Take $A\subseteq B$, $D=S\setminus B$, and suppose $T_B<\oo$ a.s.\ for starts in $D$. Absorb the process on $B$ and put $H=\{T_A=T_B<\oo\}$, $h(x)=\P_x(H)$. Then $h=\one_A$ on $B$.
-\atno{16}\begin{lem}{Conditioning on the exit}
+\atno{14}\begin{lem}{Conditioning on the exit}
 If $h(x)>0$ and $Y$ is bounded and measurable with respect to the history strictly before $T_B$, then $\E_x^h Y=\E_x(Y\mid H)$. In fact the identity holds up to and including $T_B$.
 \end{lem}
 \begin{pf} On $\{T_B\le t\}$ the event $H$ is known and $h(X_{t\wedge T_B})=\one_H$. On $\{T_B>t\}$ the Markov property gives $\P_x(H\mid\F_t)=h(X_t)$. Thus for bounded $\F_t$-measurable $Y$,
@@ -1511,7 +1616,7 @@ on this sublattice of $\Z^2$. The joint generator is
 \[
  L_X f(x)=\tfrac14\sum_{a,b\in\{-1,1\}} f(x_1+a,x_2+b)-f(x_1,x_2).
 \]
-The gap has changes $0,-2,+2,0$ for the four equally likely choices. Its mean change is zero, so $h(x)=n/L$ solves $L_X h=0$ in $D_L$, with value $1$ on $A_L$ and $0$ on $B_L\setminus A_L$. By the exit formula this is the probability of reaching gap $L$ before collision. The transformed generator is
+The gap has changes $0,-2,+2,0$ for the four equally likely choices. Its mean change is zero, so $h(x)=n/L$ solves $L_X h=0$ in $D_L$, with value $1$ on $A_L$ and $0$ on $B_L\setminus A_L$. To check finiteness of the exit time, group the steps into blocks of length $L/2$. Within each block, all steps increase the gap by two with probability $q=4^{-L/2}$, independently of the past. Such a block forces an exit from any interior state. Hence $\P_x(T>kL/2)\le(1-q)^k$ and $\E_x T\le L/(2q)$. By the exit formula this is the probability of reaching gap $L$ before collision. The transformed generator is
 \eqn{L^h f(x)=\tfrac14\big[&f(x_1+1,x_2+1)+(1-2/n)f(x_1+1,x_2-1)\\
  &+(1+2/n)f(x_1-1,x_2+1)+f(x_1-1,x_2-1)\big]-f(x).}
 \pic{\begin{scope}[scale=.63]\fill[sea!10](0,0)--(4,4)--(4,6.6)--(0,2.6)--cycle;\draw[->](0,0)--(5,0)node[right]{$x_1$};\draw[->](0,0)--(0,6.3)node[above]{$x_2$};\draw[rust](0,0)--(4.4,4.4)node[right]{$n=0$};\draw[pine](0,2.6)node[left]{$L$}--(4,6.6)node[right]{$A_L$};\node at(1.3,2.6){$D_L$};\fill(2.8,4.1)circle(2pt);\end{scope}
@@ -1809,7 +1914,13 @@ For the last integral we compute directly, with $z=y-x$,
  \partial_y^2p_u(y-x)=\left(\frac{z^2}{u^2}-\frac1u\right)p_u(z)
  =2\partial_up_u(z).
 \]
-For $u>0$ integrate by parts twice. The boundary terms vanish since $f$ grows at most quadratically and $f'$ at most linearly, whereas $p_u$ and its first derivative have Gaussian decay. Thus
+For $u>0$ integrate by parts twice. The boundary terms vanish since $f$ grows at most quadratically and $f'$ at most linearly, whereas $p_u$ and its first derivative have Gaussian decay. In fact, writing $p=p_u(y-x)$, one has
+\[
+ \int_{-R}^R f''(y)p\,dy
+ =\big[f'(y)p-f(y)\partial_y p\big]_{-R}^{R}
+   +\int_{-R}^R f(y)\partial_y^2p\,dy.
+\]
+Let $R\to\oo$. Thus
 \eqn{\tfrac12 P_u f''(x)
  &=\tfrac12\int_\R f(y)\partial_y^2p_u(y-x)\,dy\\
  &=\int_\R f(y)\partial_u p_u(y-x)\,dy

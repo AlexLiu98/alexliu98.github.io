@@ -83,7 +83,7 @@ boxed title style={sharp corners,boxrule=0pt,left=2mm,right=2mm,top=.75mm,bottom
 title={#2},fonttitle=\sffamily\fontsize{11.7}{15}\selectfont,
 before skip=11pt plus 2pt minus 1pt,after skip=6pt,left=3.4mm,right=3.4mm,top=3.7mm,bottom=1.6mm,boxsep=.45mm]}{\end{tcolorbox}}
 \newcommand{\statement}[3]{\newenvironment{#1}[1]{%
-\refstepcounter{itemno}\begin{resultbox}{#3}{\textbf{#2\,\theitemno}\if\relax\detokenize{##1}\relax\else\quad ##1\fi}}{\end{resultbox}}}
+\refstepcounter{itemno}\begin{resultbox}{#3}{\textbf{#2\,\theitemno}\if\relax\detokenize{##1}\relax\else\enspace（##1）\fi}}{\end{resultbox}}}
 \statement{defn}{定义}{pine}
 \statement{prop}{性质}{propink}
 \statement{thm}{定理}{blueink}
@@ -371,7 +371,7 @@ $f:X\to Y$ 在 $x$ 处连续，当且仅当对 $X$ 中每个收敛到 $x$ 的网
 $\T_\G=\bigcap\{\T\s\PP(X):\T\text{ 为拓扑且 }\T\supseteq\G\}$。
 \end{prop}
 \pf 交中的每个拓扑都含 $\bb,X$，并对任意并、有限交封闭，故交也如此。上式所交的族非空，因为有离散拓扑 $\PP(X)$。由交的定义即得最小性和唯一性。\fin
-\begin{defn}{子基（subbasis）}
+\begin{defn}{子基，subbasis}
 称 $\T_\G$ 为 $\G$ 生成的拓扑。若 $\T=\T_\G$，称 $\G$ 为 $(X,\T)$ 的一个子基。
 \end{defn}
 \begin{prop}{用子基检验连续}
@@ -490,7 +490,11 @@ $\Lambda=\{U\cap V:U\in N_x,V\in N_y\}$，按 $A\le B\iffc B\s A$ 定向（两�
 \begin{prop}{$T_2$ 与各种极限}
 下列条件等价：(1) $X$ 为 $T_2$；(2) 网的极限唯一；(3) 有限交性质的集合族的极限唯一；(4) 滤子基的极限唯一；(5) 滤子的极限唯一。
 \end{prop}
-\pf (1) 与 (2) 已证。若 $\F\to x,y$ 且 $x\ne y$，取不交的 $U,V$，再取 $A,B\in\F$ 使 $A\s U,B\s V$，则 $A\cap B=\bb$，故 (1) 推出 (3)。(3) 推出 (4) 推出 (5) 显然。
+\pf (1) 与 (2) 已证。若 $\F\to x,y$ 且 $x\ne y$，取不交的 $U,V$，再取 $A,B\in\F$ 使 $A\s U,B\s V$，则 $A\cap B=\bb$，故 (1) 推出 (3)。为证 (3) 推出 (4)，任取滤子基中的 $B_1,\ldots,B_n$。由滤子基的定义逐次取
+\[
+ C_1=B_1,\qquad C_{i+1}\s C_i\cap B_{i+1},\quad C_{i+1}\in\B .
+\]
+于是 $\bb\ne C_n\s\bigcap_{i=1}^n B_i$，故滤子基有有限交性质。滤子本身又是滤子基，因而 (4) 推出 (5)。
 
 对滤子基 $\B$ 记 $|\B|=\{E\s X:\exists B\in\B,\ B\s E\}$。它向上封闭，不含空集。若 $B_1\s E,B_2\s F$，取 $B\in\B$ 使 $B\s B_1\cap B_2\s E\cap F$，故 $E\cap F\in|\B|$。这是包含 $\B$ 的最小滤子，称为 $\B$ 生成的滤子。若 $\mathcal L\s\B$ 且 $\mathcal L\to x$，显然 $\B\to x$。因此 $\B\to x,y$ 蕴含 $|\B|\to x,y$，即 (5) 推出 (4)。
 
@@ -501,7 +505,7 @@ $\Lambda=\{U\cap V:U\in N_x,V\in N_y\}$，按 $A\le B\iffc B\s A$ 定向（两�
 故 (4) 推出 (2)。\fin
 
 \section{正则与正规}
-\begin{defn}{正则空间（regular）}
+\begin{defn}{正则空间，regular}
 对任意闭集 $E$ 及 $x\notin E$，若存在不交开集 $U,V$ 使 $x\in U,E\s V$，称 $X$ 正则。包含 $E$ 的开集称为 $E$ 的开邻域。$V$ 是 $E$ 的邻域（$V\in N_E$）当且仅当对每个 $x\in E$ 都有 $V\in N_x$。
 \end{defn}
 \begin{prop}{}
@@ -529,7 +533,7 @@ $\Lambda=\{U\cap V:U\in N_x,V\in N_y\}$，按 $A\le B\iffc B\s A$ 定向（两�
 正则加 $T_0$ 推出 $T_1$。
 \end{prop}
 \pf 若有 $U\in N_y^\circ$ 使 $x\notin U$，已经得到一个方向。若给出的只是 $V\in N_x^\circ$ 且 $y\notin V$，由正则性取 $x\in B\s\cl B\s V$，则 $y\in(\cl B)^c$ 且 $x\notin(\cl B)^c$。于是正则加 $T_0$ 也推出 $T_3$。\fin
-\begin{defn}{正规空间（normal）}
+\begin{defn}{正规空间，normal}
 若任意两个不交闭集 $A,B$ 可分别包含在两个不交开集 $U,V$ 中，称 $X$ 正规。正规且 $T_1$ 称为 $T_4$。
 \end{defn}
 \begin{prop}{正规的等价条件}
@@ -596,14 +600,18 @@ $\al,\be\in\Lambda,\ \al<\be\imp U_\al\s\cl{U_\al}\s U_\be$。则
 \pic{\draw[->](-.4,0)--(10.6,0);
 \foreach \x/\t in {0/0,2/c,3.8/\alpha,5.3/\beta,7.5/{f(x)},10/1}{\draw(\x,.1)--(\x,-.1)node[below]{$\t$};}
 \draw[very thick,blue](7.5,.32)--(10,.32);\node[above,blue]at(8.7,.39){$x\in U_\gamma$};
-\draw[decorate,decoration=brace](3.8,.22)--(5.3,.22)node[midway,above=4pt]{$\cl{U_\al}\s U_\be$};}{在 $c$ 与下确界之间选两个指标，才能把 $x$ 排除在闭包之外。}
+\draw[decorate,decoration=brace](3.8,.22)--(5.3,.22)node[midway,above=4pt]{$\cl{U_\al}\s U_\be$};}{在 $c$ 与下确界之间选两个指标，就能把 $x$ 排除在闭包之外。}
 \step{回到 Urysohn 引理}
 设 $X$ 正规，$A,B$ 是不交闭集。取二进有理数
 $\Lambda=\{m/2^n:n\in\N,\ 0\le m\le 2^n,\ m\in\Z\}$。先取开集 $U_0$ 使 $A\s U_0\s\cl{U_0}\s B^c$。构造中暂用 $B^c$ 作右端的开集。在相邻的两个指标 $r<s$ 之间，由正规性取开集
 \[
  \cl{U_r}\s U_{(r+s)/2}\s\cl{U_{(r+s)/2}}\s U_s
 \]
-（当 $s=1$ 时这里用 $B^c$）。依次插入 $1/2$，$1/4,3/4$，等等。最后令 $U_1=X$，于是 $\al<1$ 时 $U_\al\s B^c$，并满足引理条件。
+（当 $s=1$ 时这里用 $B^c$）。依次插入 $1/2$，$1/4,3/4$，等等。任取已构造的两个二进有理数 $r<s$，把它们通分成 $r=i/2^n,s=j/2^n$。在第 $n$ 层沿相邻指标依次使用包含关系，得
+\[
+ \cl{U_r}\s U_{(i+1)/2^n}\s\cl{U_{(i+1)/2^n}}\s\cdots\s U_s
+\]
+（若 $j=i+1$，只用相邻两项的关系）。最后令 $U_1=X$，于是 $\al<1$ 时 $U_\al\s B^c$，并满足引理条件。
 \pic{\draw(0,0)rectangle(11,1.3);\fill[light](.1,.1)rectangle(.9,1.2);\node at(.5,.65){$A$};\fill[paper](9.6,.1)rectangle(10.9,1.2);\node at(10.25,.65){$B$};
 \foreach \x/\t in {1.5/0,3.3/{1/4},5.1/{1/2},6.9/{3/4}}{\draw[blue](\x,0)--(\x,1.3)node[above]{$U_{\t}$};\draw[dashed](\x+.24,0)--(\x+.24,1.3);}
 \draw[rust](9,0)--(9,1.3)node[above]{$B^c$};}{各开集从左端伸展，虚线标记对应闭包。所有小于 $1$ 的层都避开 $B$。}
@@ -668,7 +676,7 @@ $\cl D=X$ 当且仅当每个非空开集 $U$ 都交 $D$，也即每个非空基�
 % 原稿 33--40
 \chapter{可数性、紧性与极大滤子}
 \section{伪度量空间的三种可数性}
-\begin{defn}{可（伪）度量化}
+\begin{defn}{可度量化与可伪度量化}
 若存在 $d:X\times X\to[0,+\infty)$ 为（伪）度量且 $\T_d=\T$，称 $X$ 可（伪）度量化，$d$ 与 $\T$ 相容。
 \end{defn}
 \red{伪度量只要求 $d(x,x)=0$、对称及三角不等式。度量还要求 $d(x,y)=0\imp x=y$。}
@@ -686,7 +694,11 @@ $\B\s\T$ 是基当且仅当 $\forall U\in\T,\ \forall x\in U,\ \exists B\in\B,\ 
 (2) 推出 (1)。取可数稠密集 $D$。令 $\B_x=\{B(x,1/n):n\in\N^*\}$，$\B=\bigcup_{x\in D}\B_x$。这是可数开集族。给定 $y\in U$，$U$ 开，取 $B(y,\e)\s U$。选 $1/n<\e/2$，由稠密性取 $x\in D\cap B(y,1/n)$，于是
 $y\in B(x,1/n)\s B(y,\e)\s U$，中间一步用了三角不等式。
 \pic{\draw(0,0)circle(1.37);\draw[blue,dashed](0,0)circle(.64);\draw[fill=light!55,fill opacity=.55](.46,0)circle(.64);\fill(0,0)circle(1.4pt)node[left]{$y$};\fill(.46,0)circle(1.4pt)node[right]{$x$};\draw[->](0,0)--(0,1.37)node[midway,left]{$\e$};\node[right]at(2,0){$d(y,z)\le d(y,x)+d(x,z)<2/n$};}{先选尺度，再从稠密集选球心。}
-(3) 推出 (1)。对每个 $n\ge1$，从 $\{B(x,1/n):x\in X\}$ 中选可数子覆盖 $\B_n$。令 $\B=\bigcup_{n\ge1}\B_n$。若 $x\in U$ 且 $U$ 开，取 $n$ 使 $B(x,2/n)\s U$。选 $\B_n$ 中含 $x$ 的球 $B$，则 $B\s B(x,2/n)\s U$，故 $\B$ 为可数基。\fin
+(3) 推出 (1)。对每个 $n\ge1$，从 $\{B(x,1/n):x\in X\}$ 中选可数子覆盖 $\B_n$。令 $\B=\bigcup_{n\ge1}\B_n$。若 $x\in U$ 且 $U$ 开，取 $n$ 使 $B(x,2/n)\s U$。选 $\B_n$ 中含 $x$ 的球 $B=B(y,1/n)$。这里球心 $y$ 未必是 $x$。任取 $z\in B$，则
+\[
+ d(x,z)\le d(x,y)+d(y,z)<\frac1n+\frac1n=\frac2n .
+\]
+故 $x\in B\s B(x,2/n)\s U$，由基的逐点判别，$\B$ 是可数基。\fin
 
 \section{从闭集族到极大滤子}
 \begin{prop}{用基检查紧性与 Lindelöf 性}
@@ -711,8 +723,12 @@ $X$ 紧当且仅当 $X$ 中每个有有限交性质的闭集族 $\F$ 都满足 $
 \begin{prop}{紧性与接触点}
 下列条件等价：(1) $X$ 紧；(2) 每个滤子基有接触点；(3) 每个滤子有接触点。
 \end{prop}
-\pf 滤子基有有限交性质，取各成员的闭包仍有有限交性质，由紧性它们交非空，得 (2)。(2) 推出 (3) 显然，(3) 推出 (2) 用 $|\B|$。若 $\mathcal L$ 是有有限交性质的闭集族，则 $\mathcal L_{f\cap}$ 是由闭集构成的滤子基。由 (2) 其接触点属于 $\bigcap\mathcal L_{f\cap}=\bigcap\mathcal L$，故 $X$ 紧。\fin
-\begin{defn}{极大滤子（超滤子）}
+\pf 滤子基有有限交性质，取各成员的闭包仍有有限交性质，由紧性它们交非空，得 (2)。滤子是滤子基，故 (2) 推出 (3)。反过来，给定滤子基 $\B$，对它生成的滤子 $|\B|$ 用 (3)，得到
+\[
+ x\in\bigcap_{F\in|\B|}\cl F\s\bigcap_{B\in\B}\cl B,
+\]
+其中包含关系来自 $\B\s|\B|$。这就证明了 (2)。若 $\mathcal L$ 是有有限交性质的闭集族，则 $\mathcal L_{f\cap}$ 是由闭集构成的滤子基。由 (2) 其接触点属于 $\bigcap\mathcal L_{f\cap}=\bigcap\mathcal L$，故 $X$ 紧。\fin
+\begin{defn}{极大滤子，又称超滤子}
 非空集 $X$ 上的滤子 $\F$ 称为极大滤子，若任何真包含 $\F$ 的 $\mathcal L\s\PP(X)$ 都不是滤子。
 \end{defn}
 \begin{prop}{}
@@ -758,7 +774,12 @@ $X$ 紧 $\iffc$ 每个滤子基有接触点 $\iffc$ 每个滤子有接触点 $\i
 \end{thm}
 \pf 剩下只须由极大滤子有接触点推出紧。给定有有限交性质的闭集族 $\mathcal L$，由
 $\mathcal L\s\mathcal L_{f\cap}\s|\mathcal L_{f\cap}|\s\F$
-取极大滤子 $\F$。其接触点 $x$ 也是 $\mathcal L$ 的接触点，故 $x\in\bigcap\mathcal L$。\fin
+取极大滤子 $\F$。对它的接触点 $x$，有
+\[
+ x\in\bigcap_{F\in\F}\cl F\s\bigcap_{E\in\mathcal L}\cl E
+ =\bigcap_{E\in\mathcal L}E .
+\]
+最后一步使用了每个 $E$ 都闭。由紧性的闭集刻画即得结论。\fin
 \section{子基定理}
 \begin{prop}{滤子收敛的基与子基判别}
 若 $\B$ 为基，则 $\F\to x$ 当且仅当每个含 $x$ 的 $B\in\B$ 都包含某个 $F\in\F$。换成子基 $\G$ 也成立。
@@ -881,7 +902,12 @@ $f:Z\to\prod_\gamma X_\gamma$ 连续当且仅当每个 $f_\gamma=p_\gamma\circ f
 \begin{prop}{映射的积}
 若每个 $f_\al:X_\al\to Y_\al$ 连续，则 $\prod f_\al:(x_\al)_\al\mapsto(f_\al(x_\al))_\al$ 连续。
 \end{prop}
-\pf 它的第 $\gamma$ 个坐标为 $f_\gamma\circ p_\gamma$。\fin
+\pf 记 $f=\prod_\al f_\al$，用 $p_\gamma^X,p_\gamma^Y$ 区分两个积上的投影。对 $x=(x_\al)_\al$ 有
+\[
+ (p_\gamma^Y\circ f)(x)=p_\gamma^Y((f_\al(x_\al))_\al)
+ =f_\gamma(x_\gamma)=(f_\gamma\circ p_\gamma^X)(x).
+\]
+右端是两个连续映射的复合，故 $f$ 的每个坐标映射都连续。由上一引理，$f$ 连续。\fin
 \pic{\node(a)at(0,1.8){$\prod X_\al$};\node(b)at(4,1.8){$\prod Y_\al$};\node(c)at(0,0){$X_\gamma$};\node(d)at(4,0){$Y_\gamma$};\draw[->](a)--node[above]{$\prod f_\al$}(b);\draw[->](a)--node[left]{$p_\gamma$}(c);\draw[->](b)--node[right]{$p_\gamma$}(d);\draw[->](c)--node[below]{$f_\gamma$}(d);}{先投影再映射与先作积映射再投影的结果相同。}
 \section{拓扑和}
 \begin{defn}{不交并上的拓扑}
@@ -966,6 +992,11 @@ $A=0$ 时显然，$A>0$ 时第一步也可写成 $1/(1+1/A)\le1/(1+1/(B+C))$。�
 \draw[dashed](4.85,-.5)--(4.85,1.9);\node at(2.85,2.1){前 $N$ 项取小球};\node at(6.85,2.1){尾项不加限制};\node at(9.2,.7){$\cdots$};}{只有有限多个因子需要同时控制，尾项由权重统一控制。}
 \step{插入一个性质}
 积空间中的网 $((x_i^\al)_i)_\al$ 收敛到 $(x_i)_i$ 当且仅当对每个 $i$ 有 $x_i^\al\to x_i$。正向由投影连续。反向若 $(x_i)_i\in p_{i_0}^{-1}(U)$，则 $x_{i_0}\in U$，故从某 $\be$ 开始 $x_{i_0}^\al\in U$，即 $(x_i^\al)_i\in p_{i_0}^{-1}(U)$，用子基判别即可。
+具体地，若 $W=\bigcap_{j=1}^m p_{i_j}^{-1}(U_j)$ 是含 $(x_i)_i$ 的基本开集，对每个 $j$ 选 $\be_j$ 使 $\al\ge\be_j$ 时 $x_{i_j}^\al\in U_j$。由定向性，有限多个 $\be_j$ 有共同上界 $\be$，故
+\[
+ \al\ge\be\imp (x_i^\al)_i\in\bigcap_{j=1}^m p_{i_j}^{-1}(U_j)=W .
+\]
+这里用到基本开集只限制有限多个坐标。
 
 继续证明完备性。可令各 $d_n$ 完备且 $d_n\le1$。若 $(x^k)_k$ 为 $\widetilde d$-Cauchy 列，则由 $p_i$ 一致连续知 $(x_i^k)_k$ 为 $d_i$-Cauchy 列。由完备性，逐坐标得到极限 $x_i$，令 $x=(x_i)_i$。给定 $\e>0$，仍按上面的办法取 $N$ 使 $\sum_{i>N}2^{-i}<\e/2$。对 $1\le i\le N$ 分别取 $K_i$，使得 $k\ge K_i$ 时 $d_i(x_i^k,x_i)<\e/2$。令 $K=\max_{i\le N}K_i$，则当 $k\ge K$，
 \[
@@ -1005,6 +1036,7 @@ $A=0$ 时显然，$A>0$ 时第一步也可写成 $1/(1+1/A)\le1/(1+1/(B+C))$。�
 \red{(2) 中可分性不可少。不可数离散空间可度量化，但每个单点集都必须是基元素，故非第二可数。}
 \pf 由 Tychonoff 定理及可数积引理，$I^\omega$ 紧且可度量化，故 (5) 推出 (3)、(4)。(3) 推出 (4) 也由上例得到。可分度量空间第二可数，子空间继承可数基及度量，故 (4) 推出 (2)。度量空间是 $T_3$，结合可分性有 (2) 推出 (1)。
 
+\newpage\noindent
 只须证 (1) 推出 (5)。取可数基 $\B$。因第二可数推出 Lindelöf，而 $X$ 正则，故 $X$ 正规。令
 $\Lambda=\{(U,V)\in\B\times\B:\cl U\s V\}$。
 由 Urysohn 引理，取连续 $f_{U,V}:X\to I$ 使 $f_{U,V}(\cl U)\s\{0\}$，$f_{U,V}(V^c)\s\{1\}$。定义
@@ -1017,7 +1049,15 @@ $\Lambda=\{(U,V)\in\B\times\B:\cl U\s V\}$。
  \qquad F\s V^c .
 \]
 因此 $(U,V)\in\Lambda$，且
-$f_{U,V}(x)=0$，$f_{U,V}(F)\s\{1\}$，故 $f_{U,V}(x)\notin\cl{f_{U,V}(F)}$。于是这些函数分离点与闭集，由 $T_1$ 也分离点。坐标引理说明 $\theta:X\to\theta(X)$ 为连续开双射，故为同胚。
+$f_{U,V}(x)=0$，$f_{U,V}(F)\s\{1\}$，故 $f_{U,V}(x)\notin\cl{f_{U,V}(F)}$。于是这些函数分离点与闭集，由 $T_1$ 也分离点。具体地，任取 $y\ne x$，在上述构造中令 $F=\{y\}$，就得到
+\[
+ f_{U,V}(x)=0\ne1=f_{U,V}(y),
+\]
+故 $\theta$ 单射。再看逆映射的连续性。对 $X$ 中的任一开集 $G$ 及 $x\in G$，以 $G^c$ 为闭集 $F$，取同样的坐标 $(U,V)$。令
+\[
+ W=\pi_{U,V}^{-1}\big([0,1/2)\big)\cap\theta(X).
+\]
+由于 $[0,1/2)$ 在 $I$ 中开，$W$ 在 $\theta(X)$ 中开。又 $\theta(x)\in W$，而 $\theta(G^c)\cap W=\bb$，故 $W\s\theta(G)$。于是 $\theta(G)$ 是 $\theta(X)$ 中的开集。这就是此处坐标引理的论证，它说明 $\theta:X\to\theta(X)$ 为连续开双射，故为同胚。
 
 若 $\Lambda$ 可数无限，取双射 $\sigma:\N\to\Lambda$，依 $\sigma$ 重排坐标即给出 $I^\Lambda\cong I^\omega$。若 $\Lambda$ 有限，则用 $(x_1,\ldots,x_n)\mapsto(x_1,\ldots,x_n,0,0,\ldots)$ 嵌入 $I^\omega$。\fin
 
@@ -1047,7 +1087,12 @@ $f_{U,V}(x)=0$，$f_{U,V}(F)\s\{1\}$，故 $f_{U,V}(x)\notin\cl{f_{U,V}(F)}$。�
 \begin{thm}{紧性与收敛子网}
 $X$ 紧当且仅当每个网都有收敛子网。
 \end{thm}
-\pf 若 $X$ 紧，尾集族 $\B=\{T_\al:\al\in\Lambda\}$ 是滤子基。事实上 $x_\al\in T_\al$，且 $\gamma\ge\al,\be$ 时 $T_\gamma\s T_\al\cap T_\be$。取其接触点 $x$，由上一性质即得。
+\pf 若 $X$ 紧，尾集族 $\B=\{T_\al:\al\in\Lambda\}$ 是滤子基。事实上 $x_\al\in T_\al$，且 $\gamma\ge\al,\be$ 时 $T_\gamma\s T_\al\cap T_\be$。具体地，若 $x_\delta\in T_\gamma$，则 $\delta\ge\gamma\ge\al,\be$，所以 $x_\delta\in T_\al\cap T_\be$。由紧性取此滤子基的接触点
+\[
+ x\in\bigcap_{\al\in\Lambda}\cl{T_\al}
+ =\bigcap_{\al\in\Lambda}\cl{\{x_\be:\be\ge\al\}} .
+\]
+这正是上一性质中构造收敛子网所需的条件。
 
 反之任取滤子基 $\B$，按反包含定向，取 $x_B\in B$。由假设网 $(x_B)$ 有子网 $(x_{B_\al})$ 收敛到 $x$。任给 $B\in\B,U\in N_x$，由共尾与保序，存在 $\al_0$ 使 $\al\ge\al_0$ 时 $B_\al\s B$。由收敛，存在 $\al_1$ 使 $\al\ge\al_1$ 时 $x_{B_\al}\in U$。取共同上界 $\al$ 得 $x_{B_\al}\in U\cap B$，故 $x$ 是接触点，$X$ 紧。\fin
 
@@ -1274,7 +1319,11 @@ $\Omega=(\Omega\cap(-\infty,z))\cup(\Omega\cap(z,+\infty))$ 是不交非空相�
 \step{第一种证明：最后离开线段的时刻}
 设 $\gamma(t)=(u(t),v(t))$ 是从 $L$ 上某点到 $S$ 上某点的道路。则 $u,v$ 连续，$u(0)=0,u(1)>0$。令 $A=\{t\in I:u(t)=0\}$，则 $A$ 非空且闭。令 $s=\sup A$，由连续性 $u(s)=0$ 且 $s<1$。对 $t>s$ 有 $u(t)>0$，故 $v(t)=\sin(1/u(t))$。
 
-当 $t\downarrow s$，$u(t)\to0^+$。更确切地，对每个 $0<h<1-s$，在 $(0,u(s+h))$ 中可取两数 $r_\pm$ 使 $\sin(1/r_\pm)=\pm1$。由介值性，在 $(s,s+h)$ 中有时刻取到这两个横坐标。故 $v$ 在 $s$ 右侧任意小区间均取到 $1,-1$，不可能有右极限，与连续性矛盾。
+当 $t\downarrow s$，$u(t)\to0^+$。更确切地，对每个 $0<h<1-s$，在 $(0,u(s+h))$ 中可取两数
+\[
+ r_+=\frac{1}{2n\pi+\pi/2},\qquad r_-=\frac{1}{2n\pi+3\pi/2}
+\]
+（只须 $n$ 足够大），它们满足 $\sin(1/r_\pm)=\pm1$。由介值性，在 $(s,s+h)$ 中有时刻取到这两个横坐标。故 $v$ 在 $s$ 右侧任意小区间均取到 $1,-1$，不可能有右极限，与连续性矛盾。
 \step{第二种证明：考察线段的原像}
 取 $A\in\Omega,B\in\Gamma$。若存在 $\al:I\to X$ 连接 $A,B$，令
 $E=\al^{-1}(\Omega)=\{t:\al(t)\in\Omega\}$。则 $0\in E,\ 1\notin E$。由于 $\Omega=X\cap(\{0\}\times\R)$ 闭于 $X$，故 $E$ 闭于 $I$。
@@ -1502,7 +1551,19 @@ $S^1=\{z\in\C:|z|=1\}$。同构 $\pi_1(S^1,1)\cong(\Z,+)$ 将 $[\al]$ 映到绕�
 \begin{prop}{}
 Hausdorff 空间中紧子集闭。
 \end{prop}
-\pf 取紧集 $K$ 与 $x\notin K$。对每个 $y\in K$，取互不相交的开邻域 $U_y\ni x,V_y\ni y$。取有限个 $V_{y_i}$ 覆盖 $K$，则 $\bigcap_iU_{y_i}$ 是不交 $\bigcup_i V_{y_i}$ 的开邻域，故 $K^c$ 开。还得到了点与紧集的开分离。\fin
+\pf 取紧集 $K$ 与 $x\notin K$。对每个 $y\in K$，取互不相交的开邻域 $U_y\ni x,V_y\ni y$。取有限个 $V_{y_i}$ 覆盖 $K$，令
+\[
+ U=\bigcap_{i=1}^{n}U_{y_i},\qquad V=\bigcup_{i=1}^{n}V_{y_i}.
+\]
+则 $U$ 是 $x$ 的开邻域，$V$ 是 $K$ 的开邻域。若 $z\in U\cap V$，取 $i$ 使 $z\in V_{y_i}$，由 $z\in U$ 得 $z\in U_{y_i}$，这与 $U_{y_i}\cap V_{y_i}=\bb$ 矛盾。因此 $x\in U\s K^c$。由 $x$ 的任意性，$K^c$ 开。\fin
+\pic{\foreach \i/\x/\y in {1/0/0,2/1/.15,3/2/0}{
+\draw[blue,fill=light,fill opacity=.28](\x,\y) ellipse (.88 and .96);
+\node[blue] at(\x,1.47){$V_{y_\i}$};\fill (\x,\y)circle(1pt)node[below,inner sep=.65pt,fill=white]{$y_\i$};}
+\draw[pine,very thick](1,0)ellipse(1.48 and .57);\node at(1,-.73){$K$};
+\foreach \x/\y in {5.8/0,6.45/0,6.1/.36}{\draw[rust](\x,\y)ellipse(.99 and .85);}
+\fill(6.11,0)circle(1pt)node[below]{$x$};\node[rust]at(6.13,1.58){$U=\bigcap_iU_{y_i}$};
+\node[blue]at(1,-1.23){$V=\bigcup_i V_{y_i}$};
+}{左侧的有限并盖住 $K$。右侧的有限交仍是含 $x$ 的开集，并且避开左侧的每个开集。}
 \begin{prop}{}
 紧 Hausdorff 空间是 $T_4$ 空间。
 \end{prop}
@@ -1686,7 +1747,7 @@ $\mathcal L=\{V\ne\bb:V\text{ 开且 }\Omega\cap V\text{ 在 }V\text{ 中第一�
 群 $G$ 作用于拓扑空间 $X$，若对每个 $g\in G$，$\ell_g:X\to X,\ x\mapsto g\cdot x$ 连续，则称其为连续作用。此时 $\ell_g^{-1}=\ell_{g^{-1}}$，故各 $\ell_g$ 是同胚。若只有一个轨道，则任给 $x,y$ 有 $g\cdot x=y$，所以 $X$ 齐性。
 \end{defn}
 \blue{这里先只把 $G$ 当作群，要求每个固定群元素的作用连续。}
-\begin{defn}{分别连续群（半拓扑群）}
+\begin{defn}{分别连续群，又称半拓扑群}
 若群 $G$ 有拓扑 $\T$，乘法 $(x,y)\mapsto xy$ 分别连续，即每个左平移 $\ell_g:x\mapsto gx$、右平移 $r_g:x\mapsto xg$ 连续，则称 $(G,\T)$ 为分别连续群。平移都是同胚，$\ell_{yx^{-1}}$ 将 $x$ 送到 $y$，所以它齐性。$G$ 在自身上左乘只有一个轨道。
 \end{defn}
 \begin{defn}{商拓扑与商映射}
@@ -1784,11 +1845,15 @@ $A\times B$ 稀疏当且仅当 $A$ 或 $B$ 稀疏。因为 $(\cl{A\times B})^\ci
 \begin{prop}{稀疏集与第一纲集的截面}
 仍设 $Y$ 第二可数。若 $E$ 稀疏，则对几乎所有 $x$，$E_x$ 稀疏。若 $E$ 第一纲，则对几乎所有 $x$，$E_x$ 第一纲。
 \end{prop}
-\pf $(\cl E)^c$ 稠开，由引理，对几乎所有 $x$，$((\cl E)_x)^c$ 稠开。于是 $(\cl E)_x$ 稀疏，而 $E_x\s(\cl E)_x$。再设 $E=\bigcup_nE_n$，各 $E_n$ 稀疏。对每个 $n$，使 $(E_n)_x$ 稀疏的点组成剩余集。可数个剩余集之交仍为剩余集，在此交上 $E_x=\bigcup_n(E_n)_x$ 第一纲。\fin
+\pf $(\cl E)^c$ 稠开，由引理，对几乎所有 $x$，
+\[
+ ((\cl E)^c)_x=\{y:(x,y)\notin\cl E\}=Y\sm(\cl E)_x
+\]
+在 $Y$ 中稠开。于是 $(\cl E)_x$ 稀疏，且 $E_x\s(\cl E)_x$，所以 $E_x$ 稀疏。这里用的是 $\cl{E_x}\s(\cl E)_x$，因为右侧闭且包含 $E_x$，无需假定两者相等。再设 $E=\bigcup_nE_n$，各 $E_n$ 稀疏。对每个 $n$，使 $(E_n)_x$ 稀疏的点组成剩余集。可数个剩余集之交仍为剩余集，在此交上 $E_x=\bigcup_n(E_n)_x$ 第一纲。\fin
 \begin{thm}{积为第一纲的判别}
 若 $Y$ 第二可数，则 $A\times B$ 第一纲当且仅当 $A$ 或 $B$ 第一纲。
 \end{thm}
-\pf 只证必要性。设 $A$ 非第一纲。由上一性质，$\Omega=\{x:(A\times B)_x\text{ 第一纲}\}$ 是剩余集。若 $A\cap\Omega=\bb$，则 $A\s\Omega^c$ 第一纲，矛盾。故取 $x\in A\cap\Omega$，有 $B=(A\times B)_x$ 第一纲。\fin
+\pf 充分性由积的稀疏性和第一纲性已知。证必要性，假定 $A\times B$ 第一纲。设 $A$ 非第一纲。由上一性质，$\Omega=\{x:(A\times B)_x\text{ 第一纲}\}$ 是剩余集。若 $A\cap\Omega=\bb$，则 $A\s\Omega^c$ 第一纲，矛盾。故取 $x\in A\cap\Omega$，有 $B=(A\times B)_x$ 第一纲。\fin
 \begin{thm}{Baire 空间的积}
 设 $X,Y$ 均为 Baire 空间，其中 $X$ 第二可数，则 $X\times Y$ 为 Baire 空间。
 \end{thm}
@@ -1851,7 +1916,7 @@ $|d(x,A)-d(y,A)|\le d(x,y)$。
 \]
 右侧有相容完备度量，像为闭子空间，故由可数交的结论，$G$ 可完备度量化。\fin
 \section{Cauchy 性质的几种形式}
-\begin{defn}{Cauchy 滤子（基）与 Cauchy 网}
+\begin{defn}{Cauchy 滤子、滤子基与网}
 对 $(X,d)$ 中的集合族 $\F$，若 $\forall\e>0,\ \exists F\in\F,\ \operatorname{diam}F\le\e$，称 $\F$ 有 Cauchy 性质。具有这一性质的滤子或滤子基称为 Cauchy 滤子或 Cauchy 滤子基。回忆 $\F\to x$ 指每个 $U\in N_x$ 都包含某个 $F\in\F$。
 若 $\forall\e>0,\ \exists\al_0,\ \forall\be,\gamma\ge\al_0,\ d(x_\be,x_\gamma)\le\e$，称 $(x_\al)$ 为 Cauchy 网。
 \end{defn}
@@ -1864,12 +1929,24 @@ $|d(x,A)-d(y,A)|\le d(x,y)$。
 \end{thm}
 \pf (3) 推出 (3$'$) 显然。反向若 $\B$ 为 Cauchy 滤子基，$|\B|$ 仍为 Cauchy 滤子。若 $|\B|\to x$，则每个邻域都含 $|\B|$ 的一个成员，从而含 $\B$ 的一个成员，故 $\B\to x$。
 
-(3) 推出 (2) 用尾集滤子基。(2) 推出 (3) 的细节如下。令 $\B$ 按反包含定向，取 $x_B\in B$。给定 $\e>0$，取 $\operatorname{diam}B_0\le\e$。若 $B,B'\ge B_0$，则 $x_B,x_{B'}\in B_0$，故 $d(x_B,x_{B'})\le\e$。于是 $(x_B)$ 为 Cauchy 网，设其收敛到 $x$。取 $B_1$ 使 $B\ge B_1$ 时 $x_B\in B(x,\e/2)$，再取 $\operatorname{diam}B_2\le\e/2$。取 $B\in\B$ 使 $B\s B_1\cap B_2$。则对任意 $z\in B$，
+(3) 推出 (2)。对 Cauchy 网 $(x_\al)$，给定 $\e>0$，存在 $\al_0$ 使
+\[
+ \operatorname{diam}T_{\al_0}
+ =\sup_{\be,\gamma\ge\al_0}d(x_\be,x_\gamma)\le\e.
+\]
+故尾集滤子基是 Cauchy 滤子基，由 (3) 收敛到某个 $x$。对每个 $U\in N_x$，存在 $\al$ 使 $T_\al\s U$，即 $\be\ge\al$ 时均有 $x_\be\in U$。这就是 $x_\al\to x$。
+
+(2) 推出 (3) 的细节如下。令 $\B$ 按反包含定向，取 $x_B\in B$。给定 $\e>0$，取 $\operatorname{diam}B_0\le\e$。若 $B,B'\ge B_0$，则 $x_B,x_{B'}\in B_0$，故 $d(x_B,x_{B'})\le\e$。于是 $(x_B)$ 为 Cauchy 网，设其收敛到 $x$。取 $B_1$ 使 $B\ge B_1$ 时 $x_B\in B(x,\e/2)$，再取 $\operatorname{diam}B_2\le\e/2$。取 $B\in\B$ 使 $B\s B_1\cap B_2$。则对任意 $z\in B$，
 $d(x,z)\le d(x,x_B)+\operatorname{diam}B<\e$，
 故 $B\s B(x,\e)$，得 $\B\to x$。
 \pic{\draw(0,0)circle(1.48);\draw[blue,dashed](0,0)circle(.74);\fill(0,0)circle(1.5pt)node[left]{$x$};
 \draw[fill=light!60](.73,.27)ellipse(.34 and .21);\fill(.48,.21)circle(1.6pt)node[below]{$x_B$};\node at(.85,.28){$B$};\draw[->](0,0)--(-1.04,1.04)node[midway,above]{$\e$};\node[right]at(2.1,0){$d(x,x_B)<\e/2,\quad\operatorname{diam}B\le\e/2$};}{代表点进入小球，再用直径控制整个滤子基成员。}
-(2) 推出 (1) 显然。最后证 (1) 推出 (3)。对 Cauchy 滤子基 $\B$ 取 $B_1\supseteq B_2\supseteq\cdots$，各 $B_n\in\B$ 且 $\operatorname{diam}B_n\le1/n$。每一步先取直径足够小的成员，再与前一项取共同加细。取 $x_n\in B_n$，当 $i,j\ge n$ 时 $x_i,x_j\in B_n$，故为 Cauchy 列。设 $x_n\to x$。选 $n$ 使 $d(x_n,x)<\e/2$ 且 $1/n\le\e/2$，同样得到 $B_n\s B(x,\e)$，故 $\B\to x$。\fin
+(2) 推出 (1) 显然。最后证 (1) 推出 (3)。对 Cauchy 滤子基 $\B$ 取 $B_1\supseteq B_2\supseteq\cdots$，各 $B_n\in\B$ 且 $\operatorname{diam}B_n\le1/n$。每一步先取直径足够小的成员，再与前一项取共同加细。取 $x_n\in B_n$，当 $i,j\ge n$ 时 $x_i,x_j\in B_n$，故为 Cauchy 列。设 $x_n\to x$。选 $n$ 使 $d(x_n,x)<\e/2$ 且 $1/n\le\e/2$，则任取 $y\in B_n$，
+\[
+ d(y,x)\le d(y,x_n)+d(x_n,x)\le\operatorname{diam}B_n+d(x_n,x)
+ <\frac1n+\frac\e2\le\e.
+\]
+所以 $B_n\s B(x,\e)$，故 $\B\to x$。\fin
 
 \section{连续延拓与逆命题}
 \begin{thm}{从稠密子空间延拓}
@@ -1882,13 +1959,17 @@ $d(x,z)\le d(x,x_B)+\operatorname{diam}B<\e$，
 
 对 $x\in G$，由完备性及 Hausdorff 性，$f(N_x|_Y)$ 有唯一极限，记为 $\widehat f(x)$。对 $y\in Y$，由连续性该滤子基收敛到 $f(y)$，故 $\widehat f(y)=f(y)$。
 
-再证连续性。对 $x\in G,\ \e>0$，取开邻域 $U$ 使 $f(U\cap Y)\s B(\widehat f(x),\e/2)$。对 $x'\in U\cap G$，有 $U\in N_{x'}$。因有限交性质的收敛族的极限是接触点，
+再证连续性。对 $x\in G,\ \e>0$，取开邻域 $U$ 使 $f(U\cap Y)\s B(\widehat f(x),\e/2)$。对 $x'\in U\cap G$，有 $U\in N_{x'}$。对 $\widehat f(x')$ 的任一邻域 $W$，按滤子基收敛的定义，取 $V\in N_{x'}$ 使 $f(V\cap Y)\s W$。因为 $Y$ 稠密，$U\cap V\cap Y\ne\bb$，故
+\[
+ \bb\ne f(U\cap V\cap Y)\s f(U\cap Y)\cap W .
+\]
+这说明极限是该滤子基的接触点，从而
 \[
  \widehat f(x')\in\cl{f(U\cap Y)}
  \s\cl{B(\widehat f(x),\e/2)}\s B(\widehat f(x),\e).
 \]
 故 $\widehat f(U\cap G)\s B(\widehat f(x),\e)$，得证。\fin
-\newpage
+
 \begin{cor}{一般子空间的延拓}
 若 $\Omega\s X$，$f:\Omega\to Z$ 连续，$Z$ 可完备度量化，则在 $\cl\Omega$ 中存在包含 $\Omega$ 的相对 $G_\delta$ 集 $G$，使 $f$ 能连续延拓到 $G$。
 \end{cor}
@@ -1998,11 +2079,15 @@ $B_s=\{\al\in A^\omega:\al|_{|s|}=s\}$。
 后一等号用到下一层闭包包含在上一层开集中。若 $\al\ne\be$，取第一处分叉 $n$，即 $\al|_n=\be|_n$ 而 $\al(n)\ne\be(n)$。例如前 $3$ 位相同而在第 $4$ 位分叉，此时 $n=3$。两像点分别在不交的子集中，故 $\varphi$ 单射。
 
 若 $\varphi(\al)\in V$，$V$ 开，由直径趋于零取前段 $s$ 使 $U_s\s V$。对每个 $\be\in B_s$ 都有 $\varphi(\be)\in U_s$，故 $\varphi(B_s)\s V$，得连续性。最后，$\{0,1\}^\omega$ 是紧空间的积，故紧。对其任意闭集 $F$，$F$ 紧，连续像 $\varphi(F)$ 也紧，因 $X$ 为 Hausdorff 空间而闭。于是双射 $\varphi:\{0,1\}^\omega\to\varphi(\{0,1\}^\omega)$ 把闭集映为相对闭集，其逆映射连续，故为同胚嵌入。\fin
-\blue{若 $X$ 正则、局部紧且完美，也可在每次分叉时取两个闭包紧且不交的开集。紧性保证每条分支的交非空，取点可得单射。一般没有度量时，不能直接使用直径趋零的论证。}
+\blue{若 $X$ 为正则、局部紧的完美 Hausdorff 空间，也可在每次分叉时取两个闭包紧且不交的开集。紧性保证每条分支的交非空，取点可得单射。一般没有度量时，不能直接使用直径趋零的论证。}
 \begin{thm}{}
 Polish 空间的基数或可数，或为连续统势。
 \end{thm}
-\pf 写 $X=P\mathbin{\dot\cup}U$ 为 Cantor–Bendixson 分解。若 $X$ 可数即得。若不可数，则 $P\ne\bb$，由引理 $|X|\ge|P|\ge|\{0,1\}^\omega|=|\R|$。又 $X$ 第二可数且 $T_0$，故 $|X|\le|\R|$。两边合并得 $|X|=|\R|$。\fin
+\pf 写 $X=P\mathbin{\dot\cup}U$ 为 Cantor–Bendixson 分解。若 $X$ 可数即得。若不可数，则 $P\ne\bb$，由引理 $|X|\ge|P|\ge|\{0,1\}^\omega|=|\R|$。反过来，取 $X$ 的可数基 $(B_n)_{n\ge1}$，令
+\[
+ \Phi:X\to\{0,1\}^{\N^*},\qquad \Phi(x)=(\mathbf 1_{B_n}(x))_{n\ge1}.
+\]
+若 $x\ne y$，由 $T_0$ 性可取开集恰含两点中的一点。再在该开集中取包含此点的基元素 $B_n$，则两像的第 $n$ 个坐标不同。故 $\Phi$ 为单射，$|X|\le|\R|$。两边合并得 $|X|=|\R|$。\fin
 
 \section{Suslin 空间和解析集}
 \blue{问题：$f:\R\to\R$ 连续，$B$ 为 Borel 集，$f(B)$ 还是 Borel 集吗？一般不能保证。由此引入解析集。}
@@ -2023,7 +2108,14 @@ Polish 空间的基数或可数，或为连续统势。
 \begin{prop}{解析集的可数交与可数并}
 若 $X$ 为 $T_2$ 空间，$E_n$ 为解析子集，则 $\bigcap_nE_n$ 为解析集。对任意拓扑空间 $X$，$\bigcup_nE_n$ 也是解析集。
 \end{prop}
-\pf 交同胚于 $\prod_nE_n$ 的闭子空间，故为解析集。并的情形用 $\coprod_n E_n\to\bigcup_n E_n,\ (x,n)\mapsto x$，各分量上的限制都连续，故为连续满射。\fin
+\pf 记 $E=\bigcap_{n\ge1}E_n$，$P=\prod_{n\ge1}E_n$，令 $p_n:P\to X$ 为坐标投影与包含映射的复合。由于 $X$ 为 Hausdorff 空间，对角线 $\Delta_X$ 在 $X\times X$ 中闭，所以
+\[
+ D=\{(x_n)\in P:\forall n,\ x_n=x_1\}
+   =\bigcap_{n\ge2}(p_1,p_n)^{-1}(\Delta_X)
+\]
+在 $P$ 中闭。映射 $E\to D,\ x\mapsto(x,x,\ldots)$ 的每个坐标都是连续的包含映射，逆映射就是限制到 $D$ 的第一投影，因而二者同胚。$P$ 是 Suslin 空间，闭子集 $D$ 也是，故 $E$ 解析。
+
+并的情形用 $\coprod_n E_n\to\bigcup_n E_n,\ (x,n)\mapsto x$，各分量上的限制都连续，故为连续满射。\fin
 \begin{defn}{$\sigma$-代数与 Borel 集}
 若 $\mathcal L\s\PP(X)$ 含 $\bb,X$，并对可数交、可数并和补集封闭，则称其为 $\sigma$-代数。由全体开集生成的 $\sigma$-代数称为 Borel $\sigma$-代数，其成员称为 Borel 集。
 \end{defn}
@@ -2145,7 +2237,11 @@ Lusin 空间对可数积、可数拓扑和封闭。它的开子集、闭子集�
 \begin{prop}{可数交与不交并}
 若 $X$ 为 $T_2$ 空间，$E_n$ 为 Lusin 子集，则 $\bigcap_nE_n$ 为 Lusin 子集。任意拓扑空间中，两两不交的 Lusin 子集的可数并为 Lusin 子集。
 \end{prop}
-\pf 映射 $x\mapsto(x,x,\ldots)$ 将交集同胚地映到 $\prod_n E_n$ 中各坐标相等的子集，逆映射是第一坐标投影。因 $X$ 为 $T_2$ 空间，两坐标相等是闭条件，故这个子集闭。对不交并，用 $\coprod_n E_n\to\bigcup_n E_n,\ (x,n)\mapsto x$。这是连续满射，两两不交又保证单射。\fin
+\pf 映射 $x\mapsto(x,x,\ldots)$ 将交集同胚地映到 $\prod_n E_n$ 中各坐标相等的子集，逆映射是第一坐标投影。因 $X$ 为 $T_2$ 空间，两坐标相等是闭条件，故这个子集闭。对不交并，用 $\coprod_n E_n\to\bigcup_n E_n,\ (x,n)\mapsto x$。设 $f_n:P_n\to E_n$ 为从 Polish 空间出发的连续双射。将上述映射与 $\coprod_n f_n$ 复合，得到
+\[
+ \coprod_n P_n\longrightarrow\bigcup_n E_n,\qquad (p,n)\longmapsto f_n(p).
+\]
+它在每一分量上连续，且为满射。若 $f_n(p)=f_m(q)$，则 $E_n\cap E_m\ne\bb$，由两两不交得 $n=m$，再由 $f_n$ 单射得 $p=q$。故这是一条从 Polish 空间出发的连续双射。\fin
 \begin{thm}{}
 $T_2$ Lusin 空间的 Borel 集都是 Lusin 集。
 \end{thm}

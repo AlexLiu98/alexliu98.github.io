@@ -38,7 +38,7 @@
 \refstepcounter{result}\begin{tcolorbox}[enhanced,unbreakable,boxrule=.5pt,arc=1mm,colback=#3!5!white,colframe=#3!88!white,colbacktitle=#3,
 attach boxed title to top left={xshift=4.4mm,yshift=-2.6mm},
 boxed title style={sharp corners,boxrule=0pt,left=2mm,right=2mm,top=.65mm,bottom=.65mm,boxsep=0pt},
-title={\textbf{#2 \theresult}\enspace(##1)},fonttitle=\fontsize{14}{16}\selectfont,
+title={\textbf{#2 \theresult}\if\relax\detokenize{##1}\relax\else\enspace(##1)\fi},fonttitle=\fontsize{14}{16}\selectfont,
 before skip=14pt,after skip=6pt,left=4.5mm,right=4.5mm,top=4.1mm,bottom=2mm,boxsep=.65mm]}{\end{tcolorbox}}}
 \statement{defn}{Definition}{pine}
 \statement{thm}{Theorem}{blueink}
@@ -317,6 +317,15 @@ For each $k$ put
  S_k=\left\{\sum_{i=1}^k\alpha_i\vw_i:0\le\alpha_i\le1,\ \alpha_k>0\right\}.
 \]
 It is bounded and $\vw_k\in S_k\cap\La$, so $0<\#(S_k\cap\La)<\infty$. Choose $\vv_k$ in this intersection with minimal last coefficient $\alpha_{kk}$. The change of vectors is triangular with nonzero diagonal, hence the $\vv_k$ are independent.
+\[
+ [\vv_1\ \cdots\ \vv_r]=[\vw_1\ \cdots\ \vw_r]
+ \begin{pmatrix}
+ \alpha_{11}&\alpha_{21}&\cdots&\alpha_{r1}\\
+ 0&\alpha_{22}&\cdots&\alpha_{r2}\\
+ \vdots&\ddots&\ddots&\vdots\\
+ 0&\cdots&0&\alpha_{rr}
+ \end{pmatrix},\qquad \prod_{i=1}^r\alpha_{ii}>0.
+\]
 Let $M_k=\La\cap\Span_\R(\vw_1,\ldots,\vw_k)$, $M_0=\{\vo\}$. By maximality $M_r=\La$. We prove $M_k=\Span_\Z(\vv_1,\ldots,\vv_k)$ by induction.
 
 For $k=0$ this is clear. Write $\vx=\sum_{j=1}^k\beta_j\vw_j\in M_k$ and let $z_k=\floor{\beta_k/\alpha_{kk}}$. Then
@@ -325,6 +334,12 @@ $0\le\beta_k-z_k\alpha_{kk}<\alpha_{kk}$. Subtract integer multiples of the firs
  \vu&=\sum_{j<k}\{\beta_j-z_k\alpha_{kj}\}\vw_j+
        (\beta_k-z_k\alpha_{kk})\vw_k\in\La.}
 A positive last coefficient would put $\vu$ in $S_k$ and contradict minimality. Thus $\beta_k-z_k\alpha_{kk}=0$ and $\vx-z_k\vv_k\in M_{k-1}$. The induction hypothesis gives the assertion.
+In detail, for some $z_1,\ldots,z_{k-1}\in\Z$,
+\[
+ \vx-z_k\vv_k=\sum_{j=1}^{k-1}z_j\vv_j,\qquad
+ \vx=\sum_{j=1}^k z_j\vv_j.
+\]
+The other inclusion holds since $\vv_j\in M_k$ for $j\le k$. At $k=r$ this is precisely the required integral basis property.
 \end{pf}
 
 A \emph{full lattice} in $\R^n$ is a discrete subgroup of rank $n$. Define
@@ -365,7 +380,7 @@ is well defined, defines a norm and satisfies
 $\lambda C=\{\vx:\norm\vx_C\le\lambda\}$ for $\lambda\ge0$.
 \end{lem}
 \begin{pf}[Proof of well-definedness]
-Clearly $\norm\vo_C=0$. Let $\vx\ne\vo$. There is $\delta>0$ with $\{\vy:\norm\vy_2\le\delta\}\subset C$. Since $\delta\vx/\norm\vx_2\in C$, the set $S=\{\lambda\ge0:\vx\in\lambda C\}$ is nonempty. Put $\mu=\inf S$. The dilates are nested by convexity and $\vo\in C$, so $\vx\in(\mu+1/m)C$ for all $m\ge1$. Boundedness gives $\mu>0$. By closedness $(\mu+1/m)^{-1}\vx\to\mu^{-1}\vx\in C$, i.e.\ $\mu\in S$.
+Clearly $\norm\vo_C=0$. Let $\vx\ne\vo$. There is $\delta>0$ with $\{\vy:\norm\vy_2\le\delta\}\subset C$. Since $\delta\vx/\norm\vx_2\in C$, the set $S=\{\lambda\ge0:\vx\in\lambda C\}$ is nonempty. Put $\mu=\inf S$. The dilates are nested by convexity and $\vo\in C$, so $\vx\in(\mu+1/m)C$ for all $m\ge1$. More explicitly, $\norm\vx_2/\delta\in S$. If $C\subset\{\vy:\norm\vy_2\le R\}$, every $\lambda\in S$ satisfies $\norm\vx_2\le\lambda R$, so $\mu\ge\norm\vx_2/R>0$. By closedness $(\mu+1/m)^{-1}\vx\to\mu^{-1}\vx\in C$, i.e.\ $\mu\in S$.
 \end{pf}
 The two remaining assertions are exercises.
 
@@ -380,7 +395,12 @@ For a basis $\vv_1,\ldots,\vv_n$ of $\La$ put
 \[
  F=\left\{\sum_{i=1}^n\alpha_i\vv_i:0\le\alpha_i<1\right\}.
 \]
-Writing each real coefficient as its integer and fractional parts gives $\R^n=\bigsqcup_{\va\in\La}(\va+F)$. Uniqueness follows since two coefficients in $[0,1)$ differing by an integer agree. Changing variables $\vx=[\vv_1\ \cdots\ \vv_n]\vec\alpha$ gives
+Writing each real coefficient as its integer and fractional parts gives $\R^n=\bigsqcup_{\va\in\La}(\va+F)$. Indeed, if $\vx=\sum_i c_i\vv_i$, then
+\[
+ \vx=\underbrace{\sum_i\floor{c_i}\vv_i}_{\va\in\La}
+     +\underbrace{\sum_i(c_i-\floor{c_i})\vv_i}_{\in F}.
+\]
+If also $\vx=\vb+\sum_i t_i\vv_i$ with $\vb\in\La$ and $0\le t_i<1$, comparison in this basis gives $c_i-\floor{c_i}-t_i\in\Z\cap(-1,1)=\{0\}$. Thus $\va=\vb$. Changing variables $\vx=[\vv_1\ \cdots\ \vv_n]\vec\alpha$ gives
 $\vol(F)=\int_{[0,1)^n}|\det[\vv_1\ \cdots\ \vv_n]|\,d\vec\alpha=\det\La$.
 
 \section{Minkowski's first convex body theorem}
@@ -442,7 +462,12 @@ Put $N(X)=\#(XC\cap\La)$ and $S=\bigsqcup_{\vu\in XC\cap\La}(\vu+F)$. Then $\vol
 \[
  (X-\sigma)C\subseteq S\subseteq(X+\sigma)C .
 \]
-Indeed write $\vx=\vu+\vy$, $\vu\in\La$, $\vy\in F$. For $\vx\in(X-\sigma)C$ we have $\norm\vu_C\le\norm\vx_C+\norm\vy_C\le X$. Conversely, if $\vu\in XC$, then $\norm\vx_C\le X+\sigma$. Taking volumes gives $(X-\sigma)^n\vol(C)\le N(X)\det\La\le(X+\sigma)^n\vol(C)$ and the result follows.
+Indeed write $\vx=\vu+\vy$, $\vu\in\La$, $\vy\in F$. For $\vx\in(X-\sigma)C$ we have $\norm\vu_C\le\norm\vx_C+\norm\vy_C\le X$. Conversely, if $\vu\in XC$, then $\norm\vx_C\le X+\sigma$. Taking volumes gives $(X-\sigma)^n\vol(C)\le N(X)\det\La\le(X+\sigma)^n\vol(C)$ for $X>\sigma$. In the binomial expansion
+\[
+ (X\pm\sigma)^n=X^n+\sum_{j=1}^n\binom nj X^{n-j}(\pm\sigma)^j
+                 =X^n+O(X^{n-1}),
+\]
+the same bound applies to both error terms. Divide by $\det\La$ to conclude.
 \end{pf}
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
 \begin{scope}[scale=.83]
@@ -488,13 +513,18 @@ Here primitive means that the gcd of all $n+1$ coordinates is one.
 \end{cor}
 \begin{pf}
 For $Q>1$ take the forms $x_i-\al_i y$ and $y$, with matrix
-$\left(\begin{smallmatrix}I_n&-\vec\alpha\\0&1\end{smallmatrix}\right)$ of determinant one. Set $A_1=\cdots=A_n=Q^{-1/n}$ and $A_{n+1}=Q$. Their product is one, so Corollary 2.6 gives a nonzero vector with $|x_i-\alpha_i y|\le Q^{-1/n}$ and $|y|\le Q$. If $y=0$, all $|x_i|<1$, an impossibility. Change signs if necessary and divide by the gcd. Then
+$\left(\begin{smallmatrix}I_n&-\vec\alpha\\0&1\end{smallmatrix}\right)$ of determinant one. Set $A_1=\cdots=A_n=Q^{-1/n}$ and $A_{n+1}=Q$. Their product is one, so Corollary 2.6 gives a nonzero vector with $|x_i-\alpha_i y|\le Q^{-1/n}$ and $|y|\le Q$. If $y=0$, all $|x_i|<1$, an impossibility. Change signs if necessary. With $d=\gcd(x_1,\ldots,x_n,y)$, set $x_i'=x_i/d$, $y'=y/d$. We still have
+\[
+ |x_i'-\alpha_i y'|=d^{-1}|x_i-\alpha_i y|\le Q^{-1/n},\qquad
+ 0<y'\le Q.
+\]
+Drop the primes. Then
 \[
  0<y\le Q,\qquad |\alpha_i-x_i/y|\le Q^{-1/n}/y\le y^{-1-1/n}.
 \]
 A fixed primitive vector recurring along $Q\to\infty$ would give $\alpha_i=x_i/y$ for all $i$, as in Corollary 1.2.
 \end{pf}
-For $\alpha\in\R$ write $\norm\alpha=\min_{n\in\Z}|\alpha-n|$. Applying the corollary for $n=2$ gives infinitely many $y\in\N$ with $\norm{\alpha_i y}\le y^{-1/2}$ for $i=1,2$ and hence $y\norm{\alpha_1 y}\norm{\alpha_2 y}\le1$. For rational $\alpha_1,\alpha_2$ use common multiples of the denominators.
+For $\alpha\in\R$ write $\norm\alpha=\min_{n\in\Z}|\alpha-n|$. Applying the corollary for $n=2$ gives infinitely many $y\in\N$ with $\norm{\alpha_i y}\le y^{-1/2}$ for $i=1,2$ since $\norm{\alpha_i y}\le|\alpha_i y-x_i|=y|\alpha_i-x_i/y|\le y^{-1/2}$. For fixed $y$ each $x_i$ ranges over a bounded interval, so infinitely many primitive tuples require infinitely many denominators. In particular, $y\norm{\alpha_1 y}\norm{\alpha_2 y}\le1$. For rational $\alpha_1,\alpha_2$ use common multiples of the denominators.
 \topic{Littlewood's conjecture}
 Given $\alpha_1,\alpha_2\in\R$ and $\eps>0$, there exists $y\in\N$ with $y\norm{\alpha_1 y}\norm{\alpha_2 y}<\eps$.
 
@@ -542,14 +572,19 @@ For $B=\{\vx:\norm\vx_2\le1\}$ choose the independent $\vx_i$ from Lemma 2.8, so
  \prod_{i=1}^n\norm{\vx_i}_2\le\frac{2^n\det\La}{V_n},\qquad
  V_n=\vol(B)=\begin{cases}2&n=1,\\\pi&n=2,\\(2\pi/n)V_{n-2}&n\ge3.\end{cases}
 \]
+\rem The independent vectors realizing the successive minima need not form a basis of $\La$. Independence over $\R$ only shows that they generate a sublattice of full rank.
 \topic{Example 2. Sharpness of the upper bound}
 Take $\La=\Z^n$, $0<\lambda_1\le\cdots\le\lambda_n$ arbitrary and $C=\{\vx:|x_i|\le1/\lambda_i,\ 1\le i\le n\}$. Then $\vol(C)=2^n/(\lambda_1\cdots\lambda_n)$. The vectors $\ve e_1,\ldots,\ve e_j$ lie in $\lambda_j C$. For $\lambda<\lambda_j$ and $\vy\in\Z^n\cap\lambda C$, we have $|y_k|\le\lambda/\lambda_k<1$ whenever $k\ge j$, so $y_j=\cdots=y_n=0$. Hence $\lambda_j$ is precisely the $j$th minimum and equality holds on the right.
 \topic{Example 3. Sharpness of the lower bound}
-Let $C=\{\vx:\sum|x_i|\le1\}$, $\La=\Z^n$. All standard basis vectors lie in $C$ and $\lambda C\cap\Z^n=\{\vo\}$ for $0\le\lambda<1$. Thus all minima equal one. In the positive orthant let $V_k^+$ be the volume of $\sum_{i=1}^kx_i\le1$, $x_i\ge0$. Since $V_1^+=1$ and
+Let $C=\{\vx:\sum|x_i|\le1\}$, $\La=\Z^n$. Since $\sum_i|(\ve e_j)_i|=1$, all standard basis vectors lie in $C$, so $\lambda_n\le1$. Conversely, $\vy\in\lambda C\cap\Z^n$ with $0\le\lambda<1$ implies $|y_i|\le\sum_j|y_j|\le\lambda<1$ for every $i$. Thus $\vy=\vo$ and $\lambda_1\ge1$. Thus all minima equal one. In the positive orthant let $V_k^+$ be the volume of $\sum_{i=1}^kx_i\le1$, $x_i\ge0$. Since $V_1^+=1$ and
 \[
  V_k^+=\int_0^1(1-t)^{k-1}V_{k-1}^+\,dt=V_{k-1}^+/k,
 \]
-the volume of $C$ is $2^n/n!$.
+we obtain $V_k^+=1/k!$ by induction. Indeed the slice $x_k=t$ is the $(k-1)$-dimensional simplex scaled by $1-t$. For $k=2$ this gives
+\[
+ V_2^+=\int_0^1\int_0^{1-t}dx_1\,dt=\int_0^1(1-t)\,dt=\frac12.
+\]
+The $2^n$ orthants overlap only on coordinate hyperplanes of measure zero. Hence $\vol(C)=2^nV_n^+=2^n/n!$.
 \par\noindent\begin{minipage}{\linewidth}\begin{fig}
 \foreach \j/\name in {0/{2},5.1/{\pi},10.2/{4}}{
 \begin{scope}[shift={(\j,0)},scale=1.5]
@@ -665,7 +700,11 @@ For $\vz\in\R^{n-J}$ put
  S_J(t,\vz)=\{\vy\in[0,1)^J:\exists\,\ve m\in\Z^J,\
                              \norm{(\vy+\ve m,\vz)}_C\le t\}.
 \]
-For each $\vec\eta\in S(t)$ the last $n-J$ coordinates of an integer translate taking $\vec\eta$ into $tC$ are unique by (1). Partition according to this tail. Translating the tail of each part back into its original cell and using Fubini gives
+For each $\vec\eta\in S(t)$ the last $n-J$ coordinates of an integer translate taking $\vec\eta$ into $tC$ are unique by (1). In fact, if both $\vec\eta+\ve m$ and $\vec\eta+\ve m^*$ lie in $tC$, (1) gives $m_i=m_i^*$ for $i>J$. Thus the following is a disjoint union:
+\[
+ S(t)=\bigsqcup_{\ve m'\in\Z^{n-J}}
+ \{(\vy,\ve u)\in F:\vy\in S_J(t,\ve u+\ve m')\}.
+\] Translating the tail of each part back into its original cell and using Fubini gives
 \eqn{\vol(S(t))&=\sum_{\ve m'\in\Z^{n-J}}
  \int_{\ve m'+[0,1)^{n-J}}\vol_J(S_J(t,\vz))\,d\vz\\
  &=\int_{\R^{n-J}}\vol_J(S_J(t,\vz))\,d\vz .\qquad\text{(2)}}
@@ -680,7 +719,7 @@ If the right-hand set is empty there is nothing to show. Otherwise fix $\vy_0\in
 \]
 Let $\{\vy\}=(y_1-\floor{y_1},\ldots,y_J-\floor{y_J})$. Then
 $S_J(t,\vz)=\{\{\vy\}:\norm{(\vy,\vz)}_C\le t\}$.
-Translation by $(\alpha-1)\vy_0$ modulo $\Z^J$ preserves volume, so
+To see why translation by $\ve a=(\alpha-1)\vy_0$ modulo $\Z^J$ preserves volume, split $S_J(t,\vz)$ according to the integral part $\ve b$ of $\vy+\ve a$. On each piece the map is translation by $\ve a-\ve b$. The images are disjoint, since two elements of $[0,1)^J$ differing by an integer vector agree. Hence
 \[
  W=\{\{\vy+(\alpha-1)\vy_0\}:\norm{(\vy,\vz)}_C\le t\}
 \]
@@ -784,11 +823,13 @@ so the dual vectors are $(x_1,\ldots,x_n,M(\sum_i\alpha_i x_i+y))$ for integral 
  R=\frac{(n+1)c(n+1)}{2\eps},\quad
  S=\{(\vx,y)\in\Z^{n+1}\setminus\{\vo\}: |x_i|<R,\ |\textstyle\sum_i\alpha_i x_i+y|\le1\}.
 \]
-This set is finite. If it is nonempty then $\mu=\min_S|\sum_i\alpha_i x_i+y|>0$ by independence. Take $M>R$ and also $M>R/\mu$ when applicable. Every nonzero dual vector has length
+There are finitely many possible $\vx$, and for each one
+$|y|\le1+\sum_i|\alpha_i|\,|x_i|\le1+R\sum_i|\alpha_i|$.
+Thus $S$ is finite. If it is nonempty then $\mu=\min_S|\sum_i\alpha_i x_i+y|>0$ by independence. Take $M>R$ and also $M>R/\mu$ when applicable. Every nonzero dual vector has length
 \[
  \sqrt{x_1^2+\cdots+x_n^2+M^2(\alpha_1x_1+\cdots+\alpha_nx_n+y)^2}\ge R.
 \]
-Indeed either some $|x_i|\ge R$, or $(\vx,y)\in S$, or the last linear form has modulus greater than one. Apply Corollary 2.14 in dimension $n+1$ to get the bound $(n+1)c(n+1)/(2R)=\eps$.
+Indeed either some $|x_i|\ge R$, or $(\vx,y)\in S$, or the last linear form has modulus greater than one. In these cases the norm is bounded below, respectively, by $|x_i|\ge R$, $M\mu>R$, or $M>R$. Hence the first dual minimum is at least $R$. Apply Corollary 2.14 in dimension $n+1$ to get the bound $(n+1)c(n+1)/(2R)=\eps$.
 \end{pf}
 \section{Lagrange's four-square theorem}
 \begin{thm}{Lagrange, 1770}
@@ -1100,7 +1141,7 @@ Multiply by $F_y^2$ and substitute $F_y f'=-F_x$ and $F_y^{2k-1}f^{(k)}=-H_k$. T
  H_{k+1}=F_y^2(H_k)_x-F_yF_x(H_k)_y
  -(2k-1)H_k(F_{xy}F_y-F_{yy}F_x).
 \]
-Its degree is at most $D_k+2d-3=D_{k+1}$.
+The first two terms have degree at most $2(d-1)+(D_k-1)$, and the last has degree at most $D_k+(d-2)+(d-1)$. Thus the degree is at most $D_k+2d-3=D_{k+1}$.
 Let $R_c=H_k+cF_y^{2k-1}$, of degree at most $2kd$. If $f^{(k)}(x)=c$ then $R_c(x,f(x))=0$. Provided $F\nmid R_c$, Bézout bounds the number by $d\cdot2kd$. If $F\mid R_c$, then
 \[
  0=R_c(x,f(x))=F_y(x,f(x))^{2k-1}(c-f^{(k)}(x)).
@@ -1444,6 +1485,13 @@ Let $m\ge1$, $h\ge1$ and $\varphi_j\in\Q(x_1,\ldots,x_m)$ be linearly independen
 \begin{pf}
 Induct on $m$. For $m=1$ the ordinary Wronskian with $\Delta_i=d^{i-1}/dx_1^{i-1}$ is nonzero (exercise). Assume the result for $m-1$ and use induction on $h$ in $m$ variables. The case $h=1$ uses the identity operator.
 First we can assume $\varphi_1=1$. Indeed put $\widehat\varphi_j=\varphi_j/\varphi_1$. Each $\Delta_i\widehat\varphi_j$ is a linear combination of derivatives of $\varphi_j$ of order at most $i-1$, with rational function coefficients depending on $\varphi_1$ but independent of $j$. By multilinearity in the rows a nonzero determinant for the quotients forces a nonzero summand for the original functions.
+For example, writing $\Delta_i=\partial^{\ve u}$, the product rule reads
+\[
+ \partial^{\ve u}(\varphi_j/\varphi_1)
+ =\sum_{\ve v\le\ve u}\binom{\ve u}{\ve v}
+     \partial^{\ve u-\ve v}(1/\varphi_1)\,\partial^{\ve v}\varphi_j .
+\]
+Each choice of one summand per row has the required order bound in that row. If every resulting determinant vanished, so would the determinant on the quotients.
 \par
 If all functions are independent of $x_1$, apply the hypothesis for $m-1$. Otherwise relabel the variables and the functions after the first so that $\partial_{x_1}\varphi_h\ne0$. If
 $\partial_{x_1}(c_2\varphi_2+\cdots+c_h\varphi_h)=0$
@@ -1456,6 +1504,14 @@ $W_1=\det[\widehat\Delta_i\varphi_j]_{i,j\le k_1}\ne0$.
 For the remaining block use induction on $h$ to choose operators of orders at most $i-k_1-1$ with
 $W_2=\det[\widehat\Delta_i\partial_{x_1}\varphi_j]_{i,j>k_1}\ne0$.
 Put $\Delta_i=\widehat\Delta_i$ on the first block and $\Delta_i=\widehat\Delta_i\partial_{x_1}$ on the second. Their orders are at most $i-1$ and the lower left block is zero. The determinant is $W_1W_2\ne0$.
+\[
+ [\Delta_i\varphi_j]=
+ \begin{pmatrix}
+ [\widehat\Delta_i\varphi_j]_{i,j\le k_1}& *\\
+ 0&[\widehat\Delta_i\partial_{x_1}\varphi_j]_{i,j>k_1}
+ \end{pmatrix}.
+\]
+Indeed $\partial_{x_1}$ kills the first $k_1$ columns in the lower block, and $(i-k_1-1)+1=i-k_1\le i-1$.
 \end{pf}
 \rem
 For a nonreal algebraic number $\alpha=\lambda+i\beta$, $\beta\ne0$, finiteness in Roth's theorem is immediate from $|\beta|\le|\alpha-a/q|<q^{-2-\delta}$.
@@ -1525,6 +1581,12 @@ $\ind_{\vr}(W,\vz)\le k\eps^2/6$.
  &\ge I-\frac{r_m}{r_{m-1}}-\frac{j-1}{r_m}
  \ge I-\frac{\eps^2}{24}-\frac{j-1}{r_m},}
 since $\sum_{h<m}i_h\le i-1\le k-1\le r_m$ and $\omega\le\omega(2,\eps)=\eps^2/24$. In each determinant product every column occurs once. Taking the minimum over the permutations, we obtain
+More explicitly, with $A_{ij}=P^{[(\ve\tau(i),j-1)]}$, the sum and product rules give
+\[
+ \ind_{\vr}(W,\vz)\ge
+ \min_{\pi\in S_k}\sum_{i=1}^{k}\ind_{\vr}(A_{i,\pi(i)},\vz).
+\]
+Each summand is also nonnegative. Substituting $j=\pi(i)$ therefore gives
 \eqn{\frac{k\eps^2}{6}\ge\ind_{\vr}(W,\vz)
  &\ge\sum_{j=1}^k\max\left(I-\frac{\eps^2}{24}-\frac{j-1}{r_m},0\right)\\
  &\ge-\frac{k\eps^2}{24}+\sum_{j=1}^k\max\left(I-\frac{j-1}{r_m},0\right).}
@@ -1709,7 +1771,12 @@ $\Ind_{\vr}(P^{[\ui]},\ve L)\ge\Ind_{\vr}(P,\ve L)-|\ui/\vr|_1$.
 If $|\ui/\vr|_1<\Ind_{\vr}(P,\ve L)$, then $P^{[\ui]}$ vanishes identically on the $(mn-m)$-dimensional subspace $T$ given by $L_1=\cdots=L_m=0$.
 \end{lem}
 \begin{pf}
-The first assertion follows as before, since a derivative in block $h$ lowers the exponent of $L_h$ by at most one. After permuting coordinates assume $L_h(\vx_h)=\sum_{j=1}^n\alpha_{hj}x_{hj}$ with $\alpha_{h1}\ne0$ for every $h$. Substitute
+For a summand $L_1^{j_1}\cdots L_m^{j_m}Q$, let $b_h=\sum_\ell i_{h\ell}$. A derivative in block $h$ can remove at most one factor $L_h$ at a time. By Leibniz's rule every surviving term is divisible by $\prod_h L_h^{\max(j_h-b_h,0)}$. The remaining weight is at least
+\[
+ \sum_h\frac{\max(j_h-b_h,0)}{r_h}\ge
+ \sum_h\frac{j_h}{r_h}-\sum_h\frac{b_h}{r_h}.
+\]
+Applying this to a representation at the index of $P$ proves the first assertion. For the restriction statement, After permuting coordinates assume $L_h(\vx_h)=\sum_{j=1}^n\alpha_{hj}x_{hj}$ with $\alpha_{h1}\ne0$ for every $h$. Substitute
 \[
  x_{h1}=\frac1{\alpha_{h1}}(L_h-\alpha_{h2}x_{h2}-\cdots-\alpha_{hn}x_{hn}).
 \]
@@ -1733,7 +1800,7 @@ $\norm{P^{[\ui]}}\le2^{r_1+\cdots+r_m}\norm P$.
 \end{lem}
 \step{Exercise}Argue as in Lemma 4.2.
 \section{Coefficients in a number field}
-Let $\alpha_1,\ldots,\alpha_n$ be algebraic integers, not all zero. Let $K=\Q(\alpha_1,\ldots,\alpha_n)$, $\Delta=[K:\Q]$, and take an integral basis $\beta_1,\ldots,\beta_\Delta$ of $K$. Write
+Let $\alpha_1,\ldots,\alpha_n$ be algebraic integers, not all zero. Let $K=\Q(\alpha_1,\ldots,\alpha_n)$, $\Delta=[K:\Q]$, and take an integral basis $\beta_1,\ldots,\beta_\Delta$ of $K$. For the constant term in Lemma 5.9 choose $\beta_1=1$. This is possible since $1$ is primitive in the ring of integers as a $\Z$-module. Indeed, $1/k$ is not an algebraic integer for any integer $k>1$. Write
 \[
  \beta_i\beta_j=\sum_{k=1}^\Delta C_{ijk}\beta_k,\qquad
  C_{ijk}\in\Z,\qquad A=\max_{i,j,k}|C_{ijk}|.
@@ -1749,7 +1816,7 @@ For $\gamma_1,\gamma_2\in K$,
 \end{lem}
 \step{Exercise}Prove both inequalities.
 \begin{lem}{Substitution in a multihomogeneous polynomial}
-Let $P(\vx_1;\ldots;\vx_m)=\sum c(\vj_1;\ldots;\vj_m)x_{11}^{j_{11}}\cdots x_{mn}^{j_{mn}}$ be real and homogeneous of degree $r_h$ in each block $\vx_h$. Put $\ui=(i_1,\vo;\ldots;i_m,\vo)$ and
+Let $P(\vx_1;\ldots;\vx_m)=\sum c(\vj_1;\ldots;\vj_m)x_{11}^{j_{11}}\cdots x_{mn}^{j_{mn}}$ be real and homogeneous of positive degree $r_h$ in each block $\vx_h$. Put $\ui=(i_1,\vo;\ldots;i_m,\vo)$ and
 \[
  P^*=P^{[\ui]}\left(
  \begin{array}{l}
@@ -1771,7 +1838,20 @@ For each block $j$, substitute
  x'_{j2}=\alpha_1x_{j2},\quad\ldots,\quad x'_{jn}=\alpha_1x_{jn}
 \]
 in $P^{[\ui]}$ and collect the coefficients of the monomials in the remaining variables.
+To track the size, fix one original coefficient $c(\vj_1;\ldots;\vj_m)$ and put $R=\sum_h r_h$. The divided derivative kills its monomial if $i_h>j_{h1}$ for some $h$. Otherwise it contributes the integer factor
+\[
+ b=\prod_{h=1}^m\binom{j_{h1}}{i_h}
+ \le\prod_{h=1}^m 2^{j_{h1}}\le 2^R .
+\]
+After differentiation the monomial has degree $d=R-\sum_h i_h$. Each of its $d$ factors is replaced by a sum of at most $n$ terms. Before like powers are collected there are at most $n^d$ products, each with a coefficient of the form $\pm b\alpha_{k_1}\cdots\alpha_{k_d}$. In particular these coefficients are algebraic integers.
+
+Since some $\alpha_j$ is a nonzero algebraic integer, its integral basis coordinates give $B\ge A\Delta^2\ge1$. For $d>0$, Lemma 5.8 and $\norm{b\gamma}=|b|\norm\gamma$ give, for each fixed output monomial,
+\[
+ \norm\gamma\le 2^R n^d B^d\le (2nB)^R\le(4^nB)^R.
+\]
+If $d=0$, only the monomial $\prod_h x_{h1}^{r_h}$ survives and $b=1$. Here $\norm{1}=A\Delta^2\le B$, which proves the bound also in this case. Finally the operations are linear in the original coefficients, as asserted.
 \end{pf}
+\rem With an arbitrary integral basis, the argument for $d>0$ is unchanged. For the constant case one may use $\max\{B,\norm{1}\}$ in place of $B$.
 
 
 \cleardoublepage\phantomsection\addcontentsline{toc}{chapter}{References}
