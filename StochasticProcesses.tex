@@ -1,0 +1,1840 @@
+% !TeX program = pdflatex
+% Run pdfLaTeX twice with StochasticProcesses-cover.jpg in this directory.
+\documentclass[a4paper,12pt,oneside]{book}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,txfonts,graphicx,tikz,tcolorbox,titlesec}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\tcbuselibrary{skins,breakable}
+\usepackage[margin=23mm,top=24mm,bottom=25mm,footskip=11mm]{geometry}
+\usepackage[unicode,bookmarksnumbered,pdfauthor={Jiaxin Liu},pdftitle={Stochastic Processes}]{hyperref}
+\definecolor{blueink}{HTML}{3E7094}
+\definecolor{pine}{HTML}{3D7461}
+\definecolor{sea}{HTML}{197D94}
+\definecolor{rust}{HTML}{B74424}
+\definecolor{berry}{HTML}{864864}
+\definecolor{ink}{HTML}{172C29}
+\definecolor{sage}{HTML}{DCECD9}
+\hypersetup{colorlinks,linkcolor=berry,citecolor=pine,urlcolor=blueink}
+\pagestyle{plain}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{4pt plus 1pt minus 1pt}
+\setlength\emergencystretch{2em}
+\allowdisplaybreaks[2]
+\titleformat{\chapter}[hang]{\centering\color{blueink}\bfseries\fontsize{25}{29}\selectfont}{Chapter \thechapter}{.65em}{}
+\titlespacing*{\chapter}{0pt}{9pt}{16pt}
+\titleformat{\section}{\color{blueink}\fontsize{18}{21}\selectfont\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\color{blueink}\large\bfseries}{\thesubsection}{.6em}{}
+\setcounter{tocdepth}{1}
+\makeatletter
+\let\plainchapterentry\l@chapter
+\renewcommand*\l@chapter[2]{\begingroup
+  \renewcommand*\numberline[1]{\makebox[5.5em][l]{Chapter~##1}}%
+  \plainchapterentry{#1}{#2}\endgroup}
+\makeatother
+\newcounter{result}[chapter]
+\renewcommand\theresult{\thechapter.\arabic{result}}
+\newcommand{\statement}[3]{\newenvironment{#1}[1]{%
+\refstepcounter{result}\begin{tcolorbox}[enhanced,unbreakable,boxrule=.5pt,arc=1mm,colback=#3!5!white,colframe=#3!88!white,colbacktitle=#3,
+attach boxed title to top left={xshift=4.4mm,yshift=-2.6mm},
+boxed title style={sharp corners,boxrule=0pt,left=2mm,right=2mm,top=.65mm,bottom=.65mm,boxsep=0pt},
+title={\textbf{#2 \theresult}\if\relax\detokenize{##1}\relax\else\enspace(##1)\fi},fonttitle=\fontsize{14}{16}\selectfont,
+before skip=14pt,after skip=6pt,left=4.5mm,right=4.5mm,top=4.1mm,bottom=2mm,boxsep=.65mm]}{\end{tcolorbox}}}
+\statement{defn}{Definition}{pine}
+\statement{thm}{Theorem}{blueink}
+\statement{lem}{Lemma}{berry}
+\statement{prop}{Proposition}{sea}
+\statement{cor}{Corollary}{pine}
+\statement{ex}{Example}{rust}
+\newenvironment{pf}[1][Proof]{\par\noindent\pushQED{\qed}\textbf{\color{rust}#1.}\enspace\ignorespaces}{\popQED\par}
+\newcommand{\rem}{\par\textbf{\color{blueink}Remark.}\enspace}
+\newcommand{\step}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+
+\usepackage{fancyhdr,enumitem}
+\setlength{\headheight}{16pt}
+\fancyhf{}\fancyhead[L]{\small\color{pine}\textsc{Stochastic Processes}}
+\fancyhead[R]{\small\color{pine}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\enspace #1}{}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\La}{\Lambda}
+\newcommand{\la}{\lambda}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\ga}{\gamma}
+\newcommand{\si}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\oo}{\infty}
+\newcommand{\om}{\omega}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\es}{\operatorname*{ess\,sup}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\eqn}[1]{\[\begin{aligned}#1\end{aligned}\]}
+\newcommand{\aside}[1]{\par{\color{berry}\textbf{Note.}\enspace #1\par}}
+\newcommand{\pic}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,thick,draw=blueink,font=\small,text=ink]#1\end{tikzpicture}
+\par{\small\color{pine}#2\par}\end{minipage}\par\smallskip}
+\newcommand{\topic}[1]{\par\medskip{\bfseries\color{pine}#1}\par\nobreak}
+\newenvironment{ubox}[2]{\begin{tcolorbox}[enhanced,unbreakable,boxrule=.5pt,arc=1mm,colback=#2!4!white,colframe=#2!80!white,colbacktitle=#2,
+attach boxed title to top left={xshift=4.4mm,yshift=-2.6mm},
+boxed title style={sharp corners,boxrule=0pt,left=2mm,right=2mm,top=.65mm,bottom=.65mm,boxsep=0pt},
+title={\textbf{#1}},fonttitle=\fontsize{13}{15}\selectfont,
+before skip=13pt,after skip=6pt,left=4mm,right=4mm,top=4mm,bottom=2mm,boxsep=.65mm]}{\end{tcolorbox}}
+\newcommand{\atno}[1]{\setcounter{result}{\numexpr#1-1\relax}}
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}\thispagestyle{empty}\null
+\definecolor{parchment}{HTML}{FAF3E4}
+\definecolor{celadon}{HTML}{D9E7DC}
+\definecolor{board}{HTML}{537768}
+\definecolor{bronze}{HTML}{A17445}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)},every node/.style={inner sep=0pt,anchor=base west,text=ink}]
+\shade[top color=parchment,bottom color=celadon] (0,0) rectangle (210,297);
+\begin{scope}
+\clip(0,0)rectangle(210,297);
+\foreach \x in {0,...,7}{\foreach \y in {0,...,7}{
+\pgfmathsetmacro\opac{max(0,0.18-0.017*(7-\x+\y))}
+\ifodd\numexpr\x+\y\relax
+\fill[board,opacity=\opac] (122+11*\x,14+11*\y) rectangle ++(11,11);
+\fill[board,opacity=\opac] (88-11*\x,284-11*\y) rectangle ++(-11,-11);
+\fi}}
+\end{scope}
+\draw[pine,line width=.9pt] (18,24)--(192,24) (18,262)--(192,262) (18,145)--(30,145);
+\node at (18,19){\small\textsc{University of Bonn}};
+\node[anchor=base east] at (192,19){\small Academic Year 2025/2026};
+\node at (18,56){\fontsize{39}{43}\selectfont Stochastic Processes};
+\node[text=pine]at (18,76){\fontsize{17}{20}\selectfont\itshape Lecture Notes};
+\fill[pine!43!celadon] (91.5,118) rectangle (186.5,236.71);
+\node[anchor=north west] at (89.5,116){\includegraphics[width=95mm]{StochasticProcesses-cover.jpg}};
+\node at (18,155){\small\textsc{Author}};
+\node at (18,165){\fontsize{20}{22}\selectfont Jiaxin Liu};
+\node at (18,188){\small\textsc{Lecturer}};
+\node at (18,197){\fontsize{15}{17}\selectfont Patrik Ferrari};
+\node at (18,270){\small M.Sc.\ in Mathematics};
+\node[anchor=base east] at (192,270){\small Winter Semester 2025/26};
+\end{tikzpicture}
+\end{titlepage}
+
+\fontsize{13.1}{17.6}\selectfont
+\pagenumbering{roman}\hypersetup{pageanchor=true}
+{\hypersetup{linkcolor=black}\fontsize{11.8}{14.2}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage\pagenumbering{arabic}\pagestyle{fancy}
+
+% pp. 1--8
+\chapter{Some measure theory}
+\section{Probability and topological spaces}
+A family $\U=\{A_\la\}_{\la\in I}$ of subsets of a space $\Om$, with arbitrary index set $I$, is a \emph{class} on $\Om$.
+\begin{ubox}{Algebras and $\si$-algebras}{sea}
+An algebra contains $\Om$ and is closed under complements and finite unions. It is a $\si$-algebra if $A_n\in\U$ for all $n\in\N$ also implies $\bigcup_{n\ge1}A_n\in\U$.
+\end{ubox}
+\step{Why the converse fails}On $X=\N=\{1,2,\ldots\}$ take
+\[
+ \A=\{A\subseteq\N:A\text{ is finite or }A^c\text{ is finite}\}.
+\]
+We have $\N^c=\varnothing$, and complements interchange the two alternatives. Two finite sets have finite union. If either complement is finite, then $(A\cup B)^c=A^c\cap B^c$ is finite, including the case when both are finite. Thus $\A$ is an algebra. Taking $A_n=\{n\}$ gives a union in $\A$, but taking $A_n=\{2n\}$ gives the even integers, with both the union and its complement infinite.
+\pic{\foreach \i in {1,...,12}{\pgfmathtruncatemacro{\j}{mod(\i,2)}\ifnum\j=0\fill[rust](\i,0)circle(3pt);\else\draw[blueink](\i,0)circle(3pt);\fi\node at(\i,-.44){$\i$};}\node at(12.8,0){$\cdots$};}{Neither the filled nor the open circles run out.}
+\aside{Distinguish a measurable space $(\Om,\F)$ from a measure space $(\Om,\F,\mu)$. The latter also specifies a measure.}
+A measure is finite if $\mu(\Om)<\oo$, and $\si$-finite if $\Om=\bigcup_n\Om_n$ for measurable $\Om_n$ of finite measure. A probability measure $\P$ is positive with $\P(\Om)=1$, giving a probability space $(\Om,\F,\P)$. Lebesgue measure on $\R$ is $\si$-finite by exhaustion with $[-n,n]$.
+
+For $\C\subseteq 2^X$, the smallest $\si$-algebra containing $\C$ is
+\[
+ \si(\C)=\bigcap_{\F\supseteq\C,\ \F\text{ a }\si\text{-algebra}}\F .
+\]
+This intersection need not be countable. On $\R$ we typically use
+$\B(\R)=\si\{(a,b):a<b\}=\si(\text{open sets})=\si(\text{closed sets})$.
+Use intervals with rational endpoints to write each open set as a countable union, and take complements for the last equality.
+\aside{The power set is too large for a translation-invariant extension of length. This restriction does not apply to every probability measure. A point mass, for instance, is defined on all subsets.}
+\atno{1}\begin{defn}{Topological space}
+At each $p\in E$ give a nonempty family $\U_p$ of basic neighbourhoods, all containing $p$. For $U_1,U_2\in\U_p$ there is $U_3\in\U_p$ with $U_3\subseteq U_1\cap U_2$. If $q\in U\in\U_p$, some $V\in\U_q$ satisfies $V\subseteq U$.
+\end{defn}
+\pic{\draw(0,0)circle(1.05)node[left=10pt]{$U_1$};\draw(1.15,0)circle(1.05)node[right=10pt]{$U_2$};\draw[rust](.58,0)circle(.36);\fill(.58,0)circle(1.6pt)node[above]{$p$};\node at(.58,-.65){$U_3$};
+\draw(5,0)ellipse(1.55 and 1.05);\draw[rust](5.55,-.15)circle(.55);\fill(4.3,.24)circle(1.6pt)node[right]{$p$};\fill(5.55,-.15)circle(1.6pt)node[right]{$q$};\node at(5.25,.78){$U$};\node at(6.23,-.52){$V$};}{Refine an intersection at $p$ or move the centre from $p$ to $q$.}
+\begin{defn}{Open and closed sets}
+$O$ is open if for each $p\in O$ there is $U\in\U_p$ with $U\subseteq O$. Closed sets are complements of open sets. Both $\varnothing$ and $E$ are open.
+\end{defn}
+\begin{defn}{Equivalent topologies}
+Two topologies on the same set agree if they have the same open sets. The families $\U_p$ and $\V_p$ generate the same topology if each member of one contains a member of the other at $p$, in both directions.
+\end{defn}
+A base $\B$ is a family of open sets whose unions give every open set. In particular take $\bigcup_{p\in E}\U_p$. On $\R^d$ compare the balls centred at $p$ for the Euclidean and supremum norms:
+\[
+ B_\oo(p,r/\sqrt d)\subseteq B_2(p,r)\subseteq B_\oo(p,r),
+ \qquad \|x\|_\oo\le\|x\|_2\le\sqrt d\,\|x\|_\oo .
+\]
+\pic{\draw(-1,-1)rectangle(1,1);\draw[pine](0,0)circle(1);\draw[rust](-.707,-.707)rectangle(.707,.707);\fill(0,0)circle(1.6pt)node[above]{$p$};\node[right] at(1.3,0){$d=2$};
+\draw(5,0)circle(.95);\draw(7.5,0)circle(.95);\fill(5,0)circle(1.8pt)node[above]{$p$};\fill(7.5,0)circle(1.8pt)node[above]{$q$};}{Two norms give the same topology. Disjoint neighbourhoods separate distinct points.}
+\begin{defn}{Hausdorff and separable spaces}
+$E$ is Hausdorff if distinct $p,q$ have disjoint neighbourhoods. It is separable if there is a countable $\widetilde E\subseteq E$ with $\overline{\widetilde E}=E$.
+\end{defn}
+\step{Example}On $C([0,1])$ use $\|f-g\|_\oo=\sup_{0\le x\le1}|f(x)-g(x)|$. By Stone--Weierstrass approximate $f$ within $\eps/2$ by a polynomial. Perturb its coefficients to rationals with total error below $\eps/2$. Since $|x^j|\le1$, this gives a countable dense set.
+\begin{defn}{Borel $\si$-algebra}
+$\B(E)$ is generated by the open sets of $E$. We work on $(E,\B(E))$ so that topological events are measurable while the class still permits the usual measure constructions.
+\end{defn}
+\begin{defn}{Metric}
+A map $\rho:E\times E\to[0,\oo)$ is a metric if $\rho(x,y)=0$ exactly when $x=y$, $\rho(x,y)=\rho(y,x)$ and $\rho(x,y)\le\rho(x,z)+\rho(z,y)$. The balls $B_r(x)=\{y:\rho(x,y)<r\}$, $r>0$, generate the metric topology.
+\end{defn}
+\begin{defn}{Polish space}
+$E$ is Polish if it is separable and completely metrizable, i.e. some compatible metric $\rho$ makes $(E,\rho)$ complete.
+\end{defn}
+\step{1. Discrete spaces}For countable $\Om$, let $\U_p=\{\{p\}\}$ and $\rho(x,y)=\one_{\{x\ne y\}}$. Every set is open.
+\step{2. Euclidean space}Take $\rho(x,y)=\|x-y\|$ on $\R^d$ and use open balls.
+\step{3. Product spaces}On $E^\oo$, basic neighbourhoods of $(p_1,p_2,\ldots)$ are $U_{p_1}\times\cdots\times U_{p_k}\times E\times\cdots$ for arbitrary finite $k$. The product $\si$-algebra $\B(E)^{\otimes\oo}$ is generated by all such cylinders with $A_i\in\B(E)$ in place of $U_{p_i}$. It suffices to vary one coordinate at a time through a generator, since finite intersections recover rectangles. For second-countable $E$, in particular Polish $E$, this is $\B(E^\oo)$: coordinate projections are continuous and each open set is a countable union of basic cylinders. For a metric $\rho$ use
+\[
+ \rho_\oo(\vec x,\vec y)=\sum_{n\ge1}2^{-n}\frac{\rho(x_n,y_n)}{1+\rho(x_n,y_n)} .
+\]
+Each summand controls its coordinate and the tail after $k$ is at most $2^{-k}$.
+\step{4. Functions on $I$}For bounded $I\subseteq\R$ and bounded real functions use $\rho(f,g)=\sup_{x\in I}|f(x)-g(x)|$.
+\step{5. Spaces of measures}Write $\mu(f)=\int f(x)\,d\mu(x)=\int f(x)\,\mu(dx)$ and $\M_+(E,\B(E))$ for positive measures. For the weak topology on finite measures, let $f_i\in C_b(E,\R)$ be bounded and continuous. Basic neighbourhoods are
+\[
+ B_{\eps,k,f_1,\ldots,f_k}(\mu)=\{\nu:\max_{1\le i\le k}|\mu(f_i)-\nu(f_i)|<\eps\}.
+\]
+
+
+% pp. 9--18
+\section{Measures on topological spaces}
+\begin{defn}{Positive $\si$-additive set function}
+On a class $\A$ containing $\varnothing$, $\mu:\A\to[0,\oo]$ satisfies $\mu(\varnothing)=0$ and $\mu(\bigcup_k A_k)=\sum_k\mu(A_k)$ for pairwise disjoint $A_k\in\A$ whenever their union belongs to $\A$.
+\end{defn}
+\begin{thm}{Carath\'eodory extension}
+If $\A$ is an algebra and $\mu_0$ a positive, $\si$-additive, $\si$-finite set function on $\A$, there is a unique measure $\mu$ on $(\Om,\si(\A))$ agreeing with $\mu_0$ on $\A$.
+\end{thm}
+\rem A compact subset $K$ of a Hausdorff space $X$ is closed. Fix $x\notin K$. For each $y\in K$ choose disjoint open sets $U_y\ni x$ and $V_y\ni y$. A finite subcover $V_{y_1},\ldots,V_{y_m}$ of $K$ leaves $\bigcap_iU_{y_i}$ as an open neighbourhood of $x$ disjoint from $K$. Thus $X\setminus K$ is open. In a metric space compact sets are also bounded. In $\R^n$ closed and bounded is equivalent to compact.
+
+Conversely, a closed subset $A$ of compact $X$ is compact. Add $X\setminus A$ to any cover of $A$ by open sets in $X$, extract a finite subcover of $X$ and remove $X\setminus A$.
+\begin{defn}{Borel, tight and locally finite measures}
+On Hausdorff $\Om$ with $\B(\Om)$, a measure $\mu$ is a \emph{Borel measure} in our terminology if $\mu(K)<\oo$ for each compact $K$. It is \emph{tight} if
+\[
+ \mu(B)=\sup_{K\subseteq B,\ K\ {\rm compact}}\mu(K)\quad(B\in\B(\Om)),
+\]
+and \emph{locally finite} if every $x$ has a neighbourhood of finite measure.
+\end{defn}
+For a probability on $\R$, $\mu([-n,n]^c)\downarrow0$.
+\begin{thm}{Tightness on compact metrizable spaces}
+Every Borel probability $\P$ on a compact metrizable Hausdorff space $\Om$ is tight.
+\end{thm}
+\begin{pf} Compact and closed are equivalent here. Put $B\in\A$ if $B$ is Borel and for each $\eps>0$ there are compact $K$ and open $G$ with
+\[
+ K\subseteq B\subseteq G,\qquad \P(B\setminus K)<\eps,\quad \P(G\setminus B)<\eps.
+\]
+Then $\P(B)<\P(K)+\eps$, so it suffices to show $\A=\B(\Om)$.
+\pic{\filldraw[fill=blueink!9](0,0)ellipse(2.5 and 1.05);\filldraw[pine,fill=sage](.1,0)ellipse(1.7 and .78);\filldraw[rust,fill=white](.25,0)ellipse(.82 and .43);\node at (.25,0){$K$};\node at(-1.1,.1){$B$};\node at(-2,0){$G$};\node[right]at(2.9,0){$\P(G\setminus K)<2\eps$};}{Approximate the same event from inside and outside.}
+\step{1. Algebra}$\Om\in\A$. Complementation gives $G^c\subseteq B^c\subseteq K^c$ and interchanges the two errors. For $B_i$, $i=1,2$, take errors below $\eps/2$ and use $\bigcup K_i$ and $\bigcup G_i$. For example $(\bigcup B_i)\setminus(\bigcup K_i)\subseteq\bigcup(B_i\setminus K_i)$. The outer error has the analogous bound.
+
+\step{2. Countable unions}For $B=\bigcup_{n\ge1}B_n$ choose errors below $\eps/2^{n+1}$. Then $G=\bigcup_nG_n$ has outer error below $\eps/2$. For $L=\bigcup_nK_n$, $\P(B\setminus L)<\eps/2$. This union need not be compact. Since $L_N=\bigcup_{n\le N}K_n\uparrow L$, finiteness gives $\P(L\setminus L_N)<\eps/2$ for some $N$. Use the compact $L_N$.
+
+\step{3. Generators}For closed nonempty $K$ use $G_n=\{x:\rho(x,K)<1/n\}$. Then $G_n\downarrow K$ and continuity from above gives $\P(G_n\setminus K)\to0$. The empty set is immediate. Thus $\A$ contains all closed sets, hence all Borel sets.\end{pf}
+\section{\texorpdfstring{$E$}{E}-valued random variables}
+\begin{defn}{Measurability and induced measure}
+$f:(\Om,\F)\to(E,\G)$ is measurable if $f^{-1}(A)\in\F$ for all $A\in\G$. On a probability space its induced law is $\P f=\P\circ f^{-1}$, so $(E,\G,\P f)$ is a probability space.
+\end{defn}
+\begin{defn}{Random variable}
+A measurable $f:(\Om,\F)\to(E,\B(E))$ is an $E$-valued random variable. Take $E=\R$ for a real random variable.
+\end{defn}
+\begin{defn}{Information generated by $f$}
+$\si(f)$ is the smallest $\si$-algebra making $f$ measurable. It equals $\{f^{-1}(A):A\in\B(E)\}$ since inverse images preserve complements and countable unions.
+\end{defn}
+\step{Examples}If $f=c$, the preimage is $\Om$ or $\varnothing$ according as $c\in A$ or $c\notin A$. Hence $\si(f)=\{\Om,\varnothing\}$. For a real $f$ taking values in $\{y_1,\ldots,y_n\}$, put $A_i=f^{-1}(\{y_i\})$. Then
+\[
+ f^{-1}(A)=f^{-1}(A\cap\{y_1,\ldots,y_n\})=\bigcup_{i:y_i\in A}A_i.
+\]
+Indeed $f(\om)$ already lies in the finite set, and membership in the intersection implies membership in $A$. Each singleton is Borel, so the two inclusions give $\si(f)=\si(A_1,\ldots,A_n)$ with at most $2^n$ elements.
+\begin{ubox}{Dynkin's $\pi$--$\la$ theorem}{sea}
+A $\pi$-system is closed under finite nonempty intersections. A $\la$-system contains $\Om$, contains $A\setminus B$ for $B\subseteq A$ in the system and is closed under increasing countable unions. If a $\la$-system $\G$ contains a $\pi$-system $\C$, then $\si(\C)\subseteq\G$.
+\end{ubox}
+\rem See Evans and Gariepy \cite{EG} for measure-theoretic background. The following functional version will be used for conditional expectation.
+\begin{thm}{Monotone class theorem}
+Let $\HH$ be a vector space of bounded real functions containing $1$. Assume $0\le f_n\uparrow f$ pointwise with $f_n\in\HH$ and $f$ bounded implies $f\in\HH$. If $S$ is a $\pi$-system and $\one_A\in\HH$ for all $A\in S$, then every bounded $\si(S)$-measurable function belongs to $\HH$.
+\end{thm}
+\begin{pf} Set $\D=\{D:\one_D\in\HH\}$. It contains $\Om$, and for $A\subseteq B$ in $\D$, $\one_{B\setminus A}=\one_B-\one_A\in\HH$. If $A_n\uparrow A$ and $A_0=\varnothing$, the partial sums $\sum_{i=1}^n\one_{A_i\setminus A_{i-1}}=\one_{A_n}$ increase to $\one_A$. Thus $\D$ is a $\la$-system. Dynkin gives $\si(S)\subseteq\D$.
+
+For measurable $0\le f\le K$ put
+\eqn{D(n,\ell)&=\{\ell2^{-n}\le f<(\ell+1)2^{-n}\},\\
+f_n&=\sum_{\ell=0}^{\lfloor K2^n\rfloor}\ell2^{-n}\one_{D(n,\ell)}.}
+Each interval is Borel, so $D(n,\ell)\in\si(S)$ and $f_n\in\HH$. The next subdivision replaces $\ell$ by $2\ell$ or $2\ell+1$. Thus $f_{n+1}\ge f_n$ and $0\le f-f_n<2^{-n}$. This proves $f\in\HH$. For signed $f$ use $f=f^+-f^-$.\end{pf}
+\pic{\foreach \i in {0,...,4}{\draw[dotted,pine](2*\i,0)--++(0,1.9);\node[below]at(2*\i,0){$\i/4$};}\draw[blueink](0,0)--(8,0);\foreach \i in {0,...,3}{\draw[rust,very thick](2*\i,.5*\i+.3)--++(2,0);\draw[pine,very thick](2*\i,.5*\i+.3)--++(1,0) (2*\i+1,.5*\i+.55)--++(1,0);}\draw[black,thin](0,.3)--(8,2.3);\node at(9.6,1.95){$f(x)=x$};}{On a dyadic interval the left endpoint stays fixed or increases by half the mesh.}
+
+
+% pp. 18--23
+\section{Uniform integrability}
+For a martingale $(Y_n)$ we will want to know when $Y_n\to Y_\oo$ in $L^1$. Recall that a measurable real random variable $X$ is integrable if $\E|X|<\oo$. In that case
+\[
+ \E[|X|\one_{\{|X|>K\}}]\longrightarrow0
+\]
+by dominated convergence, with majorant $|X|$. How can we choose one cutoff for many random variables?
+\atno{16}\begin{defn}{Uniform integrability}
+A family $\varphi$ of random variables is uniformly integrable (u.i.) if for every $\eps>0$ there is $K<\oo$ such that
+$\E[|X|\one_{\{|X|>K\}}]<\eps$ for all $X\in\varphi$.
+\end{defn}
+\rem Taking $\eps=1$ and splitting the expectation at $K$ gives $\sup_{X\in\varphi}\E|X|\le K+1$. The converse fails.
+\begin{ubox}{Two examples}{sea}
+Let $X_n=n$ with probability $1/n$ and $0$ otherwise. Then $\E|X_n|=1$ but $\E[|X_n|\one_{\{|X_n|>K\}}]=\one_{\{n>K\}}$. The supremum over $n$ stays equal to one.
+
+Let $Y_n$ take the values $1,\sqrt n$ with weights $1-1/n,1/n$. For $0<K<1$ the tail expectation is $1-1/n+1/\sqrt n\ge1$. For $K\ge1$ it is zero when $n\le K^2$, and $1/\sqrt n<1/K$ otherwise. Thus $(Y_n)$ is u.i.
+\end{ubox}
+\atno{17}\begin{thm}{Convergence in mean}
+For integrable $X_n,X$, the convergence $X_n\to X$ in $L^1$ is equivalent to convergence in probability together with uniform integrability of $(X_n)$.
+\end{thm}
+\begin{pf} Suppose $\E|X_n-X|\to0$. Markov's inequality gives $\P(|X_n-X|>\del)\le\E|X_n-X|/\del$. Put $X_0=X$. Given $\eps>0$, choose $n_0$ so that $\E|X_n-X|<\eps$ for $n>n_0$. Choose $K$ controlling the tails of $X_0,\ldots,X_{n_0}$ to within $\eps$. For $n>n_0$, on $\{|X_n|>2K,\ |X|\le K\}$ the reverse triangle inequality gives $|X_n-X|>K$. Hence
+\eqn{\E[|X_n|\one_{\{|X_n|>2K\}}]
+ &\le \E|X_n-X|+\E[|X|\one_{\{|X_n|>2K\}}]\\
+ &\le\eps+\E[|X|\one_{\{|X|>K\}}]+K\P(|X_n-X|>K)<3\eps.}
+The earlier variables satisfy the same bound.
+
+Conversely, adjoining $X_0=X$ preserves uniform integrability. Choose $K$ making all tails smaller than $\eps$. Set
+\[
+ \varphi_K(x)=(-K)\vee(x\wedge K)=
+ \begin{cases}-K&x<-K,\\ x&|x|\le K,\\ K&x>K.\end{cases}
+\]
+\pic{\draw[->](-3.6,0)--(3.6,0)node[right]{$x$};\draw[->](0,-1.9)--(0,2)node[above]{$\varphi_K$};\draw[dashed,gray](-2,-2)--(2,2);\foreach \i in {-1,1}{\draw[densely dotted](1.3*\i,0)--(1.3*\i,1.3*\i)--(0,1.3*\i);}\draw[very thick,rust](-3.4,-1.3)--(-1.3,-1.3)--(1.3,1.3)--(3.4,1.3);\node[below]at(1.3,0){$K$};\node[above]at(-1.3,0){$-K$};}{Truncation preserves distances inside the interval and contracts them across either endpoint.}
+Indeed $|x-\varphi_K(x)|=(|x|-K)^+\le |x|\one_{\{|x|>K\}}$. For $x\le y$, $\varphi_K(y)-\varphi_K(x)$ equals the length of $[x,y]\cap[-K,K]$, hence lies in $[0,y-x]$. Splitting according to $|X_n-X|\le\del$ yields
+\eqn{\E|X_n-X|&\le 2\eps+\E|\varphi_K(X_n)-\varphi_K(X)|\\
+ &\le 2\eps+\del+2K\P(|X_n-X|>\del).}
+Take $\limsup_n$ at fixed $K,\del$, then let $\del$ and $\eps$ decrease to zero.\end{pf}
+% pp. 23--27
+\section{Radon--Nikodym derivatives}
+A distribution function $F$ is nondecreasing and right-continuous. If the law has density $f$, then $F(b)-F(a)=\int_a^b f(x)\,dx$. A mixture $f(x)\,dx+\sum_k c_k\del_k$ also has jumps. In general a singular continuous component may occur as well.
+\atno{18}\begin{defn}{Relations between measures}
+On $(\Om,\F)$, $\nu\ll\mu$ means $\mu(A)=0\Rightarrow\nu(A)=0$ for every $A\in\F$. The measures are equivalent if $\nu\ll\mu$ and $\mu\ll\nu$. They are mutually singular, $\nu\perp\mu$, if some $A\in\F$ satisfies $\mu(A)=0$ and $\nu(A^c)=0$.
+\end{defn}
+For example $\del_0\perp dx$ on $\R$, with $A=\{0\}$.
+\atno{19}\begin{thm}{Radon--Nikodym}
+For $\si$-finite measures $\mu,\nu$, $\nu\ll\mu$ if and only if there is an $\F$-measurable $f\ge0$ such that
+$\nu(A)=\int_A f\,d\mu=:(\mu f)(A)$ for every $A\in\F$. This $f$ is unique up to $\mu$-null sets.
+\end{thm}
+\atno{20}\begin{defn}{Density}
+The function $f=d\nu/d\mu$ is the Radon--Nikodym derivative of $\nu$ with respect to $\mu$.
+\end{defn}
+\atno{21}\begin{defn}{Essential supremum}
+For measurable $g_t:\Om\to[-\oo,\oo]$, $t\in T$, a measurable function $g=\es_{t\in T}g_t$ satisfies (a) $g_t\le g$ a.e.\ for every $t$, and (b) if $h$ has property (a), then $g\le h$ a.e.
+\end{defn}
+\pic{\draw[->](0,0)--(8,0);\draw[->](0,0)--(0,2.6);\draw[blueink](0,.3)--(7.5,2.3)node[right]{$g_1$};\draw[rust](0,2.3)--(7.5,.3)node[right]{$g_2$};\draw[pine,line width=2pt,dashed](0,2.3)--(3.75,1.3)--(7.5,2.3);}{For two functions the maximum represents the essential supremum.}
+\aside{For an uncountable family the exceptional null set can depend on $t$. On $[0,1]$ with Lebesgue measure, $g_t=\one_{\{t\}}$ has pointwise supremum one and essential supremum zero.}
+\atno{22}\begin{lem}{Countable selection}
+On a $\si$-finite measure space, some countable $T_0\subset T$ satisfies $g=\sup_{t\in T_0}g_t$ a.e.\ for a version of the essential supremum.
+\end{lem}
+\begin{pf} For a disjoint cover $E_j$ of finite measure, $\rho=\sum_{j\ge1}2^{-j}\mu(\,\cdot\,\cap E_j)/(1+\mu(E_j))$ is finite with the same null sets. By applying the order-preserving map $\tanh$ with endpoint values $\pm1$, assume $|g_t|\le1$. For nonempty $T$ put
+\[
+ \al=\sup_{I\subset T\text{ countable, nonempty}}\int\sup_{t\in I}g_t\,d\rho .
+\]
+Choose $I_n$ within $1/n$ of $\al$ and put $T_0=\bigcup I_n$. The measurable $g=\sup_{t\in T_0}g_t$ has integral $\al$. Adjoining any $t$ cannot increase this integral, so $\int(g_t-g)^+\,d\rho=0$. Thus $g_t\le g$ a.e. Every essential upper bound dominates all $g_t$ for $t\in T_0$ outside a countable union of null sets, hence dominates $g$. Apply the inverse transformation. The empty family has supremum $-\oo$.\end{pf}
+\atno{23}\begin{lem}{Construction of the singular remainder}
+For $\si$-finite $\mu,\nu$ put
+\[
+ \HH=\{h\ge0\text{ measurable}:\ \textstyle\int_A h\,d\mu\le\nu(A)\ \forall A\in\F\}.
+\]
+Then $g=\es_{h\in\HH}h$ belongs to $\HH$ and $\nu=\mu g+\psi$ for a measure $\psi\perp\mu$.
+\end{lem}
+\topic{An atom added to a density}
+Take $\nu(dx)=e^{-x^2}\,dx+\frac1{100}\del_y(dx)$ and $\mu(dx)=dx$. First $g(x)=e^{-x^2}$ belongs to $\HH$ by positivity of the atom. Second, if $h>g$ on a set of positive measure, remove $y$ and restrict to a bounded subset $B$ of positive measure. Then $\int_B h\,dx>\int_B g\,dx=\nu(B)$, a contradiction. Finally $\psi=\del_y/100$ is concentrated on the null set $\{y\}$.
+% pp. 27--34
+\begin{pf} First suppose both measures finite. If $h,k\in\HH$, splitting $A$ into $A\cap\{h\ge k\}$ and its complement in $A$ shows $h\vee k\in\HH$. Take a countable selection from Lemma 1.22 and replace it by running maxima $h_n\uparrow g$. Monotone convergence gives $\int_A g\,d\mu\le\nu(A)$, so $\psi=\nu-\mu g$ is a positive measure.
+\step{Finding small ratios}For $n\ge1$ and $\mu(A)>0$ set
+\[
+ D_n(A)=\{B\in\F:B\subset A,\ \psi(B)<\mu(B)/n\}.
+\]
+If this family were empty, $h_0=\one_A/n$ would satisfy
+$\int_B h_0\,d\mu=\mu(A\cap B)/n\le\psi(A\cap B)\le\psi(B)$ for every $B$. Hence $g+h_0\in\HH$, contradicting maximality since $g$ is finite a.e.
+\step{Exhausting the space}Start with $R_0=\Om$. For each positive-measure remainder $R_{j-1}$ choose $B_{j,n}\in D_n(R_{j-1})$ with
+\[
+ \mu(B_{j,n})\ge\tfrac12\sup_{B\in D_n(R_{j-1})}\mu(B),
+ \qquad R_j=R_{j-1}\setminus B_{j,n}.
+\]
+After a null remainder use empty sets. Set $M_n=\bigcup_jB_{j,n}$. If $\mu(M_n^c)>0$, there exists $D\in D_n(M_n^c)$ of positive measure. Each $B_{j,n}$ would have mass at least $\mu(D)/2$, impossible by disjointness and finiteness. Thus $\mu(M_n^c)=0$ and $\psi(M_n)\le\mu(\Om)/n$. For $M=\bigcap_n M_n$, $\mu(M^c)=0$ and $\psi(M)=0$, as required.
+\step{Localizing}Intersect two countable finite-measure partitions to obtain pieces finite for both measures. Apply the construction on each piece. The local densities paste to a member of $\HH$ by countable additivity, and dominate any member a.e.\ piece by piece. Sum the local remainders, supported on a countable union of null sets. This avoids subtracting two infinite measures.\end{pf}
+\begin{ubox}{Another criterion for uniform integrability}{sea}
+A family $\varphi$ is u.i.\ exactly when (i) $\sup_{X\in\varphi}\E|X|<\oo$ and (ii) for every $\eps>0$ some $\del>0$ satisfies
+$\P(A)<\del\Rightarrow\E[|X|\one_A]<\eps$ simultaneously for $X\in\varphi$.
+\end{ubox}
+\atno{24}\begin{thm}{Lebesgue decomposition}
+For $\si$-finite $\nu,\mu$ there is a unique decomposition
+$\nu=\nu_c+\nu_s$ with $\nu_c\ll\mu$ and $\nu_s\perp\mu$.
+\end{thm}
+\begin{pf} Lemma 1.23 gives $\nu_c=\mu g,\ \nu_s=\psi$. For another pair $\widetilde\nu_c,\widetilde\nu_s$, both singular parts agree with $\nu$ on every $\mu$-null set. Choose null supports $S,\widetilde S$ for these parts. Then for all $E\in\F$, writing $N=S\cup\widetilde S$,
+\[
+ \nu_s(E)=\nu_s(E\cap N)=\nu(E\cap N)=\widetilde\nu_s(E\cap N)=\widetilde\nu_s(E).
+\]
+In fact their common mass on $E$ is concentrated on $E\cap S\cap\widetilde S$. On $E\setminus N$ both continuous parts equal $\nu$, and on $N$ both vanish.\end{pf}
+\begin{pf}[Proof of Theorem 1.19]
+If $\nu\ll\mu$, then $\psi\le\nu$ in Lemma 1.23 vanishes on its own $\mu$-null support. Hence $\psi=0$. Conversely, $\int_A f\,d\mu=0$ on every $\mu$-null set. For uniqueness, let $g,\widetilde g$ be densities. On $A_n=\{g<\widetilde g\le n\}$ intersected with any set $E$ of finite $\mu$-measure, both integrals equal $\nu(A_n\cap E)<\oo$. Their positive difference forces $\mu(A_n\cap E)=0$. Both densities are finite a.e.\ by $\si$-finiteness of $\nu$. Take countable unions and interchange the densities.
+\end{pf}
+\rem For equivalent measures the densities are strictly positive and finite a.e., and $d\nu/d\mu=1/(d\mu/d\nu)$ a.e., by the following identity and uniqueness.
+\atno{25}\begin{lem}{Change of measure}
+If $\nu\ll\mu$ are $\si$-finite and $f$ is $\nu$-integrable, then
+$\displaystyle\int_A f\,d\nu=\int_A f\,\frac{d\nu}{d\mu}\,d\mu$ for all $A\in\F$.
+\end{lem}
+\begin{pf} Restrict to a set of finite $\nu$-measure. For $f=\one_B$ the assertion follows from the density formula on $A\cap B$. The bounded functions satisfying the assertion form a vector space containing constants and closed under bounded increasing limits by monotone convergence after shifting by a constant. Theorem 1.15 gives all bounded measurable functions. For $f\ge0$ use $f_n=f\wedge n\uparrow f$, then exhaust the space by finite-measure sets. Finally subtract the identities for $f^+,f^-$, both integrable.\end{pf}
+
+
+% pp. 34--40
+\chapter{Conditional expectations}
+\section{Definition and properties}
+Recall $\P(A\mid B)=\P(A\cap B)/\P(B)$ when $\P(B)>0$. For discrete $X,Y$ taking values in a countable $I\subset\R$, restrict the outer sum to $\P(X=k)>0$. Then
+\eqn{\P(Y=\ell\mid X=k)&=\frac{\P(Y=\ell,X=k)}{\P(X=k)},\\
+\E(Y\mid X)&=\sum_k\sum_{\ell\in I}\ell\,\P(Y=\ell\mid X=k)\one_{\{X=k\}}.}
+This is a random variable. For independent $X,Y$ the inner sum equals $\E Y$, and the indicators sum to one a.s. In general, if $Y$ is integrable,
+\eqn{\E[\E(Y\mid X)]&=\sum_{k,\ell}\ell\,\P(Y=\ell\mid X=k)\P(X=k)\\
+ &=\sum_\ell\ell\sum_k\P(Y=\ell,X=k)=\E Y.}
+Conversely $\E(\one_{\{Y=\ell\}}\mid X)$ equals $\P(Y=\ell\mid X=k)$ on $\{X=k\}$.
+\atno{1}\begin{defn}{Conditional expectation}
+On $(\Om,\F,\P)$ let $\G\subseteq\F$ be a sub-$\si$-algebra and $X\in L^1$. An integrable $Y$ is a version of $\E(X\mid\G)$ if it is $\G$-measurable and
+\[
+ \int_A Y\,d\P=\int_A X\,d\P
+ \quad\text{or equivalently}\quad \E(\one_A Y)=\E(\one_A X),\qquad A\in\G .
+\]
+\end{defn}
+\aside{Think of $\G$ as the available information. The conditional expectation averages over what remains unknown. If $\si(X)\subseteq\G$, the value of $X$ is already determined, so the answer is $X$. If $X$ is independent of $\G$, the information tells us nothing about $X$ and the answer is $\E X$. In $L^2$ this is precisely a best prediction.}
+\atno{2}\begin{lem}{Uniqueness}
+Two versions of the conditional expectation agree almost surely.
+\end{lem}
+\begin{pf} If $\P(Y\ne\widetilde Y)>0$, after interchanging them we have $\P(A_+)>0$ for $A_+=\{Y>\widetilde Y\}\in\G$. Then $\int_{A_+}Y\,d\P>\int_{A_+}\widetilde Y\,d\P$, although both equal $\int_{A_+}X\,d\P$.\end{pf}
+\atno{3}\begin{thm}{Existence and a test on generators}
+For $X\in L^1$, $\E(X\mid\G)$ exists. If $Z\in L^1$ is $\G$-measurable, $\G=\si(\D)$ for a $\pi$-system $\D$, $\E Z=\E X$ and $\int_A Z\,d\P=\int_A X\,d\P$ for $A\in\D$, then $Z=\E(X\mid\G)$ a.s.
+\end{thm}
+\topic{A fair die}
+Let $X(k)=k$ on $\Om=\{1,\ldots,6\}$ with mass $1/6$ at each point, $\F=2^\Om$ and $\G=\{\varnothing,\Om,A,A^c\}$, $A=\{1,2\}$. As $\{X=2\}\notin\G$, $X$ is not $\G$-measurable. Set $Z=1.5\one_A+4.5\one_{A^c}$. Its level sets lie in $\G$ and the two values have probabilities $1/3,2/3$. Indeed
+\[
+ \E[Z\one_A]=1.5/3=1/2=(1+2)/6=\E[X\one_A],\qquad
+ \E Z=1.5/3+4.5(2/3)=3.5=\E X .
+\]
+Thus $Z=\E(X\mid\G)$, using $\D=\{A\}$.
+\pic{\foreach \i in {1,...,6}{\node at(1.45*\i,1.3){$\i$};}\foreach \x/\y/\m/\c in {1/2/1.5/pine,3/6/4.5/rust}{\draw[\c,rounded corners] (1.45*\x-.56,.92)rectangle(1.45*\y+.56,1.68);\draw[->,\c](.725*\x+.725*\y,.9)--++(0,-.55)node[below]{$\m$};}}{The information distinguishes two blocks. Each block is replaced by its mean.}
+\begin{pf}[Proof of Theorem 2.3]
+Write $X=X_+-X_-$ and $\la_\pm(A)=\int_A X_\pm\,d\P$, $\la=\la_+-\la_-$. The measures $\la_\pm$ are finite. On restricting to $\G$ we have $\la_{\pm,\G}\ll\P_\G$. Set $Y_\pm=d\la_{\pm,\G}/d\P_\G$. They are integrable since their integrals equal $\E X_\pm$. For $A\in\G$,
+\[
+ \int_A Y_\pm\,d\P=\int_A Y_\pm\,d\P_\G=\la_{\pm,\G}(A)=\int_A X_\pm\,d\P .
+\]
+Subtract to get the required version $Y=Y_+-Y_-$.
+
+For the test, $\mathcal L=\{A\in\G:\int_A(Z-X)\,d\P=0\}$ contains $\Om$ and $\D$ by hypothesis. Subtraction gives closure under complements. Countable additivity of the finite signed integral gives closure under disjoint unions. Dynkin's theorem implies $\mathcal L=\G$, so Lemma 2.2 applies.
+\end{pf}
+\rem Write $\E(X\mid Y)=\E(X\mid\si(Y))$.
+\subsection{Basic properties}
+\atno{4}\begin{lem}{Rules for conditional expectation}
+For $X,Y\in L^1$, all identities hold almost surely.
+\begin{enumerate}
+\item[(a)] If $X$ is $\G$-measurable, then $\E(X\mid\G)=X$.
+\item[(b)] $X\mapsto\E(X\mid\G)$ is linear.
+\item[(c)] $\E[\E(X\mid\G)]=\E X$.
+\item[(d)] If $\B\subseteq\G$, then $\E(\E(X\mid\G)\mid\B)=\E(X\mid\B)$.
+\item[(e)] $|\E(X\mid\G)|\le\E(|X|\mid\G)$.
+\item[(f)] If $X\le Y$ a.s., then $\E(X\mid\G)\le\E(Y\mid\G)$.
+\end{enumerate}
+\end{lem}
+% pp. 41--46
+\atno{5}\begin{lem}{Conditional limit theorems}
+Let $X_n,Y\in L^1$. The following hold almost surely, allowing extended conditional expectations for lower-bounded limits.
+\begin{enumerate}
+\item[(a)] If $Y\le X_1\le X_2\le\cdots\uparrow X$, then $\E(X_n\mid\G)\uparrow\E(X\mid\G)$.
+\item[(b)] If $Y\le X_n$, then $\E(\liminf_n X_n\mid\G)\le\liminf_n\E(X_n\mid\G)$.
+\item[(c)] If $|X_n|\le Y$ and $X_n\to X$, then $\E(X_n\mid\G)\to\E(X\mid\G)$.
+\end{enumerate}
+\end{lem}
+\atno{6}\begin{lem}{Taking out a known factor}
+If $X\in L^1$ and $Y$ is bounded and $\G$-measurable, then
+$\E(XY\mid\G)=Y\E(X\mid\G)$ a.s.
+\end{lem}
+\begin{pf} By positive and negative parts suppose $X,Y\ge0$. We may first take $X$ bounded, then use $X_n=X\one_{\{X\le n\}}\uparrow X$ and Lemma 2.5. Define $\nu(A)=\int_A XY\,d\P$ and $\mu(A)=\int_A X\,d\P$. These finite measures are absolutely continuous with respect to $\P$. On $\F$, $d\mu/d\P=X$. On $\G$, the defining identity
+\[
+ \int_A\frac{d\mu_\G}{d\P_\G}\,d\P=\mu_\G(A)=\int_A X\,d\P,\quad A\in\G,
+\]
+identifies the restricted density as $\E(X\mid\G)$, and likewise $d\nu_\G/d\P_\G=\E(XY\mid\G)$. Lemma 1.25 gives, for $A\in\G$,
+\eqn{\int_A Y\E(X\mid\G)\,d\P
+ &=\int_A Y\,d\mu_\G=\int_A Y\,d\mu\\
+ &=\int_A YX\,d\P=\int_A\E(XY\mid\G)\,d\P.}
+The middle equality uses measurability of $Y$ with respect to the smaller $\si$-algebra. Now apply uniqueness.\end{pf}
+\subsection{Conditional expectation and independence}
+\atno{7}\begin{lem}{Independence}
+$\G_1,\G_2$ are independent exactly when $\E(X\mid\G_1)=\E X$ a.s.\ for all integrable $\G_2$-measurable $X$.
+\end{lem}
+\begin{pf} For $A\in\G_1$, independence gives $\E(\one_A X)=\E(\one_A)\E X=\E(\one_A\E X)$. Conversely take $X=\one_B$, $B\in\G_2$. By Lemmas 2.4 and 2.6,
+\[
+ \P(A\cap B)=\E[\E(\one_A\one_B\mid\G_1)]
+ =\E[\one_A\E(\one_B\mid\G_1)]=\P(A)\P(B).
+\]\end{pf}
+\atno{8}\begin{lem}{Conditional Jensen inequality}
+If $X\in L^1$ and $\varphi:\R\to\R$ is convex, then
+$\E(\varphi(X)\mid\G)\ge\varphi(\E(X\mid\G))$ a.s., allowing $+\oo$ on the left.
+\end{lem}
+\begin{pf} Recall $\varphi(x)=\sup_{n\ge1}(a_nx+b_n)$, using supporting lines at rational points. One line bounds the negative part by an integrable function. For each $n$ monotonicity gives $\E(\varphi(X)\mid\G)\ge a_n\E(X\mid\G)+b_n$. Remove the countable union of exceptional sets before taking the supremum.\end{pf}
+\atno{9}\begin{lem}{Prediction error and variance}
+Let $X\in L^2$ and $\G_1\subseteq\G_2$. Write $M_i=\E(X\mid\G_i)$ and $M=\E(X\mid\G)$. Then
+\[
+ \E[(X-M_1)^2]\ge\E[(X-M_2)^2],\qquad
+ \Var(X)=\E[\Var(X\mid\G)]+\Var(M),
+\]
+where $\Var(X\mid\G)=\E((X-M)^2\mid\G)$.
+\end{lem}
+\begin{pf} Jensen gives $M\in L^2$. Apply Lemma 2.6 first to bounded truncations of $M$, then pass to $L^1$ in the products by Cauchy--Schwarz. Thus $\E(XM\mid\G)=M^2$, and the cross term is
+$\E(XM)=\E(M^2)$. Consequently
+\eqn{\E[(X-M)^2]&=\E X^2-2\E(XM)+\E M^2=\E X^2-\E M^2,\\
+\E M_2^2&=\E[\E(M_2^2\mid\G_1)]\ge\E[(\E(M_2\mid\G_1))^2]=\E M_1^2.}
+This proves the first assertion by the tower property. Conditionally, $\Var(X\mid\G)=\E(X^2\mid\G)-M^2$. Add its mean $\E X^2-\E M^2$ to $\Var(M)=\E M^2-(\E X)^2$ to obtain the second.\end{pf}
+
+
+% pp. 46--51
+\section{Conditioning with a joint density}
+\topic{Background on joint distributions}
+For discrete variables $p_{X,Y}(x,y)=\P(X=x,Y=y)$ is the probability of simultaneous occurrence. For a pair with joint density $f_{X,Y}$,
+\[
+ \P((X,Y)\in A)=\int_A f_{X,Y}(x,y)\,dx\,dy,\qquad A\in\B(\R^2).
+\]
+In either case $F_{X,Y}(x,y)=\P(X\le x,Y\le y)$. In the density case this equals $\int_{-\oo}^x\int_{-\oo}^y f_{X,Y}(u,v)\,dv\,du$.
+
+Now take $X\in\R^m$, $Y\in\R^n$, with joint density $s(x,y)$. For every nonnegative measurable $f$,
+\[
+ \E f(X,Y)=\iint f(x,y)s(x,y)\,dx\,dy,\qquad f_Y(y)=\int_{\R^m}s(x,y)\,dx .
+\]
+Set $f_Y=0$ where this last integral is infinite. Indeed Tonelli gives integral one for the marginal, so these exceptional $y$ form a Lebesgue-null set. Changing a density there leaves the distribution unchanged.
+\aside{The set $\{y:f_Y(y)=0\}$ may have positive Lebesgue measure. Its probability under the law of $Y$ is zero, since $\iint\one_{\{f_Y(y)=0\}}s(x,y)\,dx\,dy=\int\one_{\{f_Y=0\}}f_Y\,dy=0$.}
+\topic{Computing a function of the observation}
+For $h\ge0$ measurable, look for $Z=\E(h(X)\mid Y)=\phi(Y)$. Test against a nonnegative measurable $g(Y)$, starting with indicators:
+\eqn{\E[h(X)g(Y)]&=\iint h(x)g(y)s(x,y)\,dx\,dy\\
+ &=\int_{\{f_Y>0\}}\underbrace{\left(\int h(x)\frac{s(x,y)}{f_Y(y)}\,dx\right)}_{\phi(y)}
+ g(y)f_Y(y)\,dy=\E[\phi(Y)g(Y)].}
+The resulting $\phi(Y)$ is a random variable. The identity for every bounded measurable test function in the integrable case characterizes it up to almost sure equality.
+\atno{10}\begin{prop}{Conditional law}
+Define a probability measure on $\R^m$ for each $y$ by
+\[
+ \nu(y,dx)=\begin{cases}s(x,y)\,dx/f_Y(y)& f_Y(y)>0,\\
+ \del_0(dx)&f_Y(y)=0.\end{cases}
+\]
+For measurable $f$ nonnegative or with $f(X,Y)$ integrable,
+\[
+ \E(f(X,Y)\mid Y)(\om)=\int_{\R^m}f(x,Y(\om))\,\nu(Y(\om),dx)\quad\text{a.s.}
+\]
+\end{prop}
+\begin{pf} Let $\phi(y)=\int f(x,y)\nu(y,dx)$. Measurability follows from the parameter integral and the separate value $f(0,y)$ where the density vanishes. For $A\in\si(Y)$ write $A=\{Y\in B\}$ with $B$ Borel. Fubini or Tonelli gives
+\eqn{\E[\phi(Y)\one_A]&=\int_{B\cap\{f_Y>0\}}\phi(y)f_Y(y)\,dy\\
+ &=\int_B\int f(x,y)s(x,y)\,dx\,dy=\E[f(X,Y)\one_A].}
+For signed $f$, apply the argument separately to the two parts, choosing an arbitrary value on the exceptional set where the absolute integral is infinite.\end{pf}
+\atno{11}\begin{defn}{Conditional density}
+For $f_Y(y)>0$, $f_{X\mid Y}(x\mid y)=s(x,y)/f_Y(y)$ is the conditional density of $X$ given $Y=y$.
+\end{defn}
+\section{Orthogonal projection}
+\atno{12}\begin{thm}{Best prediction in square mean}
+For $X\in L^2(\Om,\F,\P)$, $\E(X\mid\G)$ is the orthogonal projection of $X$ onto $L^2(\Om,\G,\P)$.
+\end{thm}
+\pic{\fill[pine!8](0,0)--(7,0)--(9,1.3)--(2,1.3)--cycle;\draw[pine](0,0)--(7,0)--(9,1.3)--(2,1.3)--cycle;\draw[dashed,berry](4,.65)--(4,3.35)node[above]{$X$};\draw[rust](1.6,.65)--(4,3.35);\draw(1.6,.65)--(4,.65);\draw(3.75,.65)--++(0,.25)--++(.25,0);\fill[ink](1.6,.65)circle(1.8pt)node[below]{$Z$} (4,.65)circle(1.8pt)node[below]{$\E(X\mid\G)$} (4,3.35)circle(1.8pt);\node at(6.6,.77){$L^2(\G)$};}{The residual is perpendicular to every prediction based on $\G$.}
+\begin{pf} Let $M=\E(X\mid\G)$. Jensen gives $\E M^2\le\E[\E(X^2\mid\G)]=\E X^2<\oo$. For bounded $\G$-measurable $Z$,
+\[
+ \E[Z(X-M)]=\E(ZX)-\E[\E(ZX\mid\G)]=0 .
+\]
+For any $Z\in L^2(\G)$, $Z_n=Z\one_{\{|Z|\le n\}}\to Z$ in $L^2$ and we obtain
+\[|\E[(Z-Z_n)(X-M)]|\le\norm{Z-Z_n}_2\norm{X-M}_2\to0.\] This gives orthogonality on the whole subspace.\end{pf}
+\rem In particular $\E[(X-Z)^2]=\E[(X-M)^2]+\E[(M-Z)^2]\ge\E[(X-M)^2]$.
+% pp. 51--55
+\section{Conditional probability measures}
+\atno{13}\begin{defn}{Conditional probability}
+For $A\in\F$, define $\P(A\mid\G)=\E(\one_A\mid\G)$.
+\end{defn}
+\topic{Properties}
+For each $A$ this is $\G$-measurable. For $B\in\G$,
+\[
+ \int_B\P(A\mid\G)\,d\P=\E[\E(\one_B\one_A\mid\G)]=\P(A\cap B).
+\]
+It lies in $[0,1]$ a.s. It equals zero a.s.\ exactly when $\P(A)=0$, and one a.s.\ exactly when $\P(A)=1$. For any fixed sequence of pairwise disjoint $A_n$, conditional monotone convergence gives
+\[
+ \P\left(\bigcup_n A_n\mid\G\right)=\sum_n\P(A_n\mid\G)\quad\text{a.s.}
+\]
+\aside{Can one choose a single full-measure set on which countable additivity holds for every sequence? Removing all exceptional sets $N_{(A_n)}$ need not work, since there can be uncountably many. For Lebesgue measure on $[0,1]$, every $N_x=\{x\}$ is null, yet $[0,1]\setminus\bigcup_xN_x=\varnothing$.}
+\atno{14}\begin{defn}{Regular conditional probability}
+A function $P:\Om\times\F\to[0,1]$ is a regular conditional probability given $\G$ if $P(\om,\cdot)$ is a probability measure for every $\om$ and, for each $A$, $P(\cdot,A)$ is $\G$-measurable and equals $\P(A\mid\G)$ a.s.
+\end{defn}
+\atno{16}\begin{thm}{Existence}
+If $\Om$ is Polish, $\F=\B(\Om)$ and $\G\subseteq\F$ is a sub-$\si$-algebra, a regular conditional probability given $\G$ exists.
+\end{thm}
+\atno{17}\begin{thm}{Integration against the conditional law}
+If $P$ is such a regular conditional probability, then for every integrable $\F$-measurable $X$,
+\[
+ \E(X\mid\G)(\om)=\int_\Om X(\widetilde\om)P(\om,d\widetilde\om)\quad\text{a.s.}
+\]
+\end{thm}
+\begin{pf} Here $\om$ fixes the probability measure and $\widetilde\om$ is the integration variable. For $X=\one_A$ the integral equals $P(\om,A)$, which is the required version. The bounded functions for which the integral is measurable and satisfies the formula form a vector space containing $1$. For $0\le X_n\uparrow X$, conditional monotone convergence applies on the left. On the right, ordinary monotone convergence applies for each fixed $\om$. Outside the union of the exceptional sets for the $X_n$ and the exceptional set for the conditional limit, all equalities hold simultaneously, hence pass to the limit. The bounded monotone class theorem now gives every bounded measurable function. Truncate nonnegative $X$ and then subtract the formulas for the positive and negative parts of integrable $X$.\end{pf}
+
+
+% pp. 56--60
+\chapter{Stochastic processes}
+\section{Definitions}
+\subsection{Standard definition}
+The ingredients are a probability space $(\Om,\F,\P)$, a measurable state space $(S,\B)$ (for example a Polish space with its Borel $\si$-algebra), and an index set $I$, such as $\Z,\R$ or $\R^d$.
+\atno{1}\begin{defn}{Stochastic process}
+A stochastic process with state space $S$ and index set $I$ is a collection $(X_t:t\in I)$ of $(S,\B)$-valued random variables on the same probability space.
+\end{defn}
+For $I=\Z_+$ or $\R_+$, $t$ is time and $X_t$ the value at time $t$. What information do we need on $\Om$? Each $X_t^{-1}(A)$, $A\in\B$, must belong to $\F$, so $\si(X_t:t\in I)\subseteq\F$.
+\subsection{Pathwise definition}
+Fixing $t$ gives a random variable $\om\mapsto X_t(\om)$. Fixing $\om$ gives a trajectory $t\mapsto X_t(\om)$. Collecting all its values gives one point of $S^I$, the space of functions from $I$ to $S$.
+\pic{\draw[->](0,-.2)--(0,3.3)node[above]{$S$};\draw[->](0,0)--(8,0)node[right]{$I$};\draw[dotted](3.4,0)node[below]{$t$}--(3.4,3);
+\draw[blueink]plot[smooth]coordinates{(0,.35)(1,.55)(2.1,2.4)(3.4,1.8)(4.6,2.5)(5.6,1.9)(7,2.9)}node[right]{$X(\om_1)$};
+\draw[pine]plot[smooth]coordinates{(0,1.9)(1,2.5)(2.1,2.1)(3.4,2.55)(4.6,2.8)(5.6,2.4)(7,2.2)}node[right]{$X(\om_2)$};
+\draw[rust]plot[smooth]coordinates{(0,.95)(1,1.38)(2.1,1)(3.4,.75)(4.6,1.4)(5.6,.89)(7,1.1)}node[right]{$X(\om_3)$};
+\foreach \y in {.75,1.8,2.55}{\fill[ink](3.4,\y)circle(2pt);}}{A vertical slice evaluates the three paths at the same time.}
+\atno{2}\begin{defn}{Path-valued random variable}
+A process is equivalently a measurable map $X:(\Om,\F)\to(S^I,\B^I)$, $X(\om)=(X_t(\om))_{t\in I}$. Its law is $\mu_X=\P\circ X^{-1}$.
+\end{defn}
+\pic{\node(a) at(0,1){$(\Om,\F)$};\node(b)at(4,1){$(S^I,\B^I)$};\node(c)at(8,1){$(S,\B)$};\draw[->](a)--node[above]{$X$}(b);\draw[->](b)--node[above]{$\pi_t$}(c);\draw[->,rust](a)to[bend right=22]node[below]{$X_t=\pi_t\circ X$}(c);}{The projection $\pi_t$ reads one coordinate of an entire path.}
+\atno{3}\begin{lem}{Product information}
+Let $\B^I$ be generated by $C(A,t)=\{x\in S^I:x_t\in A\}$ for $A\in\B$, $t\in I$. It is the smallest $\si$-algebra making every $\pi_t$ measurable. On $\Om$, $\si(X_t:t\in I)$ is the smallest one making $X$ measurable into $(S^I,\B^I)$.
+\end{lem}
+\begin{pf} Since $\pi_t^{-1}(A)=C(A,t)$, measurability of all projections requires and suffices for inclusion of every generator. On $\Om$, $X^{-1}(C(A,t))=\{\om:X_t(\om)\in A\}$. Inverse images commute with complements and countable unions, so the same reasoning applies.\end{pf}
+\aside{Distinguish the two spaces. The product $\si$-algebra lives on $S^I$, while $\si(X_t:t\in I)=X^{-1}(\B^I)$ lives on $\Om$.}
+\atno{4}\begin{defn}{Cylinder sets}
+For finite $J\subseteq I$ and $A\in\B^J$, let $C(A,J)=\{x\in S^I:x_J\in A\}$. This is a cylinder with base $J$. If $A=\prod_{t\in J}A_t$, $A_t\in\B$, it is called a special cylinder.
+\end{defn}
+\section{Construction of a stochastic process}
+For $J\subseteq I$ the canonical projection $\pi_J:S^I\to S^J$ restricts a path to $J$. Write $\pi_{J_1}^{J_2}:S^{J_2}\to S^{J_1}$ for nested index sets $J_1\subseteq J_2$.
+\atno{5}\begin{defn}{Finite-dimensional distributions}
+With $F(I)$ the collection of finite subsets of $I$, the finite-dimensional distributions of $X$ are $\mu_X^J=\P\circ(\pi_J\circ X)^{-1}$, $J\in F(I)$.
+\end{defn}
+Can one prescribe these laws? For a Markov chain $(X_0,X_1,\ldots)$ on $\Z$, take $J_1=\{1,6\}\subset J_2=\{1,3,6\}$. Summing out the intermediate value gives
+\[
+ \P(X_1=x_1,X_6=x_6)=\sum_{x_3\in\Z}\P(X_1=x_1,X_3=x_3,X_6=x_6).
+\]
+For transition probabilities this leads to the Chapman--Kolmogorov equation.
+\pic{\foreach \i in {0,...,6}{\draw(1.45*\i,.1)--++(0,-.2)node[below]{$\i$};}\draw[->](0,0)--(9.4,0)node[right]{$t$};\foreach \i in {1,3,6}{\fill[pine](1.45*\i,0)circle(2pt);\draw[dashed](1.45*\i,0)--++(0,1.35)node[above]{$X_{\i}$};}\draw[rust,->](1.45,.65)to[bend left=22](4.35,.65);\draw[rust,->](4.35,.65)to[bend left=18](8.7,.65);\draw[pine,->](1.45,-.66)to[bend right=16]node[below]{sum over $x_3$}(8.7,-.66);}{Passing from three coordinates to two leaves the same marginal law.}
+% pp. 61--65
+\atno{6}\begin{lem}{Decreasing cylinders}
+Under the compactness and consistency assumptions below, let $B_n$ be decreasing cylinders. If $\mu_0(B_n)\ge2\eps>0$ for every $n$, then $\bigcap_nB_n\ne\varnothing$.
+\end{lem}
+\renewcommand{\theHresult}{thm.\thechapter.\arabic{result}}
+\atno{6}\begin{thm}{Daniell--Kolmogorov}
+Let $S$ be compact metrizable, $\B=\B(S)$ and $I$ any index set. Suppose probability measures $\mu^J$ on $(S^J,\B^J)$ satisfy
+\[
+ \mu^{J_1}=\mu^{J_2}\circ(\pi_{J_1}^{J_2})^{-1}\qquad(J_1\subseteq J_2,\ J_i\in F(I)).
+\]
+There is a unique probability $\mu$ on $(S^I,\B^I)$ with $\mu\circ\pi_J^{-1}=\mu^J$ for every finite $J$.
+\end{thm}
+\begin{pf} The cylinders over finite sets of coordinates form an algebra. They generate $\B^I$. Define $\mu_0(C(A,J))=\mu^J(A)$, viewing the cylinder as $A\times S^{I\setminus J}$.
+\step{Common coordinates}For $B_i=C(A_i',J_i)$ put $J=J_1\cup J_2$ and $A_i=(\pi_{J_i}^J)^{-1}(A_i')$. Thus $A_i$ allows arbitrary coordinates in $J\setminus J_i$. Consistency gives $\mu^J(A_i)=\mu^{J_i}(A_i')$. If $B_1=B_2$, then $A_1=A_2$, since each point of $S^J$ extends to $S^I$ by assigning any fixed state elsewhere. This proves well-definedness. Likewise disjoint cylinders have disjoint lifted bases. Hence $\mu_0(\varnothing)=0$ and
+\[
+ \mu_0(B_1\cup B_2)=\mu^J(A_1\cup A_2)=\mu^J(A_1)+\mu^J(A_2)=\mu_0(B_1)+\mu_0(B_2)
+\]
+for disjoint cylinders.
+\step{Continuity at the empty set}If $G_n\downarrow\varnothing$ but $\mu_0(G_n)$ does not decrease to zero, it stays above some $2\eps>0$, contradicting Lemma 3.6. For disjoint cylinders with union in the algebra, the remainders after the first $n$ terms decrease to the empty set. Subtract their masses to obtain countable additivity. Theorem 1.9 extends $\mu_0$ uniquely. On $\pi_J^{-1}(A)$ the extension equals $\mu^J(A)$ by construction.\end{pf}
+\rem The conclusion extends to Polish $S$, and more generally to Hausdorff spaces under suitable inner regularity by compact sets for the finite-dimensional laws. Examples include Gaussian processes, discrete-time Markov processes and point processes.
+\aside{On an uncountable time set, every product-measurable event depends on at most countably many coordinates. Indeed such events form a $\si$-algebra containing the cylinders. On $\R^{[0,1]}$ a continuous path can be changed at one unobserved point to a discontinuous path. Thus continuity cannot be inferred as a measurable path event there. A space of continuous paths with the uniform topology addresses this problem.}
+% pp. 66--71
+\section{Gaussian processes}
+\atno{7}\begin{defn}{Gaussian density}
+For $M\in\R^N$ and a symmetric positive definite matrix $C$, set
+\[
+ s_{M,C}(x)=\frac{\exp\{-\tfrac12(x-M,C^{-1}(x-M))\}}{(2\pi)^{N/2}\sqrt{\det C}}.
+\]
+Here $(u,v)=u^Tv$ and $\det C>0$.
+\end{defn}
+\atno{8}\begin{lem}{Normalization}
+$\displaystyle\int_{\R^N}s_{M,C}(x)\,dx_1\cdots dx_N=1$.
+\end{lem}
+\begin{pf} Translate by $M$. Diagonalize $C=O\La O^T$ with $O$ orthogonal, $\La=\operatorname{diag}(\la_1,\ldots,\la_N)$ and $\la_k>0$. Then $C^{-1}=O\La^{-1}O^T$. For $y=O^T(x-M)$, $\partial y_i/\partial x_j=O_{ji}$, so the absolute Jacobian is one. The integral becomes
+\[
+ \prod_{k=1}^N\frac1{\sqrt{2\pi\la_k}}\int_\R e^{-y_k^2/(2\la_k)}\,dy_k=1 ,
+\]
+where each factor is $\pi^{-1/2}\int_\R e^{-z^2}dz=1$ by $z=y_k/\sqrt{2\la_k}$.\end{pf}
+\atno{9}\begin{defn}{Gaussian vector}
+A family $(X_1,\ldots,X_N)$ is jointly Gaussian with mean $M$ and positive definite covariance $C$ if its law $\mu_{M,C}$ has density $s_{M,C}$ with respect to Lebesgue measure. For positive semidefinite $C$ use the characteristic function below, which includes degenerate laws.
+\end{defn}
+\atno{10}\begin{lem}{Moments}
+For $X\sim\mu_{M,C}$, $\E X_k=M_k$ and $\Cov(X_k,X_\ell)=C_{k\ell}$.
+\end{lem}
+\begin{pf} With $y=x-M$, $\E X_k=M_k+\int y_k s_{0,C}(y)\,dy=M_k$ by oddness under $y\mapsto-y$. Recall $\Cov(X_k,X_\ell)=\E(X_kX_\ell)-\E X_k\E X_\ell=\E[(X_k-M_k)(X_\ell-M_\ell)]$. It suffices to take $M=0$.
+\step{Method 1. Differentiating the normalizing integral}Write $A=C^{-1}$ and $Z(A)=\int e^{-x^TAx/2}\,dx=(2\pi)^{N/2}(\det A)^{-1/2}$. To respect symmetry differentiate along a symmetric matrix $H$, using $\det(A+tH)=\det A\det(I+tA^{-1}H)$. The coefficient of $t$ in the second determinant is $\operatorname{tr}(A^{-1}H)$. Thus
+\[
+ -\tfrac12\E(X^THX)=\frac{1}{Z(A)}\left.\frac{dZ(A+tH)}{dt}\right|_{t=0}
+ =-\tfrac12\operatorname{tr}(CH).
+\]
+For small $|t|$ a constant times $|x|^2 e^{-c|x|^2}$ dominates the derivative. Choose $H=(e_ke_\ell^T+e_\ell e_k^T)/2$ to obtain $\E(X_kX_\ell)=C_{k\ell}$, also when $k=\ell$.
+\step{Method 2. Generating functions}Set $\phi_C(u)=\E e^{(u,X)}$. For real $u$, substitute $x=Cu+y$. Since
+\[
+ (u,Cu+y)-\tfrac12(Cu+y,C^{-1}(Cu+y))=\tfrac12(u,Cu)-\tfrac12(y,C^{-1}y),
+\]
+we get $\phi_C(u)=e^{(u,Cu)/2}$. The mixed derivative of $e^{(u,x)}$ is $x_kx_\ell e^{(u,x)}$. Gaussian tails justify differentiation under the integral locally in $u$, hence $\E(X_kX_\ell)=\partial_{u_k}\partial_{u_\ell}\phi_C(0)=C_{k\ell}$.\end{pf}
+\atno{11}\begin{lem}{Compatibility of Gaussian marginals}
+For $J=\{k_1,\ldots,k_m\}\subseteq\{1,\ldots,N\}$, $X^J$ is Gaussian with $M^J=(M_{k_i})_i$ and $C^J=(C_{k_i k_j})_{ij}$.
+\end{lem}
+\begin{pf} For a centered vector the characteristic function is $\phi_C(i\xi)=e^{-(\xi,C\xi)/2}$ by the Gaussian integral (or analytic continuation). Extend $\xi^J$ by zeros outside $J$. Then
+$\E e^{i(\xi^J,X^J)}=\E e^{i(\xi,X)}=e^{-(\xi^J,C^J\xi^J)/2}$, determining the law. Restore the shift $M^J$.\end{pf}
+\atno{12}\begin{thm}{Gaussian process}
+A mean sequence $M\in\R^\N$ and a symmetric positive semidefinite kernel $C$ on $\N\times\N$ determine a Gaussian process on $\R$ uniquely in law, with finite marginals $\mu_{M^J,C^J}$.
+\end{thm}
+\begin{pf} Apply Lemma 3.11 and Daniell--Kolmogorov for the Polish state space $\R$.\end{pf}
+\topic{Independent Gaussian increments}
+Let $X_k$ be independent centered Gaussians of variances $\si_k^2$. Then $\Sigma_n=\sum_{k=1}^n X_k\sim N(0,\sum_{k=1}^n\si_k^2)$. In the double sum for $C_{nm}=\Cov(\Sigma_n,\Sigma_m)$ all off-diagonal terms vanish by independence. Thus
+\[
+ C_{nm}=\sum_{k\le n\wedge m}\si_k^2,\qquad
+ \sum_{n,m}u_n C_{nm}u_m=\sum_k\si_k^2\left(\sum_{m\ge k}u_m\right)^2\ge0
+\]
+for finitely supported $u$, by summing first over $k$.
+\topic{Brownian covariance}
+For $I=\R_+$, $M=0$ and $C(t,s)=t\wedge s$, use $r\le t\wedge s$ exactly when both $r\le t$ and $r\le s$. For finite $J$,
+\[
+ \sum_{s,t\in J}u_tu_s(t\wedge s)=\int_0^\oo\left(\sum_{t\in J:t\ge r}u_t\right)^2dr\ge0 .
+\]
+Time zero is deterministic. A centered Gaussian process with this covariance and almost surely continuous paths is Brownian motion. The extension theorem alone only supplies the coordinate laws.
+
+
+% pp. 71--80
+\section{Markov processes in discrete time}
+For a general state space $S$, the analogue of a Markov chain is described by transition kernels. Put $I=\N_0$, $\F_t=\si(X_0,\ldots,X_t)$, $\F_{t-}=\si(X_s:s<t)$. Causality means describing the next state from information already available. The Markov property says that once $X_s$ is given, earlier values supply no further information about $X_t$, $t>s$.
+\pic{\foreach \i/\l in {0/r,3/s,6/t}{\node[draw,circle,minimum size=10mm](n\i)at(\i,0){$X_\l$};}\draw[->](n0)--node[above]{$P_{r,s}$}(n3);\draw[->](n3)--node[above]{$P_{s,t}$}(n6);\draw[->,dashed,pine](n0)to[bend right=28]node[below]{$P_{r,t}$}(n6);}{To skip time $s$, integrate over every possible state at $s$.}
+\atno{13}\begin{defn}{One-step transition kernel}
+$P:\N_0\times S\times\B(S)\to[0,1]$ is a kernel if $P_t(x,\cdot)$ is a probability measure for each $t,x$ and $P_t(\cdot,A)$ is measurable for each $t,A$.
+\end{defn}
+\aside{With $x$ fixed, $P_t(x,A)$ gives the probability of entering $A$ at time $t+1$. With $A$ fixed, measurability allows us to average this probability over the current law $\mu$, giving $\P(X_{t+1}\in A)=\int P_t(x,A)\mu(dx)$.}
+\atno{14}\begin{defn}{Transition from time $s$ to time $t$}
+For $s<t$ let $x_s=x$ and define
+\[
+ P_{s,t}(x,A)=\int_{S^{t-s-1}}P_s(x,dx_{s+1})\cdots
+ P_{t-2}(x_{t-2},dx_{t-1})P_{t-1}(x_{t-1},A).
+\]
+Use $P_{s,s+1}=P_s$ and $P_{s,s}(x,A)=\one_A(x)$.
+\end{defn}
+Here $dx_{s+1}$ denotes the variable integrated against the one-step law. Iterating sums over all intermediate paths. This specifies a version of $\P(X_t\in A\mid X_s=x)$.
+\atno{15}\begin{defn}{Discrete-time Markov process}
+For $t\ge1$ and $A\in\B(S)$ require
+\[
+ \P(X_t\in A\mid\F_{t-1})(\om)=P_{t-1}(X_{t-1}(\om),A)\quad\text{a.s.}
+\]
+\end{defn}
+The left side conditions on the entire history. On the right the last observed state is the only input from that history.
+\atno{16}\begin{thm}{Initial law and transitions}
+For Polish $S$, a transition kernel $P$ and an initial probability $P_0^{\rm init}$ determine a Markov process uniquely in law.
+\end{thm}
+\rem Distinguish the initial distribution (also written $P_0$) from the step kernel $P_0(x,\cdot)$. On a Polish state space we can work with conditional laws. For each fixed $A$, conditional probabilities are conditional expectations of indicators.
+\atno{17}\begin{lem}{Chapman--Kolmogorov equations}
+For $s<r<t$, $\displaystyle P_{s,t}(x,A)=\int_S P_{r,t}(y,A)P_{s,r}(x,dy)$.
+\end{lem}
+\begin{pf}[Proof of Theorem 3.16]
+\step{Several steps}For $s<t$ the tower property gives
+\[
+ \P(X_t\in A\mid\F_s)=\E[P_{t-1}(X_{t-1},A)\mid\F_s].
+\]
+If $s=t-1$ the integrand is already measurable. Otherwise condition first on $\F_{t-2}$. The conditional expectation of $g(X_{t-1})$ equals $\int g(y)P_{t-2}(X_{t-2},dy)$, first for indicators and then for bounded measurable $g$ by approximation. With $g(y)=P_{t-1}(y,A)$ this gives $P_{t-2,t}(X_{t-2},A)$. Repeat down to $s$ to get $P_{s,t}(X_s,A)$.
+\step{Finite-dimensional laws}Take $0\le t_1<\cdots<t_n$ and $A_i\in\B(S)$. In the expectation of the product of indicators, all factors up to $n-1$ are $\F_{t_{n-1}}$-measurable. Replace the last factor by $P_{t_{n-1},t_n}(X_{t_{n-1}},A_n)$. At the next conditioning step the last two factors combine into
+\[
+ \int_{A_{n-1}}P_{t_{n-1},t_n}(y,A_n)P_{t_{n-2},t_{n-1}}(X_{t_{n-2}},dy).
+\]
+Iteration forces the joint probability to equal
+\[
+ \int_S P_0^{\rm init}(dx_0)\int_{A_1}P_{0,t_1}(x_0,dx_1)
+ \cdots\int_{A_n}P_{t_{n-1},t_n}(x_{n-1},dx_n).
+\]
+\step{Consistency and existence}Use these iterated kernel measures to define the finite laws. For $J=\{t_{i_1},\ldots,t_{i_m}\}\subset K=\{t_1,\ldots,t_n\}$, set $\widetilde A_k=A_k$ on retained indices and $S$ elsewhere. To delete an interior $t_r$, integrate over $S$. The two adjacent kernels combine since grouping the integrals in Definition 3.14 at $t_r$ gives
+\[
+ \int_S P_{t_{r-1},t_r}(x,dy)P_{t_r,t_{r+1}}(y,B)=P_{t_{r-1},t_{r+1}}(x,B).
+\]
+This is Lemma 3.17. A terminal kernel integrates to one, and an initial deletion uses the same composition from zero. Repetition gives exactly the law on $J$. Rectangles determine these measures. Daniell--Kolmogorov yields the process, and the formula tested on past rectangles gives Definition 3.15 by Theorem 2.3.
+\end{pf}
+\topic{Two examples}
+For independent $X_k$, set $S_0=0$ and $S_n=\sum_{k\le n}X_k$. Then $S_t=S_{t-1}+X_t$, and $X_t$ is independent of the past sums. Given $S_{t-1}=x$ the kernel is $P_{t-1}(x,A)=\P(x+X_t\in A)$.
+
+If $S_{-1}=a,S_0=b$ and the law of $S_t$ given the past is $p(S_{t-2},S_{t-1},z)$ at $z$ on a discrete space, $S_t$ need not be Markov. Enlarge the state to $Z_t=(S_{t-1},S_t)$, $Z_0=(a,b)$. Its kernel is
+\[
+ \P(Z_t=(z_1,z_2)\mid Z_{t-1}=(x_1,x_2))=\del_{z_1,x_2}\,p(x_1,x_2,z_2).
+\]
+The shared coordinate is forced, and the new pair retains exactly the memory needed.
+% pp. 80--84
+\section{Point processes}
+\subsection{Poisson point processes}
+\pic{\draw(0,0)rectangle(6,3);\node at(5.6,2.65){$D$};\draw[rust,fill=rust!6](1.65,1.05)ellipse(1.05 and .75);\node at(1.55,1.41){$A$};\draw[pine,fill=pine!7](4.1,1.85)ellipse(.82 and .95);\node at(4.32,2.34){$B$};\foreach \x/\y in {.3/.6,.7/2.5,1.1/.9,1.9/1,2/.63,3/2.4,3.8/2,4.5/1.53,5.2/.51,5.5/1.8,2.93/.27,2.3/2.6}{\fill[blueink](\x,\y)circle(1.9pt);}}{Disjoint windows have independent Poisson counts. The realization shows three points in $A$ and two in $B$.}
+\atno{18}\begin{defn}{Poisson point process (PPP)}
+For $\nu(dx)=\nu(x)\,dx$ on $\R^d$ finite on bounded sets, a random counting measure $\xi$ is a PPP with intensity $\nu$ if $\xi(A)\sim\Pois(\nu(A))$ for each bounded Borel $A$ and counts on pairwise disjoint bounded Borel sets are independent.
+\end{defn}
+The coordinates are indexed by bounded Borel sets and take values in $\N_0$. An unbounded set may have infinitely many points. A process is simple if almost surely $\xi(\{x\})\le1$ simultaneously for every $x$.
+\atno{19}\begin{prop}{Existence}
+A Poisson point process of intensity $\nu$ exists.
+\end{prop}
+\begin{pf}[Proof sketch and simulation]
+For disjoint windows $A_1,\ldots,A_m$ use the product of Poisson laws on the cylinders $C(A_i,n_i)=\{\xi:\xi(A_i)=n_i\}$. Summing over $n_m\ge0$ deletes the last factor. For overlapping windows refine into disjoint atoms. Independent Poisson counts add to a Poisson variable with the sum of their parameters, so further refinement preserves the laws. This gives consistent coordinates for Daniell--Kolmogorov. The following construction also ensures a counting measure on each realization.
+
+If $0<v=\nu(\R^d)<\oo$, draw $N\sim\Pois(v)$ and, independently, i.i.d.\ $X_k$ with law $\nu/v$. Set $\xi(A)=\sum_{k=1}^N\one_A(X_k)$. There are a.s.\ no coincidences because the sampling law is diffuse. For disjoint $A_j$ condition on $N$ to obtain
+\eqn{\E\prod_j e^{it_j\xi(A_j)}
+ &=\E\left[1+\sum_j\frac{\nu(A_j)}v(e^{it_j}-1)\right]^N\\
+ &=\prod_j\exp\{-\nu(A_j)(1-e^{it_j})\}.}
+Here $\E z^N=e^{v(z-1)}$. This product proves independence and the asserted laws. If $v=0$ use the empty configuration. If $v=\oo$ partition $\R^d$ into disjoint bounded shells $S_m$, construct independent processes on them and set $\xi(A)=\sum_m\xi_m(A\cap S_m)$.
+\end{pf}
+\step{Unit square}For $D=[0,1]^2$ and $\nu(x)=\la\one_D(x)$ take $N\sim\Pois(\la)$ and independent uniform $U_k,V_k$ on $[0,1]$. Then $X_k=(U_k,V_k)$ are uniform in $D$.
+\step{The positive half-line}If $\nu(A)=\la|A|$ for $\la>0$, set $N_t=\xi((0,t])$. The counting process determines the points through its jumps and conversely. In particular
+$\P(N_{s+t}-N_s=k)=e^{-\la t}(\la t)^k/k!$.
+\pic{\draw[->](0,0)--(10,0)node[right]{$t$};\draw[->](0,0)--(0,3.25)node[above]{$N_t$};\foreach \x/\y/\i in {0/1.7/0,1.7/4.2/1,4.2/5.5/2,5.5/8.5/3,8.5/9.6/4}{\draw[very thick,pine](\x,.66*\i)--(\y,.66*\i);\fill[pine](\x,.66*\i)circle(2pt);\draw[pine,fill=white](\y,.66*\i)circle(2pt);\ifnum\i>0\draw[dashed,rust](\x,0)--(\x,.66*\i);\node[below]at(\x,0){$T_\i$};\node[left]at(0,.66*\i){$\i$};\fi}}{Right-continuous counting path. A point at $T_k$ is included in $(0,T_k]$.}
+\atno{20}\begin{lem}{Waiting times}
+$N_0=0$ a.s., $N_{s+t}-N_s\sim\Pois(\la t)$ for $s,t\ge0$. With $T_0=0$ and $T_k=\inf\{t>T_{k-1}:N_t\ne N_{t-}\}$, the differences $T_k-T_{k-1}$ are i.i.d.\ $\Exp(\la)$.
+\end{lem}
+\begin{pf} The initial interval is empty. The increment counts precisely $(s,s+t]$. To justify conditioning at a random arrival time, suppose $T=T_{k-1}<\oo$ a.s.\ and round it up to $T^{(m)}=2^{-m}\lceil2^mT\rceil$. For every event $B$ known at $T$, $B\cap\{T^{(m)}=s\}$ belongs to $\F_s=\si(N_u:u\le s)$ for every grid point $s$. Independent increments give
+\eqn{\P(B,N_{T^{(m)}+t}-N_{T^{(m)}}=0)
+ &=\sum_s\P(B,T^{(m)}=s)\P(N_{s+t}-N_s=0)\\
+ &=\P(B)e^{-\la t}.}
+By right continuity and integer values, the indicators converge as $T^{(m)}\downarrow T$. Bounded convergence yields $\P(T_k-T>t\mid\F_T)=e^{-\la t}$. Thus the next waiting time is finite and independent of all earlier ones. Start at zero and iterate.\end{pf}
+\atno{21}\begin{lem}{Mean and variance}
+For fixed $\la$, $\E\xi([0,L])=\Var(\xi([0,L]))=\la L$. The standard deviation of the count has order $\sqrt L$.
+\end{lem}
+
+
+% pp. 84--91
+\subsection{General point processes}
+Even when the upper-triangular entries of a symmetric random matrix $H$ are sampled independently, its eigenvalues $\la_1,\ldots,\la_N$ are generally dependent. Record them as a random point measure
+\[
+ \xi=\sum_{i=1}^N\del_{\la_i},\qquad \xi(A)=\xi(\one_A)=\sum_{i=1}^N\one_{\{\la_i\in A\}}.
+\]
+How can the correlations between the points be quantified?
+
+Let $\La$ be a complete separable metric particle space, for instance $\R^d$, $\Z^d$ or $\R\times\{1,\ldots,m\}$. Take $\Om$ to consist of locally finite configurations $\eta=(x_i)$ with $\#\{i:x_i\in B\}<\oo$ for each bounded Borel $B$, and $\F$ generated by $C(B,n)=\{\eta:\eta(B)=n\}$ for such $B$ and $n\in\N_0$. A probability on $\Om$ specifies the distribution.
+\atno{22}\begin{defn}{Point measure}
+A point measure on $\La$ is a nonnegative integer-valued measure $\nu=\sum_{i\in I}\del_{x_i}$ with $I\subseteq\N$, $x_i\in\La$, finite on bounded Borel sets. Denote the space of these measures by $M_p(\La)$ and its $\si$-algebra by $\mathcal M_p(\La)$, generated by evaluations $\nu\mapsto\nu(f)=\int f\,d\nu$ for nonnegative Borel functions $f$.
+\end{defn}
+\atno{23}\begin{defn}{Point process}
+A point process is a measurable map $\xi:(\Om,\F,\P)\to(M_p(\La),\mathcal M_p(\La))$.
+\end{defn}
+To study dependence of counts even for disjoint sets, put
+\[
+ H_n=\sum_{i_1,\ldots,i_n\ {\rm distinct}}\del_{(x_{i_1},\ldots,x_{i_n})},
+ \qquad M_n(A)=\E[H_n(A)],\quad A\in\B(\La^n).
+\]
+This counts ordered tuples of distinct indices, so a particle cannot be used twice. For the eigenvalues of a symmetric matrix,
+\eqn{H_2&=\sum_{i\ne j}\del_{(\la_i,\la_j)},\\
+ M_2(B\times B)&=\E\sum_i\del_{\la_i}(B)\sum_{j\ne i}\del_{\la_j}(B)
+ =\E[\xi(B)(\xi(B)-1)].}
+Indeed the inner sum is $\xi(B)$ if $\la_i\notin B$ and $\xi(B)-1$ otherwise. Only the latter case contributes.
+\atno{24}\begin{lem}{Factorial moments}
+$M_n(B^n)=\E[\xi(B)(\xi(B)-1)\cdots(\xi(B)-n+1)]$, the $n$th factorial moment of $\xi(B)$. The product is zero when $\xi(B)<n$, and equals $\xi(B)!/(\xi(B)-n)!$ otherwise.
+\end{lem}
+\rem For pairwise disjoint $B_j$, $M_n(\prod_j B_j)=\E\prod_j\xi(B_j)$.
+\atno{25}\begin{defn}{Correlation functions}
+Relative to a reference measure $\la$ on $\La$, if $M_n\ll\la^{\otimes n}$ has density $\rho^{(n)}$, it is called the $n$-point correlation function. Thus
+\[
+ M_n(A)=\int_A\rho^{(n)}(x_1,\ldots,x_n)\la(dx_1)\cdots\la(dx_n).
+\]
+\end{defn}
+\topic{Interpreting the density}
+For a simple process on $\R$ with Lebesgue reference measure, take distinct $x_k$ and small disjoint $A_k=[x_k,x_k+\Delta x_k]$. At a continuity point,
+\[
+ M_n(A_1\times\cdots\times A_n)
+ =\E\prod_k\xi(A_k)\simeq\rho^{(n)}(x_1,\ldots,x_n)\prod_k\Delta x_k.
+\]
+\pic{\draw[->](0,0)--(10,0);\foreach \x/\i in {1/1,4/2,7/3}{\draw[rust,line width=2pt](\x,0)--++(1.45,0);\node[below]at(\x+.7,-.07){$A_\i$};\node[above]at(\x,.17){$x_\i$};}\foreach \x in {.28,1.8,3.5,4.52,5.1,6.1,8.12,9.3}{\fill[pine](\x,0)circle(2.4pt);}}{Two points in $A_2$ give two ordered choices even though the occupancy event occurs only once.}
+For each locally finite simple configuration, sufficiently small windows contain at most one point. To replace a count by an occupancy probability \emph{after dividing by volume}, we also need control of multiple occupancy. For example, if $\rho^{(n+1)}$ is locally bounded near the tuples with one repeated coordinate, the error is bounded by
+\[
+ \sum_k\E\left[\xi(A_k)(\xi(A_k)-1)\prod_{j\ne k}\xi(A_j)\right]
+ =O\left(\prod_j\Delta x_j\,\sum_k\Delta x_k\right).
+\]
+Hence under this condition the limit of $\P(\xi(A_k)\ge1\ \forall k)/\prod_k\Delta x_k$ equals $\rho^{(n)}(x_1,\ldots,x_n)$. On $\Z$ with counting measure, for distinct sites of a simple process this is exactly the probability of simultaneous occupation.
+\eqn{\E\xi(B)&=\int_B\rho^{(1)}\,d\la,\quad
+ \E[\xi(B)(\xi(B)-1)]=\int_{B^2}\rho^{(2)}\,d\la^{\otimes2},\\
+ \Var(\xi(B))&=\int_{B^2}\rho^{(2)}\,d\la^{\otimes2}+\int_B\rho^{(1)}\,d\la-
+ \left(\int_B\rho^{(1)}\,d\la\right)^2.}
+\atno{26}\begin{prop}{Generating functional}
+For $\xi=\sum_i\del_{x_i}$ and a test function $\varphi$, whenever the expansion is absolutely integrable (for instance for a bounded function and a bounded total number of particles),
+\[
+ \E\prod_i(1-\varphi(x_i))=
+ \sum_{n\ge0}\frac{(-1)^n}{n!}\int_{\La^n}\rho^{(n)}(z_1,\ldots,z_n)
+ \prod_{k=1}^n\varphi(z_k)\,\la^{\otimes n}(dz).
+\]
+The term at $n=0$ is one.
+\end{prop}
+\begin{pf} On a discrete space with counting measure expand the product. A choice $i_1<\cdots<i_n$ occurs $n!$ times among ordered distinct indices. The coefficient, before the sign and $1/n!$, has expectation
+\[
+ \sum_{z_1,\ldots,z_n}\prod_k\varphi(z_k)
+ \E\left[\sum_{i_1,\ldots,i_n\ {\rm distinct}}\prod_k\one_{\{x_{i_k}=z_k\}}\right].
+\]
+The bracket equals $\rho^{(n)}(z_1,\ldots,z_n)$ after expectation. In general integrate against $H_n$ and use $\E H_n=M_n$. Absolute integrability justifies the exchanges.\end{pf}
+\topic{Gap probabilities}
+For $\varphi=\one_A$, the product is one exactly when $A$ is empty of points. With the same convergence condition and Lebesgue reference measure,
+\[
+ \P(\xi(A)=0)=\sum_{n\ge0}\frac{(-1)^n}{n!}\int_{A^n}\rho^{(n)}(x)\,dx .
+\]
+For eigenvalues $\P(\max_i\la_i\le s)=\P(\xi((s,\oo))=0)$. For a PPP with intensity $\rho(x)\,dx$ the correlations factor as $\rho^{(n)}=\prod_i\rho(x_i)$, giving $\sum_n(-\int_A\rho\,dx)^n/n!=\exp(-\int_A\rho\,dx)$ for finite intensity on $A$.
+\topic{Hermitian Gaussian matrices}
+Let $H$ be $N\times N$ Hermitian, $H_{ii}\sim N(0,N)$ and $\Re H_{ij},\Im H_{ij}\sim N(0,N/2)$ for $i<j$, all these real components independent. For this scaling the unordered eigenvalues have joint density
+\[
+ {\rm const.}\ \prod_{i<j}(\la_j-\la_i)^2\prod_{k=1}^N e^{-\la_k^2/(2N)}.
+\]
+The determinantal formula and bulk limit are given here in the normalization of this ensemble, cf.\ \cite{PF}. Let $h_k$ be of degree $k$ with $\int h_k(x)h_\ell(x)e^{-x^2/(2N)}\,dx=\del_{k\ell}$. Then
+\eqn{K_N(x,y)&=e^{-(x^2+y^2)/(4N)}\sum_{k=0}^{N-1}h_k(x)h_k(y),\\
+ \rho^{(n)}(x_1,\ldots,x_n)&=\det[K_N(x_i,x_j)]_{i,j=1}^n .}
+In particular $\rho^{(1)}(x)=K_N(x,x)$ integrates to $N$. The macroscopic limit is
+\[
+ \lim_{N\to\oo}\rho^{(1)}(\zeta N)=\rho_\oo(\zeta)=
+ \begin{cases}\pi^{-1}\sqrt{1-(\zeta/2)^2},&|\zeta|<2,\\0,&|\zeta|\ge2.\end{cases}
+\]
+\pic{\draw[->](-4.5,0)--(4.5,0)node[right]{$x$};\draw[->](0,-.25)--(0,2.7);\draw[blueink,very thick](3.9,0)arc[start angle=0,end angle=180,x radius=3.9,y radius=2.2];\draw[dashed,rust](1.65,0)--(1.65,2);\draw[<->,rust](1.29,.34)--(2.01,.34);\node[below]at(1.65,0){$\zeta N$};\node[below]at(-3.9,0){$-2N$};\node[below]at(3.9,0){$2N$};\node[above]at(2.6,1.99){$\rho^{(1)}(x)$};}{The semicircle profile and a microscopic window about a bulk point.}
+For $|\zeta|<2$ let $r=\rho_\oo(\zeta)$ and $u_x=\zeta N+x/r$. In local coordinates
+\[
+ r^{-1}K_N(u_x,u_y)\longrightarrow S(x,y)=\frac{\sin\pi(x-y)}{\pi(x-y)},\qquad S(x,x)=1 .
+\]
+Consequently $r^{-2}\rho^{(2)}(u_x,u_y)\to
+\det\bigl(\begin{smallmatrix}S(x,x)&S(x,y)\\ S(y,x)&S(y,y)\end{smallmatrix}\bigr)=1-S(x,y)^2$. The factor $r^{-2}$ accounts for both changes of length scale.
+
+
+% pp. 91--96
+\chapter{Martingales}
+\section{Definitions}
+Intuitively, for a martingale the best prediction of its future value from present information is its present value. To make this precise we specify how information grows.
+\atno{1}\begin{defn}{Filtration}
+On $(\Om,\F,\P)$ a family $\F_0\subseteq\F_1\subseteq\cdots\subseteq\F$ of sub-$\si$-algebras is a filtration. Set $\F_\oo=\si(\bigcup_{n\ge0}\F_n)\subseteq\F$. The space equipped with this filtration is a filtered probability space.
+\end{defn}
+\atno{2}\begin{defn}{Adaptedness}
+$X=(X_n)_{n\ge0}$ is adapted if $X_n$ is $\F_n$-measurable for each $n$.
+\end{defn}
+\atno{3}\begin{defn}{Natural filtration}
+$\F_n^X=\si(X_0,\ldots,X_n)$ is the smallest filtration to which $X$ is adapted.
+\end{defn}
+\atno{4}\begin{defn}{Martingales}
+An adapted process with $\E|X_n|<\oo$ for each $n$ is a martingale if $\E(X_n\mid\F_{n-1})=X_{n-1}$ a.s.\ for $n\ge1$. Replacing equality by $\ge$ gives a submartingale, and by $\le$ a supermartingale.
+\end{defn}
+Taking expectations gives constant, nondecreasing and nonincreasing means, respectively.
+\topic{Examples}
+\step{Conditional expectations}For $\widetilde X\in L^1$ let $X_n=\E(\widetilde X\mid\F_n)$. It is adapted and $\E|X_n|\le\E[\E(|\widetilde X|\mid\F_n)]=\E|\widetilde X|$. Conditioning $X_{n+1}$ on $\F_n$ gives $X_n$ by the tower property.
+\step{A random walk}For independent integrable centered $X_k$, let $S_0=0$ and $S_n=\sum_{k=1}^nX_k$. Then $\E(S_n\mid\F_{n-1}^X)=S_{n-1}+\E X_n=S_{n-1}$, so $S$ is a martingale, also for its own filtration.
+\step{Compensated squares}For i.i.d.\ centered increments with variance $\si^2<\oo$, $S_n^2-n\si^2$ is adapted and its absolute first moment is at most $\E S_n^2+n\si^2=2n\si^2$. Expanding before conditioning,
+\eqn{\E(S_n^2-n\si^2\mid\F_{n-1})
+ &=S_{n-1}^2+2S_{n-1}\E(X_n\mid\F_{n-1})+\E(X_n^2\mid\F_{n-1})-n\si^2\\
+ &=S_{n-1}^2-(n-1)\si^2,}
+where $\F_n=\si(X_1,\ldots,X_n)$. The cross term vanishes by independence and centering.
+\topic{A game}
+Write $Y_n=X_n-X_{n-1}$. At time $n-1$ choose a stake $C_n\in\R$ using only past observations. At time $n$ the gain is $C_nY_n$, so $W_n=W_0+\sum_{k=1}^n C_k(X_k-X_{k-1})$.
+\atno{5}\begin{defn}{Previsible process}
+$C=(C_n)_{n\ge1}$ is previsible if $C_n$ is $\F_{n-1}$-measurable for every $n$.
+\end{defn}
+\atno{6}\begin{defn}{Martingale transform}
+For adapted $X$ and previsible $C$, the discrete stochastic integral is
+\[
+ (C\cdot X)_0=0,\qquad(C\cdot X)_n=\sum_{k=1}^n C_k(X_k-X_{k-1}).
+\]
+\end{defn}
+\atno{7}\begin{thm}{Stability under a previsible strategy}
+For bounded previsible $C$, the transform of a martingale is a martingale. If also $C\ge0$, the transform of a supermartingale is a supermartingale. When all $X_n\in L^2$, boundedness of $C$ can be replaced by $C_n\in L^2$ for every $n$, retaining the sign condition in the supermartingale case.
+\end{thm}
+\begin{pf} Each summand is $\F_n$-measurable for $k\le n$. For $|C_k|\le K$,
+$\E|(C\cdot X)_n|\le K\sum_{k\le n}(\E|X_k|+\E|X_{k-1}|)<\oo$. In the square-integrable case use instead
+$\sum_{k\le n}\norm{C_k}_2(\norm{X_k}_2+\norm{X_{k-1}}_2)$. The conditional expected increment is
+\[
+ \E[C_n(X_n-X_{n-1})\mid\F_{n-1}]
+ =C_n\bigl(\E(X_n\mid\F_{n-1})-X_{n-1}\bigr).
+\]
+Truncation and the same $L^2$ estimate justify pulling out an unbounded stake. This is nonpositive under the first sign restriction and zero for a martingale.\end{pf}
+Thus a bounded previsible strategy in a fair game has mean gain $\E(C\cdot X)_n=0$.
+% pp. 96--99
+\section{Convergence of martingales}
+A path converges to a finite limit $X_\oo$ if eventually $|X_n-X_\oo|<\eps$ for every $\eps>0$. Equality of $\liminf$ and $\limsup$ first gives an extended limit. Oscillations can be detected by crossings of fixed intervals.
+\atno{8}\begin{defn}{Upcrossing}
+For $a<b$, an upcrossing of $[a,b]$ from $s$ to $t$ has $X_s<a$, $X_t>b$ and $X_r\in[a,b]$ for $s<r<t$. Write $U_N(X,[a,b])$ for the number of completed upcrossings by time $N$.
+\end{defn}
+\pic{\fill[pine!8](0,.85)rectangle(10.3,1.95);\draw[->](0,0)--(10.6,0)node[right]{$n$};\draw[->](0,0)--(0,3.3)node[above]{$X_n$};\foreach \y/\l in {.85/a,1.95/b}{\draw[dashed,pine](0,\y)node[left]{$\l$}--(10.3,\y);}\draw[blueink](0,1.3)--(1,.4)--(2,1.25)--(3,2.4)--(4,1.6)--(5,.5)--(6,1.3)--(7,2.8)--(8,1.5)--(9,.65)--(10,.3);\draw[rust,very thick](1,.4)--(2,1.25)--(3,2.4) (5,.5)--(6,1.3)--(7,2.8);\foreach \x/\y in {0/1.3,1/.4,2/1.25,3/2.4,4/1.6,5/.5,6/1.3,7/2.8,8/1.5,9/.65,10/.3}{\fill[ink](\x,\y)circle(1.7pt);}}{Two completed upcrossings and one unfinished purchase.}
+\topic{The trading strategy}
+Treat $X_n$ as the stock price on day $n$. Hold either one share or none. Buy below $a$ if empty, and sell only above $b$. Thus $C_1=\one_{\{X_0<a\}}$ and, for $n\ge2$,
+\[
+ C_n=\one_{\{C_{n-1}=0\}}\one_{\{X_{n-1}<a\}}+
+ \one_{\{C_{n-1}=1\}}\one_{\{X_{n-1}\le b\}} .
+\]
+This is previsible. A completed trade earns at least $b-a$, including any repeated visits below $a$ before the sale. An open trade bought below $a$ is worth at least $X_N-a$, so
+\[
+ (C\cdot X)_N\ge (b-a)U_N(X,[a,b])-(a-X_N)^+ .
+\]
+For a supermartingale Theorem 4.7 gives $\E(C\cdot X)_N\le0$, proving the following.
+\atno{9}\begin{thm}{Doob's upcrossing lemma}
+For a supermartingale $X$ and $a<b$,
+$\displaystyle \E U_N(X,[a,b])\le\frac{\E[(a-X_N)\one_{\{X_N<a\}}]}{b-a}$.
+\end{thm}
+\atno{10}\begin{cor}{Finitely many upcrossings}
+If $K=\sup_n\E|X_n|<\oo$, then $U_\oo=\lim_N U_N$ is finite a.s.\ for each $a<b$ and $(b-a)\E U_\oo\le a^++K$.
+\end{cor}
+\begin{pf} Use $(a-X_N)^+\le a^++|X_N|$ and monotone convergence in Theorem 4.9. A nonnegative variable of finite mean is finite a.s.\end{pf}
+\atno{11}\begin{thm}{Doob's supermartingale convergence theorem}
+Every $L^1$-bounded supermartingale converges almost surely to a finite integrable random variable $X_\oo$.
+\end{thm}
+\begin{pf} Failure of an extended limit is the event
+\[
+ \{\liminf_n X_n<\limsup_n X_n\}
+ =\bigcup_{\substack{a,b\in\Q\\a<b}}\{\liminf_n X_n<a<b<\limsup_n X_n\}.
+\]
+On each event on the right, one can successively find a visit below $a$, a later visit above $b$, and repeat indefinitely. Thus $U_\oo=\oo$ there. Corollary 4.10 makes this countable union null. Fatou gives $\E|X_\oo|\le\liminf_n\E|X_n|\le K$. In particular $\P(|X_\oo|=\oo)\le K/k$ for every $k>0$.\end{pf}
+\rem A nonnegative supermartingale is automatically $L^1$-bounded since $\E|X_n|=\E X_n\le\E X_0$.
+% pp. 99--102
+\subsection{Relations with uniform integrability}
+\atno{12}\begin{defn}{Closed martingale}
+A martingale is closed if some $\xi\in L^1$ satisfies $X_n=\E(\xi\mid\F_n)$ for all $n$.
+\end{defn}
+For an $L^1$-bounded supermartingale we have $X_n\to X_\oo$ a.s. By Theorem 1.17 convergence in $L^1$ is equivalent to uniform integrability. In that case $\E(X_\oo\mid\F_n)\le X_n$, with equality for martingales, by passing to the limit in $\E(X_m\mid\F_n)\le X_n$ for $m\ge n$ using $L^1$ contraction.
+\atno{13}\begin{lem}{Uniform integrability under conditioning}
+For $X\in L^1$, the family $\{\E(X\mid\G):\G\subseteq\F\text{ a sub-}\si\text{-algebra}\}$ is uniformly integrable.
+\end{lem}
+\begin{pf} Given $\eps>0$, take $K>2/\eps$ such that $\E[|X|\one_{\{|X|>K\}}]<\eps/2$. For $\del=1/K^2$ and $\P(F)<\del$ we get
+\[
+ \E[|X|\one_F]\le\E[(|X|-K)^+\one_F]+K\P(F)<\eps/2+1/K<\eps.
+\]
+Choose $\widetilde K$ with $\E|X|/\widetilde K<\del$. For any $\G$, put $Y=\E(X\mid\G)$ and $F=\{|Y|>\widetilde K\}\in\G$. Since $|Y|\le\E(|X|\mid\G)$, Markov gives $\P(F)\le\E|X|/\widetilde K<\del$. Thus $\E[|Y|\one_F]\le\E[\E(|X|\mid\G)\one_F]=\E[|X|\one_F]<\eps$, with the same cutoff for every $\G$.\end{pf}
+\atno{14}\begin{thm}{Limit of a closed martingale}
+For $\xi\in L^1$, $X_n=\E(\xi\mid\F_n)$ is uniformly integrable and converges a.s.\ and in $L^1$ to $\E(\xi\mid\F_\oo)$.
+\end{thm}
+\begin{pf} Lemma 4.13 gives uniform integrability, and $\sup_n\E|X_n|\le\E|\xi|$ by Jensen. Theorems 4.11 and 1.17 give both convergences to some $\F_\oo$-measurable $X_\oo$. If $F\in\F_n$ and $m\ge n$, then
+\[
+ \E[\one_F\E(\xi\mid\F_\oo)]=\E(\one_F\xi)=\E(\one_F X_n)=\E(\one_F X_m).
+\]
+The last expression tends to $\E(\one_F X_\oo)$ by $L^1$ convergence. The increasing union $\bigcup_n\F_n$ is a $\pi$-system generating $\F_\oo$, so Theorem 2.3 identifies the limit.\end{pf}
+\rem If $\F_\oo=\F$, then $X_n\to\xi$.
+\section{Kolmogorov's zero--one law}
+\atno{15}\begin{thm}{Tail events}
+For independent $(X_n)_{n\ge0}$ put $\F_n=\si(X_0,\ldots,X_n)$, $\mathcal T_n=\si(X_{n+1},X_{n+2},\ldots)$ and $\mathcal T=\bigcap_n\mathcal T_n$. Every $F\in\mathcal T$ has probability zero or one.
+\end{thm}
+\begin{pf} Let $Y=\one_F$. It is $\F_\oo$-measurable but independent of each $\F_n$. Therefore $Y=\E(Y\mid\F_\oo)=\lim_n\E(Y\mid\F_n)=\E Y=\P(F)$ a.s. A constant indicator can only be zero or one.\end{pf}
+
+
+% pp. 103--107
+\section{Stopping times}
+A random walk absorbed at zero follows its usual path until $T=\inf\{n\ge0:X_n=0\}$, and then stays at zero. Thus $X_n^T(\om)=X_{T(\om)\wedge n}(\om)$.
+\pic{\draw[->](0,0)--(10.6,0)node[right]{time};\draw[->](0,0)--(0,2.85)node[above]{$X_n$};\draw[blueink](0,1.35)node[left]{$X_0$}--(1,2.1)--(2,1.35)--(3,2.1)--(4,1.35)--(5,.675)--(6,1.35)--(7,.675)--(8,0);\draw[rust,very thick](8,0)node[below]{$T$}--(10,0);\foreach \x/\y in {0/1.35,1/2.1,2/1.35,3/2.1,4/1.35,5/.675,6/1.35,7/.675,8/0,9/0,10/0}\fill[ink](\x,\y)circle(1.7pt);}{The move that reaches zero is included. All subsequent increments vanish.}
+\atno{18}\begin{defn}{Stopping time}
+A map $T:\Om\to\N_0\cup\{\oo\}$ is a stopping time relative to $(\F_n)$ if $\{T=n\}\in\F_n$ for every $n\in\N_0$. Equivalently $\{T\le n\}\in\F_n$, by finite unions in one direction and successive differences in the other.
+\end{defn}
+\step{First hitting time}If $X$ is adapted and $B\in\B(S)$ for the state space $S$, then $T_B=\inf\{n\ge0:X_n\in B\}$ is a stopping time, with $\inf\varnothing=\oo$. Indeed,
+\[
+ \{T_B=m\}=\bigcap_{0\le k<m}\{X_k\notin B\}\cap\{X_m\in B\}\in\F_m.
+\]
+Conversely, given $T$, the process $Y_n=\one_{\{n\ge T\}}$ is adapted and $T=\inf\{n\ge0:Y_n=1\}$.
+\par For a martingale $\E X_n=\E X_0$ at every deterministic time. Under which conditions is $\E X_T=\E X_0$?
+\atno{19}\begin{defn}{Pre-$T$ $\si$-algebra}
+$\F_T=\{A\in\F:A\cap\{T\le n\}\in\F_n\text{ for every }n\ge0\}$.
+\end{defn}
+\atno{20}\begin{lem}{Information at stopping times}
+Let $S,T$ be stopping times.
+\begin{enumerate}[label=(\alph*)]
+\item For adapted $X$, $X_T$ is $\F_T$-measurable, taking an $\F$-measurable value $X_\oo$ on $\{T=\oo\}$.
+\item $S\le T$ implies $\F_S\subseteq\F_T$.
+\item $\F_{T\wedge S}=\F_T\cap\F_S$.
+\item If $F\in\F_{T\vee S}$, then $F\cap\{S\le T\}\in\F_T$.
+\item $\F_{S\vee T}=\si(\F_T,\F_S)$.
+\end{enumerate}
+\end{lem}
+For $n\ge1$, let $C_n^T=\one_{\{T\ge n\}}$. The event that the $n$th move will be played is $\{T\le n-1\}^c\in\F_{n-1}$. Thus $C^T$ is bounded, nonnegative and previsible, and
+\[
+ (C^T\cdot X)_n=\sum_{k=1}^n\one_{\{T\ge k\}}(X_k-X_{k-1})
+ =\sum_{k=1}^{T\wedge n}(X_k-X_{k-1})=X_{T\wedge n}-X_0.
+\]
+\atno{21}\begin{defn}{Stopped process}
+For adapted $X$ and a stopping time $T$, the process stopped at $T$ is $X^T=(X_{T\wedge n})_{n\ge0}$.
+\end{defn}
+\atno{22}\begin{thm}{Stopping at a bounded horizon}
+If $X$ is a supermartingale, so is $X^T$. In particular $\E X_{T\wedge n}\le\E X_0$. For a martingale $X$, the stopped process is a martingale and equality holds.
+\end{thm}
+\begin{pf} Apply Theorem 4.7 to $C^T$ in $X_n^T=X_0+(C^T\cdot X)_n$. The transform starts at zero.\end{pf}
+\step{Counterexample}Let $X_0=0$, $X_n=\sum_{k=1}^n\xi_k$ for i.i.d.\ fair signs $\xi_k$, and $T=\inf\{n\ge0:X_n=7\}$. This walk hits $7$ a.s., so $\E X_T=7\ne0=\E X_0$. The obstruction is that $\E T=\oo$.
+\atno{23}\begin{thm}{Doob's optional stopping theorem}
+For a supermartingale $X$ and a stopping time $T$, $X_T$ is integrable and $\E X_T\le\E X_0$ if at least one of the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item $T$ is bounded.
+\item $X$ is uniformly bounded and $T<\oo$ a.s.
+\item $\E T<\oo$ and $|X_n-X_{n-1}|\le M$ for all $n\ge1$ with a fixed $M<\oo$.
+\end{enumerate}
+For martingales the inequality becomes equality.
+\end{thm}
+\begin{pf} In (a), for $n$ above the bound, $X_{T\wedge n}=X_T$, so Theorem 4.22 applies directly. In (b) the variables $X_{T\wedge n}$ converge to $X_T$ a.s.\ and have a common constant bound. In (c) finite expectation gives $T<\oo$ a.s., and
+\[
+ |X_{T\wedge n}-X_0|\le\sum_{k=1}^{T\wedge n}|X_k-X_{k-1}|\le MT.
+\]
+Thus $|X_0|+MT$ is an integrable majorant. In both cases dominated convergence yields $\E X_T=\lim_n\E X_{T\wedge n}\le\E X_0$. Apply the same argument to $-X$ for equality.\end{pf}
+\renewcommand{\theHresult}{lemfour.\thechapter.\arabic{result}}
+\atno{23}\begin{lem}{A sufficient condition for finite mean}
+Suppose there exist $N\in\N$ and $\eps>0$ such that $\P(T<n+N\mid\F_n)\ge\eps$ a.s.\ for every $n\ge0$. Then $\E T<\oo$.
+\end{lem}
+\begin{pf} Since $\{T>(k-1)N\}\in\F_{(k-1)N}$,
+\eqn{\P(T>kN)&=\E\big[\one_{\{T>(k-1)N\}}\P(T>kN\mid\F_{(k-1)N})\big]\\
+ &\le(1-\eps)\P(T>(k-1)N)\le(1-\eps)^k.}
+Group the tail sum into blocks of length $N$ to obtain $\E T=\sum_{n\ge0}\P(T>n)\le N\sum_{k\ge0}(1-\eps)^k=N/\eps$.\end{pf}
+\step{Why the walk hits $7$}Stop first at $7$ or $-m$ for an integer $m>0$. A run of $m+7$ consecutive positive steps forces an exit, so the lemma applies with $N=m+8$, $\eps=2^{-(m+7)}$. For the probability $p_m$ of exiting at $7$, Theorem 4.23 gives $7p_m-m(1-p_m)=0$. Hence $\P(T<\oo)\ge m/(m+7)\to1$. If $\E T$ were finite, part (c) at $T$ would give $7=0$.
+\atno{24}\begin{thm}{Nonnegative supermartingales}
+For a nonnegative supermartingale $X$ and any stopping time $T$,
+\[
+ \text{(a)}\quad \E X_T\le\E X_0,\qquad
+ \text{(b)}\quad \P\big(\sup_{k\ge0}X_k\ge M\big)\le\frac{\E X_0}{M},\quad M>0.
+\]
+\end{thm}
+\begin{pf} By Theorem 4.11, $X_n\to X_\oo$ a.s. On $\{T<\oo\}$, $X_{T\wedge n}$ is eventually $X_T$, while on $\{T=\oo\}$ it tends to $X_\oo$. With this convention, Fatou and Theorem 4.22 give
+$\E X_T\le\liminf_n\E X_{T\wedge n}\le\E X_0$.
+For $0<r<M$, let $\widehat T=\inf\{k\ge0:X_k\ge r\}$. Then
+\[
+ r\P(\sup_k X_k\ge M)\le r\P(\widehat T<\oo)\le\E X_{\widehat T}\le\E X_0.
+\]
+Let $r\uparrow M$. This includes paths whose supremum is never attained.\end{pf}
+
+
+% pp. 108--112
+\section{Inequalities for martingales}
+For observations $X_{\eps n}=Y_n$ on a time grid, how can we control $\max_{0\le k\le\lfloor t/\eps\rfloor}|X_{\eps k}|$ for fixed $t$ as $\eps\downarrow0$?
+\pic{\fill[sea!8](0,-.8)rectangle(9.3,.8);\draw[->](0,0)--(10.3,0)node[right]{time};\draw[->](0,-1.2)--(0,1.6)node[above]{$X_{\eps n}$};\draw[rust,dashed](0,.8)node[left]{$L$}--(9.3,.8) (0,-.8)node[left]{$-L$}--(9.3,-.8);\draw[pine](9.3,-1.05)node[below]{$t$}--(9.3,1.25);\foreach \x/\y in {0/0,1/.36,2/-.29,3/-.63,4/.16,5/.61,6/1.1,7/.41,8/-.41,9/.22}{\draw[ink!20,thin](\x,0)--(\x,\y);\fill[blueink](\x,\y)circle(2pt);}\foreach \x/\lab in {1/\eps,2/2\eps,3/3\eps}\node at (\x,-1.14){$\lab$};\fill[rust](6,1.1)circle(2.4pt);}{A single excursion outside the strip is enough for the maximum to exceed $L$.}
+\atno{25}\begin{thm}{Maximal inequality for nonnegative submartingales}
+For $Z\ge0$ a submartingale, $L>0$ and $N\in\N$, set $Z_N^*=\max_{0\le k\le N}Z_k$. Then
+\[
+ \P(Z_N^*\ge L)\le L^{-1}\E[Z_N\one_{\{Z_N^*\ge L\}}]\le L^{-1}\E Z_N.
+\]
+\end{thm}
+\rem If $M_n=\sum_{k=1}^nX_k$ with centered i.i.d.\ $L^2$ increments, then
+$\P(\max_{k\le N}|M_k|\ge L)=\P(\max_{k\le N}M_k^2\ge L^2)\le\E M_N^2/L^2$.
+Indeed for convex $\varphi$ with $\varphi(M_n)$ integrable, conditional Jensen gives
+$\E(\varphi(M_n)\mid\F_{n-1})\ge\varphi(\E(M_n\mid\F_{n-1}))=\varphi(M_{n-1})$.
+Take $\varphi(x)=x^2$.
+\begin{pf}[Proof of Theorem 4.25]
+Let $F_0=\{Z_0\ge L\}$ and $F_n=\bigcap_{k<n}\{Z_k<L\}\cap\{Z_n\ge L\}$ for $1\le n\le N$. They partition $F=\{Z_N^*\ge L\}$ by the first crossing time. Since $F_n\in\F_n$,
+\[
+ \E[Z_N\one_{F_n}]=\E[\E(Z_N\mid\F_n)\one_{F_n}]
+ \ge\E[Z_n\one_{F_n}]\ge L\P(F_n).
+\]
+Summing yields $L\P(F)\le\E[Z_N\one_F]\le\E Z_N$.
+\end{pf}
+\aside{The next inequality is particularly useful for $p=2$, when the constant in the second moment bound is $4$.}
+\atno{26}\begin{thm}{Doob's $L^p$ inequality}
+Let $1<p<\oo$, $q=p/(p-1)$, so $1/p+1/q=1$. Suppose $Z$ is a nonnegative submartingale with $\sup_{k\ge0}\E Z_k^p<\oo$. Write $Z^*=\sup_{k\ge0} Z_k$.
+\begin{enumerate}[label=(\alph*)]
+\item $Z^*\in L^p$ and $\E[(Z^*)^p]\le q^p\sup_k\E Z_k^p$.
+\item $Z_n\to Z_\oo$ a.s.\ and in $L^p$, with $\E Z_\oo^p=\lim_n\E Z_n^p=\sup_n\E Z_n^p$.
+\item If $Z=|M|$ for an $L^p$-bounded martingale $M$, then $M_n\to M_\oo$ a.s.\ and in $L^p$, and $Z_\oo=|M_\oo|$ a.s.
+\end{enumerate}
+\end{thm}
+\atno{27}\begin{lem}{Integrating a tail estimate}
+Let $X,Y\ge0$ satisfy $L\P(X\ge L)\le\E[Y\one_{\{X\ge L\}}]$ for every $L>0$. Then $\E X^p\le q^p\E Y^p$ for $p,q$ as above.
+\end{lem}
+\begin{pf}[Proof of Theorem 4.26]
+\step{(a)}Apply Theorem 4.25 and Lemma 4.27 with $X=Z_N^*$ and $Y=Z_N$. Then
+$\E[(Z_N^*)^p]\le q^p\E Z_N^p\le q^p\sup_k\E Z_k^p$.
+Use $Z_N^*\uparrow Z^*$ and monotone convergence.
+\step{(b)}By H\"older, $-Z$ is an $L^1$-bounded supermartingale, so Theorem 4.11 gives a finite limit a.s. Since $0\le Z_n,Z_\oo\le Z^*$, we have $|Z_n-Z_\oo|^p\le(Z^*)^p\in L^1$. Dominated convergence gives $L^p$ convergence and convergence of the moments. They increase because
+\[
+ \E Z_n^p=\E[\E(Z_n^p\mid\F_{n-1})]\ge
+ \E[(\E(Z_n\mid\F_{n-1}))^p]\ge\E Z_{n-1}^p .
+\]
+\step{(c)}The $L^1$ bound also gives a.s.\ convergence of $M_n$. Continuity of absolute value identifies $|M_\oo|=Z_\oo$, and $|M_n-M_\oo|^p\le2^p(Z^*)^p$ permits dominated convergence again.
+\end{pf}
+\begin{pf}[Proof of Lemma 4.27]
+Assume $\E Y^p<\oo$. Write $X_R=X\wedge R$ so no infinite moment will be cancelled. Tonelli and the hypothesis yield
+\eqn{\E X_R^p&=\E\int_0^R pu^{p-1}\one_{\{X\ge u\}}\,du
+ =\int_0^R pu^{p-1}\P(X\ge u)\,du\\
+ &\le\E\left[Y\int_0^{X_R}pu^{p-2}\,du\right]=q\E[YX_R^{p-1}]\\
+ &\le q(\E Y^p)^{1/p}(\E X_R^p)^{(p-1)/p}.}
+Here H\"older uses $(p-1)q=p$. If $\E X_R^p>0$, divide by its $(p-1)/p$ power and raise to $p$. The same bound is immediate when it vanishes. Let $R\uparrow\oo$ by monotone convergence.
+\end{pf}
+% pp. 112--114
+\section{Doob decomposition}
+\atno{28}\begin{thm}{Doob decomposition}
+Every adapted integrable process $X$ has a unique decomposition up to a.s.\ equality
+\[
+ X_n=X_0+M_n+A_n,\qquad M_0=A_0=0,
+\]
+with $M$ a martingale and $A$ previsible. Moreover $X$ is a submartingale if and only if $A$ is increasing.
+\end{thm}
+\begin{pf} Define $A_n=\sum_{k=1}^n[\E(X_k\mid\F_{k-1})-X_{k-1}]$ and $M_n=X_n-X_0-A_n$.
+Every summand is integrable and $\F_{n-1}$-measurable, so $A$ is previsible and $M$ is adapted and integrable. In particular,
+\eqn{\E(M_n\mid\F_{n-1})&=\E(X_n\mid\F_{n-1})-X_0-A_{n-1}\\
+ &\quad-\big[\E(X_n\mid\F_{n-1})-X_{n-1}\big]=M_{n-1}.}
+For two decompositions, $M_n-\widetilde M_n=\widetilde A_n-A_n$. Condition on $\F_{n-1}$. The left side becomes $M_{n-1}-\widetilde M_{n-1}$, the right side is unchanged. Hence the difference stays at its initial value zero. Finally
+$\E(X_n-X_{n-1}\mid\F_{n-1})=A_n-A_{n-1}$ since the conditional martingale increment vanishes. This proves both directions.\end{pf}
+\atno{29}\begin{prop}{Maximal estimate without a sign assumption}
+For a submartingale or supermartingale $X$, $L>0$, $N\in\N$,
+\[
+ \P\left(\max_{0\le k\le N}|X_k|\ge3L\right)
+ \le\frac{4\E|X_0|+3\E|X_N|}{L}.
+\]
+\end{prop}
+\begin{pf} Negate a supermartingale, so it suffices to treat a submartingale. Use $X=X_0+M+A$ with $A$ increasing from zero. Since $\max_{k\le N}|X_k|\le|X_0|+\max_{k\le N}|M_k|+A_N$, at least one of the three terms must reach $L$. Markov on the first and third, and Theorem 4.25 on $|M|$, give the bound
+$L^{-1}(\E|X_0|+\E|M_N|+\E A_N)$.
+Now $\E A_N=\E X_N-\E X_0\le\E|X_N|+\E|X_0|$ and $\E|M_N|\le\E|X_N|+\E|X_0|+\E A_N$. Substitution gives the stated coefficients.\end{pf}
+% pp. 114--117
+\section{Quadratic variation}
+\atno{30}\begin{defn}{Quadratic variation}
+Let $M$ be a square-integrable martingale with $M_0=0$. Its square is a submartingale. In the Doob decomposition $M_n^2=N_n+\langle M\rangle_n$, the increasing previsible part $\langle M\rangle$ is called the predictable quadratic variation of $M$.
+\end{defn}
+\atno{31}\begin{lem}{Conditional variances}
+For $n\ge0$,
+\[
+ \langle M\rangle_n=\sum_{k=1}^n\E[(M_k-M_{k-1})^2\mid\F_{k-1}],
+ \qquad \E\langle M\rangle_n=\Var(M_n).
+\]
+\end{lem}
+\begin{pf} Expand the square. The conditional cross term is $-2M_{k-1}\E(M_k\mid\F_{k-1})=-2M_{k-1}^2$. Adding $M_{k-1}^2$ leaves $\E(M_k^2\mid\F_{k-1})-M_{k-1}^2$, precisely the increment prescribed by Theorem 4.28. Since $\E N_n=\E N_0=0$ and $\E M_n=\E M_0=0$, taking expectations proves the second claim.\end{pf}
+\topic{Local time at zero}
+Let $X_n=\sum_{k=1}^n\xi_k$ be the simple symmetric random walk starting at zero, with $\F_n=\si(\xi_1,\ldots,\xi_n)$. Write $|X|=M+A$. For positive $X_{k-1}$ the absolute value changes by $\xi_k$, for negative $X_{k-1}$ by $-\xi_k$, and at zero $|X_k|=1$. Therefore
+\[
+ \E(|X_k|\mid\F_{k-1})=
+ \begin{cases}|X_{k-1}|,& |X_{k-1}|\ge1,\\1,&X_{k-1}=0,\end{cases}
+ \quad A_n=\sum_{k=0}^{n-1}\one_{\{X_k=0\}} .
+\]
+This counts visits to zero before time $n$, including time zero. By $\E M_n=0$, only even times contribute to
+\[
+ \E|X_n|=\E A_n=\sum_{j=0}^{\lfloor(n-1)/2\rfloor}\P(X_{2j}=0)
+ =\sum_{j=0}^{\lfloor(n-1)/2\rfloor}\binom{2j}{j}2^{-2j}.
+\]
+\topic{Independent increments and the exponential martingale}
+Let $M_n=\sum_{k=1}^nX_k$ for independent centered $X_k$ with $\E X_k^2=\si_k^2<\oo$, and use their natural filtration. Lemma 4.31 gives
+$\langle M\rangle_n=\sum_{k=1}^n\E(X_k^2\mid\F_{k-1})=\sum_{k=1}^n\si_k^2$.
+For $\la>0$ such that $\Psi_k=\E e^{\la X_k}<\oo$ for each $k$, put $Y_n=e^{\la M_n}$. Then
+\[
+ \E(Y_n\mid\F_{n-1})=Y_{n-1}\Psi_n,\qquad
+ L_n=\prod_{k=1}^n\frac{e^{\la X_k}}{\Psi_k}
+ =\frac{Y_n}{\prod_{k=1}^n\Psi_k}=\frac{e^{\la M_n}}{\E e^{\la M_n}} .
+\]
+Dividing the conditional expectation by the deterministic product gives $\E(L_n\mid\F_{n-1})=L_{n-1}$. In particular, if $X_k\sim\mathcal N(0,\si_k^2)$, then $\Psi_k=e^{\la^2\si_k^2/2}$, so $\exp(\la M_n-\tfrac12\la^2\langle M\rangle_n)$ is a martingale.
+
+
+% pp. 117--122
+\subsection{Central limit theorem for martingales}
+\begin{ubox}{Theorem (CLT for martingales)}{sea}
+Let $M$ be a square-integrable martingale with $M_0=0$. Write $\Delta M_k=M_k-M_{k-1}$ and $s_n^2=\sum_{k=1}^n\E[(\Delta M_k)^2]$, positive for all sufficiently large $n$. Suppose
+\begin{enumerate}[label=\arabic*)]
+\item no term dominates, $\displaystyle\max_{1\le k\le n}\frac{\E[(\Delta M_k)^2]}{s_n^2}\to0$,
+\item for every $\eps>0$, the conditional Lindeberg condition holds,
+\[
+ \frac1{s_n^2}\sum_{k=1}^n\E[(\Delta M_k)^2\one_{\{|\Delta M_k|\ge\eps s_n\}}\mid\F_{k-1}]\longrightarrow0\quad\text{a.s.},
+\]
+\item $\langle M\rangle_n/s_n^2\to1$ in probability.
+\end{enumerate}
+Then $M_n/s_n$ converges in distribution to $\mathcal N(0,1)$.
+\end{ubox}
+\rem For independent centered increments $X_k$ and their natural filtration, $\langle M\rangle_n=s_n^2$. Condition 2 becomes the deterministic condition $s_n^{-2}\sum_{k\le n}\E[X_k^2\one_{\{|X_k|\ge\eps s_n\}}]\to0$.
+\aside{The sum of the variances is $s_n^2$. The normalization of the random variable itself uses its square root $s_n$. Throughout each row of the argument the denominator stays fixed, even for the partial sums with $k<n$.}
+\begin{pf} Fix $u\in\R$ and abbreviate $a=u^2/2$. For $k\le n$ define
+\[
+ \widetilde M_k=\frac{M_k}{s_n},\quad
+ \widetilde X_k=\frac{\Delta M_k}{s_n},\quad
+ \si_k^2=\E(\widetilde X_k^2\mid\F_{k-1}),\quad
+ V_k=\langle\widetilde M\rangle_k=\sum_{j=1}^k\si_j^2 .
+\]
+We prove $\E e^{iu\widetilde M_n}\to e^{-a}$ by compensating the characteristic function with its accumulated conditional variance.
+\step{Case I. A bounded bracket}First suppose $V_n\le C$ a.s.\ for a fixed $C$ in every row. Add and subtract $e^{-a}\E e^{iu\widetilde M_n+aV_n}$. The error is bounded by the sum of
+\[
+ I=\E|1-e^{a(V_n-1)}|,\qquad
+ II=e^{-a}\big|\E e^{iu\widetilde M_n+aV_n}-1\big|.
+\]
+For $\del>0$, $I\le(1+e^{aC})\P(|V_n-1|>\del)+e^{a\del}-1$. Take $n\to\oo$ and then $\del\downarrow0$ using condition 3.
+\par Put $W_k=e^{iu\widetilde M_k+aV_k}$. Since $W_0=1$, telescope and condition on $\F_{k-1}$ to obtain
+\eqn{II&\le\sum_{k=1}^n|\E(W_k-W_{k-1})|,\\
+ \E(W_k-W_{k-1})&=\E[W_{k-1}D_k],\\
+ D_k&=e^{a\si_k^2}\E(e^{iu\widetilde X_k}\mid\F_{k-1})-1.}
+Both $W_{k-1}$ and $\si_k^2$ are measurable at time $k-1$. Hence $II\le e^{aC}\sum_k\E|D_k|$.
+\step{Taylor remainders}For real $x$ and $0\le b\le aC$ write
+\[
+ e^{ix}=1+ix-\tfrac12x^2+R(x),\qquad e^b=1+b+\widetilde R(b),
+\]
+where $|R(x)|\le\min(|x|^3/6,x^2)$ and $|\widetilde R(b)|\le e^{aC}b^2/2$. The two bounds on $R$ follow by Taylor's formula through order two and through order one, respectively. With $b=a\si_k^2$, the linear term in $\widetilde X_k$ has conditional mean zero. Multiplying out gives
+\[
+ D_k=-b^2+(1-b)\widetilde R(b)
+      + e^b\E(R(u\widetilde X_k)\mid\F_{k-1}).
+\]
+To sum the errors, split at $0<\eps\le1$ and put
+$R_k=\E(\widetilde X_k^2\one_{\{|\widetilde X_k|\ge\eps\}}\mid\F_{k-1})$.
+On the small part the square is at most $\eps^2$ and the cube in absolute value at most $\eps\widetilde X_k^2$. It follows that
+\eqn{\si_k^2&\le\eps^2+R_k,\qquad \si_k^4\le\eps^2\si_k^2+C R_k,\\
+ \E(|R(u\widetilde X_k)|\mid\F_{k-1})
+ &\le |u|^3\eps\si_k^2/6+u^2R_k.}
+Thus $|D_k|\le c_1(u,C)\eps\si_k^2+c_2(u,C)R_k$ with constants independent of $n,k,\eps$. Since $0\le\sum_kR_k\le V_n\le C$, condition 2 and dominated convergence imply $\E\sum_k R_k\to0$. Consequently
+$\limsup_n II\le e^{aC}c_1(u,C)\eps C$. Let $\eps\downarrow0$.
+\step{Case II. Removing the bound}Fix $C>1$. Let $A_k=\{V_k\le C\}$ within the current row. These events decrease with $k$ and $A_k\in\F_{k-1}$, so $Z_k=\widetilde X_k\one_{A_k}$ satisfies
+$\E(Z_k\mid\F_{k-1})=\one_{A_k}\E(\widetilde X_k\mid\F_{k-1})=0$.
+The new bracket $\sum_{k\le n}\si_k^2\one_{A_k}$ stops just before the first crossing of $C$. It is at most $C$ and agrees with $V_n$ on $A_n$. As $\P(A_n^c)\to0$ by condition 3, it still converges in probability to one. The conditional tail sum can only decrease. Case I applies to $\sum_{k=1}^nZ_k$. Finally
+\[
+ \left|\E e^{iu\widetilde M_n}-\E\exp\left(iu\sum_{k=1}^nZ_k\right)\right|
+ \le 2\P(A_n^c)\longrightarrow0,
+\]
+because the sums coincide on $A_n$. The characteristic function convergence theorem now gives the claim.\end{pf}
+
+
+% pp. 122--125
+\chapter{Discrete-time Markov processes}
+\section{Stationarity}
+Write $p_t$ for the transition kernel from $t$ to $t+1$, $P_{s,t}$ for that from $s$ to $t$, $P_t=P_{0,t}$ and $\pi_0$ for the initial distribution. We now consider stationary transition kernels, i.e.\ $p_t=P$ does not depend on $t$. Then $P_{s,t}=P_{t-s}=P^{t-s}$.
+\atno{1}\begin{defn}{Stationary process}
+A process $X$ on $S$ indexed by $I=\N_0$ is stationary if for all $n\in\N$, $t_1<\cdots<t_n$ in $I$, $A_1,\ldots,A_n\in\B(S)$ and $s\in I$,
+\[
+ \P\left(\bigcap_{k=1}^n\{X_{t_k+s}\in A_k\}\right)
+ =\P\left(\bigcap_{k=1}^n\{X_{t_k}\in A_k\}\right).
+\]
+\end{defn}
+The shift $\theta_s$ on paths is defined by $(X\circ\theta_s)_t(\om)=X_{t+s}(\om)$.
+\atno{2}\begin{defn}{Stationary or invariant measure}
+A measure $\pi$ on $\B(S)$ is invariant for $P$ if $\pi=\pi P$, i.e.\
+$\pi(A)=\int_S\pi(dx)P(x,A)$ for every measurable $A$.
+\end{defn}
+\atno{3}\begin{lem}{Stationarity and the initial law}
+A Markov process with time-independent transition kernel $P$ and initial law $\pi$ is stationary if and only if $\pi=\pi P$.
+\end{lem}
+\begin{pf} If $\pi P=\pi$, then $\pi P^m=\pi$ by iteration. The joint probability at the shifted times equals
+\[
+ \int_{A_1}(\pi P^{t_1+s})(dx_1)\int_{A_2}P^{t_2-t_1}(x_1,dx_2)
+ \cdots\int_{A_n}P^{t_n-t_{n-1}}(x_{n-1},dx_n).
+\]
+Only the first factor involves $s$, and $\pi P^{t_1+s}=\pi=\pi P^{t_1}$. Conversely stationarity gives $\pi(A)=\P(X_0\in A)=\P(X_1\in A)=(\pi P)(A)$ for every $A$.\end{pf}
+\topic{The Markov property at a random time}
+By Definition 3.15, $\P(X_t\in A\mid\F_{t-1})=P(X_{t-1},A)$. Iterating expresses the conditional independence of future and past given the present. The strong Markov property allows the present to be a stopping time.
+\atno{4}\begin{thm}{Strong Markov property}
+Let $\F_n=\si(X_0,\ldots,X_n)$, let $T$ be a stopping time and take bounded $\F_T$-measurable $F$ and a bounded measurable path functional $G$. Set $g(x)=\widetilde\E_x[G(\widetilde X_0,\widetilde X_1,\ldots)]$ using a fresh chain with kernel $P$ and initial state $x$. Then
+\[
+ \E[\one_{\{T<\oo\}}(G\circ\theta_T)\mid\F_T]=\one_{\{T<\oo\}}g(X_T),
+\]
+\[
+ \E[\one_{\{T<\oo\}}F(G\circ\theta_T)\mid\F_0]
+ =\E[\one_{\{T<\oo\}}F g(X_T)\mid\F_0].
+\]
+\end{thm}
+Here $F$ may depend on $X_0,\ldots,X_T$, and $G\circ\theta_T=G(X_T,X_{T+1},\ldots)$ on $\{T<\oo\}$. In computing $g(X_T)$ the new chain starts at $\widetilde X_0=X_T$.
+\begin{pf} At deterministic $n$, $\E(G\circ\theta_n\mid\F_n)=g(X_n)$ follows first for products of finitely many coordinate indicators by successive conditioning, then for all bounded path functionals by the monotone class theorem. For $A\in\F_T$ we have $A\cap\{T=n\}\in\F_n$. Therefore
+\eqn{\E[\one_A\one_{\{T<\oo\}}G\circ\theta_T]
+ &=\sum_{n\ge0}\E[\one_{A\cap\{T=n\}}G\circ\theta_n]\\
+ &=\sum_{n\ge0}\E[\one_{A\cap\{T=n\}}g(X_n)]\\
+ &=\E[\one_A\one_{\{T<\oo\}}g(X_T)].}
+Boundedness and disjointness justify summation. This proves the first identity. Multiply by $F$ and condition on $\F_0\subseteq\F_T$ to obtain the second.\end{pf}
+% pp. 125--128
+\section{Markov processes and martingales}
+\pic{\foreach \i/\j/\l in {0/0/\pi_0,3/1/\pi_0P,6/2/\pi_0P^2,10/t/\pi_0P^t=\pi_t}{\node[circle,draw=blueink,minimum size=10mm](xx\i)at(\i,0){$X_\j$};\node at(\i,-1.05){$\l$};}\draw[->](xx0)--node[above]{$P$}(xx3);\draw[->](xx3)--node[above]{$P$}(xx6);\draw[->,dashed](xx6)--node[above]{$P^{t-2}$}(xx10);}{The kernel acts on distributions from the right and on functions from the left.}
+For a bounded measurable $f$, we can evolve the distribution, keeping $f$ fixed, or evolve $f$, keeping $\pi_0$ fixed. In the first description
+$\E[f(X_t)]=\pi_t f=(\pi_0P^t)f$.
+In the second put $f_t=P^t f=P_t f$, so $\E[f(X_t)]=\pi_0 f_t$. The Chapman--Kolmogorov equations give $P_{s+t}f=P_sP_t f$. Together with $P_0=\mathbf 1$ (the identity operator), this makes $(P_t)_{t\ge0}$ a semigroup.
+\atno{5}\begin{lem}{Markov semigroup}
+For bounded measurable $f$, $(P_t f)(x)=\E_x[f(X_t)]$ and $\E[f(X_t)\mid\F_0]=(P_t f)(X_0)$.
+\end{lem}
+\begin{pf} For one step, $\E_x[f(X_1)]=\int_S f(y)P(x,dy)=(Pf)(x)$ by definition of the kernel. Iterating conditional expectations yields $P^t f$, and conditioning on the initial state gives the second equality.\end{pf}
+The link with martingales comes from
+\[
+ P_t f-f=\sum_{s=0}^{t-1}(P_{s+1}f-P_s f)
+ =\sum_{s=0}^{t-1}P_s(P-\mathbf 1)f .
+\]
+\atno{6}\begin{defn}{Discrete-time generator}
+The generator of $X$ is $L=P-\mathbf 1$, i.e.\ $Lf(x)=\int_S[f(y)-f(x)]P(x,dy)$.
+\end{defn}
+\rem For a continuous-time limit put $P^{(\eps)}=\eps P+(1-\eps)\mathbf 1=\mathbf 1+\eps\widehat L$ with $\widehat L=P-\mathbf 1$. On a mesh of width $\eps$, $\tau$ units correspond to $\lfloor\tau/\eps\rfloor$ steps.
+\pic{\foreach \x in {0,1,2,3,4,5,6}\draw[thick](\x,.1)--(\x,-.1);\draw[->](0,0)--(7,0)node[right]{$\tau$};\foreach \x/\l in {0/0,1/\eps,2/2\eps,3/3\eps,6/6\eps}\node[below] at(\x,-.1){$\l$};\draw[->](0,-1.2)--(7,-1.2)node[right]{step};\foreach \x in {0,1,2,3,4,5,6}\draw(\x,-1.1)--(\x,-1.3)node[below]{$\x$};\draw[dashed,pine](6,.38)--(6,-1.15);}{The same observation indexed by physical time and by the number of transitions.}
+For bounded $\widehat L$ the operator exponential gives
+\[
+ (P^{(\eps)})^{\lfloor\tau/\eps\rfloor}\longrightarrow e^{\tau\widehat L},\qquad
+ \widehat L=\lim_{\eps\downarrow0}\frac{P^{(\eps)}-\mathbf 1}{\eps}.
+\]
+\atno{7}\begin{lem}{Generator martingale}
+For bounded measurable $f$ the process
+$\displaystyle M_t=f(X_t)-f(X_0)-\sum_{s=0}^{t-1}Lf(X_s)$ is a martingale.
+\end{lem}
+\begin{pf} In the Doob decomposition of $f(X_t)$ the previsible part is
+\[
+ A_t=\sum_{s=1}^t[\E(f(X_s)\mid\F_{s-1})-f(X_{s-1})]
+ =\sum_{s=0}^{t-1}[Pf(X_s)-f(X_s)]=\sum_{s=0}^{t-1}Lf(X_s).
+\]
+Subtract $A_t$ and the initial value.\end{pf}
+\atno{8}\begin{thm}{Martingale characterization}
+Let $X$ be adapted and $P=\mathbf 1+L$ a transition kernel. Then $X$ is Markov with kernel $P$ relative to the filtration if and only if the process in Lemma 5.7 is a martingale for every bounded measurable $f$.
+\end{thm}
+\begin{pf} One direction is Lemma 5.7. Conversely, all terms of the compensator through time $t$ are $\F_t$-measurable. Thus
+\eqn{\E[f(X_{t+1})\mid\F_t]
+ &=\E[M_{t+1}\mid\F_t]+f(X_0)+\sum_{s=0}^tLf(X_s)\\
+ &=M_t+f(X_0)+\sum_{s=0}^{t-1}Lf(X_s)+Lf(X_t)\\
+ &=f(X_t)+Lf(X_t)=Pf(X_t).}
+Taking $f=\one_A$ proves the required transition identity.\end{pf}
+
+
+% pp. 128--133
+\section{Markov processes and harmonic functions}
+When applying optional stopping to walks in a normed space, keep in mind the bounded-step assumption $|X_{t+1}(\om)-X_t(\om)|\le M<\oo$. For a transformed process we must check the corresponding bound on $f(X_{t+1})-f(X_t)$ or another condition of Theorem 4.23.
+\atno{9}\begin{defn}{Harmonic functions}
+For a measurable function $h$ with $P|h|(x)<\oo$, call $h$ harmonic, subharmonic or superharmonic according as
+\[
+ Lh(x)=0,\qquad Lh(x)\ge0,\qquad Lh(x)\le0,
+\]
+respectively, for every $x$ in the set under consideration.
+\end{defn}
+\atno{10}\begin{thm}{Harmonic functions and martingales}
+A bounded measurable $f$ is harmonic, subharmonic or superharmonic on $S$ if and only if $f(X_t)$ is respectively a martingale, submartingale or supermartingale under $\P_x$ for every starting state $x$.
+\end{thm}
+\step{Simple random walk on $\Z^2$}Let $S_0=0$ and $S_n=\sum_{k=1}^n\xi_k$ with independent increments uniformly distributed on $(1,0),(-1,0),(0,1),(0,-1)$. Then
+\eqn{Lf(x_1,x_2)=\tfrac14\big[&f(x_1+1,x_2)+f(x_1-1,x_2)\\
+ &+f(x_1,x_2+1)+f(x_1,x_2-1)-4f(x_1,x_2)\big].}
+Thus with the unnormalized nearest-neighbor Laplacian $\Delta_{\rm d}$, we have $4L=\Delta_{\rm d}$.
+\atno{11}\begin{thm}{Maximum principle}
+Let $D\subset S$ be bounded and measurable, and assume $\E_x T_{D^c}<\oo$ for $x\in D$, where $T_{D^c}=\inf\{t\ge0:X_t\notin D\}$. If $f$ is bounded on $S$ and subharmonic in $D$, then
+$\displaystyle \sup_{x\in D}f(x)\le\sup_{y\in D^c}f(y)$.
+\end{thm}
+\pic{\fill[sea!5,rounded corners](0,0)rectangle(10.7,3.55);\draw[sea,rounded corners](0,0)rectangle(10.7,3.55);\draw[pine,fill=sage](4.1,1.8)ellipse(3.2 and 1.5);\node at(2,2.4){$D$};\node at(9.8,3){$D^c$};\node at(.4,3.15){$S$};\draw[->,blueink](2,1.25)node[left]{$x$}--(3,2.5)--(4.2,1.6)--(5.1,2.2)--(6.6,1.45);\draw[->,rust](6.6,1.45)--(8.7,2.25)node[right]{$X_T$};\foreach\x/\y in {2/1.25,3/2.5,4.2/1.6,5.1/2.2,6.6/1.45}\fill[blueink](\x,\y)circle(2pt);\fill[rust](8.7,2.25)circle(2pt);\node[below] at(6.6,1.4){$X_{T-1}$};}{The exit step can jump over the geometric boundary. The terminal value is read at $X_T$.}
+\begin{pf} Set $T=T_{D^c}$. For $t<T$ the chain is in $D$, so
+\[
+ \E_x[f(X_{(t+1)\wedge T})-f(X_{t\wedge T})\mid\F_t]
+ =\one_{\{t<T\}}Lf(X_t)\ge0.
+\]
+Thus $-f(X_{t\wedge T})$ is a bounded supermartingale. Since $T<\oo$ a.s., optional stopping or dominated convergence gives $f(x)\le\E_x f(X_T)\le\sup_{D^c}f$. Take the supremum over $x\in D$.\end{pf}
+\step{Consequence}If $\partial D\subseteq D^c$ satisfies $\P_x(X_T\in\partial D)=1$ for every $x\in D$, the upper bound uses only $\sup_{\partial D} f$. Apply this to both $f$ and $-f$ for harmonic $f$. In particular, when the extrema on the exit set exist they bound all the interior values.
+\section{Markov processes and the Dirichlet problem}
+The goal is to represent a solution by the trajectory up to its first exit from an open set $D$. Write $T=\inf\{t\ge0:X_t\in D^c\}$. For measurable $g$ on $D$ consider
+\[
+ \tag{DP}\begin{cases}-Lf(x)=g(x),&x\in D,\\ f(x)=0,&x\in D^c.\end{cases}
+\]
+Since $L=P-\mathbf 1$, the interior equation is $Pf=f-g$.
+\atno{12}\begin{thm}{Zero exterior values}
+Suppose $\E_xT<\oo$ for $x\in D$ and $g$ is bounded. Among solutions of \textup{(DP)} with integrable stopped values and $\E_x|f(X_{n\wedge T})|\to0$ for every $x\in D$, the unique solution is
+\[
+ f(x)=\E_x\left[\sum_{t=0}^{T-1}g(X_t)\right].
+\]
+In particular this gives the unique bounded solution if $\sup_{x\in D}\E_xT<\oo$.
+\end{thm}
+\begin{pf} \step{Necessity}Stop the generator martingale at $T\wedge n$. All terms of the sum occur in $D$, so
+\[
+ 0=\E_x M_{T\wedge n}=\E_x f(X_{T\wedge n})-f(x)
+ +\E_x\sum_{s=0}^{T\wedge n-1}g(X_s).
+\]
+For an unbounded candidate the same finite-time computation uses integrability of each stopped value and the equation on $\{s<T\}$. The first expectation goes to zero by the stated condition, automatically for bounded $f$ since $f(X_T)=0$. The sum is dominated by $\norm g_\oo T$. Taking the limit forces the representation.
+\step{Sufficiency}The proposed formula vanishes outside $D$ and is finite since $|f(x)|\le\norm g_\oo\E_x T$. From $x\in D$ the first step yields
+\eqn{Pf(x)&=\int_D P(x,dy)\,\E_y\left[\sum_{s=0}^{T-1}g(X_s)\right]+\int_{D^c}P(x,dy)\,0\\
+ &=\E_x\sum_{s=1}^{T-1}g(X_s)=f(x)-g(x).}
+Here and below $\norm g_\oo=\sup_D|g|$. By the Markov property the absolute expected remaining cost at $n\wedge T$ is bounded by $\norm g_\oo\E_x[(T-n)^+]\to0$. This verifies the terminal condition as well.\end{pf}
+\aside{For merely measurable $g$, the same argument works if $\E_x\sum_{t<T}|g(X_t)|<\oo$ for each $x$. Finiteness of each mean exit time by itself does not give a uniform bound on the solution over $D$.}
+\atno{13}\begin{thm}{General exterior values}
+With the same assumptions, let $h$ be bounded and measurable on $D^c$. The problem $-Lf=g$ in $D$, $f=h$ on $D^c$, has the solution
+\[
+ f(x)=\E_x\left[\sum_{t=0}^{T-1}g(X_t)\right]+\E_x h(X_T),
+\]
+unique among solutions with $f(X_{n\wedge T})\to h(X_T)$ in $L^1(\P_x)$ for all $x$.
+\end{thm}
+\begin{pf} In the stopped identity the terminal term now tends to $\E_x h(X_T)$. Conversely $u(x)=\E_x h(X_T)$ equals $h$ outside $D$. Conditioning on $X_1$ gives $Pu(x)=u(x)$ for $x\in D$. Add $u$ to the solution of Theorem 5.12. Boundedness of $u$ gives its terminal convergence by dominated convergence.\end{pf}
+\step{Hitting $A$ before $B$}For disjoint measurable $A,B\subset S$ set $D=S\setminus(A\cup B)$, $g=0$ and $h=\one_A$. Under the exit assumptions,
+\[
+ f(x)=\E_x\one_A(X_{T_{A\cup B}})=\P_x(T_A<T_B),\quad
+ Lf|_D=0,\quad f|_A=1,\quad f|_B=0.
+\]
+\pic{\draw[pine,fill=sea!5,rounded corners](0,0)rectangle(10.8,3.3);\draw[pine,fill=sage](2.1,1.95)circle(1);\draw[rust,fill=rust!8](8.8,1.3)circle(.95);\node at(1.95,2.33){$A$};\node at(2,1.73){$f=1$};\node at(8.95,1.55){$B$};\node at(8.95,.98){$f=0$};\node at(5.4,2.87){$D$};\draw[->,blueink](5.3,1.4)--(4.2,.7)--(3.7,2.35)--(2.8,2);\draw[->,rust,dashed](5.3,1.4)--(6.2,2.2)--(6.75,1.2)--(7.5,1.75)--(8.24,1.24);\fill(5.3,1.4)circle(2pt)node[below]{$x$};}{Two possible exits from $D$. Only the path entering $A$ first earns one.}
+\topic{The next problem}
+What is the transition kernel, or equivalently the generator, of a chain started at $x\in D$ and conditioned on $T_{D^c}=\oo$? For example, take a simple random walk started at $x>0$ and ask that it stay positive. Such an event can have probability zero, which motivates conditioning first on a finite exit problem.
+
+
+% pp. 134--138
+\section{Conditioned Markov processes}
+For a simple symmetric walk on $\Z$, $\P(X_{t+1}-X_t=\pm1)=1/2$ for each sign. Start at $x\in D=\{1,\ldots,M-1\}$. With absorbing endpoints,
+\[
+ h(x)=\P_x(T_0<T_M)=1-\frac{x}{M}.
+\]
+Indeed the difference equation $h(x+1)-h(x)=h(x)-h(x-1)$ makes $h$ affine, and $h(0)=1$, $h(M)=0$ fix it. What are the transitions given $T_0<T_M$?
+\pic{\draw[thick](0,0)--(10,0);\foreach \x in {0,...,10}\fill[blueink](\x,0)circle(1.7pt);\foreach \x/\l in {0/0,4/x,10/M}\node[below] at (\x,-.08){$\l$};\draw[->,pine](4,.15)to[bend right=48]node[above]{$\frac{M-x+1}{2(M-x)}$}(3,.15);\draw[->,rust](4,.15)to[bend left=48]node[above right]{$\frac{M-x-1}{2(M-x)}$}(5,.15);\draw[pine,decorate,decoration={brace,mirror,amplitude=4pt}](1,-.58)--(9,-.58)node[midway,below=5pt]{$D$};}{Conditioning on the left exit increases the probability of a step to the left.}
+Let $h\ge0$ be finite and harmonic, so $h(X_t)$ is a martingale for fixed $X_0=x$ and $h(x)>0$. For a bounded $\F_t$-measurable $Y$ define the new expectation by
+\[
+ \E^h(Y\mid\F_0)=\frac{1}{h(X_0)}\E[Yh(X_t)\mid\F_0].
+\]
+The right side equals one for $Y=1$, since $\E[h(X_t)\mid\F_0]=h(X_0)$.
+\topic{Exiting through a chosen set}
+Take $A\subseteq B$, $D=S\setminus B$, and suppose $T_B<\oo$ a.s.\ for starts in $D$. Absorb the process on $B$ and put $H=\{T_A=T_B<\oo\}$, $h(x)=\P_x(H)$. Then $h=\one_A$ on $B$.
+\atno{16}\begin{lem}{Conditioning on the exit}
+If $h(x)>0$ and $Y$ is bounded and measurable with respect to the history strictly before $T_B$, then $\E_x^h Y=\E_x(Y\mid H)$. In fact the identity holds up to and including $T_B$.
+\end{lem}
+\begin{pf} On $\{T_B\le t\}$ the event $H$ is known and $h(X_{t\wedge T_B})=\one_H$. On $\{T_B>t\}$ the Markov property gives $\P_x(H\mid\F_t)=h(X_t)$. Thus for bounded $\F_t$-measurable $Y$,
+\[
+ \E_x^h Y=\frac{\E_x[Yh(X_{t\wedge T_B})]}{h(x)}
+ =\frac{\E_x[Y\one_H]}{\P_x(H)}.
+\]
+For bounded $\F_{T_B}$-measurable $Y$ apply this equality to $Y\one_{\{T_B\le t\}}$ and let $t\to\oo$. The same identity with $Y=1$ shows $T_B<\oo$ also under $\P_x^h$.\end{pf}
+\aside{The time just before an exit need not be a stopping time. The event $\{T_B-1=t\}$ can depend on $X_{t+1}$. The formula above avoids conditioning at that random index.}
+\atno{15}\begin{lem}{Consistency}
+For bounded $\F_s$-measurable $Y$ and $t\ge s$,
+$\E[Yh(X_t)\mid\F_0]=\E[Yh(X_s)\mid\F_0]$.
+\end{lem}
+\begin{pf} First condition on $\F_s$. Since $Y$ is known at time $s$, the left side becomes $\E[Y\E(h(X_t)\mid\F_s)\mid\F_0]$. The inner expectation equals $h(X_s)$ by harmonicity.\end{pf}
+\topic{Conditional expectations under the changed law}
+For $t_2>t_1$ and bounded $\F_{t_2}$-measurable $Y$,
+\[
+ \E^h[Y\mid\F_{t_1}]
+ =\frac{\E[h(X_{t_2})Y\mid\F_{t_1}]}{h(X_{t_1})}\qquad \P^h\text{-a.s.}
+\]
+Indeed let $U$ denote the quotient, setting it to zero where the denominator vanishes. That set has zero $\P^h$-mass, and the numerator there is zero a.s.\ by $|\E[h(X_{t_2})Y\mid\F_{t_1}]|\le\norm{Y}_\oo h(X_{t_1})$. For every $A\in\F_{t_1}$,
+\eqn{\E_x^h[\one_AU]&=\frac{\E_x[\one_Ah(X_{t_1})U]}{h(x)}
+ =\frac{\E_x[\one_A\E_x(h(X_{t_2})Y\mid\F_{t_1})]}{h(x)}\\
+ &=\frac{\E_x[\one_Ah(X_{t_2})Y]}{h(x)}=\E_x^h[\one_A Y].}
+\renewcommand{\theHresult}{htransform.\thechapter.\arabic{result}}
+\atno{16}\begin{thm}{Doob's $h$-transform}
+If $h\ge0$ is finite and harmonic, the transformed law on $\{h>0\}$ is Markov with kernel and generator
+\[
+ P^h(x,dy)=\frac{h(y)}{h(x)}P(x,dy),\quad
+ L^h f(x)=\frac{1}{h(x)}\int_S h(y)f(y)P(x,dy)-f(x)
+ =\frac{L(hf)(x)}{h(x)} .
+\]
+\end{thm}
+\begin{pf} The kernel integrates to $Ph(x)/h(x)=1$ and gives zero mass to $\{h=0\}$. Iterating it on path space telescopes the density ratios to $h(X_t)/h(x)$, giving the desired finite-dimensional laws.
+\par To identify $L^h$ through Theorem 5.8, let
+$M_t^h=f(X_t)-f(X_0)-\sum_{s<t}L^hf(X_s)$
+for bounded $f$. Under $\P_x$ the analogous process $\widetilde M$ for $hf$ is a martingale. Even if $h$ is unbounded, $|hf|\le\norm{f}_\oo h$ and $|L(hf)|\le2\norm{f}_\oo h$ ensure integrability. Its increment identity gives
+\[
+ \E_x[h(X_{t_2})f(X_{t_2})\mid\F_{t_1}]
+ = h(X_{t_1})f(X_{t_1})+
+ \sum_{s=t_1}^{t_2-1}\E_x[L(hf)(X_s)\mid\F_{t_1}].
+\]
+For each $s\ge t_1$ in the sum, conditioning first on $\F_s$ replaces $h(X_{t_2})L^hf(X_s)$ by $h(X_s)L^hf(X_s)$. The conditional expectation formula therefore gives
+\eqn{\E_x^h[M_{t_2}^h\mid\F_{t_1}]&=M_{t_1}^h+
+ \frac{1}{h(X_{t_1})}\sum_{s=t_1}^{t_2-1}
+ \E_x[(L(hf)-hL^hf)(X_s)\mid\F_{t_1}]\\
+ &=M_{t_1}^h.}
+At a zero of $h$, $Ph=0$ forces $P(hf)=0$ as well, so the cancellation extends across those states. This proves the claimed generator.\end{pf}
+\rem A harmonic $h$ need not be normalized to lie in $[0,1]$. A positive constant multiple gives the same transform.
+% pp. 138--140
+\subsection{A walk conditioned to return after $2N$ steps}
+Let $S_n=\sum_{k=1}^nX_k$, $S_0=0$ for i.i.d.\ fair signs. To condition on $S_{2N}=0$, use $(x_1,x_2)=(n,S_n)$, so the first coordinate now plays the role of time. Put $D=\{x_1\le2N-1\}$, $B=\{2N\}\times\Z$ and $A=\{(2N,0)\}$. The generator before absorption is
+\[
+ Lf(x_1,x_2)=\tfrac12 f(x_1+1,x_2+1)+\tfrac12 f(x_1+1,x_2-1)-f(x_1,x_2).
+\]
+\pic{\fill[sea!9](0,0)--(5,2)--(10,0)--(5,-2)--cycle;\draw[->](0,0)--(10.9,0)node[right]{$x_1$};\draw[->](0,-2.25)--(0,2.25)node[above]{$x_2$};\draw[dashed,pine](0,0)--(5,2)--(10,0)--(5,-2)--cycle;\draw[rust,thick](10,-2.2)--(10,2.2)node[above]{$B$};\draw[blueink,very thick](0,0)--(1,.4)--(2,0)--(3,-.4)--(4,-.8)--(5,-.4)--(6,-.8)--(7,-.4)--(8,0)--(9,.4)--(10,0);\fill[rust](10,0)circle(2.5pt)node[below right]{$A$};\node[above,sloped,rotate=-21] at (7.5,1.15){$x_2=2N-x_1$};\node[below,rotate=21]at(7.5,-1.15){$x_2=x_1-2N$};\node[below left]at(0,0){$0$};}{The shaded region is reachable from zero and still allows a return at time $2N$.}
+\step{Exercise}Verify $Lh=0$ in $D$ for
+\[
+ h(x_1,x_2)=2^{-(2N-x_1)}
+ \binom{2N-x_1}{(2N-x_1-x_2)/2}.
+\]
+Use the convention that a binomial coefficient with an inadmissible lower index is zero. Indeed $r=2N-x_1$ steps remain and exactly $(r-x_2)/2$ must be up steps. The first-step recursion is Pascal's identity.
+\par For $h(x_1,x_2)>0$ the two transitions increment $x_1$ by one. Writing $j=(r-x_2)/2$ gives
+\eqn{p_+&=\frac{h(x_1+1,x_2+1)}{2h(x_1,x_2)}
+ =\frac{\binom{r-1}{j-1}}{\binom rj}=\frac12-\frac{x_2}{2r},\\
+ p_-&=\frac{h(x_1+1,x_2-1)}{2h(x_1,x_2)}
+ =\frac{\binom{r-1}j}{\binom rj}=\frac12+\frac{x_2}{2r}.}
+Thus $P^h(x,y)=\del_{y_1,x_1+1}(p_+\del_{y_2,x_2+1}+p_-\del_{y_2,x_2-1})$. The generator is $P^h-\mathbf 1$. On either sloping terminal edge the inward move is forced. For large $N$ and $x_1=O(1)$ both probabilities are close to $1/2$.
+\rem If $\P(X_k=1)=p\in(0,1)$, every path returning at $2N$ has weight $p^N(1-p)^N$. After conditioning, this common factor cancels, so $L^h$ is independent of $p$.
+% pp. 140--142
+\subsection{Two walks conditioned not to intersect}
+Let $X=(X^{(1)},X^{(2)})$ be independent simple symmetric walks started at $x_1<x_2$. We seek a process $Y$ conditioned to preserve strict order.
+\par First take the gap $n=x_2-x_1$ and $L>n$ both even, so the walks cannot exchange order without meeting. Define
+\[
+ D_L=\{0<x_2-x_1<L\},\quad A_L=\{x_2-x_1=L\},\quad
+ B_L=\{x_2-x_1\in\{0,L\}\}
+\]
+on this sublattice of $\Z^2$. The joint generator is
+\[
+ L_X f(x)=\tfrac14\sum_{a,b\in\{-1,1\}} f(x_1+a,x_2+b)-f(x_1,x_2).
+\]
+The gap has changes $0,-2,+2,0$ for the four equally likely choices. Its mean change is zero, so $h(x)=n/L$ solves $L_X h=0$ in $D_L$, with value $1$ on $A_L$ and $0$ on $B_L\setminus A_L$. By the exit formula this is the probability of reaching gap $L$ before collision. The transformed generator is
+\eqn{L^h f(x)=\tfrac14\big[&f(x_1+1,x_2+1)+(1-2/n)f(x_1+1,x_2-1)\\
+ &+(1+2/n)f(x_1-1,x_2+1)+f(x_1-1,x_2-1)\big]-f(x).}
+\pic{\begin{scope}[scale=.63]\fill[sea!10](0,0)--(4,4)--(4,6.6)--(0,2.6)--cycle;\draw[->](0,0)--(5,0)node[right]{$x_1$};\draw[->](0,0)--(0,6.3)node[above]{$x_2$};\draw[rust](0,0)--(4.4,4.4)node[right]{$n=0$};\draw[pine](0,2.6)node[left]{$L$}--(4,6.6)node[right]{$A_L$};\node at(1.3,2.6){$D_L$};\fill(2.8,4.1)circle(2pt);\end{scope}
+\begin{scope}[shift={(8.2,2.05)},yscale=.8]\fill(0,0)circle(2.2pt)node[below=4pt]{$x$};\foreach\x/\y/\lab/\c in {1/1/{1/4}/blueink,-1/-1/{1/4}/blueink,1/-1/{(n-2)/(4n)}/rust,-1/1/{(n+2)/(4n)}/pine}{\draw[->,\c](0,0)--(1.45*\x,1.45*\y);\node at(1.45*\x,2*\y){$\lab$};}\end{scope}}{The gap is unchanged along the diagonal. A step away from collision has greater weight.}
+The factor for a gap change from $n$ to $n'$ is $h(y)/h(x)=n'/n$. These probabilities are independent of $L$, giving the limiting rule as $L\uparrow\oo$. At gap two the collision probability is zero.
+\aside{An odd gap can jump from $1$ to $-1$ without a meeting. To preserve order, kill at $-1$ and use $h(n)=n+1$ on the positive odd gaps, with $h(-1)=0$.}
+
+
+% pp. 142--145
+\chapter{Brownian motion}
+\section{Introduction}
+Recall Theorem 3.12. Given a symmetric positive semidefinite covariance kernel $C$ and zero mean, the Gaussian finite-dimensional distributions determine a process uniquely in law on the product space. This also works for $I=\R_+$. For $C(s,t)=\min(s,t)$, finite sets $J$ and real vectors $u$,
+\[
+ \langle u,C^Ju\rangle=\int_0^\oo\left(\sum_{s\in J}u_s\one_{[0,s]}(r)\right)^2dr\ge0.
+\]
+At distinct positive times, vanishing of the step function successively forces all coefficients to vanish. At time zero the coordinate is degenerate. The product-space construction alone gives no path continuity.
+\atno{1}\begin{defn}{Standard Brownian motion}
+A real process $(B_t)_{t\ge0}$ on $(\Om,\F,\P)$ is a standard Brownian motion if
+\begin{enumerate}[label=(\alph*)]
+\item $B_0=0$ a.s.,
+\item for $0=t_0<t_1<\cdots<t_m$ the increments $B_{t_k}-B_{t_{k-1}}$ are independent with laws $\mathcal N(0,t_k-t_{k-1})$,
+\item $t\mapsto B_t(\om)$ is continuous for every $\om$, choosing a continuous version and setting it to zero on any exceptional null set.
+\end{enumerate}
+\end{defn}
+\atno{2}\begin{defn}{Brownian motion in $\R^d$}
+A process on $\R^d$ is a standard $d$-dimensional Brownian motion if its components in every orthonormal basis are independent standard one-dimensional Brownian motions.
+\end{defn}
+\topic{From a random walk to Brownian motion}
+Let $S_0=0$, $S_n=\sum_{k=1}^nX_k$ with i.i.d.\ increments of mean zero and variance one. The CLT gives $S_n/\sqrt n\Rightarrow\mathcal N(0,1)$, so for fixed $t>0$
+\[
+ S_t^{(n)}=\frac1{\sqrt n}\sum_{k=1}^{\lfloor tn\rfloor}X_k
+ =\sqrt{\frac{\lfloor tn\rfloor}{n}}\,\frac{S_{\lfloor tn\rfloor}}{\sqrt{\lfloor tn\rfloor}}
+ \ \Rightarrow\ \mathcal N(0,t).
+\]
+For $0=t_0<t_1<\cdots<t_m$, the successive increments are sums over disjoint blocks. Each block has length $\lfloor nt_k\rfloor-\lfloor nt_{k-1}\rfloor$, giving limiting variance $t_k-t_{k-1}$. Independence makes the joint characteristic function a product, giving joint convergence to independent normal increments.
+\pic{\fill[sea!9](0,-1.15)rectangle(3,1.9);\fill[sage](3,-1.15)rectangle(7,1.9);\fill[rust!7](7,-1.15)rectangle(10.5,1.9);\draw[->](0,0)--(10.9,0)node[right]{$t$};\draw[->](0,-1.15)--(0,2.1);\draw[blueink,very thick](0,0)--(.75,.5)--(1.5,0)--(2.25,.5)--(3,1)--(3.75,.5)--(4.5,0)--(5.25,-.5)--(6,0)--(6.5,-.5)--(7,-1)--(7.5,-.5)--(8,0)--(8.5,.5)--(9,1)--(9.5,1.5)--(10,1)--(10.5,1.5);\foreach \x/\k in {0/0,3/1,7/2,10.5/3}\node[below] at(\x,-1.15){$t_\k$};}{Disjoint time intervals collect disjoint sets of increments.}
+For $0\le s\le t$,
+$\Cov(B_s,B_t)=\Var B_s+\Cov(B_s,B_t-B_s)=s=\min(s,t)$.
+The second term vanishes by independence.
+\rem For $c>0$ the two normalizations of the sum through $\lfloor ctn\rfloor$ differ by the factor $\sqrt c$. In the limit $(c^{-1/2}B_{ct})_{t\ge0}$ is again Brownian motion, as is also seen from the increments and continuity. In particular,
+\[
+ B_t\overset d=\sqrt t B_1,\qquad
+ \frac{B_t-B_0}{t}\overset d=\frac{B_1}{\sqrt t}.
+\]
+The difference quotients are not even tight as $t\downarrow0$. This suggests the roughness of Brownian paths.
+\section{Construction of Brownian motion}
+We first construct a random element of $C([0,1],\R)$ with the uniform norm.
+\atno{3}\begin{lem}{Conditional law at the midpoint}
+Assume Brownian motion exists. For $0\le s<t\le1$, $\theta=(s+t)/2$, given $B_s=x$ and $B_t=z$,
+\[
+ B_\theta\sim\mathcal N\left(\frac{x+z}{2},\frac{t-s}{4}\right).
+\]
+\end{lem}
+\pic{\draw[->](0,0)--(10.4,0)node[right]{time};\draw[->](0,0)--(0,3.8);\draw[dashed,ink!50](1.1,0)node[below]{$s$}--(1.1,.65) (9.1,0)node[below]{$t$}--(9.1,2.65) (5.1,0)node[below]{$\theta$}--(5.1,3.55);\draw[blueink](1.1,.65)--(9.1,2.65);\draw[thick,pine](1.1,.65)--(5.1,3.15)--(9.1,2.65);\fill[ink](1.1,.65)circle(2pt)node[left]{$x$};\fill[ink](9.1,2.65)circle(2pt)node[right]{$z$};\fill[blueink](5.1,1.65)circle(2pt)node[below right]{$(x+z)/2$};\draw[->,rust](5.1,1.65)--(5.1,3.15)node[above right]{$B_\theta$};}{The new midpoint is a linear interpolation plus a centered Gaussian displacement.}
+\begin{pf} Write $p_v(w)=(2\pi v)^{-1/2}\exp(-w^2/(2v))$ and $d=t-s$. For $s>0$ the joint density of $(B_s,B_\theta,B_t)$ at $(x,y,z)$ is $p_s(x)p_{d/2}(y-x)p_{d/2}(z-y)$. Since
+\[
+ (y-x)^2+(z-y)^2=2\left(y-\frac{x+z}{2}\right)^2+\frac{(z-x)^2}{2},
+\]
+this factors as $p_s(x)p_d(z-x)p_{d/4}(y-(x+z)/2)$. Divide by the endpoint density $p_s(x)p_d(z-x)$. For $s=0$ fix $x=0$ and omit $p_s(x)$ from both sides.\end{pf}
+% pp. 145--148
+\topic{Dyadic construction}
+Set $I(0)=\{1\}$, $I(n)=\{1\le k\le2^n:k\text{ odd}\}$ for $n\ge1$. Let all $\xi_k^{(n)}$, $n\ge0$, $k\in I(n)$, be independent standard normals. Set $B_0^{(0)}=0$, $B_1^{(0)}=\xi_1^{(0)}$ and interpolate linearly. At level $n\ge1$ keep every old value, i.e.\
+$B^{(n)}_{2j/2^n}=B^{(n-1)}_{j/2^{n-1}}$ for $0\le j\le 2^{n-1}$. For $k\in I(n)$ put
+\[
+ B_{k/2^n}^{(n)}=\tfrac12\big(B_{(k-1)/2^n}^{(n-1)}
+ +B_{(k+1)/2^n}^{(n-1)}\big)+2^{-(n+1)/2}\xi_k^{(n)} .
+\]
+Interpolate linearly again. The old interval has length $2^{1-n}$, so the new variance $2^{-n-1}$ agrees with Lemma 6.3. We seek almost sure uniform convergence to a Brownian path.
+\topic{Haar functions and their primitives}
+Let $H_1^{(0)}=1$ on $[0,1]$. For $n\ge1$, $k\in I(n)$ set
+\[
+ H_k^{(n)}(t)=2^{(n-1)/2}
+ \begin{cases}
+  1,&(k-1)2^{-n}\le t<k2^{-n},\\
+  -1,&k2^{-n}\le t<(k+1)2^{-n},\\
+  0,&\text{otherwise},
+ \end{cases}
+ \quad T_k^{(n)}(t)=\int_0^t H_k^{(n)}(s)\,ds.
+\]
+Thus $T_1^{(0)}(t)=t$. For $n\ge1$ the primitives are tents of height $2^{-(n+1)/2}$. The refinement rule gives by induction
+\[
+ B_t^{(n)}=\sum_{m=0}^n\sum_{k\in I(m)}\xi_k^{(m)}T_k^{(m)}(t).
+\]
+For example, $B_t^{(2)}-B_t^{(1)}=\xi_1^{(2)}T_1^{(2)}(t)+\xi_3^{(2)}T_3^{(2)}(t)$. At fixed $t$ at most one tent per level is nonzero.
+\pic{\draw[->](0,0)--(10.8,0)node[right]{$t$};\draw[->](0,0)--(0,3.55);\draw[pine,very thick](0,0)--(10,3)node[above]{$T_1^{(0)}$};\draw[blueink,very thick](0,0)--(5,1.5)node[above left]{$T_1^{(1)}$}--(10,0);\draw[rust,thick](0,0)--(2.5,1.061)--(5,0)--(7.5,1.061)node[above]{$T_3^{(2)}$}--(10,0);\node[rust]at(2.2,1.83){$T_1^{(2)}$};\foreach\x/\l in {0/0,2.5/{1/4},5/{1/2},7.5/{3/4},10/1}\draw(\x,0)--(\x,-.08)node[below]{$\l$};}{The linear term and the first two levels of Schauder tents.}
+\atno{4}\begin{lem}{Uniform convergence}
+For almost every $\om$, the approximations $B^{(n)}(\om)$ converge uniformly to a continuous function $B(\om)$ on $[0,1]$.
+\end{lem}
+\begin{pf} \step{1. The largest coefficient}Let $b_n=\max_{k\in I(n)}|\xi_k^{(n)}|$. For $x>0$,
+\[
+ \P(|\xi_k^{(n)}|\ge x)=\frac{2}{\sqrt{2\pi}}\int_x^\oo e^{-s^2/2}\,ds
+ \le\sqrt{\frac2\pi}\int_x^\oo\frac{s}{x}e^{-s^2/2}\,ds
+ =\sqrt{\frac2\pi}\frac{e^{-x^2/2}}x.
+\]
+The union bound yields $\P(b_n\ge n)\le 2^n\sqrt{2/\pi}\,e^{-n^2/2}/n$, summable over $n\ge1$. By Borel--Cantelli there is a set $\widetilde\Om$ of probability one where $b_n<n$ eventually.
+\step{2. Uniform tail bound}Fix $\om\in\widetilde\Om$ and take $m$ beyond its exceptional levels. Disjoint interiors of the tents at a fixed level give
+\[
+ \sup_{0\le t\le1}\sum_{n\ge m}\sum_{k\in I(n)}
+ |\xi_k^{(n)}(\om)|T_k^{(n)}(t)
+ \le\sum_{n\ge m}n\,2^{-(n+1)/2}\longrightarrow0.
+\]
+Hence the series converges uniformly.
+\step{3. Continuity}For $t,t+\del\in[0,1]$,
+\[
+ |B_{t+\del}-B_t|\le2\norm{B-B^{(n)}}_\oo+
+ |B_{t+\del}^{(n)}-B_t^{(n)}|.
+\]
+First choose $n$ making the first term small. For this fixed $n$, continuity of the polygonal function makes the last term small as $\del\to0$.\end{pf}
+
+
+% pp. 148--152
+\atno{5}\begin{lem}{Haar basis}
+The functions $H_k^{(n)}$, $n\ge0$, $k\in I(n)$, form a complete orthonormal system in $L^2([0,1])$. For $(f,g)=\int_0^1 f(t)g(t)\,dt$ Parseval's identity gives
+\[
+ (f,g)=\sum_{n\ge0}\sum_{k\in I(n)}(f,H_k^{(n)})(H_k^{(n)},g).
+\]
+\end{lem}
+\rem Take $f=\one_{[0,t]}$, $g=\one_{[0,s]}$. Their inner product equals the length of the overlap, giving
+\[
+ \min(s,t)=\sum_{n\ge0}\sum_{k\in I(n)}T_k^{(n)}(t)T_k^{(n)}(s).
+\]
+For an illustration of dyadic refinement, in $L^2$ we have
+\eqn{f_1&=\tfrac12(H_1^{(0)}-H_1^{(1)})=\one_{[1/2,1]},\\
+ f_2&=\tfrac12(H_1^{(0)}+H_1^{(1)})=\one_{[0,1/2]},\\
+ g_1&=\tfrac12(f_1+2^{-1/2}H_3^{(2)})=\one_{[1/2,3/4]}.}
+\pic{\foreach \i/\a/\b/\lab in {0/1.8/3.6/f_1,4.55/0/1.8/f_2,9.1/1.8/2.7/g_1}{\begin{scope}[xshift=\i cm]\fill[sage](\a,0)rectangle(\b,1.35);\draw[->](0,0)--(3.92,0);\draw[->](0,0)--(0,1.87)node[above]{$\lab$};\draw[blueink,very thick](\a,0)--(\a,1.35)--(\b,1.35)--(\b,0);\foreach\x/\l in {0/0,1.8/{\frac12},3.6/1}\draw(\x,0)--(\x,-.06)node[below]{$\l$};\end{scope}}\node[below]at(11.8,-.06){$\frac34$};}{Taking half-sums and half-differences isolates smaller dyadic intervals.}
+\atno{6}\begin{thm}{Brownian motion on the unit interval}
+Let $B_t=\lim_nB_t^{(n)}$ on $\widetilde\Om$ and $B_t=0$ on its complement. Then $B$ is a standard Brownian motion on $[0,1]$.
+\end{thm}
+\begin{pf} By construction $B_0=0$ and by Lemma 6.4 all paths are continuous. Each approximation is a measurable $C([0,1])$-valued random variable, and taking the limit on the measurable event of uniform convergence preserves measurability.
+\par Fix $0=t_0<t_1<\cdots<t_n\le1$ and $\la_1,\ldots,\la_n\in\R$. Put $\la_{n+1}=0$ and $a_k=\la_k-\la_{k+1}$. Summation by parts gives
+\[
+ \sum_{k=1}^n\la_k(B_{t_k}^{(M)}-B_{t_{k-1}}^{(M)})
+ =\sum_{k=1}^n a_k B_{t_k}^{(M)}.
+\]
+Substitute the finite series. Independence of the normal coefficients yields
+\eqn{\E\exp\left(i\sum_{k=1}^n a_kB_{t_k}^{(M)}\right)
+ &=\prod_{m=0}^M\prod_{\ell\in I(m)}
+ \exp\left(-\tfrac12\left(\sum_{k=1}^n a_kT_\ell^{(m)}(t_k)\right)^2\right)\\
+ &=\exp\left(-\tfrac12\sum_{j,k=1}^n a_ja_k
+ \sum_{m=0}^M\sum_{\ell\in I(m)}T_\ell^{(m)}(t_j)T_\ell^{(m)}(t_k)\right).}
+The left side converges by dominated convergence since the exponential has modulus one. On the right Lemma 6.5 gives $\min(t_j,t_k)$ for the inner sum in the limit. To simplify the resulting exponent use
+\eqn{\sum_{j,k}a_ja_k\min(t_j,t_k)
+ &=\sum_{r=1}^n(t_r-t_{r-1})\sum_{j,k\ge r}a_ja_k\\
+ &=\sum_{r=1}^n(t_r-t_{r-1})
+ \left(\sum_{k=r}^n(\la_k-\la_{k+1})\right)^2
+ =\sum_{r=1}^n\la_r^2(t_r-t_{r-1}).}
+Indeed each interval length enters exactly when both indices are at least $r$. The characteristic function of the increments is therefore $\prod_{r=1}^n\exp(-\la_r^2(t_r-t_{r-1})/2)$, proving independence and the asserted Gaussian laws.\end{pf}
+\topic{Extension to the half-line and to several dimensions}
+Take independent Brownian motions $B^{(1)},B^{(2)},\ldots$ on $[0,1]$. For $t\in[n,n+1)$, $n\in\N_0$, put
+\[
+ B_t=B_1^{(1)}+\cdots+B_1^{(n)}+B_{t-n}^{(n+1)}.
+\]
+The pieces join continuously because each new piece starts at zero. Splitting any disjoint increments at integer times gives independent Gaussian pieces whose variances add to their interval lengths. This yields Brownian motion on $\R_+$.
+\par For $d$ independent one-dimensional Brownian motions on $\R_+$ let $B_t=(B_t^{(1)},\ldots,B_t^{(d)})^\top$. Each increment has covariance $(t-s)I_d$. For an orthogonal matrix $M$ the increment of $\widetilde B=MB$ has covariance $(t-s)MM^\top=(t-s)I_d$. Joint Gaussianity and independence on disjoint intervals are preserved, proving the orthonormal basis formulation of Definition 6.2.
+\atno{7}\begin{defn}{Wiener measure}
+The image of $\P$ under $\om\mapsto(t\mapsto B_t(\om))$ on $C(\R_+,\R^d)$ with its Borel $\si$-algebra for uniform convergence on compact sets is $d$-dimensional Wiener measure.
+\end{defn}
+\rem The Kolmogorov--Chentsov criterion says that if for some $\al\ge1$, $\be,C>0$,
+\[
+ \E|X_t-X_s|^\al\le C|t-s|^{1+\be},\qquad 0\le s\le t,
+\]
+then there is a modification $Y$ whose paths on each bounded time interval are a.s.\ $\ga$-H\"older continuous for every $0<\ga<\be/\al$. A modification satisfies $\P(Y_t=X_t)=1$ for each fixed $t$. Equality at all times on one event of probability one is called indistinguishability. For Brownian motion $\E|B_t-B_s|^4=3|t-s|^2$, so $\al=4,\be=1$ work.
+% pp. 152--155
+\section{Donsker's invariance principle}
+\atno{8}\begin{thm}{Donsker's theorem}
+Let $X_1,X_2,\ldots$ be i.i.d.\ of mean zero and variance one, and put
+\[
+ Z_N(t)=\frac{1}{\sqrt N}\sum_{k=1}^{\lfloor tN\rfloor}X_k,\qquad 0\le t\le1.
+\]
+The linearly interpolated paths converge in distribution to Brownian motion in the uniform topology on $C([0,1])$. More explicitly, on a space carrying Brownian motion one can realize copies $\widetilde Z_N\overset d=Z_N$ of the step processes so that for every $\eps>0$,
+\[
+ \P\left(\sup_{0\le t\le1}|\widetilde Z_N(t)-B_t|\ge\eps\right)\longrightarrow0.
+\]
+\end{thm}
+\step{Idea}Use Brownian motion itself to produce independent increments with the prescribed law. Their successive random observation times will be uniformly close to the deterministic grid after rescaling.
+\topic{Skorokhod embedding}
+Let $F$ be the distribution function of a centered $X$ with $\E X^2=\si^2<\oo$. We seek a stopping time $T$ for Brownian motion, allowing independent initial randomization, such that $B_T\sim F$ and $\E T=\si^2$. Write $dF_+$ and $dF_-$ for the restrictions of $dF$ to $(0,\oo)$ and $(-\oo,0)$ and set $p_0=\P(X=0)$. Unless $X=0$ a.s., let
+\[
+ \gamma^{-1}=\int_0^\oo b\,dF_+(b)=-\int_{-\oo}^0 a\,dF_-(a)>0,\]
+\[ \mu(da,db)=\gamma(b-a)\,dF_-(a)\,dF_+(b),\quad a<0<b.
+\]
+The total mass is $\gamma\gamma^{-1}[\P(X<0)+\P(X>0)]=1-p_0$. Add mass $p_0$ at $(0,0)$ and stop immediately there. In the degenerate case take $T=0$ throughout.
+\atno{9}\begin{lem}{Brownian exit from an interval}
+For $a<0<b$ let $T=\inf\{t\ge0:B_t\notin(a,b)\}$. Then
+\[
+ \P(B_T=a)=\frac b{b-a},\qquad \P(B_T=b)=\frac{-a}{b-a},\qquad
+ \E T=-ab=|a|b.
+\]
+\end{lem}
+\pic{\fill[sea!6](0,.5)rectangle(10.2,3.55);\draw[->](0,1.7)--(10.6,1.7)node[right]{$t$};\draw[->](0,.12)--(0,3.95);\foreach\y/\lab in {.5/a,3.55/b}\draw[dashed,pine](0,\y)node[left]{$\lab$}--(10.15,\y);\draw[blueink,thick](0,1.7)--(.45,2.1)--(.7,1.84)--(1.13,2.38)--(1.8,1.5)--(2.15,1.76)--(2.46,1.02)--(2.87,.71)--(3.15,1.1)--(3.3,.99)--(3.7,1.47)--(4.21,1.2)--(4.8,2.08)--(5.1,2.28)--(5.43,2.11)--(5.72,2.76)--(6,2.54)--(6.7,3.02)--(7.1,2.43)--(7.65,2.81)--(7.95,2.61)--(8.35,3.55);\draw[dashed,rust](8.35,3.55)--(8.35,.2)node[below]{$T$};\fill[rust](8.35,3.55)circle(2.25pt)node[above]{$B_T=b$};}{The first exit selects an endpoint. Its position and the mean exit time determine the embedding.}
+\begin{pf} Let $M_t=(B_t-a)(b-B_t)+t$. It is adapted and integrable. For $s<t$ the increment is centered, independent of $\F_s$ and has variance $t-s$, so
+\[
+ \E(B_t\mid\F_s)=B_s,\qquad \E(B_t^2\mid\F_s)=B_s^2+(t-s).
+\]
+Expanding $(B_t-a)(b-B_t)=(a+b)B_t-B_t^2-ab$ now gives $\E(M_t\mid\F_s)=M_s$.
+\par Apply bounded optional stopping to $T\wedge m$. This requires no prior estimate on $\E T$. To see why the discrete theorem suffices, round $T\wedge m$ up to the nearest dyadic grid point. These are bounded grid stopping times, and the stopped values converge by continuity. The grid maxima of $|B|$ have uniformly bounded second moments by Theorem 4.26 applied on each finite grid, at most $4\E B_m^2=4m$. Their increasing limit is $\sup_{t\le m}|B_t|$ by continuity, so a constant times $1+\sup_{t\le m}|B_t|^2$ dominates both stopped processes in $L^1$.
+\par We obtain $\E B_{T\wedge m}=0$ and
+\[
+ \E(T\wedge m)=-ab-\E[(B_{T\wedge m}-a)(b-B_{T\wedge m})]\le-ab.
+\]
+Monotone convergence gives $\E T\le-ab$, hence $T<\oo$ a.s. Continuity implies $B_T\in\{a,b\}$. The product tends to zero and is bounded by $(b-a)^2/4$, so $\E T=-ab$. Similarly $\E B_T=0$. Solving $ap+b(1-p)=0$ for $p=\P(B_T=a)$ gives both probabilities.\end{pf}
+\atno{10}\begin{lem}{Random interval}
+Choose $(a,b)$ with the law above, independently of $B$, and use the first exit time of Lemma 6.9, with $T=0$ on $(0,0)$. Then $B_T\sim F$ and $\E T=\si^2$.
+\end{lem}
+\begin{pf} For $b>0$, integrating the right-exit probability over $a$ yields
+\[
+ \P(B_T\in db)=\int_{-\oo}^0\frac{-a}{b-a}\gamma(b-a)\,dF_-(a)\,dF_+(b)
+ =dF_+(b).
+\]
+For $a<0$ the analogous integral of $b/(b-a)$ gives $dF_-(a)$, and the atom at zero is $p_0$. For the mean time, expand $(-ab)(b-a)=(-a)b^2+a^2 b$ to get
+\eqn{\E T&=\gamma\int_{a<0<b}(-ab)(b-a)\,dF_-(a)dF_+(b)\\
+ &=\left(\gamma\int(-a)\,dF_-(a)\right)\int b^2\,dF_+(b)
+ +\left(\gamma\int b\,dF_+(b)\right)\int a^2\,dF_-(a)\\
+ &=\int_\R x^2\,dF(x)=\si^2.}
+Both parenthesized factors are one.\end{pf}
+\step{Fair signs}If $\P(X=\pm1)=1/2$ for each sign, then $dF_-=\tfrac12\del_{-1}$, $dF_+=\tfrac12\del_1$ and $\gamma^{-1}=1/2$. Thus $\mu$ assigns probability one to $(-1,1)$, $B_T$ is a fair sign and $\E T=1$.
+
+
+% pp. 155--158
+\topic{Iterating the embedding}
+Take independent copies of the random interval, independent of the motion, and include them in the initial information. Start at $T_0=0$. Given $T_{k-1}$, use
+$\widehat B_t^{(k)}=B_{T_{k-1}+t}-B_{T_{k-1}}$
+to exit the $k$th interval. Denote the waiting time by $\widehat T_k$ and put $T_k=T_{k-1}+\widehat T_k$.
+\par The strong Markov property gives a fresh Brownian motion independent of the past at each restart. In this application it follows by rounding a finite stopping time $T$ up to $T_m=2^{-m}\lceil2^mT\rceil$. For an event $A\in\F_T$ and a bounded continuous function of finitely many future increments, split the expectation over $\{T_m=j2^{-m}\}$. Each intersection with $A$ belongs to $\F_{j2^{-m}}$, so deterministic independent increments factor out the same expectation at every $j$. Sum, then use continuity and dominated convergence as $T_m\downarrow T$. This also works after the independent enlargement at time zero. Using a different independent interval at each step therefore makes the pairs of waiting times and displacements i.i.d.
+\atno{11}\begin{thm}{Embedding the partial sums}
+Let $X_k$ be i.i.d.\ of law $F$ as in Lemma 6.10 and let $S_n=\sum_{k\le n}X_k$.
+\begin{enumerate}[label=(\alph*)]
+\item $(\widehat S_n=B_{T_n})_{n\ge1}\overset d=(S_n)_{n\ge1}$.
+\item For every $N$ there are stopping times $(T_k^N)_{k\ge0}\overset d=(T_k/N)_{k\ge0}$ with $\widetilde Z_N(t)=B_{T_{\lfloor tN\rfloor}^N}$ equal in law to $Z_N(t)$ as a process.
+\end{enumerate}
+\end{thm}
+\begin{pf} By Lemma 6.10, $\widehat X_k=B_{T_k}-B_{T_{k-1}}$ are i.i.d.\ of law $F$. Sum them to get (a). For (b), embed the same intervals in $W_s=\sqrt N B_{s/N}$, again Brownian motion. Let $U_k$ be its successive stopping times, and put $T_k^N=U_k/N$. The event $\{U_k\le Nt\}$ uses $B$ only up to $t$, and $(U_k)_k$ has the law of $(T_k)_k$. Since $B_{T_k^N}=W_{U_k}/\sqrt N$, all the scaled increments have the right joint law.\end{pf}
+\pic{\draw[->](0,1.52)--(11.1,1.52);\draw[->](0,0)--(11.1,0);\node[left] at(0,1.52){$k/N$};\node[left]at(0,0){$T_k^N$};\foreach\x/\y in {0/0,2/1.53,4/3.76,6/6.62,8/7.56,10/10.43}{\draw[dashed,ink!45](\x,1.52)--(\y,0);\fill[blueink](\x,1.52)circle(2pt);\fill[pine](\y,0)circle(2pt);}\node[above]at(10,1.52){$1$};\draw[<->,rust](6,-.38)--(6.62,-.38);\draw[dotted,rust](6,1.52)--(6,-.38);\node[below]at(6.31,-.42){$\left|T_k^N-k/N\right|$};}{Match each deterministic grid point to the Brownian observation with the same index.}
+\begin{pf}[Proof of Theorem 6.8]
+\step{1. Uniform continuity}Use variance one, so $\E\widehat T_k=1$. Fix $\eps,\eta>0$. By a.s.\ uniform continuity on $[0,2]$, choose $0<\del<1$ with
+\[
+ \P\left(\sup_{\substack{s,t\in[0,2]\\ |s-t|\le\del}}|B_s-B_t|\ge\eps\right)<\eta/2.
+\]
+We use the longer interval because the last random time may exceed $1$.
+\step{2. Uniform control of the clock}The strong law gives $T_k/k\to1$ a.s. On such a path choose $K$ so that $|T_k-k|\le\al k$ for every $k\ge K$, for any fixed $\al>0$. Then
+\[
+ \frac1N\max_{0\le k\le N}|T_k-k|\le
+ \frac1N\max_{0\le k<K}|T_k-k|+\al.
+\]
+The finite maximum divided by $N$ tends to zero. Take the upper limit in $N$ and then let $\al\downarrow0$. This gives convergence to zero a.s.\ for the original clock. By equality in law, $D_N=\max_{k\le N}|T_k^N-k/N|\to0$ in probability. For large $N$, $\P(D_N\ge\del/3)<\eta/2$ and $1/N<\del/3$.
+\step{3. Comparison}On $\{D_N<\del/3\}$, successive times have gaps at most $2D_N+1/N<\del$. More directly, with $k=\lfloor Nt\rfloor$,
+\[
+ |T_k^N-t|\le |T_k^N-k/N|+|k/N-t|<2\del/3 .
+\]
+Thus $T_k^N\in[0,2]$ and
+\[
+ \P\left(\sup_{t\le1}|\widetilde Z_N(t)-B_t|\ge\eps\right)
+ \le\P(D_N\ge\del/3)+
+ \P\left(\sup_{\substack{s,t\in[0,2]\\ |s-t|\le\del}}|B_s-B_t|\ge\eps\right)<\eta.
+\]
+For the linear interpolation, both neighboring grid values are within the maximal grid error of their Brownian counterparts. Interpolating these counterparts differs from $B$ by at most its modulus of continuity at $1/N$. The sum goes to zero in probability, proving weak convergence on $C([0,1])$.
+\end{pf}
+% pp. 158--160
+\section{Martingale and Markov properties}
+\atno{12}\begin{prop}{Brownian motion is a martingale}
+Relative to $\F_t=\si(B_u:0\le u\le t)$, one-dimensional Brownian motion is a continuous-time martingale.
+\end{prop}
+\begin{pf} Adaptedness is immediate. At $t>0$, $\E|B_t|=\int_\R|x|p_t(x)\,dx=\sqrt{2t/\pi}<\oo$, and $B_0=0$ a.s. For $s<t$ the increment $B_t-B_s$ is independent of every finite collection of coordinates up to $s$ and hence of $\F_s$ by a monotone class argument. Thus
+$\E(B_t\mid\F_s)=\E(B_t-B_s)+B_s=B_s$.\end{pf}
+\atno{13}\begin{defn}{Continuous-time Markov process}
+A process $X$ on state space $S$ indexed by $\R_+$ is Markov if it has transition kernels $P_{s,t}$, $0\le s<t$, satisfying, for $s<r<t$, $x\in S$, $A\in\B(S)$,
+\[
+ P_{s,t}(x,A)=\int_S P_{s,r}(x,dy)P_{r,t}(y,A),\qquad
+ \P(X_t\in A\mid\F_s)=P_{s,t}(X_s,A)\quad\text{a.s.}
+\]
+\end{defn}
+\atno{14}\begin{prop}{Brownian transition kernel}
+The $d$-dimensional Brownian motion is a continuous-time Markov process on $\R^d$ with transition kernel
+\[
+ P_{s,t}(x,A)=\frac{1}{(2\pi(t-s))^{d/2}}
+ \int_A\exp\left(-\frac{|y-x|^2}{2(t-s)}\right)dy .
+\]
+\end{prop}
+\atno{15}\begin{thm}{The Brownian generator}
+Let $f\in C^2(\R)$ with bounded $f''$ and let $B$ be one-dimensional Brownian motion. Then
+\[
+ M_t=f(B_t)-f(B_0)-\frac12\int_0^t f''(B_s)\,ds
+\]
+is a martingale. The generator on this class is $L=\tfrac12\,d^2/dx^2$.
+\end{thm}
+\begin{pf} The process is adapted by continuity and approximation of the integral by Riemann sums. Taylor's formula gives
+$|f(x)|\le |f(0)|+|f'(0)||x|+\tfrac12\norm{f''}_\oo x^2$, hence integrability. Fix $r>0$. Write $P_u f(x)=\int_\R p_u(y-x)f(y)\,dy$. By the Markov property and conditional Fubini, justified by boundedness of $f''$,
+\eqn{\E(M_{t+r}\mid\F_t)
+ &=P_r f(B_t)-f(B_0)-\tfrac12\int_0^t f''(B_s)\,ds
+   -\tfrac12\int_0^r P_u f''(B_t)\,du\\
+ &=M_t+P_r f(B_t)-f(B_t)-\tfrac12\int_0^r P_u f''(B_t)\,du.}
+For the last integral we compute directly, with $z=y-x$,
+\[
+ \partial_y^2p_u(y-x)=\left(\frac{z^2}{u^2}-\frac1u\right)p_u(z)
+ =2\partial_up_u(z).
+\]
+For $u>0$ integrate by parts twice. The boundary terms vanish since $f$ grows at most quadratically and $f'$ at most linearly, whereas $p_u$ and its first derivative have Gaussian decay. Thus
+\eqn{\tfrac12 P_u f''(x)
+ &=\tfrac12\int_\R f(y)\partial_y^2p_u(y-x)\,dy\\
+ &=\int_\R f(y)\partial_u p_u(y-x)\,dy
+ =\frac{d}{du}P_u f(x).}
+For $u\in[\del,r]$ with $\del>0$, a polynomial times an integrable Gaussian bounds the differentiated integrand uniformly. Integrating first on this interval gives
+\[
+ \tfrac12\int_\del^r P_u f''(x)\,du=P_r f(x)-P_\del f(x).
+\]
+As $\del\downarrow0$, $P_\del f(x)=\E f(x+\sqrt\del B_1)\to f(x)$ by continuity and the quadratic bound. The omitted integral is bounded by $\del\norm{f''}_\oo/2$. Consequently
+\[
+ \tfrac12\int_0^r P_u f''(B_t)\,du=P_r f(B_t)-f(B_t).
+\]
+Substitution cancels both remaining terms, proving $\E(M_{t+r}\mid\F_t)=M_t$ a.s.\end{pf}
+
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{9}
+\bibitem{EG} L. C. Evans and R. F. Gariepy, \emph{Measure Theory and Fine Properties of Functions}, revised ed., CRC Press, 2015.
+\bibitem{PF} P. L. Ferrari, \href{https://www.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Patrik_Ferrari/download/Various/CerfimDeterm.pdf}{\emph{Random matrices and determinantal processes}}, Sections 3--4.
+\end{thebibliography}
+
+
+\par\vfill{\color{pine}\rule{28mm}{.55pt}\par}
+{\small\textbf{\color{pine}Cover image.} \emph{The Queen's Gambit}.\par}
+\end{document}
