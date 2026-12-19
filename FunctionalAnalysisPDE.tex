@@ -1,0 +1,2070 @@
+% !TeX program = pdflatex
+% Run pdfLaTeX twice with FunctionalAnalysisPDE-cover.jpg and FunctionalAnalysisPDE-paper.png in this directory.
+\documentclass[a4paper,12pt,oneside]{book}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,txfonts,graphicx,tikz,tcolorbox,titlesec}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\tcbuselibrary{skins,breakable}
+\usepackage[margin=23mm,top=24mm,bottom=25mm,footskip=11mm]{geometry}
+\usepackage[unicode,bookmarksnumbered,pdfauthor={Jiaxin Liu},pdftitle={Functional Analysis and PDE}]{hyperref}
+\definecolor{blueink}{HTML}{3E7094}
+\definecolor{pine}{HTML}{3D7461}
+\definecolor{sea}{HTML}{197D94}
+\definecolor{rust}{HTML}{B74424}
+\definecolor{berry}{HTML}{864864}
+\definecolor{ink}{HTML}{172C29}
+\definecolor{sage}{HTML}{DCECD9}
+\hypersetup{colorlinks,linkcolor=berry,citecolor=pine,urlcolor=blueink}
+\pagestyle{plain}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{4pt plus 1pt minus 1pt}
+\setlength\emergencystretch{2em}
+\allowdisplaybreaks[2]
+\titleformat{\chapter}[hang]{\centering\color{blueink}\bfseries\fontsize{25}{29}\selectfont}{Chapter \thechapter}{.65em}{}
+\titlespacing*{\chapter}{0pt}{9pt}{16pt}
+\titleformat{\section}{\color{blueink}\fontsize{18}{21}\selectfont\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\color{blueink}\large\bfseries}{\thesubsection}{.6em}{}
+\setcounter{tocdepth}{1}
+\makeatletter
+\let\plainchapterentry\l@chapter
+\renewcommand*\l@chapter[2]{\begingroup
+  \renewcommand*\numberline[1]{\makebox[5.5em][l]{Chapter~##1}}%
+  \vspace{-2pt}\plainchapterentry{#1}{#2}\endgroup}
+\makeatother
+\newcounter{result}[chapter]
+\renewcommand\theresult{\thechapter.\arabic{result}}
+\newcommand{\statement}[3]{\newenvironment{#1}[1]{%
+\refstepcounter{result}\begin{tcolorbox}[enhanced,unbreakable,boxrule=.5pt,arc=1mm,colback=#3!5!white,colframe=#3!88!white,colbacktitle=#3,
+attach boxed title to top left={xshift=4.4mm,yshift=-2.6mm},
+boxed title style={sharp corners,boxrule=0pt,left=2mm,right=2mm,top=.65mm,bottom=.65mm,boxsep=0pt},
+title={\textbf{#2 \theresult}\if\relax\detokenize{##1}\relax\else\enspace(##1)\fi},fonttitle=\fontsize{14}{16}\selectfont,
+before skip=14pt,after skip=6pt,left=4.5mm,right=4.5mm,top=4.1mm,bottom=2mm,boxsep=.65mm]}{\end{tcolorbox}}}
+\statement{defn}{Definition}{pine}
+\statement{thm}{Theorem}{blueink}
+\statement{lem}{Lemma}{berry}
+\statement{prop}{Proposition}{sea}
+\statement{cor}{Corollary}{pine}
+\statement{ex}{Example}{rust}
+\newenvironment{pf}[1][Proof]{\par\noindent\pushQED{\qed}\textbf{\color{rust}#1.}\enspace\ignorespaces}{\popQED\par}
+\newcommand{\rem}{\par\textbf{\color{blueink}Remark.}\enspace}
+\newcommand{\step}[1]{\par\textbf{#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+
+\usepackage{fancyhdr,enumitem}
+\setlength{\headheight}{16pt}
+\fancyhf{}\fancyhead[L]{\small\color{pine}\textsc{Functional Analysis and PDE}}
+\fancyhead[R]{\small\color{pine}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\enspace #1}{}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\La}{\Lambda}
+\newcommand{\la}{\lambda}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\ga}{\gamma}
+\newcommand{\si}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\oo}{\infty}
+\newcommand{\om}{\omega}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\es}{\operatorname*{ess\,sup}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\eqn}[1]{\[\begin{aligned}#1\end{aligned}\]}
+\newcommand{\aside}[1]{\par{\color{berry}\textbf{Note.}\enspace #1\par}}
+\newcommand{\pic}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,thick,draw=blueink,font=\small,text=ink]#1\end{tikzpicture}
+\par{\small\color{pine}#2\par}\end{minipage}\par\smallskip}
+\newcommand{\topic}[1]{\par\medskip{\bfseries\color{pine}#1}\par\nobreak}
+\newenvironment{ubox}[2]{\begin{tcolorbox}[enhanced,unbreakable,boxrule=.5pt,arc=1mm,colback=#2!4!white,colframe=#2!80!white,colbacktitle=#2,
+attach boxed title to top left={xshift=4.4mm,yshift=-2.6mm},
+boxed title style={sharp corners,boxrule=0pt,left=2mm,right=2mm,top=.65mm,bottom=.65mm,boxsep=0pt},
+title={\textbf{#1}},fonttitle=\fontsize{13}{15}\selectfont,
+before skip=13pt,after skip=6pt,left=4mm,right=4mm,top=4mm,bottom=2mm,boxsep=.65mm]}{\end{tcolorbox}}
+\newcommand{\atno}[1]{\setcounter{result}{\numexpr#1-1\relax}}
+\newcommand{\pr}[2]{\langle #1,#2\rangle}
+\newcommand{\K}{\mathbb K}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wk}{\rightharpoonup}
+\newcommand{\ws}{\overset{*}{\rightharpoonup}}
+\newcommand{\bd}{\partial}
+\newcommand{\vp}{\varphi}
+\newcommand{\tx}{\text}
+\newcommand{\inv}{^{-1}}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\sub}{\subset}
+\newcommand{\iffc}{\Longleftrightarrow}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\dd}{\,d}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Prelim}[1]{\par\textbf{\color{pine}#1.}\enspace}
+\renewcommand{\chaptermark}[1]{\markboth{Chapter \thechapter}{}}
+\hypersetup{bookmarksdepth=2}
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}\thispagestyle{empty}\null
+\definecolor{bay}{HTML}{272F26}
+\definecolor{brass}{HTML}{798350}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,shift={(current page.north west)},every node/.style={inner sep=0pt,anchor=base,text=bay}]
+\node[anchor=center]at(105,148.5){\includegraphics[width=210mm,height=297mm]{FunctionalAnalysisPDE-paper.png}};
+\fill[white,opacity=.36] (0,0) rectangle (210,297);
+\node at (105,32){\fontsize{12}{15}\selectfont\textsc{R\,e\,a\,d\,i\,n\,g\qquad N\,o\,t\,e\,s}};
+\draw[brass,line width=.6pt] (91,39)--(119,39);
+\node at (105,64){\fontsize{48}{51}\selectfont Functional Analysis};
+\node at (105,84){\fontsize{40}{44}\selectfont \itshape and\ \upshape PDE};
+\node[anchor=center,fill=white,inner sep=2.1mm,draw=brass!60,line width=.35pt] at (105,154){\includegraphics[width=119mm]{FunctionalAnalysisPDE-cover.jpg}};
+\node at (105,225){\fontsize{22}{25}\selectfont Jiaxin Liu};
+\draw[brass,line width=.6pt] (96,234)--(114,234);
+\node at (105,249){\fontsize{14}{17}\selectfont\itshape Bonn\enspace$\cdot$\enspace Spring 2025};
+\end{tikzpicture}
+\end{titlepage}
+
+\fontsize{12.5}{16.4}\selectfont
+\pagenumbering{roman}\hypersetup{pageanchor=true}
+{\hypersetup{linkcolor=black}\fontsize{11.5}{12.9}\selectfont\setlength{\parskip}{0pt}\titlespacing*{\chapter}{0pt}{0pt}{10pt}\tableofcontents}
+\clearpage\pagenumbering{arabic}\pagestyle{fancy}
+
+\chapter{The Hahn--Banach Theorems and Conjugate Convex Functions}
+\section{The analytic form and extension of linear functionals}
+Let $E$ be a real vector space. A functional is a real-valued function defined on $E$ or on a subspace of $E$.
+\begin{ubox}{Theorem 1.1 \quad Helly--Hahn--Banach}{blueink}
+Suppose $p:E\to\R$ satisfies
+\[
+ p(\la x)=\la p(x)\quad(\la>0),\qquad p(x+y)\le p(x)+p(y).\tag{1--2}
+\]
+If $G\subset E$ is a linear subspace and $g:G\to\R$ is linear with $g(x)\le p(x)$ on $G$, there is a linear $f:E\to\R$ with $f|_G=g$ and $f(x)\le p(x)$ on $E$.
+\end{ubox}
+\topic{The idea of using Zorn's lemma}
+A partial order on $P$ satisfies reflexivity $a\le a$, antisymmetry ($a\le b\le a$ implies $a=b$), and transitivity ($a\le b\le c$ implies $a\le c$). A chain $Q\subset P$ is totally ordered, i.e.\ each pair is comparable. An upper bound $c\in P$ satisfies $a\le c$ for every $a\in Q$. An element $m$ is maximal if $m\le x$ implies $x=m$.
+\aside{A maximal element need not be an upper bound for $P$. The order is inductive if every chain has an upper bound in $P$.}
+\begin{ubox}{Lemma 1.1 \quad Zorn}{berry}
+Every nonempty inductively ordered set has a maximal element.
+\end{ubox}
+\begin{pf}[Proof of Theorem 1.1]
+Let $P$ consist of linear $h:D(h)\to\R$ on subspaces $G\subset D(h)\subset E$ extending $g$ and dominated by $p$. Order by extension, so $h_1\le h_2$ if $D(h_1)\subset D(h_2)$ and $h_2|_{D(h_1)}=h_1$. Clearly $g\in P$. For a nonempty chain $Q=\{h_i:i\in I\}$ put
+\[D(h)=\bigcup_iD(h_i),\qquad h(x)=h_i(x)\quad(x\in D(h_i)).\]
+On overlaps the two values agree. Any two vectors in the union belong to one common domain since the domains are nested. Thus the union is a subspace and $h$ is linear. Every $h_i$ agrees with $g$ on $G$ and satisfies $h_i\le p$ pointwise, hence so does $h$. This is an upper bound. The empty chain has upper bound $g$. Zorn gives a maximal $f$.
+
+If $D(f)\ne E$, take $x_0\notin D(f)$. On $D(f)\oplus\R x_0$ set $h(x+tx_0)=f(x)+t\al$. We need $f(x)+t\al\le p(x+tx_0)$. Dividing by $|t|$ for $t\ne0$ and using (1) reduces this to $f(x)\pm\al\le p(x\pm x_0)$ for all $x\in D(f)$. In other words choose
+\[
+ \sup_{y\in D(f)}[f(y)-p(y-x_0)]\le\al\le
+ \inf_{x\in D(f)}[p(x+x_0)-f(x)].
+\]
+Indeed $p(y-x_0)+p(x+x_0)\ge p(x+y)\ge f(x+y)=f(x)+f(y)$ for every $x,y$. The bounds are finite by taking $x=0$ or $y=0$. Now $h$ properly extends $f$, a contradiction.\end{pf}
+\begin{ubox}{Definition The dual space}{pine}
+For normed $E$, $E^*$ consists of continuous linear functionals. We write $\pr f x=f(x)$ for the duality pairing. By symmetry
+\[\|f\|_{E^*}=\sup_{\|x\|\le1}|f(x)|=\sup_{\|x\|\le1}f(x).\]
+The dual is Banach since $\R$ is complete.
+\end{ubox}
+\begin{ubox}{Corollary 1.2}{pine}
+Each $g\in G^*$ extends to $f\in E^*$ with $\|f\|_{E^*}=\sup_{x\in G,\ \|x\|\le1}|g(x)|=\|g\|_{G^*}$.
+\end{ubox}
+\begin{pf} Put $p(x)=\|g\|_{G^*}\|x\|$. For $\la>0$, $p(\la x)=|\la|p(x)=\la p(x)$, and $p(x+y)\le\|g\|_{G^*}(\|x\|+\|y\|)=p(x)+p(y)$. For $0\ne x\in G$, $g(x/\|x\|)\le\|g\|_{G^*}$, so $g\le p$ including at zero. Apply Theorem 1.1. Using $x$ and $-x$ gives $|f(x)|\le p(x)$, hence $\|f\|\le\|g\|$. Conversely,
+\[\|g\|=\sup_{x\in G,\ \|x\|\le1}|f(x)|\le\sup_{x\in E,\ \|x\|\le1}|f(x)|=\|f\|.\]\end{pf}
+\begin{ubox}{Corollary 1.3}{pine}
+For each $x_0\in E$ there exists $f_0\in E^*$ with $\|f_0\|=\|x_0\|$ and $\pr{f_0}{x_0}=\|x_0\|^2$.
+\end{ubox}
+\begin{pf} On $G=\R x_0$ set $g(tx_0)=t\|x_0\|^2$. If $x_0\ne0$, $\sup_{|t|\|x_0\|\le1}|t|\|x_0\|^2=\|x_0\|$. Extend by Corollary 1.2. At zero take $f_0=0$.\end{pf}
+\aside{In general $f_0$ is not unique. The duality map $F:x_0\mapsto\{f_0\in E^*:\|f_0\|=\|x_0\|,\ \pr{f_0}{x_0}=\|x_0\|^2\}$ is single-valued if $E^*$ is strictly convex, e.g.\ for Hilbert spaces and $E=L^p(\Om)$, $1<p<\oo$. Indeed two distinct choices would give a midpoint of smaller norm with the same pairing.}
+\begin{ubox}{Corollary 1.4}{pine}
+$\displaystyle\|x\|=\sup_{\|f\|\le1}|\pr f x|=\max_{\|f\|\le1}|\pr f x|$.
+\end{ubox}
+\begin{pf} The upper bound follows from duality. If $x\ne0$, take $f_1=f_0/\|x\|$ from Corollary 1.3. Then $\|f_1\|=1$ and $\pr{f_1}x=\|x\|$. At $x=0$ every functional in the ball attains the maximum.\end{pf}
+\section{Geometric forms and separation of convex sets}
+\begin{ubox}{Definition Affine hyperplanes}{pine}
+$H=[f=\al]=\{x\in E:f(x)=\al\}$, where $f$ is a nonzero linear functional and $\al\in\R$.
+\end{ubox}
+\begin{ubox}{Proposition 1.5}{sea}
+$H$ is closed if and only if $f$ is continuous.
+\end{ubox}
+\begin{pf} Continuity gives closedness by inverse image. Conversely choose $x_0\in H^c$ with, say, $f(x_0)<\al$ and $B(x_0,r)\subset H^c$. If some $x_1$ in this ball satisfied $f(x_1)>\al$, its segment $x_t=tx_0+(1-t)x_1$ would remain in the ball. But for $t=(f(x_1)-\al)/(f(x_1)-f(x_0))\in(0,1)$,
+\[f(x_t)=\frac{f(x_0)(f(x_1)-\al)+f(x_1)(\al-f(x_0))}{f(x_1)-f(x_0)}=\al.\]
+Thus $f(x_0\pm rz)<\al$ for $\|z\|<1$, giving $\|f\|\le(\al-f(x_0))/r$.\end{pf}
+\begin{ubox}{Definition Separation and convexity}{pine}
+$H$ separates $A,B$ when $f(x)\le\al\le f(y)$ for all $x\in A,y\in B$, and strictly separates them if $f(x)\le\al-\eps<\al+\eps\le f(y)$ for a fixed $\eps>0$. A set $A$ is convex when $tx+(1-t)y\in A$ for all $x,y\in A$ and $t\in[0,1]$.
+\end{ubox}
+\pic{\filldraw[fill=sage,draw=pine](-2,.55)ellipse(1.43 and .64);\filldraw[fill=blueink!12](2,-.55)ellipse(1.43 and .64);
+\draw[rust](-3.9,-1.25)--(3.9,1.25)node[right]{$H$};\node at(-2,.55){$A$};\node at(2,-.55){$B$};}{The two sets lie in opposite half-spaces.}
+\begin{ubox}{Theorem 1.6 \quad First geometric form}{blueink}
+Two nonempty disjoint convex sets $A,B\subset E$, one of them open, can be separated by a closed hyperplane.
+\end{ubox}
+The proof relies on two lemmas.
+\begin{ubox}{Lemma 1.2 \quad Gauge or Minkowski functional}{berry}
+For $C$ open and convex with $0\in C$, the gauge $p(x)=\inf\{\al>0:x/\al\in C\}$ satisfies (1--2), $0\le p(x)\le M\|x\|$ and $C=\{x:p(x)<1\}$.
+\end{ubox}
+\begin{pf} For $\la>0$, put $\be=\al/\la$ to obtain $p(\la x)=\la\inf\{\be>0:x/\be\in C\}=\la p(x)$. Take $r>0$ with $\cl{B(0,r)}\subset C$. Since $\|rx/\|x\|\|=r$ for $x\ne0$, $p(x)\le\|x\|/r$. Also $p(0)=0$.
+
+If $x\in C$, then $(1+\eps)x\in C$ for small $\eps>0$, so $p(x)\le1/(1+\eps)<1$. Conversely $p(x)<1$ yields some $0<\al<1$ with $x/\al\in C$, hence $x=\al(x/\al)+(1-\al)0\in C$.
+
+For $\eps>0$, $p(x/(p(x)+\eps))=p(x)/(p(x)+\eps)<1$ and similarly for $y$. Choose $t=(p(x)+\eps)/(p(x)+p(y)+2\eps)$. Convexity yields
+\[t\frac{x}{p(x)+\eps}+(1-t)\frac{y}{p(y)+\eps}=\frac{x+y}{p(x)+p(y)+2\eps}\in C.\]
+Thus $p(x+y)<p(x)+p(y)+2\eps$. Let $\eps\downarrow0$.\end{pf}
+\begin{ubox}{Lemma 1.3}{berry}
+If $C$ is nonempty, convex and open and $x_0\notin C$, there is $f\in E^*$ with $f(x)<f(x_0)$ on $C$. Thus $[f=f(x_0)]$ separates $C$ and $\{x_0\}$.
+\end{ubox}
+\begin{pf} Translate by an element of $C$ so that $0\in C$. On $G=\R x_0=\operatorname{span}\{x_0\}$ put $g(tx_0)=t$. For $t>0$, $p(tx_0)=tp(x_0)\ge t$ since $x_0\notin C$. For $t\le0$, $t\le0\le p(tx_0)$. Extend $g$ by Theorem 1.1. Then $f(x_0)=1$, $|f(x)|\le M\|x\|$ and $f(x)\le p(x)<1$ on $C$. Translation back adds the same constant to both sides.\end{pf}
+\pic{\draw[pine,fill=sage,dashed](0,0)ellipse(2 and 1);\draw[->](0,0)--(3.7,0);\draw[rust](3,-1.2)--(3,1.2)node[right]{$[f=1]$};\fill(0,0)circle(1.5pt)node[below]{$0$}(3,0)circle(1.5pt)node[below right]{$x_0$};\node at(-1,.35){$C$};}{On the ray through $x_0$, the gauge reaches one at the boundary of $C$.}
+\begin{pf}[Proof of Theorem 1.6]
+Suppose $A$ open, interchanging the sets and reversing the sign if necessary. Put $C=A-B$. For $c_i=a_i-b_i$,
+\[tc_1+(1-t)c_2=\underbrace{ta_1+(1-t)a_2}_{\in A}-\underbrace{(tb_1+(1-t)b_2)}_{\in B}\in C.\]
+The union $C=\bigcup_{y\in B}(A-y)$ of open translates is open and $0\notin C$ by disjointness. Lemma 1.3 gives $f(z)<0$ on $C$, i.e.\ $f(x)<f(y)$ for $x\in A,y\in B$. Choose $\sup_A f\le\al\le\inf_B f$. Then $[f=\al]$ separates the sets.\end{pf}
+\begin{ubox}{Theorem 1.7 \quad Second geometric form}{blueink}
+If $A,B$ are nonempty disjoint convex sets, $A$ closed and $B$ compact, a closed hyperplane strictly separates them.
+\end{ubox}
+\begin{pf} Again $C=A-B$ is convex and $0\notin C$. To see that $C$ is closed let $a_n-b_n\to z$. Compactness gives $b_{n_k}\to b\in B$, hence $a_{n_k}=(a_{n_k}-b_{n_k})+b_{n_k}\to z+b\in A$ by closedness. Thus $z=(z+b)-b\in C$.
+
+Choose $r>0$ with $B(0,r)\cap C=\emptyset$. By Theorem 1.6 some $0\ne f\in E^*$ satisfies $f(x-y)\le f(rz)$ for $x\in A,y\in B,\|z\|<1$. Taking the infimum and using symmetry,
+\[ f(x)-f(y)\le r\inf_{\|z\|<1}f(z)=-r\|f\|=-2\eps,\qquad \eps=r\|f\|/2>0.\]
+Thus $f(x)+\eps\le f(y)-\eps$. Choose $\sup_A f+\eps\le\al\le\inf_B f-\eps$.\end{pf}
+\aside{In general disjoint convex sets cannot always be separated by a closed hyperplane without further assumptions. In finite dimension ordinary separation always holds.}
+\begin{ubox}{Corollary 1.8}{pine}
+If $F$ is a subspace with $\cl F\ne E$, some $0\ne f\in E^*$ vanishes on $F$.
+\end{ubox}
+\begin{pf} For $x_0\notin\cl F$ apply Theorem 1.7 to $\cl F$ and $\{x_0\}$. Then $\la\pr f x<\al<\pr f{x_0}$ for every $x\in\cl F$ and every $\la\in\R$. Thus $\pr f x=0$.\end{pf}
+\aside{A frequently used density test is to show that every continuous linear functional vanishing on $F$ vanishes everywhere.}
+\subsection{Consequences of Hahn--Banach}
+\step{1. Real extension}For sublinear $p$ on real $E$, $g\le p$ on $G$ gives an extension $f$ still controlled by $p$.
+\begin{ubox}{2. Complex Hahn--Banach theorem}{sea}
+On a complex space $X$ let $p$ be a seminorm. A complex linear $f_0$ on $X_0$ satisfying $|f_0(x)|\le p(x)$ extends to complex linear $f$ on $X$ with $|f|\le p$.
+\end{ubox}
+\begin{pf} Regard $X,X_0$ as real spaces. Put $g_0=\Re f_0\le p$ and extend to real linear $g\le p$. Set $f(x)=g(x)-ig(ix)$. On $X_0$ this equals $\Re f_0(x)+i\Im f_0(x)=f_0(x)$. Since $f(ix)=g(ix)+ig(x)=if(x)$, real linearity gives complex linearity. If $f(x)=0$ the bound is clear. Otherwise choose $\theta=\arg f(x)$ and use
+\[|f(x)|=e^{-i\theta}f(x)=f(e^{-i\theta}x)=g(e^{-i\theta}x)\le p(e^{-i\theta}x)=p(x).\]\end{pf}
+\step{3. Norm preservation}For $g\in G^*$ take $p(x)=\|g\|\|x\|$ to obtain $f|_G=g$, $\|f\|=\|g\|$.
+\step{4. Norming functionals}For $x_0\ne0$ divide the functional in Corollary 1.3 by $\|f_0\|=\|x_0\|$. The resulting $f_1$ has norm one and $\pr{f_1}{x_0}=\|x_0\|$. Consequently
+\[x_0=0\iff (\forall f\in E^*)\ f(x_0)=0.\]
+Indeed $|f(0)|\le\|f\|\cdot0$, and conversely $f_1(x_0)=0$ would force $\|x_0\|=0$.
+\begin{ubox}{5. Distance to a subspace}{sea}
+For a linear subspace $M$ of a Banach space $X$ and $d=\dist(x_0,M)>0$, there is $f\in X^*$ with $f|_M=0$, $f(x_0)=d$ and $\|f\|=1$.
+\end{ubox}
+\pic{\draw[rounded corners](0,0)rectangle(5.5,1.65);\draw[pine,very thick](.6,.45)--(4.9,.45)node[above]{$M$};\draw[dashed,rust](2.6,.45)--(2.6,1.32)node[midway,right]{$d$};\fill(2.6,1.32)circle(1.6pt)node[right]{$x_0$};\node at(.4,1.3){$X$};\node at(8,.8){$\begin{array}{c|ccc} &M&\|\,\cdot\,\|&x_0\\\hline f&0&1&d\end{array}$};}{The functional measures the distance in the quotient by $\cl M$.}
+\step{6--8. Geometric forms}Closedness of $[f=\al]$ is continuity of $f$. One open set gives separation. A closed set and a compact set give strict separation, always assuming disjointness and convexity.
+\step{9. Ascoli's separation corollary}If $E\subset X$ is nonempty, closed and convex, each $x_0\notin E$ admits $f\in X^*$ and $\al\in\R$ with $f(x)<\al<f(x_0)$ on $E$. Apply (8) to $E$ and the compact singleton $\{x_0\}$.
+
+
+\step{10. Annihilators}For $\cl F\ne E$, apply (9) to $\cl F$ and $x_0\notin\cl F$. Then $f(\la x)<\al<f(x_0)$ for all real $\la$ and $x\in F$, so $f|_F=0$ and $f\ne0$.
+\section{The bidual and orthogonality}
+\begin{ubox}{Definition Canonical injection}{pine}
+For normed $E$ the bidual $E^{**}=(E^*)^*$ has norm $\|\xi\|=\sup_{\|f\|\le1}|\pr\xi f|$. Define $J:E\to E^{**}$ by
+\[\pr{Jx}f_{E^{**},E^*}=\pr f x_{E^*,E}.\]
+\end{ubox}
+Indeed $(\la f+g)(x)=\la f(x)+g(x)$ and $|f(x)|\le\|f\|\|x\|$, giving linearity and continuity in $f$. Also $J$ is linear in $x$ and by Corollary 1.4
+\[\|Jx\|=\sup_{\|f\|\le1}|\pr{Jx}f|=\sup_{\|f\|\le1}|f(x)|=\|x\|.\]
+In particular $Jx=0$ forces $x=0$. We identify $E$ with its isometric image in $E^{**}$. Surjectivity may fail. When it holds we call $E$ reflexive.
+\begin{ubox}{Definition Orthogonality relations}{pine}
+For subspaces $M\subset E$, $N\subset E^*$ put
+\[M^\perp=\{f\in E^*:f|_M=0\},\qquad N^\perp=\{x\in E:\pr f x=0\ \forall f\in N\}.\]
+Both are closed subspaces, being intersections of kernels of continuous maps.
+\end{ubox}
+\begin{ubox}{Proposition 1.9}{sea}
+$(M^\perp)^\perp=\cl M$ and $(N^\perp)^\perp\supset\cl N$.
+\end{ubox}
+\begin{pf} Each double annihilator is closed and contains the initial space. If $x_0\in(M^\perp)^\perp\setminus\cl M$, Theorem 1.7 gives $f(x)<\al<f(x_0)$ on $\cl M$. Scaling gives $f|_M=0$ and $f(x_0)>0$, contradicting $f\in M^\perp$.\end{pf}
+\section{Exercises on duality and extension}
+\begin{ubox}{Exercise 1.1 \quad Properties of the duality map}{rust}
+\pdfbookmark[2]{Exercise 1.1}{ex-1.1}%
+For $x\in E$ put $F(x)=\{f\in E^*:\|f\|=\|x\|,\ \pr f x=\|x\|^2\}$. Characterize $F(x)$ by a norm inequality and by a supporting affine function. Study convexity, uniqueness and monotonicity.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace We have $F(x)=\{f\in E^*:\|f\|\le\|x\|,\ \pr f x=\|x\|^2\}$. Indeed $\|x\|^2\le\|f\|\|x\|$ forces the reverse norm inequality if $x\ne0$, and at zero both sets equal $\{0\}$. Nonemptiness follows from Corollary 1.3. If $f_n\in F(x)$ and $f_n\to f$, continuity of the norm and evaluation gives $\|f\|\le\|x\|$ and $\pr f x=\|x\|^2$. For $h=\la f+(1-\la)g$ with $f,g\in F(x)$ and $0\le\la\le1$,
+\[\|h\|\le\la\|f\|+(1-\la)\|g\|=\|x\|,\quad \pr h x=\la\|x\|^2+(1-\la)\|x\|^2.\]
+Thus $F(x)$ is closed and convex.
+\step{2}If $E^*$ is strictly convex, distinct $f,g$ and $0<\la<1$ give $\|h\|<\|x\|$, contradicting $h\in F(x)$. Thus $F(x)$ is a singleton.
+\step{3}We claim
+\[f\in F(x)\iff \tfrac12\|y\|^2-\tfrac12\|x\|^2\ge\pr f{y-x}\quad\forall y\in E.\]
+Indeed $\pr f y\le\|f\|\|y\|\le(\|f\|^2+\|y\|^2)/2$. Subtract $\pr f x=\|x\|^2$. Conversely put $y=\la x$. Then
+\[\tfrac12(\la^2-1)\|x\|^2\ge(\la-1)\pr f x.\]
+For $\la>1$ this gives $\pr f x\le(\la+1)\|x\|^2/2$, and the reverse holds for $\la<1$. Let $\la\to1$ from both sides. Now set $y=\del z$, $\|z\|=1$, $\del>0$. We have
+\[\pr f y\le\tfrac12\del^2+\tfrac12\|x\|^2,\qquad
+\|f\|\le\tfrac12\del+\frac{\|x\|^2}{2\del}.\]
+Take $\del=\|x\|$ if $x\ne0$ and let $\del\downarrow0$ otherwise.
+\step{4}Add the inequalities in (3) for $f\in F(x)$ and $g\in F(y)$ to get $0\ge\pr f{y-x}+\pr g{x-y}=\pr{g-f}{x-y}$. More precisely
+\eqn{\pr{f-g}{x-y}&=\|x\|^2+\|y\|^2-\pr g x-\pr f y\\
+&\ge\|x\|^2+\|y\|^2-2\|x\|\|y\|=(\|x\|-\|y\|)^2.}
+\step{5}For strictly convex $E^*$ write $f=F(x),g=F(y)$. If the pairing in (4) vanishes, $\|x\|=\|y\|$. Both $\|x\|^2-\pr f y$ and $\|y\|^2-\pr g x$ are nonnegative and sum to zero. Hence $f\in F(y)$ and uniqueness gives $F(x)=F(y)$.\end{pf}
+\begin{ubox}{Exercise 1.2 \quad Coordinate norms}{rust}
+\pdfbookmark[2]{Exercise 1.2}{ex-1.2}%
+In dimension $n$ write $x=\sum x_i e_i$, $f_i=\pr f{e_i}$. Compute $\|f\|_{E^*}$ and $F(x)$ for the $1,\oo,2,p$ norms.
+\end{ubox}
+\begin{pf}[Solution] In each case $\pr f x=\sum_i f_i x_i$. Write $S$ for the chosen norm of $x$.
+\step{1}For $S=\sum|x_i|$, $|\sum x_i f_i|\le S\max_i|f_i|$. Choose $j$ attaining the maximum and test $\sgn(f_j)e_j$ to see that $\|f\|_{E^*}=\max|f_i|$. Equality $\sum f_ix_i=S^2=S\sum|x_i|$ under $|f_i|\le S$ means every difference $S|x_i|-f_ix_i$ vanishes. Thus $f\in F(x)$ exactly when
+\[ f_i=S\sgn(x_i)\ (x_i\ne0),\qquad |f_i|\le S\ (x_i=0).\]
+\step{2}For $S=\max|x_i|$, $|\sum x_if_i|\le S\sum|f_i|$. Test the vector with entries $\sgn(f_i)$ for $\|f\|_{E^*}=\sum|f_i|$. Put $I=\{i:|x_i|=S\}$. For $\sum|f_i|=S$,
+\[S^2-\sum_i x_if_i=\sum_i(S-|x_i|)|f_i|+\sum_i(|x_if_i|-x_if_i).\]
+Both sums are nonnegative. Hence $F(x)$ consists of $f$ supported in $I$ with $x_if_i\ge0$ there and $\sum|f_i|=S$. Thus positive and negative extreme coordinates may occur together.
+\step{3}For $S=(\sum|x_i|^2)^{1/2}$ Cauchy--Schwarz gives $\|f\|_{E^*}=(\sum f_i^2)^{1/2}$ by testing a vector proportional to $f$. Equality requires $f_i=\la x_i$, and $\pr f x=S^2$ gives $f_i=x_i$.
+\step{4}For $1<p<\oo$, $1/p+1/p'=1$, H\"older gives
+\[|\pr f x|\le\sum|x_i||f_i|\le(\sum|x_i|^p)^{1/p}(\sum|f_i|^{p'})^{1/p'}.\]
+Test the normalized vector proportional to $(\sgn(f_i)|f_i|^{p'-1})$ for $f\ne0$. Thus the dual norm is $\|f\|_{p'}$. For $x\ne0$ equality with positive pairing means $|f_i|=\la |x_i|^{p-1}$ with matching signs. Thus $\la S^p=S^2$ and $F(x)$ consists of $f_i=S^{2-p}|x_i|^{p-2}x_i$ (zero at a zero coordinate). Always $F(0)=\{0\}$.\end{pf}
+\begin{ubox}{Exercise 1.3 \quad An integral on a subspace of continuous functions}{rust}
+\pdfbookmark[2]{Exercise 1.3}{ex-1.3}%
+On $E=\{u\in C([0,1],\R):u(0)=0\}$ with the maximum norm, compute the norm of $f(u)=\int_0^1u(t)\,dt$ and decide if it is attained.
+\end{ubox}
+\begin{pf}[Solution] Linearity and $|f(u)|\le\int_0^1|u|\le\|u\|$ give $f\in E^*$ and $\|f\|\le1$. For $\al>0$, $u(t)=t^\al$ belongs to $E$ with norm one, so
+\[\|f\|\ge\int_0^1t^\al\,dt=\left[\frac{t^{\al+1}}{\al+1}\right]_0^1\to1\quad(\al\downarrow0).\]
+If $\|u\|=f(u)=1$, then $\int_0^1(1-u)=0$ with $1-u$ continuous and nonnegative. Thus $u\equiv1$, contradicting $u(0)=0$. Negating $u$ rules out $-1$ as well.\end{pf}
+\begin{ubox}{Exercise 1.4 \quad A functional on $c_0$}{rust}
+\pdfbookmark[2]{Exercise 1.4}{ex-1.4}%
+Answer the same questions on the space of null sequences with the supremum norm for $f(u)=\sum_{n\ge1}2^{-n}u_n$.
+\end{ubox}
+\begin{pf}[Solution] $|f(u)|\le\sum2^{-n}|u_n|\le\|u\|\sum2^{-n}=\|u\|$, proving continuity. For $u_n^{(k)}=1$ if $n\le k$ and $0$ otherwise,
+\[\|f\|\ge f(u^{(k)})=\sum_{n=1}^k2^{-n}=1-2^{-k}\to1.\]
+Equality on the unit ball would imply $\sum2^{-n}(1-u_n)=0$, so $u_n=1$ for every $n$. But $(1,1,\ldots)\notin c_0$.\end{pf}
+\begin{ubox}{Exercise 1.5 \quad Algebraic bases}{rust}
+\pdfbookmark[2]{Exercise 1.5}{ex-1.5}%
+Find a normalized Hamel basis in an infinite-dimensional normed space $E$, construct a discontinuous functional, and show that for Banach $E$ the basis cannot be countable.
+\end{ubox}
+\begin{pf}[Solution] Order the linearly independent subsets by inclusion. Every chain has independent union since a finite relation lies in one member. Zorn yields a maximal family $(e_i)_{i\in I}$, spanning by maximality. Thus every $x$ has a unique finite expansion $\sum_{i\in J}x_i e_i$. Normalize each nonzero $e_i$.
+
+Relabel so $\N\subset I$. Define $f(e_i)=i$ for $i\in\N$, zero otherwise, extending by linearity. On the unit sphere $|f(e_i)|$ is unbounded.
+
+If $I=\N$, the spaces $F_n=\operatorname{span}(e_1,\ldots,e_n)$ are finite-dimensional and closed. Since $E=\bigcup_n F_n$, Baire gives $\Int F_{n_0}\ne\emptyset$. Subtract the center of a ball in $F_{n_0}$ and rescale to get $F_{n_0}=E$, a contradiction.\end{pf}
+\aside{Here we used the alternative form of Baire's theorem. If a nonempty complete metric space $X$ is a countable union of closed sets $X_n$, some $X_{n_0}$ has nonempty interior.}
+
+
+\begin{ubox}{Exercise 1.6 \quad Hyperplanes}{rust}
+\pdfbookmark[2]{Exercise 1.6}{ex-1.6}%
+If an affine subspace $V$ contains a hyperplane $H$, prove that $V=H$ or $E$. Deduce that $H$ is closed or dense.
+\end{ubox}
+\begin{pf}[Solution] Write $V=a+U$, $H=\{f=\al\}$ with $f\ne0$ linear. Unless $V=H$, choose $x\in V\setminus H$, and take any $y\in E$. If $x-y\in\ker f$, take $z=\al y_0/f(y_0)$ with $f(y_0)\ne0$. Then $x-y=(x-y+z)-z\in H-H\subset U$, so $y\in V$. Otherwise set $\be=(\al-f(y))/(f(x)-f(y))$. Then
+\[f(\be x+(1-\be)y)=\frac{(\al-f(y))f(x)+(f(x)-\al)f(y)}{f(x)-f(y)}=\al.\]
+Writing $x=a+u_0$ and the combination as $a+u_1$, we get $y=a+(u_1-\be u_0)/(1-\be)$ since $\be\ne1$. Thus $V=E$.
+If $f$ is continuous, $H$ is closed. Otherwise $H$ is not closed and $\cl H$ is affine (translate the closure of the kernel). Thus $\cl H=E$.\end{pf}
+\begin{ubox}{Exercise 1.7 \quad Closure and interior}{rust}
+\pdfbookmark[2]{Exercise 1.7}{ex-1.7}%
+For $C$ convex show that $\cl C$ and $\Int C$ are convex. Show that $tx+(1-t)y\in\Int C$ if $x\in C$, $y\in\Int C$, $0<t<1$. Deduce $\cl C=\cl{\Int C}$ when $\Int C\ne\emptyset$.
+\end{ubox}
+\begin{pf}[Solution] Approximate $x,y\in\cl C$ by $x_n,y_n\in C$. For $0\le t\le1$, $tx_n+(1-t)y_n\to tx+(1-t)y$, proving the first assertion for the closure. For interior points choose a common $r>0$ with both balls in $C$. Then
+\[tB(x,r)+(1-t)B(y,r)=B(tx+(1-t)y,r)\subset C.\]
+Indeed $\|t(b-x)+(1-t)(c-y)\|\le t\|b-x\|+(1-t)\|c-y\|<r$. Conversely for a point $a$ of the right-hand ball put $h=a-tx-(1-t)y$ and take $b=x+h$, $c=y+h$.
+With only $B(y,r)\subset C$ we still have $tx+(1-t)B(y,r)=B(tx+(1-t)y,(1-t)r)$ for $t<1$ by rescaling the displacement. Fix $y_0\in\Int C$. Then $(1-1/n)x+y_0/n\in\Int C$ tends to $x$ for every $x\in C$. Take closures in $\Int C\subset C\subset\cl{\Int C}$.\end{pf}
+\begin{ubox}{Exercise 1.8 \quad Gauges and equivalent norms}{rust}
+\pdfbookmark[2]{Exercise 1.8}{ex-1.8}%
+Let $C$ be open, convex, symmetric and contain $0$. Study its gauge $p$ when $C$ is bounded, then for $C=\{u\in C[0,1]:\int_0^1|u|^2<1\}$ with the ambient maximum norm.
+\end{ubox}
+\begin{pf}[Solution] By Lemma 1.2, $0\le p(x)\le M\|x\|$, $p$ is subadditive and positively homogeneous, and $C=\{p<1\}$. Symmetry gives $p(-x)=p(x)$. If $\|z\|\le L$ on $C$, then $p(x/(p(x)+\eps))<1$, so $\|x\|\le L(p(x)+\eps)$. Let $\eps\downarrow0$. Thus $L^{-1}\|x\|\le p(x)\le M\|x\|$, proving definiteness and equivalence.
+For the second set, symmetry and $0\in C$ are immediate. For $0\le\la\le1$ Minkowski gives
+\[\int_0^1|\la u_1+(1-\la)u_2|^2\le(\la\|u_1\|_2+(1-\la)\|u_2\|_2)^2<1.\]
+Now $u/\la\in C$ for $\la>0$ exactly when $\la>(\int_0^1|u|^2)^{1/2}$, so $p(u)=\|u\|_2$. This is a norm by continuity of $u$, homogeneity and Minkowski. Since $p(u)\le\|u\|_\infty$, $C$ is open. Yet for $u_n(t)=\sqrt n/(1+nt)$,
+\[p(u_n)^2=\int_0^1\frac{n\,dt}{(1+nt)^2}=\left[-\frac1{1+nt}\right]_0^1=1-\frac1{1+n}<1,\qquad \|u_n\|_\infty=\sqrt n.\]
+Thus $C$ is unbounded, and $\sqrt n\le K(1-1/(1+n))^{1/2}$ cannot hold with fixed $K$.\end{pf}
+\begin{ubox}{Exercise 1.9 \quad Hahn--Banach in finite dimensions}{rust}
+\pdfbookmark[2]{Exercise 1.9}{ex-1.9}%
+For $E$ finite-dimensional, $C$ nonempty convex and $0\notin C$, separate $C$ from $0$. Extend to two nonempty disjoint convex sets.
+\end{ubox}
+\aside{$C$ need not be closed. All hyperplanes here are closed since linear functionals are continuous in finite dimensions.}
+\begin{pf}[Solution] Choose a countable dense sequence $(x_j)$ in $C$ (the ambient space has a countable base, which restricts to $C$). Put $C_n=\co\{x_1,\ldots,x_n\}$. The simplex $P=\{\la\in\R^n:\la_i\ge0,\ \sum\la_i=1\}$ is closed by passage to the limit and bounded since $|\la|\le\sqrt n\max|\la_i|\le\sqrt n$. Its continuous image under $\la\mapsto\sum\la_ix_i$ is $C_n$, hence compact. The increasing union is dense in $C$ since it contains every $x_j$ (take the $j$th unit vector).
+Strict separation from $\{0\}$ gives $g_n>0$ on $C_n$. Normalize $f_n=g_n/\|g_n\|$. Compactness of the dual unit sphere gives $f_{n_k}\to f$ with $\|f\|=1$. For fixed $m$, $f_{n_k}\ge0$ on $C_m$ once $n_k\ge m$. First pass to the limit in $k$, then approximate any $x\in C$ from the union. Thus $f(x)\ge0$.
+\topic{Finite-dimensional facts}
+Closed bounded sets are compact, linear maps into normed spaces are bounded, all norms are equivalent, the space is complete and all subspaces are closed. For a basis $(e_1,\ldots,e_n)$ the countable rational span is dense since $\|\sum(\la_i-q_i)e_i\|\le\sum|\la_i-q_i|\,\|e_i\|$.
+\aside{Riesz's lemma gives, for any proper closed subspace $M$ of a normed space $X$ and $\eps>0$, a unit vector $x$ with $d(x,M)\ge1-\eps$. Riesz's compactness criterion says that $X$ is finite-dimensional exactly when its closed unit ball is compact.}
+Finally $C=A-B$ is convex and misses $0$. Thus $f(a)\ge f(b)$ for all $a,b$ and $\{f=\inf_A f\}$ separates $A$ and $B$.\end{pf}
+\begin{ubox}{Exercise 1.10 \quad Prescribed values on a family}{rust}
+\pdfbookmark[2]{Exercise 1.10}{ex-1.10}%
+Given $(x_i)_{i\in I}\subset E$ and real $(\al_i)$, show that $f(x_i)=\al_i$ is solvable in $E^*$ iff some $M\ge0$ satisfies
+\[\left|\sum_{i\in J}\be_i\al_i\right|\le M\norm{\sum_{i\in J}\be_ix_i}\]
+for all finite $J\subset I$ and all real coefficients.
+\end{ubox}
+\begin{pf}[Solution] Necessity follows by applying $f$ to the sum with $M=\|f\|$. Conversely on $Y=\operatorname{span}\{x_i\}$ define $g(\sum\be_ix_i)=\sum\be_i\al_i$. Apply the inequality to the difference of two representations to see that this is well defined. It is linear and $\|g\|_{Y^*}\le M$. Hahn--Banach extends it with the same norm. Taking $J=\{i\}$ and $\be_i=1$ gives $f(x_i)=g(x_i)=\al_i$.\end{pf}
+\begin{ubox}{Exercise 1.11 \quad Interpolation with a norm bound}{rust}
+\pdfbookmark[2]{Exercise 1.11}{ex-1.11}%
+Given $f_1,\ldots,f_n\in E^*$, $M>0$ and $\al\in\R^n$, prove that for every $\eps>0$ one can solve $f_i(x_\eps)=\al_i$ with $\|x_\eps\|\le M+\eps$ iff
+\[|\textstyle\sum\be_i\al_i|\le M\|\textstyle\sum\be_i f_i\|\qquad(\be\in\R^n).\]
+\end{ubox}
+\begin{pf}[Solution] Evaluate $\sum\be_i f_i$ on $x_\eps$, bound by $(M+\eps)\|\sum\be_i f_i\|$ and let $\eps\downarrow0$.
+Conversely assume first that the $f_i$ are independent. Put $\vp(x)=(f_1(x),\ldots,f_n(x))$, $C=\{\|x\|\le M+\eps\}$. If $\al\notin\vp(C)$, Exercise 1.9 gives $\be\ne0$ with $\be\cdot\vp(x)\le\be\cdot\al$ on $C$. Thus with $g=\sum\be_i f_i$,
+\[(M+\eps)\|g\|=\sup_{x\in C}g(x)\le\be\cdot\al\le M\|g\|.\]
+The equality follows by scaling the symmetric unit ball in the definition of the dual norm. No attainment is needed. This forces $g=0$, contradicting independence.
+In general take a maximal independent subfamily $f_{k_1},\ldots,f_{k_m}$ and solve for it. If $f_i=\sum c_j f_{k_j}$ is omitted, use coefficients $c_j$ on $k_j$, $-1$ on $i$ and zero elsewhere. Then
+\[\left|\sum c_j\al_{k_j}-\al_i\right|\le M\norm{\sum c_j f_{k_j}-f_i}=0,\quad f_i(x_\eps)=\sum c_j\al_{k_j}=\al_i.\]
+For an empty subfamily take $x_\eps=0$.\end{pf}
+\begin{ubox}{Exercise 1.12 \quad Algebraic compatibility}{rust}
+\pdfbookmark[2]{Exercise 1.12}{ex-1.12}%
+For linear forms on a vector space, prove that $f_i(x)=\al_i$ for $1\le i\le n$ is solvable iff $\sum\be_i f_i=0$ implies $\sum\be_i\al_i=0$.
+\end{ubox}
+\begin{pf}[Solution] Evaluate the relation at a solution. Conversely, for independent forms $T(x)=(f_i(x))$ maps onto $\R^n$ since a proper image has a nonzero orthogonal vector, giving a dependence. The solutions form $x_0+\ker T$. For a maximal independent subfamily solve first $f_{k_i}(x)=\al_{k_i}$. For each omitted $f_j=\sum c_{ji}f_{k_i}$, the hypothesis with coefficients $c_{ji}$ and $-1$ gives $\al_j=\sum c_{ji}\al_{k_i}=f_j(x)$.
+\topic{Another method}
+If $\al\notin\operatorname{Im}T$, separate it from this closed subspace by Corollary 1.8. Explicitly take $\be$ to be the component of $\al$ orthogonal to the image. Then $\phi(y)=\be\cdot y$ vanishes on the image but $\phi(\al)=|\be|^2\ne0$. Thus $\sum\be_i f_i=0$ and $\sum\be_i\al_i\ne0$, a contradiction.\end{pf}
+\begin{ubox}{Exercise 1.13 \quad The positive orthant}{rust}
+\pdfbookmark[2]{Exercise 1.13}{ex-1.13}%
+Let $P=\{x\in\R^n:x_i\ge0\}$ and $M$ be a subspace with $M\cap P=\{0\}$. Find a hyperplane $H$ containing $M$ with $H\cap P=\{0\}$.
+\end{ubox}
+\begin{pf}[Solution] Suppose $M^\perp\cap\Int P=\emptyset$. Separate the two convex sets by a nonzero linear form $\phi$, bounded above on $M^\perp$ and hence zero there (use both signs and scaling). Then $\phi(x)\ge0$ if all $x_i>0$. Write $\phi(x)=a\cdot x$. Taking $x_j=1$, $x_i=\eps$ otherwise, gives $a_j+\eps\sum_{i\ne j}a_i\ge0$. Letting $\eps\downarrow0$ gives $a\in P$. But $a\in(M^\perp)^\perp=M$, so $a=0$, a contradiction.
+Choose $y\in M^\perp\cap\Int P$ and let $H=\{x:y\cdot x=0\}$. Then $M\subset H$ and $\sum y_ix_i=0$ for $x_i\ge0$, $y_i>0$ forces $x=0$.\end{pf}
+\aside{Riesz representation identifies each bounded linear functional on a real Hilbert space with $x\mapsto\langle x,y\rangle$ for a unique $y$. In $\R^n$, compare $M\oplus M^\perp$ with $(M^\perp)^\perp\oplus M^\perp$ by uniqueness of the orthogonal component. In a Hilbert space the double orthogonal of a subspace is $\cl M$.}
+
+
+\begin{ubox}{Exercise 1.14 \quad A nonclosed sum}{rust}
+\pdfbookmark[2]{Exercise 1.14}{ex-1.14}%
+In $E=\ell^1$ let $X=\{x:x_{2n}=0\}$, $Y=\{y:y_{2n}=2^{-n}y_{2n-1}\}$, where the conditions hold for every $n\ge1$. Study $X+Y$. For $c=(0,2^{-1},0,2^{-2},\ldots)$ can a closed hyperplane separate $Z=X-c$ and $Y$?
+\end{ubox}
+\begin{pf}[Solution] The triangle inequality gives $\|\al x+\be y\|_1\le|\al|\|x\|_1+|\be|\|y\|_1$. Each coordinate relation is preserved under linear combinations, e.g.
+\[(\al y+\be y')_{2n}=2^{-n}(\al y_{2n-1}+\be y'_{2n-1}).\]
+Norm convergence implies coordinatewise convergence since $|x_j^k-x_j|\le\|x^k-x\|_1$. Passing to the limit in the relations proves that both subspaces are closed.
+For $z\in E$ truncate after $2N$ terms. For $n\le N$ put
+\[y_{2n}=z_{2n},\quad y_{2n-1}=2^nz_{2n},\quad x_{2n}=0,\quad x_{2n-1}=z_{2n-1}-2^nz_{2n}.\]
+Set the tails equal to zero. Then $x\in X$, $y\in Y$ and $\|z-x-y\|_1=\sum_{j>2N}|z_j|\to0$. Thus $\cl{X+Y}=E$. But $c=x+y$ would force $y_{2n-1}=1$, $x_{2n-1}=-1$ for every $n$, impossible in $\ell^1$. Thus $c\notin X+Y$, so $Z\cap Y=\emptyset$ since otherwise $c=x-y$.
+If $f(y)\le\al\le f(x-c)$ for all $x,y$, scaling in either direction gives $f|_Y=f|_X=0$. Continuity gives $f=0$ on $E$, ruling out a separating hyperplane.\end{pf}
+\begin{ubox}{Exercise 1.15 \quad Polars}{rust}
+\pdfbookmark[2]{Exercise 1.15}{ex-1.15}%
+For a convex set $C\ni0$ put $C^*=\{f\in E^*:f(x)\le1\;\forall x\in C\}$ and $C^{**}=\{x\in E:f(x)\le1\;\forall f\in C^*\}$. Compute $C^{**}$ and identify $C^*$ for linear $C$.
+\end{ubox}
+\begin{pf}[Solution] The intersection of these closed half-spaces contains $\cl C$. For $x_0\notin\cl C$ strictly separate $f_0(x)<\al<f_0(x_0)$ for $x\in\cl C$. Since $0\in C$, $\al>0$, so $f_0/\al\in C^*$ excludes $x_0$. Thus $C^{**}=\cl C$. For a subspace, $\pm\la f(x)\le1$ for all $\la>0$ forces $f(x)=0$. Conversely every such $f$ belongs to $C^*$, so $C^*=C^\perp$.\end{pf}
+\begin{ubox}{Exercise 1.16 \quad Double annihilator in the dual}{rust}
+\pdfbookmark[2]{Exercise 1.16}{ex-1.16}%
+Take $E=\ell^1$, $E^*=\ell^\infty$ and $N=c_0$. Compute $N^{\perp\perp}$ using the pairing with $E$.
+\end{ubox}
+\begin{pf}[Solution] $N$ is closed since uniform limits preserve convergence to zero. Testing $x\in N^\perp$ on $e_k\in c_0$ gives $x_k=0$ for every $k$. Thus $N^\perp=\{0\}$, $N^{\perp\perp}=\ell^\infty\ne N$ as seen from $(1,1,\ldots)$.\end{pf}
+\begin{ubox}{Exercise 1.17 \quad Distance from a hyperplane}{rust}
+\pdfbookmark[2]{Exercise 1.17}{ex-1.17}%
+For $0\ne f\in E^*$ put $M=\ker f$. Find $M^\perp$, $d(x,M)$ and an example where the distance is not attained.
+\end{ubox}
+\begin{pf}[Solution] Choose $x_1$ with $f(x_1)=1$ by rescaling. Write $x=x_0+f(x)x_1$, $x_0\in M$. Then $\phi\in M^\perp$ gives $\phi(x)=\phi(x_1)f(x)$, and clearly $\R f\subset M^\perp$.
+For $y\in M$, $|f(x)|=|f(x-y)|\le\|f\|\|x-y\|$. Choose unit $z_n$ with $f(z_n)\to\|f\|$ and $f(z_n)>0$. Then
+\[y_n=x-\frac{f(x)}{f(z_n)}z_n\in M,\quad d(x,M)\le\|x-y_n\|\to\frac{|f(x)|}{\|f\|},\]
+giving equality. In Exercise 1.3, $E=\{u\in C[0,1]:u(0)=0\}$, $f(u)=\int_0^1u$ and $\|f\|=1$. If $u\notin M$ had a nearest $v\in M$, $(u-v)/\|u-v\|_\infty$ would attain the norm of $f$ in absolute value, impossible by continuity at zero.\end{pf}
+\begin{ubox}{Exercise 1.26 \quad Strict convexity}{rust}
+\pdfbookmark[2]{Exercise 1.26}{ex-1.26}%
+A norm is strictly convex if distinct unit vectors satisfy $\|tx+(1-t)y\|<1$ for $0<t<1$. Show that this is equivalent to strict convexity of $\vp(x)=\|x\|^2$, and likewise for any power $p>1$.
+\end{ubox}
+\aside{For a function with values in $(-\infty,+\infty]$ the strict Jensen inequality is required for distinct points of its effective domain.}
+\begin{pf}[Solution] Strict convexity of the power gives the unit sphere condition immediately. Conversely let $a=\|x\|$, $b=\|y\|$, $x\ne y$. For $a\ne b$,
+\[\|tx+(1-t)y\|^p\le(ta+(1-t)b)^p<ta^p+(1-t)b^p\]
+by strict convexity on $[0,\infty)$. If $a=b>0$ apply the norm condition to $x/a,y/a$ and multiply its $p$th power by $a^p$.\end{pf}
+
+
+\chapter{Uniform Boundedness and the Closed Graph Theorem}
+\section{The Baire category theorem}
+\begin{ubox}{Theorem 2.1 \quad Baire}{blueink}
+In a complete metric space $X$, a countable union of closed sets $X_n$ with empty interiors has empty interior. In particular, if $X\ne\emptyset$ is covered by closed $X_n$, some $X_n$ has nonempty interior.
+\end{ubox}
+\begin{pf} Each $O_n=X\setminus X_n$ is open dense, since an open set disjoint from it is contained in $X_n$. To show $G=\bigcap O_n$ dense take a nonempty open $W$ and a ball $B_0=B(x_0,r_0)$ with $\cl B_0\subset W$. Choose $x_{n+1}\in B_n\cap O_{n+1}$ and $0<r_{n+1}<r_n/2$ with $\cl B_{n+1}\subset B_n\cap O_{n+1}$.
+\pic{\draw[fill=blueink!7](0,0)circle(1.45) (-.85,.45)node{$B_0$};
+\draw[pine,fill=pine!16,fill opacity=.5](1.6,0)circle(1.5);\node at(2.35,.4){$O_1$};
+\draw[rust,fill=white](.8,0)circle(.47);\node at(.8,0){$B_1$};}{The next closed ball fits inside the open intersection.}
+For $m>n$, $d(x_m,x_n)\le\sum_{j=n}^{m-1}r_j\le 2^{1-n}(1-2^{-(m-n)})r_0$. Completeness gives a limit $\ell$ in every $\cl B_n$, hence in $W\cap G$. Thus $\Int(G^c)=(\cl G)^c=\emptyset$.\end{pf}
+\section{The uniform boundedness principle}
+Write $\LL(E;F)$ for the continuous linear maps with $\|T\|=\sup_{\|x\|\le1}\|Tx\|$ and $\LL(E)=\LL(E;E)$.
+\begin{ubox}{Theorem 2.2 \quad Banach--Steinhaus}{blueink}
+Let $E,F$ be Banach spaces and $T_i\in\LL(E;F)$ for $i$ in an arbitrary set $I$. If $\sup_i\|T_ix\|<\infty$ for each $x$, then $\sup_i\|T_i\|<\infty$.
+\end{ubox}
+\begin{pf} The closed sets $X_n=\bigcap_i\{x:\|T_ix\|\le n\}$ cover $E$. By Baire some $X_{n_0}$ contains $B(x_0,r)$. For $\|z\|<1$,
+\[r\|T_iz\|\le\|T_i(x_0+rz)\|+\|T_ix_0\|\le2n_0.\]
+Taking the supremum gives the common bound $2n_0/r$.\end{pf}
+\begin{ubox}{Corollary 2.3}{pine}
+If $T_nx\to Tx$ for every $x$, then $\sup_n\|T_n\|<\infty$, $T\in\LL(E;F)$ and $\|T\|\le\liminf\|T_n\|$.
+\end{ubox}
+\begin{pf} Convergent sequences are bounded, so apply Theorem 2.2. Pass to the limit in linear combinations and take the lower limit in $\|T_nx\|\le\|T_n\|\|x\|$ before taking the supremum over unit vectors.\end{pf}
+\aside{Ordinary continuous functions need not have a continuous pointwise limit. For these linear maps pointwise convergence still need not imply operator norm convergence.}
+\begin{ubox}{Corollary 2.4}{pine}
+If $G$ is Banach and $f(B)$ is bounded for every $f\in G^*$, then $B\subset G$ is bounded.
+\end{ubox}
+\begin{pf} Take $E=G^*$, $F=\R$, $I=B$ and $T_b(f)=f(b)$. Corollary 1.4 gives $\|T_b\|=\sup_{\|f\|\le1}|f(b)|=\|b\|$. Apply Theorem 2.2.\end{pf}
+\begin{ubox}{Corollary 2.5}{pine}
+If $B^*\subset G^*$ and $\{\pr f x:f\in B^*\}$ is bounded for each $x\in G$, then $B^*$ is bounded.
+\end{ubox}
+\begin{pf} Apply Theorem 2.2 with $E=G$, $F=\R$ and $I=B^*$.\end{pf}
+
+
+\section{The open mapping and closed graph theorems}
+\begin{ubox}{Theorem 2.6 \quad Open mapping theorem}{blueink}
+For Banach spaces $E,F$ and a surjection $T\in\LL(E;F)$ there is $c>0$ with
+\[T(B_E(0,1))\supset B_F(0,c).\tag{7}\]
+\end{ubox}
+\rem If $U$ is open and $y_0=Tx_0\in T(U)$ with $x_0\in U$, choose $B(x_0,r)\subset U$. Then $B(y_0,rc)\subset y_0+T(B(0,r))\subset T(U)$, so $T(U)$ is open.
+\pic{\draw(-2,-1.25)rectangle(2,1.25) (4,-1.25)rectangle(8,1.25);
+\draw(0,0)circle(.76);\node at(0,0){$B_E(0,1)$};
+\draw[pine](6,0)ellipse(1.47 and 1);\draw[rust](6,0)circle(.67);
+\node at(6,0){$B_F(0,c)$};\draw[->](.84,0)--node[above]{$T$}(4.46,0);
+\node at(1.6,-.9){$E$};\node at(7.6,-.9){$F$};}{The image of the unit ball contains a ball about zero.}
+\begin{ubox}{Corollary 2.7 \quad Banach inverse operator theorem}{pine}
+If $T$ is also injective then $T^{-1}\in\LL(F;E)$.
+\end{ubox}
+\begin{pf} Each $y$ with $\|y\|<c$ has a preimage of norm less than one. Uniqueness gives $\|Tx\|<c\Rightarrow\|x\|<1$. Set $\wh x=cx/(\|Tx\|+\eps)$. Then
+\[\|T\wh x\|=\frac{c\|Tx\|}{\|Tx\|+\eps}<c,\quad \frac{c\|x\|}{\|Tx\|+\eps}<1.\]
+Let $\eps\downarrow0$ to obtain $\|x\|\le c^{-1}\|Tx\|$.\end{pf}
+\begin{ubox}{Corollary 2.8}{pine}
+If $E$ is complete for both norms and $\|x\|_2\le C\|x\|_1$, the norms are equivalent.
+\end{ubox}
+\begin{pf} Apply Corollary 2.7 to the identity from $(E,\|\cdot\|_1)$ onto $(E,\|\cdot\|_2)$ to get $\|x\|_1\le c^{-1}\|x\|_2$.\end{pf}
+\topic{Proof of Theorem 2.6}
+\begin{pf} \textbf{1.}\enspace  Let $K=\cl{T(B(0,1))}$. Surjectivity gives $F=\bigcup_{n\ge1}nK$. By Baire some $nK$ has interior, hence $B(y_0,4c)\subset K$ for some $c>0$. By symmetry $-y_0\in K$. Thus $B(0,4c)\subset K+K=2K$ by convexity, giving
+\[K\supset B(0,2c).\tag{8}\]
+\step{2} For $\|y\|<c$, scaling (8) gives $y\in\cl{T(B(0,1/2))}$. Hence for each $\eps>0$ there is $z$ with $\|z\|<1/2$ and $\|y-Tz\|<\eps$. Choose $\eps=c/2$. Apply the scaled inclusion to $y-Tz_1$ with error $c/4$, obtaining $\|z_2\|<1/4$ and $\|y-T(z_1+z_2)\|<c/4$. Inductively
+\[\|z_n\|<2^{-n},\qquad x_n=\sum_{j=1}^nz_j,\qquad \|y-Tx_n\|<c2^{-n}.\]
+For $m>n$, $\|x_m-x_n\|\le\sum_{j=n+1}^m2^{-j}=2^{-n}(1-2^{n-m})$. Completeness gives $x_n\to x$. Although $\|x_n\|<1-2^{-n}$ gives only $\|x\|\le1$ by passage to the limit, retaining the first strict bound gives $\|x\|\le\|z_1\|+\sum_{j\ge2}2^{-j}<1$. Continuity gives $Tx=y$.\end{pf}
+\begin{ubox}{Theorem 2.9 \quad Closed graph theorem}{blueink}
+A linear map $T:E\to F$ between Banach spaces with closed graph $G(T)\subset E\times F$ is continuous.
+\end{ubox}
+\begin{pf} Put $\|x\|_1=\|x\|_E+\|Tx\|_F$ (graph norm), $\|x\|_2=\|x\|_E$. A Cauchy sequence for the first norm gives Cauchy sequences $x_n$ in $E$ and $Tx_n$ in $F$. Write their limits as $x,y$. Closedness means precisely that $(x_n,Tx_n)\to(x,y)$ implies $y=Tx$. Thus $\|x_n-x\|_1\to0$, proving completeness. Since $\|x\|_2\le\|x\|_1$, Corollary 2.8 gives $\|Tx\|_F\le\|x\|_1\le C\|x\|_E$.\end{pf}
+\aside{The converse holds for every continuous map, even without linearity.}
+\section{Complementary subspaces and one-sided inverses}
+\begin{ubox}{Theorem 2.10}{blueink}
+If $G,L$ are closed subspaces of a Banach space $E$ and $G+L$ is closed, each $z\in G+L$ has a decomposition $z=x+y$, $x\in G$, $y\in L$, $\|x\|,\|y\|\le C\|z\|$ with $C$ independent of $z$.
+\end{ubox}
+\begin{pf} Give $G\times L$ the norm $\|x\|+\|y\|$ and $G+L$ the induced norm. Addition is continuous linear onto, so every $\|\wh z\|<c$ has a decomposition with sum of norms $<1$. For $z\ne0$ take $\wh z=cz/(\|z\|+\eps)$ and scale the two components back. Then $\|x\|+\|y\|<(\|z\|+\eps)/c$. Taking $\eps=\|z\|$ suffices. The infimum is at most $\|z\|/c$ by letting $\eps\downarrow0$. For zero take both components zero.\end{pf}
+\begin{ubox}{Corollary 2.11}{pine}
+Under the same hypotheses, $\dist(x,G\cap L)\le C'(\dist(x,G)+\dist(x,L))$ for every $x\in E$.
+\end{ubox}
+\begin{pf} Choose $a\in G,b\in L$ within $\eps$ of realizing the distances. Write $a-b=a'+b'$ as in Theorem 2.10. Then $a-a'=b+b'\in G\cap L$, hence
+\eqn{\dist(x,G\cap L)&\le\|x-a\|+\|a'\|\le\|x-a\|+C(\|x-a\|+\|x-b\|)\\
+&\le(1+C)\dist(x,G)+C\dist(x,L)+(1+2C)\eps.}
+Let $\eps\downarrow0$.\end{pf}
+\aside{The converse holds too (Exercise 2.46). When using open mapping, check completeness for the actual norms, continuity, linearity and surjectivity. Injectivity upgrades the existence of a small preimage to the bound on every preimage in Corollary 2.7.}
+\begin{ubox}{Definition \quad Topological complement}{pine}
+A complement of a closed subspace $G$ is a closed subspace $L$ with $G\cap L=\{0\}$ and $G+L=E$. Write $E=G\oplus L$.
+\end{ubox}
+Every $z=x+y$ has unique components. The projections $z\mapsto x,y$ are linear and continuous by Theorem 2.10.
+\begin{ubox}{Definition \quad One-sided inverses}{pine}
+For $T\in\LL(E;F)$, $S\in\LL(F;E)$ is a right inverse if $TS=I_F$ and a left inverse if $ST=I_E$.
+\end{ubox}
+\begin{ubox}{Theorem 2.12}{blueink}
+A surjection $T\in\LL(E;F)$ has a right inverse iff $N(T)=T^{-1}(0)$ admits a complement.
+\end{ubox}
+\begin{pf} If $TS=I_F$, then $x=Sy\in N(T)$ implies $y=TSy=Tx=0$. In $x=a+Sc$ with $Ta=0$ we must have $c=Tx$. Indeed
+\[x=(x-STx)+STx,\qquad T(x-STx)=Tx-(TS)Tx=0.\]
+Also $S(F)=\ker(I_E-ST)$ is closed since $ST$ fixes every $Sy$.
+Conversely let $P$ project onto a complement $L$ along $N(T)$. For $Tx=f$ set $Sf=Px$. Another solution differs by an element of $N(T)$, so $Sf$ is well defined and linear. Since $x-Px\in N(T)$, $TSf=f$. By open mapping choose for $f\ne0$ a solution with $\|x\|\le 2\|f\|/c$. Thus $\|Sf\|\le 2\|P\|\|f\|/c$.\end{pf}
+\begin{ubox}{Theorem 2.13}{blueink}
+An injection $T\in\LL(E;F)$ has a left inverse iff $R(T)=T(E)$ is closed and complemented in $F$.
+\end{ubox}
+\begin{pf} If $ST=I_E$ and $y_n=Tx_n\to y$, then $x_n=Sy_n\to Sy$ and $y=TSy\in R(T)$. For any $f\in F$,
+\[f=T(Sf)+(f-TSf),\quad S(f-TSf)=Sf-(ST)Sf=0.\]
+If $x=Ty\in N(S)$ then $y=STy=0$. Thus $F=R(T)\oplus N(S)$.
+Conversely project by $P$ onto $R(T)$ and take the unique $x=Sf$ satisfying $Tx=Pf$. Then $ST=I_E$. Since $R(T)$ is Banach, Corollary 2.7 gives $S=T^{-1}P$ with $\|Sf\|\le\|T^{-1}\|\|P\|\|f\|$.\end{pf}
+\aside{A closed subspace $M$ of a Banach space is the range of a bounded projection exactly when it has a closed complement (take the kernel). In a Hilbert space $H=M\oplus M^\perp$. Write $x=y+z$, $Px=y$. Then $\|y\|^2=(x,y)\le\|x\|\|y\|$, hence $\|P\|\le1$. For $0\ne y\in M$, $\|Py\|/\|y\|=1$, proving equality when $M\ne\{0\}$.}
+
+
+\section{Orthogonality revisited}
+\begin{ubox}{Proposition 2.14}{sea}
+For closed subspaces $G,L\subset E$,
+\[G\cap L=(G^\perp+L^\perp)^\perp,\qquad G^\perp\cap L^\perp=(G+L)^\perp.\]
+\end{ubox}
+\begin{pf} A point of the intersection annihilates each sum of annihilators. Conversely $G^\perp$ lies in that sum, so its preannihilator contains the preannihilator of the sum and equals $G$ by closedness. Repeat for $L$. For the second identity a functional vanishing on both spaces vanishes on their sum, and conversely test $g+0$ and $0+l$.\end{pf}
+\begin{ubox}{Corollary 2.15}{pine}
+$(G\cap L)^\perp\supset\cl{G^\perp+L^\perp}$ and $(G^\perp\cap L^\perp)^\perp=\cl{G+L}$.
+\end{ubox}
+\begin{pf} Take annihilators in Proposition 2.14 and use Proposition 1.9. The double annihilator of a subspace of the dual need only contain its norm closure.\end{pf}
+\begin{ubox}{Theorem 2.16}{blueink}
+In a Banach space the following are equivalent for closed subspaces $G,L$.
+\step{a} $G+L$ is closed.\step{b} $G^\perp+L^\perp$ is norm closed in $E^*$.
+\step{c} $G+L=(G^\perp\cap L^\perp)^\perp$.\step{d} $G^\perp+L^\perp=(G\cap L)^\perp$.
+\end{ubox}
+\begin{pf} Corollary 2.15 gives (a)$\iff$(c), and (d) implies (b).
+\step{(a) implies (d)} Given $f\in(G\cap L)^\perp$, put $\vp(a+b)=f(a)$ on $G+L$. Two choices of $a$ differ by a vector of $G\cap L$, hence $\vp$ is well defined and linear. Theorem 2.10 allows $\|a\|\le C\|a+b\|$, giving $|\vp(x)|\le C\|f\|\|x\|$. Extend by Hahn--Banach to $\wt\vp$. Using $g=g+0$ and $l=0+l$ gives $\wt\vp(g)=f(g)$ and $\wt\vp(l)=0$, so $f=(f-\wt\vp)+\wt\vp$ is the required sum.
+\step{(b) implies (a)} Corollary 2.11 in $E^*$ gives
+\[d(f,G^\perp\cap L^\perp)\le C[d(f,G^\perp)+d(f,L^\perp)].\]
+Write $B_M$ for the closed unit ball of a closed subspace $M$. To see that $d(f,M^\perp)=\sup_{x\in B_M}f(x)$, take $\vp=I_{B_E}-f$ and $\psi=I_M$, where $I_K$ is zero on $K$ and $+\infty$ elsewhere. The first is continuous at $0\in M$. For $h\in E^*$,
+\[\vp^*(-h)=\sup_{\|x\|\le1}(f-h)(x)=\|f-h\|,\quad \psi^*(h)=\sup_M h=I_{M^\perp}(h).\]
+The Fenchel--Rockafellar theorem gives
+\[-\sup_{B_M}f=\inf_E(\vp+\psi)=\sup_h[-\vp^*(-h)-\psi^*(h)]=-\inf_{h\in M^\perp}\|f-h\|.\]
+Apply this for $G,L$ and $Y=\cl{G+L}$, using $Y^\perp=G^\perp\cap L^\perp$. Thus
+\[\sup_{B_Y}f\le C(\sup_{B_G}f+\sup_{B_L}f),\qquad C^{-1}B_Y\subset\cl{B_G+B_L}.\]
+Indeed a point $x_0$ of the smaller ball outside the closure could be strictly separated, giving $\sup_{B_G}f+\sup_{B_L}f\le\al<f(x_0)$, impossible.
+Give $X=G\times L$ the maximum norm. Addition $T:X\to Y$ satisfies $\cl{T(B_X)}\supset C^{-1}B_Y$. Step 2 of Theorem 2.6 gives every $\|y\|<1/(2C)$ in $T(B_X)$. Hence $G+L=Y$ by scaling.\end{pf}
+\section{Unbounded linear operators and the adjoint}
+\begin{ubox}{Definition \quad Domain, graph, range and kernel}{pine}
+For Banach spaces $E,F$ an unbounded linear operator $A:D(A)\subset E\to F$ is a linear map on a linear subspace, without a boundedness assumption. Write
+\[G(A)=\{(u,Au):u\in D(A)\},\quad R(A)=A(D(A)),\quad N(A)=\{u\in D(A):Au=0\}.\]
+It is closed if $G(A)$ is closed in $E\times F$, densely defined if $\cl{D(A)}=E$. For bounded operators on $E$ the norm is $\sup_{u\ne0}\|Au\|/\|u\|$.
+\end{ubox}
+\aside{To check closedness take $u_n\in D(A)$ with $u_n\to u$ and $Au_n\to f$. Check both $u\in D(A)$ and $Au=f$. Testing only $u=0$ does not suffice. For closed $A$, $N(A)$ is closed, but $R(A)$ need not be. Many operators in applications are closed and densely defined.}
+\begin{ubox}{Definition \quad Adjoint of a densely defined operator}{pine}
+Set $D(A^*)=\{v\in F^*:\exists C,\ |\pr v{Au}|\le C\|u\|\ \forall u\in D(A)\}$. Define $A^*:D(A^*)\subset F^*\to E^*$ by
+\[\pr{A^*v}u=\pr v{Au}\qquad (u\in D(A),\ v\in D(A^*)).\]
+\end{ubox}
+Indeed $\la v+w$ satisfies the bound with $|\la|C_v+C_w$ by the triangle inequality. Extend $g(u)=\pr v{Au}$ by Hahn--Banach to $f\in E^*$ with $|f(u)|\le C\|u\|$. Density gives uniqueness, hence $A^*v=f$ is well defined and linear.
+\rem For $A\in\LL(E;F)$, $|\pr v{Au}|\le\|v\|\|A\|\|u\|$, so $D(A^*)=F^*$ and $\|A^*\|\le\|A\|$. Conversely $|\pr v{Au}|\le\|A^*\|\|v\|\|u\|$. Taking suprema first over $v$ and then $u$ gives equality.
+\begin{ubox}{Proposition 2.17}{sea}
+$A^*$ is closed for every densely defined $A$.
+\end{ubox}
+\begin{pf} If $v_n\to v$ in $F^*$ and $A^*v_n\to f$ in $E^*$, pass to the limit in $\pr{v_n}{Au}=\pr{A^*v_n}u$. Thus $|\pr v{Au}|=|\pr f u|\le\|f\|\|u\|$, giving $v\in D(A^*)$ and $A^*v=f$.\end{pf}
+\topic{Orthogonality of graphs}
+For the isomorphism $I(v,f)=(-f,v)$ from $F^*\times E^*$ to $E^*\times F^*$,
+\[(v,f)\in G(A^*)\iff -f(u)+v(Au)=0\ \forall u\in D(A)\iff I(v,f)\in G(A)^\perp.\]
+\aside{The product pairing is the sum of the two pairings. In Hilbert spaces $U,W$ use $((u_1,w_1),(u_2,w_2))=(u_1,u_2)+(w_1,w_2)$, so $G_A^\perp$ consists of pairs orthogonal to every $(u,Au)$.}
+\begin{ubox}{Corollary 2.18}{pine}
+For closed densely defined $A$,
+\eqn{N(A)&=R(A^*)^\perp,&N(A^*)&=R(A)^\perp,\\
+N(A)^\perp&\supset\cl{R(A^*)},&N(A^*)^\perp&=\cl{R(A)}.}
+\end{ubox}
+\begin{pf} In $X=E\times F$ put $G=G(A)$, $L=E\times\{0\}$. In $X$ and its dual we have
+\begin{align}
+G\cap L&=N(A)\times\{0\},\tag{26}\\
+G+L&=E\times R(A),\tag{27}\\
+G^\perp\cap L^\perp&=\{0\}\times N(A^*),\tag{28}\\
+G^\perp+L^\perp&=R(A^*)\times F^*.\tag{29}
+\end{align}
+Indeed $(x,y)$ is in the intersection iff $x\in D(A)$ and $y=Ax=0$. Sums have form $(a+b,Aa)$ and conversely $(x,Aa)=(a,Aa)+(x-a,0)$.
+A pair $(p,v)$ annihilates $L$ iff $p(b)=0$ for all $b$, and then annihilates $G$ iff $v(Aa)=0$ for all $a$, exactly $A^*v=0$. Finally every dual sum is $(-A^*v,v+w)$ with $v\in D(A^*)$, $w\in F^*$. Put $k=-v$ and choose $w$ to give any second component. This proves (29).
+Taking preannihilators in (29) yields $R(A^*)^\perp\times\{0\}=G\cap L$ by Proposition 2.14. Taking annihilators in (27) gives $\{0\}\times R(A)^\perp=G^\perp\cap L^\perp$. The last two assertions follow by Proposition 1.9.\end{pf}
+\section{Closed range and surjectivity}
+\begin{ubox}{Theorem 2.19 \quad Closed range theorem}{blueink}
+For closed densely defined $A$, the following are equivalent. 
+\step{i} $R(A)$ is closed. \step{ii} $R(A^*)$ is closed.
+\step{iii} $R(A)=N(A^*)^\perp$. \step{iv} $R(A^*)=N(A)^\perp$.
+\end{ubox}
+\begin{pf} By (27) and (29), closedness of either range is equivalent to closedness of its product with the full other factor. Thus (i),(ii) assert closedness of $G+L,G^\perp+L^\perp$. By (27),(28) and (26),(29), (iii),(iv) are exactly (c),(d) of Theorem 2.16.\end{pf}
+\begin{ubox}{Theorem 2.20}{blueink}
+For such $A$ the following are equivalent.
+\step{a} $R(A)=F$.
+\step{b} $\|v\|\le C\|A^*v\|$ for all $v\in D(A^*)$.
+\step{c} $N(A^*)=\{0\}$ and $R(A^*)$ is closed.
+\end{ubox}
+\aside{The implication (b) to (a) is useful. Assuming $A^*v=f$, estimate $\|v\|\le C\|f\|$ without first proving existence for that equation. This is the method of a priori estimates.}
+\begin{pf} Given (a), let $B^*=\{v\in D(A^*):\|A^*v\|\le1\}$. For any $f_0=Au_0\in F$, $|v(f_0)|=|\pr{A^*v}{u_0}|\le\|u_0\|$. Corollary 2.5 gives a uniform norm bound $C$ on $B^*$. Apply it to $v/\|A^*v\|$ for nonzero denominator. If $A^*v=0$, all multiples belong to $B^*$, hence $v=0$.
+Under (b), if $A^*v_n\to f$, applying the estimate to $v_n-v_m$ gives a Cauchy sequence, hence $v_n\to v$. Proposition 2.17 yields $A^*v=f$. The estimate also gives injectivity. Finally (c) and Theorem 2.19 imply $R(A)=N(A^*)^\perp=F$.\end{pf}
+\begin{ubox}{Theorem 2.21}{blueink}
+For such $A$, $R(A^*)=E^*$ iff $\|u\|\le C\|Au\|$ for every $u\in D(A)$, equivalently $N(A)=\{0\}$ and $R(A)$ is closed.
+\end{ubox}
+\aside{If either space is finite dimensional both ranges are closed. Thus surjectivity of $A$ is equivalent to injectivity of $A^*$, and surjectivity of $A^*$ to injectivity of $A$. In general only the forward implications hold without a closed range hypothesis.}
+
+
+\section{Exercises}
+\begin{ubox}{Exercise 2.1 \quad Continuity of convex functions}{rust}
+\pdfbookmark[2]{Exercise 2.1}{ex-2.1}%
+Let $E$ be Banach, $\vp:E\to(-\oo,\oo]$ convex and lower semicontinuous, $x_0\in\Int D(\vp)$. Find $R>0$ and an upper bound $M$ on $\cl B(x_0,R)$. On $\cl B(x_0,r)$, $0<r<R$, prove the Lipschitz bound $2(M-\vp(x_0))/(R-r)$.
+\end{ubox}
+\aside{Lower semicontinuity means that every sublevel set $\{x:\vp(x)\le a\}$, $a\in\R$, is closed. Equivalently, for each sequence $x_n\to x$ one has $\vp(x)\le\liminf_n\vp(x_n)$.}
+\begin{pf}[Solution] Translate $x_0$ to $0$. Choose $X=\cl B(0,\rho)\sub D(\vp)$. This closed ball is a complete metric space. The sets $F_n=\{x\in X:\vp(x)\le n\}$ form a closed cover. By Baire some $F_{n_0}$ has relative interior. Since the open ball is dense in $X$, it contains a ball $B(x_1,\rho_1)\sub F_{n_0}$. For $\|x\|\le R=\rho_1/3$,
+\[
+ x=\tfrac12(x_1+2x)+\tfrac12(-x_1),\qquad \vp(x)\le\tfrac12(n_0+\vp(-x_1))=:M.
+\]
+For distinct $x_1,x_2\in\cl B(0,r)$ extend the ray from $x_1$ through $x_2$ to $z$ with $\|z\|=R$. Write $x_2=tx_1+(1-t)z$. Then
+\eqn{\vp(x_2)-\vp(x_1)&\le(1-t)(M-\vp(x_1)),\\
+\|x_2-x_1\|&=(1-t)\|z-x_1\|\ge(1-t)(R-r).}
+With $x_2=0$, $1-t=\|x_1\|/(R+\|x_1\|)\le1/2$. Thus $\vp(0)-\vp(x_1)\le(M-\vp(x_1))/2$, i.e. $\vp(x_1)\ge2\vp(0)-M$, also true for $x_1=0$. Substitute and interchange $x_1,x_2$ to obtain the stated bound.\end{pf}
+\pic{\draw (0,0) circle(1.7) (0,0) circle(1.15);\draw[->,rust](-.84,.4)--(1.6,.574);\foreach \x/\y/\n in {-.84/.4/x_1,.66/.507/x_2,1.6/.574/z,0/0/0}{\fill (\x,\y) circle(1.4pt) node[below]{$\n$};}\draw[dashed](0,0)--(0,-1.7) node[below]{$R$};\node at(-1.32,-.27){$r$};}{Extending a chord to control the difference quotient.}
+\begin{ubox}{Exercise 2.2 \quad Subadditivity}{rust}
+\pdfbookmark[2]{Exercise 2.2}{ex-2.2}%
+Let $p:E\to\R$ be subadditive on a vector space. Assume $\la\mapsto p(\la x)$ is continuous and $p(y_n)\to0$ implies $p(\la y_n)\to0$ for every fixed $\la$. If $p(x_n)\to0$ and $(\al_n)$ is bounded, show $p(0)=0$ and $p(\al_nx_n)\to0$. Deduce joint continuity along $p(x_n-x)\to0$, $\al_n\to\al$.
+\end{ubox}
+\begin{pf}[Solution] By subadditivity $p(0)\le2p(0)$ and $p(0)\le p(x_n)+p(-x_n)\to0$. Otherwise, for the second assertion, pass to a subsequence with $|p(\al_nx_n)|>3\eps$ and $\al_n\to\al$. The closed sets
+\[
+ F_n=\{\la\in\R:|p(\la x_k)|\le\eps\text{ for all }k\ge n\}
+\]
+cover $\R$. Some $F_n$ contains $(\la_0-\del,\la_0+\del)$ by Baire. For large $k$, $\mu_k=\la_0+\al_k-\al$ belongs to this interval. Now
+\[
+ p(\mu_kx_k)-p((\la_0-\al)x_k)\le p(\al_kx_k)
+ \le p(\mu_kx_k)+p((\al-\la_0)x_k).
+\]
+The two fixed multiples give terms tending to zero, hence $|p(\al_kx_k)|\le2\eps$, a contradiction. Finally
+\[
+ -p(\al_n(x-x_n))\le p(\al_n x_n)-p(\al_n x)\le p(\al_n(x_n-x)).
+\]
+Both bounds tend to zero by the preceding part, and $p(\al_n x)\to p(\al x)$.\end{pf}
+\begin{ubox}{Exercise 2.3 \quad Pointwise limits}{rust}
+\pdfbookmark[2]{Exercise 2.3}{ex-2.3}%
+Let $T_n\in\LL(E,F)$ between Banach spaces converge pointwise to $T$. Show that $x_n\to x$ implies $T_nx_n\to Tx$.
+\end{ubox}
+\begin{pf}[Solution] For each $y$, $(T_ny)$ converges and is bounded. Banach--Steinhaus gives $C=\sup_n\|T_n\|<\oo$. Thus $\|T_nx_n-Tx\|\le C\|x_n-x\|+\|T_nx-Tx\|\to0$.\end{pf}
+\begin{ubox}{Exercise 2.4 \quad Separate continuity}{rust}
+\pdfbookmark[2]{Exercise 2.4}{ex-2.4}%
+A separately continuous bilinear form $a:E\times F\to\R$ on Banach spaces is continuous.
+\end{ubox}
+\begin{pf}[Solution] Write $a_x(y)=a^y(x)=a(x,y)$. For fixed $x$, $\sup_{\|y\|=1}|a^y(x)|=\|a_x\|<\oo$. By Banach--Steinhaus $\sup_{\|y\|=1}\|a^y\|\le C$. Applying this to $y/\|y\|$ yields $|a(x,y)|\le C\|x\|\|y\|$, trivially true also for $y=0$.\end{pf}
+\begin{ubox}{Exercise 2.5 \quad An asymptotic bound}{rust}
+\pdfbookmark[2]{Exercise 2.5}{ex-2.5}%
+Let $E$ be Banach, $f_n\in E^*$, $0<\eps_n\to0$. Suppose for some $r>0$ every $\|x\|<r$ admits $C(x)$ with $\pr{f_n}x\le\eps_n\|f_n\|+C(x)$ for all $n$. Show that $(f_n)$ is bounded.
+\end{ubox}
+\begin{pf}[Solution] Put $g_n=f_n/(1+\eps_n\|f_n\|)$. For $x\ne0$, $y=rx/(2\|x\|)$ gives
+\[
+ \pr{g_n}y\le1+\max(0,C(y)),\qquad
+ \pr{g_n}x\le\tfrac{2\|x\|}r(1+\max(0,C(y))).
+\]
+Use also $-x$ to get $\sup_n|\pr{g_n}x|<\oo$. Banach--Steinhaus gives $\|g_n\|\le K$, whence $\|f_n\|(1-K\eps_n)\le K$. Choose $N$ so $1-K\eps_n\ge1/2$ for $n\ge N$. Then $\|f_n\|\le\max(2K,\|f_1\|,\ldots,\|f_{N-1}\|)$.\end{pf}
+\begin{ubox}{Exercise 2.6 \quad Locally bounded nonlinear monotone operators}{rust}
+\pdfbookmark[2]{Exercise 2.6}{ex-2.6}%
+Let $A:D(A)\sub E\to E^*$ be monotone on a Banach space, i.e. $\pr{Ax-Ay}{x-y}\ge0$ for $x,y\in D(A)$. Prove local boundedness on $D(A)$ near $x_0\in\Int D(A)$, then near $x_0\in\Int(\co D(A))$. Consider also multivalued $A$.
+\end{ubox}
+\begin{pf}[Solution] Failure gives $x_n\in D(A)$ with $\eps_n=\|x_n-x_0\|\to0$ and $\|Ax_n\|\to\oo$. We may take $\eps_n\le1$ and replace it by $\eps_n+1/n$ in Exercise 2.5.
+\step{1} If $B(x_0,r)\sub D(A)$ and $\|x\|<r$, use monotonicity at $x_n$ and $x_0+x$:
+\eqn{0&\le\pr{Ax_n-A(x_0+x)}{x_n-x_0-x},\\
+\pr{Ax_n}x&\le\pr{Ax_n}{x_n-x_0}+\pr{A(x_0+x)}{x_0-x_n+x}\\
+ &\le\eps_n\|Ax_n\|+\|A(x_0+x)\|(1+\|x\|).}
+Exercise 2.5 contradicts divergence.
+\step{2} For $B(x_0,r)\sub\co D(A)$ write $x_0+x=\sum_{i=1}^m t_i y_i$, $t_i\ge0$, $\sum t_i=1$, $y_i\in D(A)$. All these choices may depend on $x$. Multiply $\pr{Ax_n}{x_n-y_i}\ge\pr{Ay_i}{x_n-y_i}$ by $t_i$ and sum:
+\eqn{\pr{Ax_n}x&\le\pr{Ax_n}{x_n-x_0}+\sum_i t_i\pr{Ay_i}{y_i-x_n}\\
+ &\le\eps_n\|Ax_n\|+\sum_i t_i\|Ay_i\|(1+\|y_i-x_0\|).}
+Again the last sum is independent of $n$.
+\step{3} If $Ax$ is a nonempty subset of $E^*$, assume $\pr{f-g}{x-y}\ge0$ for all $f\in Ax,g\in Ay$. Choose $f_n\in Ax_n$ with diverging norms and one fixed $g\in A(x_0+x)$ for each $x$. Part 1 applies with these choices. In Part 2 fix $g_i\in Ay_i$ for each point of the chosen convex combination. Then $\pr{f_n}x\le\eps_n\|f_n\|+\sum_i t_i\|g_i\|(1+\|y_i-x_0\|)$, so the same boundedness argument applies also to the larger interior. Hence some $R,C>0$ give $\|f\|\le C$ for every $f\in Ax$, $x\in D(A)\cap B(x_0,R)$.\end{pf}
+\begin{ubox}{Exercise 2.7 \quad A sequence criterion}{rust}
+\pdfbookmark[2]{Exercise 2.7}{ex-2.7}%
+Let $1\le p\le\oo$. If $\sum_i|\al_i x_i|<\oo$ for all $x\in\ell^p$, show $\al\in\ell^{p'}$, $1/p+1/p'=1$.
+\end{ubox}
+\begin{pf}[Solution] The continuous functionals $T_nx=\sum_{i=1}^n\al_ix_i$ converge pointwise by absolute convergence. Corollary 2.3 gives $|T_nx|\le C\|x\|_p$. For $1<p<\oo$ choose $x_i^{(n)}=\sgn(\al_i)|\al_i|^{p'-1}$ for $i\le n$, zero otherwise. Since $(p'-1)p=p'$,
+\[
+ S_n:=\sum_{i=1}^n|\al_i|^{p'}=T_nx^{(n)}\le C S_n^{1/p}.
+\]
+Thus $S_n^{1/p'}\le C$, including $S_n=0$. Let $n\to\oo$. For $p=1$ test on $e_i$ with $n\ge i$, and for $p=\oo$ on the truncated signs, obtaining respectively $|\al_i|\le C$ and $\sum_{i\le n}|\al_i|\le C$.\end{pf}
+\begin{ubox}{Exercise 2.8 \quad Positive operators}{rust}
+\pdfbookmark[2]{Exercise 2.8}{ex-2.8}%
+Let $E$ be Banach. A linear $T:E\to E^*$ satisfying $\pr{Tx}x\ge0$ for every $x$ is bounded.
+\end{ubox}
+\begin{pf}[Solution] Linearity gives monotonicity, so Exercise 2.6 gives boundedness near $0$, hence continuity. Alternatively let $x_n\to x$, $Tx_n\to f$. For each $y$, passing to the limit in $\pr{Tx_n-Ty}{x_n-y}\ge0$ gives $\pr{f-Ty}{x-y}\ge0$. Take $y=x+tz$:
+\[
+ t^2\pr{Tz}z-t\pr{f-Tx}z\ge0\qquad(t\in\R).
+\]
+When $\pr{Tz}z>0$ the discriminant $\pr{f-Tx}z^2$ must be nonpositive. If the quadratic coefficient vanishes, both signs of $t$ still force $\pr{f-Tx}z=0$. Thus $f=Tx$, and the closed graph theorem applies.\end{pf}
+\pic{\draw[->](-1.9,0)--(1.9,0)node[right]{$t$};\draw[->](0,-.35)--(0,1.6);\draw[rust,domain=-1.52:1.52,smooth]plot(\x,{.57*\x*\x});}{A nonnegative quadratic vanishing at zero has zero slope there.}
+\begin{ubox}{Exercise 2.9 \quad Symmetric operators}{rust}
+\pdfbookmark[2]{Exercise 2.9}{ex-2.9}%
+For $E$ Banach let $T:E\to E^*$ be linear with $\pr{Tx}y=\pr{Ty}x$. Prove boundedness in two ways.
+\end{ubox}
+\begin{pf}[Solution] If $x_n\to x$, $Tx_n\to f$, then $\pr f y=\lim\pr{Ty}{x_n}=\pr{Ty}x=\pr{Tx}y$ for all $y$. Apply the closed graph theorem.
+
+Alternatively set $A_y(x)=\pr{Ty}x=\pr{Tx}y$, $\|y\|=1$. Each $A_y$ is continuous since $Ty\in E^*$, with $\|A_y\|=\|Ty\|$. For each $x$, $\sup_{\|y\|=1}|A_y(x)|=\|Tx\|<\oo$. Banach--Steinhaus gives $\|T\|=\sup_{\|y\|=1}\|A_y\|<\oo$.\end{pf}
+\begin{ubox}{Exercise 2.10 \quad Closed images}{rust}
+\pdfbookmark[2]{Exercise 2.10}{ex-2.10}%
+Let $T\in\LL(E,F)$ be onto between Banach spaces. For $M\sub E$ show $T(M)$ is closed iff $M+N(T)$ is closed. Deduce closedness of $T(M)$ for a closed subspace $M$ and finite-dimensional $N(T)$.
+\end{ubox}
+\begin{pf}[Solution] We have $Tx=Tm$ iff $x-m\in N(T)$. Hence $M+N(T)=T^{-1}(T(M))$ is closed when $T(M)$ is. In sequences, if $m_n+z_n\to x$, $m_n\in M$, $z_n\in N(T)$, then $Tm_n\to Tx\in T(M)$.
+
+Conversely, if $Tm_n\to Tx$ (surjectivity), openness gives $u_n\to0$ with $Tu_n=Tm_n-Tx$. Thus $m_n-u_n\in M+N(T)$ converges to $x$, proving $Tx\in T(M)$ when the sum is closed.
+\aside{Equivalently $T((M+N(T))^c)=T(M)^c$. Indeed $Tx=Tm$ would put $x$ in the sum. Conversely lift any $y\notin T(M)$ to $x$. Writing $x=m+z$, $z\in N(T)$, would give $y=Tm$, impossible. The open mapping theorem now gives openness of the complement.}
+Finally a closed subspace plus a finite-dimensional subspace is closed (take the inverse image of the finite-dimensional image in $E/M$). Apply the first part.\end{pf}
+\begin{ubox}{Exercise 2.11 \quad A right inverse on $\ell^1$}{rust}
+\pdfbookmark[2]{Exercise 2.11}{ex-2.11}%
+Given $E$ Banach and an onto $T\in\LL(E,\ell^1)$, find $S\in\LL(\ell^1,E)$ with $TS=I_{\ell^1}$.
+\end{ubox}
+\begin{pf}[Solution] Choose $c>0$ with $T(B_E)\supset cB_{\ell^1}$, shrinking $c$ to lift the canonical vectors $e_n$ to $u_n$ with $Tu_n=e_n$, $\|u_n\|\le1/c$. Define $Sy=\sum_{n\ge1}y_nu_n$. Since $\sum |y_n|\|u_n\|\le\|y\|_1/c$, completeness gives convergence in $E$ and $\|S\|\le1/c$. Continuity gives $TSy=\sum y_nTu_n=\sum y_ne_n=y$.\end{pf}
+\begin{ubox}{Exercise 2.12 \quad An estimate with a weaker norm}{rust}
+\pdfbookmark[2]{Exercise 2.12}{ex-2.12}%
+Let $E,F$ be Banach, $T\in\LL(E,F)$ have closed range and finite-dimensional kernel, $|x|\le M\|x\|_E$ another norm. Prove $\|x\|_E\le C(\|Tx\|_F+|x|)$.
+\end{ubox}
+\begin{pf}[Solution] Replace $F$ by the Banach space $R(T)$. If no such constant exists, by homogeneity choose $\|x_n\|_E=1$ with $\|Tx_n\|_F+|x_n|<1/n$. Openness gives $c>0$ with $T(B_E)\supset cB_F$, so $Ty_n=Tx_n$ for some $\|y_n\|_E<1/(nc)$. Write $x_n=y_n+z_n$, $z_n\in N(T)$. Then $\|z_n\|_E\to1$ while $|z_n|\le1/n+M\|y_n\|_E\to0$, contradicting equivalence of norms on $N(T)$.\end{pf}
+\begin{ubox}{Exercise 2.13 \quad Stability of left inverses}{rust}
+\pdfbookmark[2]{Exercise 2.13}{ex-2.13}%
+For Banach spaces $E,F$ the set $\Om=\{T\in\LL(E,F):T\text{ has a bounded left inverse}\}$ is open.
+\end{ubox}
+\begin{pf}[Solution] First the bijections form an open set. For bijective $T$, $T^{-1}$ is bounded. The equation $(T+U)x=f$ is equivalent to $x=T^{-1}(f-Ux)$. The right side as a function of $x$ has Lipschitz constant at most $\|T^{-1}\|\|U\|<1$ for small $U$. The contraction theorem gives a unique solution for every $f$.
+
+For $T\in\Om$, Theorem 2.13 gives a closed complemented range. Let $P:F\to R(T)$ be a bounded projection. Then $PT:E\to R(T)$ is bijective. Apply the same argument to $x=(PT)^{-1}(f-PUx)$, requiring $\|(PT)^{-1}\|\|P\|\|U\|<1$. Thus $S=(PT+PU)^{-1}P\in\LL(F,E)$ and $S(T+U)=I_E$.\end{pf}
+\begin{ubox}{Exercise 2.15 \quad Complementary ranges}{rust}
+\pdfbookmark[2]{Exercise 2.15}{ex-2.15}%
+Suppose $T_i\in\LL(E_i,F)$ between Banach spaces, $R(T_1)\cap R(T_2)=\{0\}$ and $R(T_1)+R(T_2)=F$. Prove both ranges closed.
+\end{ubox}
+\begin{pf}[Solution] Define $T:E_1\times E_2\to F$ by $T(x_1,x_2)=T_1x_1+T_2x_2$. This bounded linear map is onto. Its kernel is $N(T_1)\times N(T_2)$ since $T_1x_1=-T_2x_2$ forces both to vanish, and the reverse inclusion is immediate. Now $T(E_1\times\{0\})=R(T_1)$ and
+\[
+ (E_1\times\{0\})+N(T)=E_1\times N(T_2)
+\]
+is closed. Apply Exercise 2.10 and interchange the indices.\end{pf}
+
+
+\aside{In detail, $(a,0)+(b,c)=(a+b,c)$ with $T_1b=T_2c=0$. Conversely $(x,y)=(x,0)+(0,y)$ for $y\in N(T_2)$. The kernel of a continuous operator is closed as the inverse image of $\{0\}$.}
+\begin{ubox}{Exercise 2.17 \quad Differentiation}{rust}
+\pdfbookmark[2]{Exercise 2.17}{ex-2.17}%
+On $E=C([0,1])$ with the uniform norm, let $Au=u'$ on $D(A)=C^1([0,1])$. Check density and closedness. Is its restriction $B$ to $C^2([0,1])$ closed?
+\end{ubox}
+\begin{pf}[Solution] Weierstrass gives for any $f\in E$ and $\eps>0$ a polynomial $P\in C^\oo\sub D(A)$ with $\|f-P\|_\oo<\eps$, so $\cl{D(A)}=E$. If $u_n\to u$ and $Au_n=u_n'\to v$ uniformly, then
+\[u(t)-u(0)=\lim_n\int_0^t u_n'(s)\,ds=\int_0^t v(s)\,ds.\]
+Since $v$ is continuous, $u\in C^1$ and $Au=v$. Thus $A$ is closed.
+
+Take $v(t)=|t-1/2|$ continuous but not $C^1$. Approximate it uniformly by $v_n\in C^1$ (e.g.\ by convolution after extension). Put $u_n(t)=\int_0^t v_n(s)\,ds$. Then $u_n\in C^2$, $Bu_n=v_n\to v$ and $\|u_n-u\|_\oo\le\|v_n-v\|_\oo$ for $u(t)=\int_0^t v(s)\,ds$. Since $u'=v$, $u\notin C^2$, so $B$ is not closed.\end{pf}
+\begin{ubox}{Exercise 2.25 \quad Adjoints}{rust}
+\pdfbookmark[2]{Exercise 2.25}{ex-2.25}%
+For Banach spaces $E,F,G$ and $T\in\LL(E,F)$, $S\in\LL(F,G)$ show $(S\circ T)^*=T^*\circ S^*$. If $T$ is bijective, show that $T^*$ is bijective with $(T^*)^{-1}=(T^{-1})^*$.
+\end{ubox}
+\begin{pf}[Solution] For $v\in G^*$ and $u\in E$,
+\[\pr{(S\circ T)^*v}u=\pr v{S(Tu)}=\pr{S^*v}{Tu}=\pr{T^*S^*v}u.\]
+The inverse mapping theorem gives $T^{-1}\in\LL(F,E)$. Taking adjoints in $TT^{-1}=I_F$ and $T^{-1}T=I_E$ gives $(T^{-1})^*T^*=I_{F^*}$ and $T^*(T^{-1})^*=I_{E^*}$.\end{pf}
+
+
+\chapter{Weak Topologies, Reflexivity, Separability and Uniform Convexity}
+\section{The weakest topology associated with a family of maps}
+Let $X$ be a set without any structure, $Y_i$ topological spaces and $\vp_i:X\to Y_i$ maps, $i\in I$. How few open sets can we use on $X$ while keeping every $\vp_i$ continuous?
+\pic{\node[draw,circle,minimum size=13mm](X) at(0,0){$X$};
+\foreach \i/\y in {1/1,2/0,i/-1}{\node[draw,circle](y\i) at(3.8,\y){$Y_{\i}$};\draw[->](X)--node[above,sloped]{$\vp_{\i}$}(y\i);}
+\node[left=8mm]at(X){a bare set};\node[right=8mm]at(y2){topological spaces};}{Continuity asks which sets must be open on the left.}
+\aside{Of course we like continuity! On $X=\{a,b,c\}$ the discrete topology contains $\emptyset$, the three singletons, the three pairs and $X$. Every map from a discrete space is continuous since the inverse image of any open set is a subset of $X$, hence open. This choice is the most expensive one.}
+Every $\vp_i^{-1}(W_i)$ for $W_i$ open in $Y_i$ must be open. The resulting family need not be a topology. Thus a second problem arises. Given subsets $(U_\la)_{\la\in\La}$, find the smallest family containing them and closed under finite intersections and arbitrary unions. Form
+\[\Phi=\left\{\bigcap_{\la\in J}U_\la:J\sub\La\text{ finite}\right\},\qquad
+\F=\left\{\bigcup_{A\in\A}A:\A\sub\Phi\right\}.\]
+The empty intersection gives $X$ and the empty union gives $\emptyset$. The family $\Phi$ is stable under finite intersections but may fail to be stable under unions. By construction $\F$ is stable under arbitrary unions.
+\begin{ubox}{Lemma 3.1}{berry}
+$\F$ is stable under finite intersections.
+\end{ubox}
+\aside{The order matters. Taking arbitrary unions first and then finite intersections may lose stability under arbitrary unions. To recall the construction, list the open sets $W_{i1},W_{i2},\ldots$ in each $Y_i$ (the index set may be uncountable), collect the $\vp_i^{-1}(W_{ik})$, take finite intersections and finally arbitrary unions. Every admissible topology must contain the result, so this is the unique coarsest, weakest or initial topology $\T$.}
+A neighborhood basis at $x$ is a family of neighborhoods such that each neighborhood contains a member of the family. Here we may take $\bigcap_{i\in J}\vp_i^{-1}(V_i)$ for finite $J\sub I$ and neighborhoods $V_i$ of $\vp_i(x)$.
+\begin{ubox}{Proposition 3.1}{sea}
+$x_n\to x$ in $\T$ if and only if $\vp_i(x_n)\to\vp_i(x)$ for every $i$.
+\end{ubox}
+\begin{pf} Necessity follows by continuity. In a basic neighborhood as above choose $N_i$ so $\vp_i(x_n)\in V_i$ for $n\ge N_i$. Then $n\ge\max_{i\in J}N_i$ suffices for all the conditions simultaneously (none if $J=\emptyset$).\end{pf}
+\begin{ubox}{Proposition 3.2}{sea}
+A map $\psi:Z\to X$ from a topological space is continuous if and only if all $\vp_i\circ\psi$ are continuous.
+\end{ubox}
+\pic{\node(Z) at(0,0){$Z$};\node(X)at(3,0){$X$};\node(Y)at(6,0){$Y_i$};\draw[->](Z)--node[above]{$\psi$}(X);\draw[->](X)--node[above]{$\vp_i$}(Y);\draw[->,rust](Z)to[bend right=22]node[below]{$\vp_i\circ\psi$}(Y);}{Testing continuity by composition.}
+\begin{pf} The forward implication is composition. Conversely, for $U=\bigcup_\al\bigcap_{i\in J_\al}\vp_i^{-1}(W_{\al i})$ open, $\psi^{-1}(U)=\bigcup_\al\bigcap_{i\in J_\al}(\vp_i\circ\psi)^{-1}(W_{\al i})$ is open, as each intersection is finite.\end{pf}
+\section{The weak topology}
+\begin{ubox}{Definition \quad Weak topology $\si(E,E^*)$}{pine}
+On a real Banach space $E$ take the weakest topology making $\vp_f(x)=\pr f x$ continuous for every $f\in E^*$.
+\end{ubox}
+\aside{The dual is formed using the norm first. Now forget the norm topology on the underlying set. Each $\vp_f$ was norm continuous, so the new topology is weaker.}
+\begin{ubox}{Proposition 3.3}{sea}
+$\si(E,E^*)$ is Hausdorff.
+\end{ubox}
+\begin{pf} For $x_1\ne x_2$ strictly separate the singletons by Hahn--Banach, $\pr f{x_1}<\al<\pr f{x_2}$. The disjoint open sets $\vp_f^{-1}((-\oo,\al))$ and $\vp_f^{-1}((\al,\oo))$ contain the respective points.\end{pf}
+\begin{ubox}{Proposition 3.4}{sea}
+At $x_0$ a weak neighborhood basis consists of the sets
+\[V(f_1,\ldots,f_k;\eps)=\{x:|\pr{f_i}{x-x_0}|<\eps,\ 1\le i\le k\},\qquad f_i\in E^*,\ \eps>0.\]
+\end{ubox}
+\begin{pf} Write $a_i=\pr{f_i}{x_0}$. The inequality is equivalent to $\vp_{f_i}(x)\in(a_i-\eps,a_i+\eps)$. Thus $V$ is an intersection of open inverse images containing $x_0$. Conversely a neighborhood $U$ contains a basic $W=\bigcap_{i=1}^k\vp_{f_i}^{-1}(W_i)$ with $a_i\in W_i$ open. Finiteness lets us choose one $\eps>0$ with $(a_i-\eps,a_i+\eps)\sub W_i$ for all $i$. Hence $x_0\in V\sub W\sub U$.\end{pf}
+Write $x_n\wk x$ for weak convergence, and $x_n\to x$ strongly for $\|x_n-x\|\to0$.
+
+
+\begin{ubox}{Proposition 3.5}{sea}
+(i) $x_n\wk x$ iff $\pr f{x_n}\to\pr f x$ for each $f\in E^*$. (ii) Strong convergence implies weak convergence. (iii) Weak convergence implies boundedness and $\|x\|\le\liminf\|x_n\|$. (iv) If also $f_n\to f$ strongly, then $\pr{f_n}{x_n}\to\pr f x$.
+\end{ubox}
+\begin{pf} (i) Apply Proposition 3.1 to $\vp_f$. (ii) Use $|\pr f{x_n-x}|\le\|f\|\|x_n-x\|$, or compare topologies. (iii) The maps $T_n(f)=\pr f{x_n}$ are pointwise bounded on $E^*$. Uniform boundedness gives $\|x_n\|=\sup_{\|f\|\le1}|T_n(f)|\le C$. Passing to the lower limit in $|T_n(f)|\le\|f\|\|x_n\|$ and taking the same supremum proves the inequality. (iv) Add and subtract $\pr f{x_n}$ to obtain
+\[|\pr{f_n}{x_n}-\pr f x|\le\|f_n-f\|\|x_n\|+|\pr f{x_n-x}|\to0.\]\end{pf}
+\begin{ubox}{Proposition 3.6}{sea}
+In finite dimension weak and strong topologies coincide, hence so do their convergent sequences.
+\end{ubox}
+\begin{pf} Given $B(x_0,r)\sub U$, take a normalized basis $e_1,\ldots,e_k$ with continuous coordinate functionals $f_i$. Then $x=\sum f_i(x)e_i$ and for $x\in V(f_1,\ldots,f_k;r/k)$,
+\[\|x-x_0\|=\Big\|\sum(f_i(x)-f_i(x_0))e_i\Big\|\le\sum|\pr{f_i}{x-x_0}|<r.\]
+Thus $V\sub U$. The zero space is immediate. The reverse inclusion of topologies always holds, for both open and closed sets.\end{pf}
+\begin{ubox}{Example 1 \quad The unit sphere}{rust}
+If $\dim E=\oo$, $S=\{x:\|x\|=1\}$ is strongly closed but $\cl S^{\,\si(E,E^*)}=B_E$, the closed unit ball.
+\end{ubox}
+\begin{pf} Let $\|x_0\|<1$ and take a basic weak neighborhood $V$. Choose $0\ne y_0\in\bigcap\ker f_i$. Otherwise $x\mapsto(\pr{f_i}x)_{i=1}^k$ is injective and hence a linear bijection onto its image in $\R^k$, forcing $\dim E\le k$. Now $g(t)=\|x_0+ty_0\|$ is continuous, $g(0)<1$ and $g(t)\ge t\|y_0\|-\|x_0\|\to\oo$. Choose $t_0>0$ with $g(t_0)=1$. Since $|\pr{f_i}{t_0y_0}|=0<\eps$, $x_0+t_0y_0\in S\cap V$. Thus every interior point belongs to the weak closure, as does $S$.
+\[
+ B_E=\bigcap_{\|f\|\le1}\{x:|\pr f x|\le1\}.
+\]
+Indeed $\|x\|\le1$ implies all these inequalities. If $\|x\|>1$, Hahn--Banach gives a norm-one $f_0$ with $\pr{f_0}x=\|x\|>1$. Each set is weakly closed as $\vp_f^{-1}([-1,1])$, equivalently the inverse image of $[0,1]$ under $|\vp_f|$. Thus the weak closure is contained in $B_E$, completing both inclusions.\end{pf}
+\begin{ubox}{Example 2}{rust}
+The open unit ball $U$ is never weakly open in infinite dimension.
+\end{ubox}
+\begin{pf} Otherwise $S=B_E\cap U^c$ would be weakly closed, contradicting Example 1.\end{pf}
+\topic{Countable bases and metrization}
+A countable basis $\B$ covers $X$ and for $x\in B_1\cap B_2$ contains some $B_3$ with $x\in B_3\sub B_1\cap B_2$. Its unions give the open sets. A space is metrizable if some metric $d$ induces precisely its topology. In particular $x_n\to x$ then means $d(x_n,x)\to0$.
+\begin{ubox}{Urysohn metrization theorem}{sea}
+A second-countable regular $T_1$ space is metrizable. Regularity separates a closed $C$ and a point $x\notin C$ by disjoint open sets $V\supset C$ and $U\ni x$.
+\end{ubox}
+\pic{\draw[fill=blueink!7](0,0)circle(.72)node[above=2mm]{$U$};\fill(0,0)circle(1.4pt)node[below]{$x$};\draw[pine,fill=pine!7](2.6,0)ellipse(1.35 and .83)node[right=7mm]{$V$};\draw[berry,fill=berry!12](2.4,0)ellipse(.7 and .46)node{$C$};}{Regularity gives $U\cap V=\emptyset$.}
+\section{Weak topology, convex sets and linear operators}
+\begin{ubox}{Theorem 3.7}{blueink}
+A convex set $C\sub E$ is weakly closed if and only if it is strongly closed.
+\end{ubox}
+\begin{pf} Only sufficiency remains. For $x_0\notin C$ strictly separate $x_0$ and $C$ by Hahn--Banach, $\pr f{x_0}<\al<\pr f y$ for all $y\in C$. Then $\{x:\pr f x<\al\}$ is a weakly open neighborhood of $x_0$ contained in $C^c$.\end{pf}
+\begin{ubox}{Corollary 3.8 \quad Mazur}{pine}
+If $x_n\wk x$, some finite convex combinations $y_n$ of the $x_i$ converge strongly to $x$.
+\end{ubox}
+\begin{pf} Put $C=\co\{x_p:p\ge1\}$. Every weak neighborhood of $x$ meets the sequence, so $x\in\cl C^{\,w}$. The strong closure is convex, hence weakly closed by Theorem 3.7, giving equality of closures. Choose $y_n=\sum_{i=1}^{k_n}\la_{ni}x_i$ with nonnegative coefficients of sum one and $\|x-y_n\|<1/n$.\end{pf}
+\begin{ubox}{Corollary 3.9}{pine}
+A convex strongly lower semicontinuous $\vp:E\to(-\oo,+\oo]$ is weakly lower semicontinuous.
+\end{ubox}
+\begin{pf} Each sublevel $\{\vp\le\la\}$ is convex and strongly closed, hence weakly closed.\end{pf}
+\aside{In practice strong continuity and convexity often suffice, e.g.\ for $\vp(x)=\|x\|$. Many texts use the sequential condition $\vp(x)\le\liminf\vp(x_n)$ whenever $x_n\wk x$. In general topologies distinguish this from closedness of sublevels.}
+\begin{ubox}{Theorem 3.10}{blueink}
+For a linear $T:E\to F$ between Banach spaces the continuity conditions strong to strong, weak to weak and strong to weak are equivalent.
+\end{ubox}
+\begin{pf} If $T$ is bounded, $|\pr f{Tx}|\le\|f\|\|T\|\|x\|$ for $f\in F^*$, so $\vp_f\circ T\in E^*$. Apply Proposition 3.2. Conversely a weakly continuous map has closed graph in the product of the weak topologies (the weak topology of $E\times F$ since each functional splits into two). Thus its graph is norm closed and the closed graph theorem applies.
+\aside{Even strong-to-weak continuity suffices. If $x_n\to x$ and $Tx_n\to y$ strongly, then $Tx_n\wk Tx$ and $Tx_n\wk y$. Uniqueness gives $y=Tx$. This proves closedness of the graph again. Strong-to-strong continuity plainly implies strong-to-weak continuity.}
+\end{pf}
+\section{The weak star topology}
+\begin{ubox}{Definition \quad Weak star topology $\si(E^*,E)$}{pine}
+For $x\in E$ let $\vp_x(f)=\pr f x$. The weak star topology is the coarsest topology on $E^*$ making every $\vp_x$ continuous.
+\end{ubox}
+\aside{Via $E\hookrightarrow E^{**}$, $\si(E^*,E)\sub\si(E^*,E^{**})\sub\T_{\rm norm}$. A coarser topology admits more compact sets. The closed dual unit ball is weak star compact but norm compact only in finite dimension.}
+\begin{ubox}{Proposition 3.11}{sea}
+The weak star topology is Hausdorff.
+\end{ubox}
+\begin{pf} If $f_1\ne f_2$, choose $x$ with $\pr{f_1}x<\al<\pr{f_2}x$, swapping indices if needed. No Hahn--Banach is required. The inverse images under $\vp_x$ of $(-\oo,\al)$ and $(\al,\oo)$ separate them.\end{pf}
+\begin{ubox}{Proposition 3.12}{sea}
+A neighborhood basis at $f_0$ consists of
+\[V(x_1,\ldots,x_k;\eps)=\{f\in E^*:|\pr{f-f_0}{x_i}|<\eps,\ i=1,\ldots,k\},\quad x_i\in E,\quad\eps>0.\]
+\end{ubox}
+
+
+We distinguish $f_n\ws f$ in $\si(E^*,E)$, $f_n\wk f$ in $\si(E^*,E^{**})$ and $f_n\to f$ strongly.
+\begin{ubox}{Proposition 3.13}{sea}
+For a sequence in $E^*$ we have the following.
+\begin{enumerate}[label=(\roman*)]
+\item $f_n\ws f$ iff $\pr{f_n}x\to\pr f x$ for every $x\in E$.
+\item Strong convergence implies weak convergence, which implies weak star convergence.
+\item If $f_n\ws f$, then $(\|f_n\|)$ is bounded and $\|f\|\le\liminf\|f_n\|$.
+\item If also $x_n\to x$ strongly in $E$, then $\pr{f_n}{x_n}\to\pr f x$.
+\end{enumerate}
+\end{ubox}
+\begin{pf} (i) Apply Proposition 3.1 to the evaluations $\vp_x$.
+
+(ii) For $\phi\in E^{**}$, $|\pr\phi{f_n-f}|\le\|\phi\|\|f_n-f\|$. For the second implication restrict $\phi$ to the canonical copy of $E$.
+
+(iii) For fixed $x$, convergence gives $\sup_n|\pr{f_n}x|<\oo$. Apply Banach--Steinhaus. If $\|x\|\le1$, then $|\pr f x|=\lim|\pr{f_n}x|\le\liminf\|f_n\|$. Take the supremum.
+
+(iv) Add and subtract $\pr{f_n}x$. In
+\[|\pr{f_n}{x_n}-\pr f x|\le \|f_n\|\|x_n-x\|+|\pr{f_n-f}x|,\]
+the first term tends to zero by (iii), the second by (i).\end{pf}
+\aside{Weak convergence of $x_n$ does not suffice, even for $f_n\wk f$. Take the same orthonormal sequence in a Hilbert space and its dual. The pairing stays equal to one. In finite dimension all three topologies coincide since the canonical injection is onto and weak convergence is norm convergence.}
+\begin{ubox}{Proposition 3.14}{sea}
+Every weak star continuous linear functional $\vp:E^*\to\R$ has the form $\vp(f)=\pr f{x_0}$ for some $x_0\in E$.
+\end{ubox}
+\begin{ubox}{Lemma 3.2}{berry}
+On a vector space $X$, let $\vp,\vp_1,\ldots,\vp_k$ be linear forms. If $\bigcap_i\ker\vp_i\sub\ker\vp$, then $\vp=\sum_i\la_i\vp_i$ for real scalars $\la_i$.
+\end{ubox}
+\begin{pf} Put $F(u)=(\vp(u),\vp_1(u),\ldots,\vp_k(u))$. By hypothesis $a=(1,0,\ldots,0)\notin R(F)$. Strict separation in $\R^{k+1}$ gives
+\[\la<\al<\la\vp(u)+\sum_i\la_i\vp_i(u)\qquad(u\in X).\]
+The right side is a linear form bounded below on $X$, hence vanishes. Thus $\la<0$ and division by $-\la$ gives the coefficients.\end{pf}
+\topic{Proof of Proposition 3.14}
+At $0$, continuity with tolerance $1$ gives $|\vp(f)|<1$ on a basic neighborhood $V=\{f:|\pr f{x_i}|<\eps,\ 1\le i\le k\}$. If all pairings vanish, $tf\in V$ for every $t$, whence $\vp(f)=0$. Lemma 3.2 gives $\vp(f)=\sum_i\la_i\pr f{x_i}=\pr f{\sum_i\la_ix_i}$. Take $x_0=\sum_i\la_ix_i$.\hfill$\square$
+\begin{ubox}{Corollary 3.15}{pine}
+Every weak star closed hyperplane of $E^*$ is $\{f:\pr f{x_0}=\al\}$ with $0\ne x_0\in E$.
+\end{ubox}
+\begin{pf} Write $H=\{\vp=\al\}$ for a nonzero linear form. For $f_0\notin H$ take a basic neighborhood $V=f_0+W\sub H^c$. Convexity forces either $\vp<\al$ or $\vp>\al$ throughout $V$. In the first case $\vp(g)<\al-\vp(f_0)$ for $g\in W$. As $W=-W$, $|\vp(g)|\le|\al-\vp(f_0)|$ in either case. Scaling $W$ proves continuity at zero. Apply Proposition 3.14.\end{pf}
+\begin{ubox}{Theorem 3.16 \quad Banach--Alaoglu--Bourbaki}{blueink}
+$B_{E^*}=\{f\in E^*:\|f\|\le1\}$ is compact in $\si(E^*,E)$.
+\end{ubox}
+\aside{This is the essential property of the weak star topology. When $E$ is separable, the ball is also metrizable. Then a bounded sequence $(f_k)$, after rescaling into the ball, has a subsequence $f_{k_j}\ws f$, i.e.\ $\pr{f_{k_j}}x\to\pr f x$ simultaneously for every $x$. Compactness alone in an arbitrary topology does not imply sequential compactness.}
+\section{Reflexive spaces}
+\begin{ubox}{Definition \quad Reflexivity}{pine}
+A Banach space is reflexive if the canonical injection $J:E\to E^{**}$ is onto. In this case we identify $E$ with $E^{**}$.
+\end{ubox}
+Recall $\|f\|=\sup_{\|x\|\le1}|\pr f x|$ and $\|\xi\|=\sup_{\|f\|\le1}|\pr\xi f|$. The continuous linear form $Jx$ on $E^*$ satisfies $\pr{Jx}f=\pr f x$. The map $J$ is linear and $\|Jx\|=\|x\|$.
+\aside{Finite-dimensional spaces ($\dim E=\dim E^*=\dim E^{**}$), Hilbert spaces, $L^p$ and $\ell^p$ for $1<p<\oo$ are reflexive. Standard nonreflexive examples are $\ell^1$, $\ell^\oo$, $L^1(0,1)$, $L^\oo(0,1)$ and $C(K)$ for an infinite compact metric space $K$.}
+\begin{ubox}{Theorem 3.17 \quad Kakutani}{blueink}
+$E$ is reflexive iff $B_E$ is compact for $\si(E,E^*)$.
+\end{ubox}
+\begin{pf} Suppose $E$ reflexive. Then $J(B_E)=B_{E^{**}}$, compact for $\si(E^{**},E^*)$ by Theorem 3.16. By Proposition 3.2, continuity of $J^{-1}$ into weak $E$ amounts to continuity of each $\vp_f\circ J^{-1}$. Write $\xi=Jx$. Then
+\[\pr f{J^{-1}\xi}=\pr f x=\pr{Jx}f=\pr\xi f,\]
+a weak star continuous evaluation. Thus $B_E=J^{-1}(B_{E^{**}})$ is compact. We prepare two lemmas for the converse.\end{pf}
+\begin{ubox}{Lemma 3.3 \quad Helly}{berry}
+Given $f_1,\ldots,f_k\in E^*$ and $\ga_1,\ldots,\ga_k\in\R$, the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item For every $\eps>0$ there is $x\in B_E$ with $|\pr{f_i}x-\ga_i|<\eps$ for all $i$.
+\item $|\sum_i\be_i\ga_i|\le\|\sum_i\be_i f_i\|$ for all $\be_i\in\R$.
+\end{enumerate}
+\end{ubox}
+\begin{pf} Fix $\be_i$ and put $S=\sum_i|\be_i|$. Multiplying the errors in (i) by $|\be_i|$ and summing gives
+\[\Big|\sum_i\be_i\ga_i\Big|\le\Big\|\sum_i\be_i f_i\Big\|\|x\|+\eps S\le\Big\|\sum_i\be_i f_i\Big\|+\eps S.\]
+Let $\eps\downarrow0$. Conversely put $\ga=(\ga_i)$ and $\vp(x)=(\pr{f_i}x)_i$. If (i) fails, $\ga\notin\cl{\vp(B_E)}$. Strict separation gives $\be\cdot\vp(x)<\al<\be\cdot\ga$ throughout $B_E$. By symmetry and the supremum formula, $\|\sum_i\be_i f_i\|\le\al<\sum_i\be_i\ga_i$, contradicting (ii).\end{pf}
+\aside{This uses geometric Hahn--Banach in finite dimensions. For disjoint nonempty convex sets $A,B$ in $\R^N$, $A$ closed and $B$ compact, there exist $v\ne0$ and $\al$ with $v\cdot a<\al<v\cdot b$ for all $a\in A,b\in B$.}
+\begin{ubox}{Lemma 3.4 \quad Goldstine}{berry}
+$J(B_E)$ is weak star dense in $B_{E^{**}}$. Consequently $J(E)$ is weak star dense in $E^{**}$.
+\end{ubox}
+\begin{pf} A basic neighborhood of $\xi\in B_{E^{**}}$ requires $|\pr{\eta-\xi}{f_i}|<\eps$ for finitely many $f_i$. Seeking $\eta=Jx$, put $\ga_i=\pr\xi{f_i}$. Then
+\[\Big|\sum_i\be_i\ga_i\Big|=\Big|\pr\xi{\sum_i\be_i f_i}\Big|\le\Big\|\sum_i\be_i f_i\Big\|.\]
+Helly gives $x\in B_E$ as required. Dilate the ball for the second assertion.\end{pf}
+\aside{$J(B_E)$ is norm closed. If $Jx_n\to\xi$, the isometry makes $(x_n)$ Cauchy in $B_E$, so $x_n\to x\in B_E$ and $\xi=Jx$. Thus norm density in $B_{E^{**}}$ would imply reflexivity.}
+
+
+\topic{Conclusion of Theorem 3.17}
+$J$ is always weak-to-weak-star continuous since $x\mapsto\pr{Jx}f=\pr f x$ is weakly continuous for each $f$. If $B_E$ is weakly compact, then $J(B_E)$ is weak star compact and hence closed. Goldstine now gives $J(B_E)=B_{E^{**}}$, so $J(E)=E^{**}$.\hfill$\square$
+\begin{ubox}{Theorem 3.18}{blueink}
+Every bounded sequence in a reflexive Banach space has a weakly convergent subsequence.
+\end{ubox}
+\begin{ubox}{Theorem 3.19 \quad Eberlein--Šmulian}{blueink}
+Conversely, if every bounded sequence in a Banach space $E$ has a weakly convergent subsequence, $E$ is reflexive.
+\end{ubox}
+\aside{For metric spaces compactness is equivalent to sequential compactness. Neither implication holds in arbitrary spaces. In $B_{(\ell^\oo)^*}$ the evaluations at $n$ have no weak star convergent subsequence. Given any subsequence, prescribe alternating signs on its indices in one element of $\ell^\oo$. In the weak topology of a Banach space, however, compactness and sequential compactness are equivalent.}
+\begin{ubox}{Proposition 3.20}{sea}
+Every closed linear subspace $M$ of a reflexive Banach space $E$ is reflexive.
+\end{ubox}
+\begin{pf} Compare the induced weak topology with $\si(M,M^*)$. Restrictions belong to $M^*$, and Hahn--Banach extends every element of $M^*$ to $E^*$, so the two coincide. By Theorem 3.7, $M$ is weakly closed. Hence $B_M=M\cap B_E$ is weakly compact. Apply Theorem 3.17.\end{pf}
+\begin{ubox}{Corollary 3.21}{pine}
+$E$ is reflexive iff $E^*$ is reflexive.
+\end{ubox}
+\begin{pf} If $J$ is onto, take $\vp\in E^{***}$. Set $f(x)=\pr\vp{Jx}$, bounded by $\|\vp\|\|x\|$. Thus $\pr\vp{Jx}=\pr f x=\pr{Jx}f$. Surjectivity yields $\pr\vp\xi=\pr\xi f$ for every $\xi\in E^{**}$, precisely surjectivity of the canonical map on $E^*$. Conversely reflexivity of $E^*$ implies reflexivity of $E^{**}$ by this argument. Its norm closed subspace $J(E)$ is reflexive by Proposition 3.20, hence so is $E$.\end{pf}
+\aside{A surjective linear isometry preserves reflexivity in both directions. It maps one closed unit ball onto the other and is a weak homeomorphism.}
+\begin{ubox}{Corollary 3.22}{pine}
+A bounded closed convex subset $K$ of a reflexive Banach space is weakly compact.
+\end{ubox}
+\begin{pf} $K$ is weakly closed by Theorem 3.7 and lies in some weakly compact $mB_E$ by Theorem 3.17. A closed subset of a compact set is compact.\end{pf}
+\begin{ubox}{Corollary 3.23}{pine}
+Let $A\sub E$ be nonempty, closed and convex, $E$ reflexive, and $\vp:A\to(-\oo,+\oo]$ convex, lower semicontinuous and not identically $+\oo$. Suppose $\vp(x)\to+\oo$ as $\|x\|\to\oo$ in $A$ (automatic for bounded $A$). Then $\vp$ attains its minimum on $A$.
+\end{ubox}
+\begin{pf} Choose $a\in A$ with $\vp(a)<\oo$. The nonempty closed bounded convex sublevel $\wt A=\{x\in A:\vp(x)\le\vp(a)\}$ is weakly compact by Corollary 3.22. By Corollary 3.9, $\vp$ is weakly lower semicontinuous, hence has a minimizer $x_0$ there. For $x\in A\setminus\wt A$ we also have $\vp(x_0)\le\vp(a)<\vp(x)$.\end{pf}
+\begin{ubox}{Theorem 3.24}{blueink}
+For reflexive Banach spaces $E,F$ and a closed densely defined linear operator $A:D(A)\sub E\to F$, $D(A^*)$ is dense in $F^*$, and under the canonical identifications $A^{**}=A$.
+\end{ubox}
+\begin{pf} \textbf{1.}\enspace  By Corollary 1.8 it suffices to show that any $\vp\in F^{**}$ annihilating $D(A^*)$ vanishes. Identify $\vp$ with its representative in $F$, so $\pr w\vp=0$ for every $w\in D(A^*)$. If $\vp\ne0$, $(0,\vp)\notin G(A)$. Separate this point strictly from the closed graph, obtaining $f\in E^*$, $v\in F^*$ with
+\[\pr f u+\pr v{Au}<\al<\pr v\vp\qquad(u\in D(A)).\]
+Scaling gives $\pr f u+\pr v{Au}=0$ and $\pr v\vp\ne0$. But $|\pr v{Au}|=|\pr f u|\le\|f\|\|u\|$, hence $v\in D(A^*)$, a contradiction.
+
+\step{2} Recall $I(v,f)=(-f,v)$ sends $G(A^*)$ onto $G(A)^\perp$. Applying the graph identity to $A^*$, $(x,y)\in G(A^{**})$ iff $-\pr v y+\pr{A^*v}x=0$ for every $v\in D(A^*)$. This is precisely $(x,y)\in G(A)^{\perp\perp}=\cl{G(A)}=G(A)$.\end{pf}
+\section{Separable spaces}
+\begin{ubox}{Definition \quad Separability}{pine}
+A metric space is separable if it has a countable dense subset.
+\end{ubox}
+Finite-dimensional spaces, $L^p$ on Euclidean domains and $\ell^p$ for $1\le p<\oo$, and $C(K)$ for compact metric $K$ are separable. $L^\oo(0,1)$ and $\ell^\oo$ are not.
+\begin{ubox}{Proposition 3.25}{sea}
+Every subset $F$ of a separable metric space $E$ is separable.
+\end{ubox}
+\begin{pf} Take $(u_n)$ dense in $E$ and $r_m>0$ tending to zero. Pick $a_{mn}\in B(u_n,r_m)\cap F$ whenever possible. For $x\in F$ choose $2r_m<\eps$ and $d(x,u_n)<r_m$. Then $d(a_{mn},x)<2r_m$. Thus the countable family is dense.\end{pf}
+\begin{ubox}{Theorem 3.26}{blueink}
+If $E^*$ is separable, $E$ is separable.
+\end{ubox}
+\aside{The converse fails for $L^1(0,1)$ with dual $L^\oo(0,1)$.}
+\begin{pf} Assume $E\ne\{0\}$. Choose $(f_n)$ dense in $E^*$ and unit vectors $x_n$ with $\pr{f_n}{x_n}\ge\frac12\|f_n\|$ by the supremum formula. Put
+\[L_0=\bigcup_{n\ge1}\operatorname{span}_{\Q}\{x_1,\ldots,x_n\},\qquad L=\operatorname{span}_{\R}\{x_n:n\ge1\}.\]
+Each rational span is countable, and rational approximation gives density of $L_0$ in $L$. For $f$ vanishing on $L$, choose $\|f-f_N\|<\eps$. Then
+\[\tfrac12\|f_N\|\le\pr{f_N}{x_N}=\pr{f_N-f}{x_N}<\eps,\qquad \|f\|<3\eps.\]
+Thus $f=0$ and Corollary 1.8 gives density of $L$. For $x\in E$, choose $x'\in L$ within $\eps/2$ of $x$ and $x''\in L_0$ within $\eps/2$ of $x'$. Then $\|x-x''\|<\eps$.\end{pf}
+\begin{ubox}{Corollary 3.27}{pine}
+$E^*$ is reflexive and separable iff $E$ is reflexive and separable.
+\end{ubox}
+\begin{pf} Apply Corollary 3.21 and Theorem 3.26 in one direction. For the other, transfer the properties to $E^{**}=J(E)$ and apply the first direction to $E^*$.\end{pf}
+A topology is metrizable if it is induced by a metric.
+\begin{ubox}{Theorem 3.28}{blueink}
+$B_{E^*}$ is weak star metrizable iff $E$ is separable.
+\end{ubox}
+\begin{ubox}{Theorem 3.29}{blueink}
+$B_E$ is weakly metrizable iff $E^*$ is separable.
+\end{ubox}
+\topic{Proof of Theorem 3.28}
+By Proposition 3.25 take $(x_n)$ dense in $B_E$ when $E$ is separable. Put
+\[[f]=\sum_{n\ge1}2^{-n}|\pr f{x_n}|,\qquad d(f,g)=[f-g].\]
+\aside{$[f]=0$ forces $f(x_n)=0$ for every $n$ and then $f=0$ by density. Absolute homogeneity follows termwise, and summing $|\pr{f+g}{x_n}|\le|\pr f{x_n}|+|\pr g{x_n}|$ gives $[f+g]\le[f]+[g]$. Moreover $[f]\le\sum_n2^{-n}\|f\|\|x_n\|\le\|f\|$.}
+
+(a) Fix $f_0\in B_{E^*}$. For a basic neighborhood $V$ defined by $|\pr{f-f_0}{y_i}|<\eps$ we can normalize the finitely many $y_i$ into $B_E$ and reduce $\eps$. Choose $\|y_i-x_{n_i}\|<\eps/4$ and $r>0$ with $2^{n_i}r<\eps/2$ for all $i$. If $d(f,f_0)<r$ in the ball, then
+\[|\pr{f-f_0}{y_i}|\le2\|y_i-x_{n_i}\|+2^{n_i}d(f,f_0)<\eps.\]
+
+(b) Conversely, prescribe $|\pr{f-f_0}{x_i}|<\eps$ for $1\le i\le k$. The tail uses $\|f-f_0\|\le2$, so
+\[d(f,f_0)<\eps+2\sum_{n>k}2^{-n}=\eps+2^{1-k}.\]
+Take $\eps=r/2$ and $2^{1-k}<r/2$.
+
+Now suppose $d$ metrizes the weak star topology on the ball. Inside $U_n=\{f:d(f,0)<1/n\}$ choose a relative basic neighborhood $V_n$ defined by tests $x\in\Phi_n$, a finite set, and tolerance $\eps_n$. Then $D=\bigcup_n\Phi_n$ is countable. Any functional vanishing on $D$, scaled into the ball, belongs to every $V_n$ and therefore is zero. Its annihilator being trivial, $\operatorname{span}D$ is dense, and rational combinations suffice.\hfill$\square$
+\topic{Theorem 3.29}
+For sufficiency use the same proof with a dense sequence in $B_{E^*}$ testing points of $B_E$. The converse is more delicate.
+\begin{ubox}{Corollary 3.30}{pine}
+If $E$ is separable, every bounded sequence in $E^*$ has a weak star convergent subsequence.
+\end{ubox}
+\begin{pf} Scale into $B_{E^*}$, compact and metrizable by Theorems 3.16 and 3.28. Compactness in a metric space implies sequential compactness.\end{pf}
+\topic{Proof of Theorem 3.18}
+Let $M_0$ be the span of $(x_n)$ and $M=\cl{M_0}$. Rational combinations show that $M$ is separable. It is reflexive by Proposition 3.20. Thus $M^*$ is separable by Corollary 3.27 and $B_M$ is weakly compact and metrizable by Theorems 3.17 and 3.29. After rescaling we obtain a subsequence converging weakly in $M$, hence also weakly in $E$ by restriction of functionals.\hfill$\square$
+
+
+\section{Uniformly convex spaces}
+\begin{ubox}{Definition \quad Uniform convexity}{pine}
+For each $\eps>0$ there is $\del>0$ such that $x,y\in B_E$ and $\|x-y\|>\eps$ imply $\|(x+y)/2\|<1-\del$.
+\end{ubox}
+\aside{A chord of length greater than $\eps$ has its midpoint uniformly inside the ball. In particular the sphere contains no nontrivial line segment.}
+\begin{ubox}{Example 1}{rust}
+On $\R^2$, $\|x\|_2=(|x_1|^2+|x_2|^2)^{1/2}$ is uniformly convex. Neither $\|x\|_1=|x_1|+|x_2|$ nor $\|x\|_\oo=\max(|x_1|,|x_2|)$ is uniformly convex.
+\end{ubox}
+\pic{\foreach \i/\lab in {0/2,4/1,8/\infty}{
+\begin{scope}[shift={(\i,0)},scale=1.28]
+\draw[->,thin,gray](-1.3,0)--(1.38,0);\draw[->,thin,gray](0,-1.28)--(0,1.35);
+\node[below right,font=\scriptsize]at(1,0){$1$};\node[below]at(0,-1.36){$\ell^{\lab}$};
+\ifnum\i=0 \draw[pine] (0,0)circle(1);\coordinate(a)at(-.8,.6);\coordinate(b)at(.8,.6);
+\else\ifnum\i=4 \draw[pine](1,0)--(0,1)--(-1,0)--(0,-1)--cycle;\coordinate(a)at(-.8,.2);\coordinate(b)at(-.2,.8);
+\else \draw[pine](-1,-1)rectangle(1,1);\coordinate(a)at(1,-.7);\coordinate(b)at(1,.7);\fi\fi
+\draw[very thick,rust](a)--(b);\fill[rust]($(a)!.5!(b)$)circle(2pt);
+\end{scope}}}{Unit balls in the plane. The marked midpoint lies on the boundary in the last two cases.}
+\begin{ubox}{Example 2}{rust}
+Hilbert spaces and $L^p$ for $1<p<\oo$ are uniformly convex.
+\end{ubox}
+\begin{ubox}{Theorem 3.31 \quad Milman--Pettis}{blueink}
+Every uniformly convex Banach space is reflexive.
+\end{ubox}
+\begin{pf} Let $\|\xi\|_{E^{**}}=1$. Since $J(B_E)$ is norm closed it suffices to approximate $\xi$ within arbitrary $\eps>0$. Take the corresponding $\del$ and choose $\|f\|=1$ with $\pr\xi f>1-\del/2$. Put
+\[V=\{\eta:|\pr{\eta-\xi}f|<\del/2\}.\]
+By Goldstine take $x\in B_E$ with $Jx\in V$. If $\|\xi-Jx\|>\eps$, then $W=(Jx+\eps B_{E^{**}})^c$ is a weak star neighborhood of $\xi$ since the ball is weak star closed. Again choose $y\in B_E$ with $Jy\in V\cap W$. Adding the two evaluation inequalities gives
+\[2-\del<2\pr\xi f<\pr f{x+y}+\del\le\|x+y\|+\del.\]
+Thus $\|(x+y)/2\|>1-\del$, whence $\|x-y\|\le\eps$, contradicting $Jy\in W$. Therefore $\|\xi-Jx\|\le\eps$ as needed.\end{pf}
+\begin{ubox}{Proposition 3.32}{sea}
+In a uniformly convex Banach space, $x_n\wk x$ and $\limsup\|x_n\|\le\|x\|$ imply $x_n\to x$ strongly.
+\end{ubox}
+\aside{The upper bound on the norms complements weak lower semicontinuity.}
+\begin{pf} For $x=0$ this is immediate. Otherwise set $\la_n=\max(\|x_n\|,\|x\|)$, $y_n=x_n/\la_n$, $y=x/\|x\|$. Then $\la_n\to\|x\|$ and $y_n\wk y$, so $(y_n+y)/2\wk y$. Hence
+\[1=\|y\|\le\liminf\|(y_n+y)/2\|\le\limsup\|(y_n+y)/2\|\le1.\]
+Uniform convexity forces $\|y_n-y\|\to0$, and adding and subtracting $\la_n y$ yields
+\[\|x_n-x\|\le\la_n\|y_n-y\|+|\la_n-\|x\||\,\|y\|\longrightarrow0.\]\end{pf}
+\section{Exercises}
+\begin{ubox}{Exercise 3.1}{rust}
+\pdfbookmark[2]{Exercise 3.1}{ex-3.1}%
+Show that every weakly compact $A\sub E$ is bounded.
+\end{ubox}
+\begin{pf}[Solution] The continuous image $f(A)$ is compact, so $\sup_{a\in A}|f(a)|<\oo$ for each $f\in E^*$. Banach--Steinhaus applied to $\{Ja:a\in A\}$ on $E^*$ gives $\sup_{a\in A}\|a\|<\oo$ (Corollary 2.4).\end{pf}
+\begin{ubox}{Exercise 3.2}{rust}
+\pdfbookmark[2]{Exercise 3.2}{ex-3.2}%
+If $x_n\wk x$, prove that $\si_n=(x_1+\cdots+x_n)/n\wk x$.
+\end{ubox}
+\begin{pf}[Solution] For each $f$, $\pr f{x_i}\to\pr f x$. By the scalar Cesàro rule,
+\[\pr f{\si_n}=n^{-1}\sum_{i=1}^n\pr f{x_i}\longrightarrow\pr f x.\]
+Indeed split the errors at $N$ after which each is below $\eps$. The fixed initial sum divided by $n$ tends to zero and the remaining contribution is at most $\eps$.\end{pf}
+\begin{ubox}{Exercise 3.3}{rust}
+\pdfbookmark[2]{Exercise 3.3}{ex-3.3}%
+Prove that a convex set $A$ has the same norm and weak closures.
+\end{ubox}
+\begin{pf}[Solution] $\cl A$ is convex, hence weakly closed by Theorem 3.7. It contains the weak closure. The reverse inclusion follows since weakly closed sets are norm closed.\end{pf}
+\begin{ubox}{Exercise 3.4}{rust}
+\pdfbookmark[2]{Exercise 3.4}{ex-3.4}%
+For $x_n\wk x$ construct $y_n\to x$ and $z_n\to x$ strongly with
+\[y_n\in\co\{x_i:i\ge n\},\qquad z_n\in\co\{x_i:1\le i\le n\}.\]
+\end{ubox}
+\aside{The tail formulation is Mazur's lemma. The initial segments in the second part require a separate choice of indices.}
+\begin{pf}[Solution] \textbf{1.}\enspace  Put $G_n=\co\{x_i:i\ge n\}$. Every weak neighborhood of $x$ meets $G_n$, so $x$ belongs to its weak closure and by Exercise 3.3 to its norm closure. Pick $y_n\in G_n$ with $\|y_n-x\|<1/n$.
+
+\step{2} Take $u_k\to x$ in the convex hull of all terms. Each combination is finite, so choose strictly increasing $n_k$ with $u_k\in\co\{x_i:i\le n_k\}$. Put $z_n=x_1$ if $n<n_1$, and $z_n=u_k$ for $n_k\le n<n_{k+1}$. Since $n_k\le n$, all indices used are allowed. Given $\eps>0$, take $K$ so $\|u_k-x\|<\eps$ for $k\ge K$. Then $n\ge n_K$ gives $\|z_n-x\|<\eps$.\end{pf}
+\begin{ubox}{Exercise 3.5}{rust}
+\pdfbookmark[2]{Exercise 3.5}{ex-3.5}%
+If $K$ is norm compact, $x_n\in K$ and $x_n\wk x$, show that $x_n\to x$ in norm.
+\end{ubox}
+\begin{pf}[Solution] Otherwise some subsequence stays at distance at least $\eps>0$ from $x$. Compactness gives a further subsequence converging strongly to $y\in K$, hence weakly to $y$. Its weak limit is $x$, so $x=y$, contradicting the distance bound.\end{pf}
+\begin{ubox}{Exercise 3.6}{rust}
+\pdfbookmark[2]{Exercise 3.6}{ex-3.6}%
+For continuous $u,v:X\to(E,\si(E,E^*))$ on a topological space and continuous $a:X\to\R$, prove continuity of $u+v$ and $au$ into weak $E$.
+\end{ubox}
+\begin{pf}[Solution] For $f\in E^*$ test by $\vp_f(x)=\pr f x$. The composites $\vp_f\circ(u+v)=\vp_f\circ u+\vp_f\circ v$ and $\vp_f\circ(au)=a(\vp_f\circ u)$ are continuous scalar functions. Apply Proposition 3.2 to each.\end{pf}
+
+
+\chapter{\texorpdfstring{$L^p$}{Lp} Spaces}
+\begin{ubox}{Definition \quad Measure space}{pine}
+Let $(\Omega,\M,\mu)$ be a measure space. The $\si$-algebra $\M$ contains $\emptyset$ and is closed under complements and countable unions. The measure $\mu:\M\to[0,\oo]$ satisfies $\mu(\emptyset)=0$ and $\mu(\bigcup A_n)=\sum\mu(A_n)$ for pairwise disjoint $A_n\in\M$.
+\end{ubox}
+We write $|A|=\mu(A)$ for measurable $A$. A measurable $E$ with $|E|=0$ is a null set. Assume $\si$-finiteness, i.e.\ $\Omega=\bigcup_n\Omega_n$ with measurable $\Omega_n$ of finite measure.
+\section{Some results about integration that everyone must know}
+\begin{ubox}{Theorem 4.1 \quad Monotone convergence (Beppo Levi)}{blueink}
+If $f_n\in L^1$, $f_n\le f_{n+1}$ a.e.\ and $\sup_n\int f_n<\oo$, then $f_n$ converges a.e.\ to a finite limit $f\in L^1$ and $\|f_n-f\|_1\to0$.
+\end{ubox}
+\aside{In the formulation of the monotone convergence theorem in Evans and Gariepy \cite{measure}, for nonnegative measurable $f_k\uparrow f$, $\lim_k\int f_k\dd\mu=\int\lim_k f_k\dd\mu$ even for infinite values. Here apply this to $f_n-f_1$ and use $\|f-f_n\|_1=\int f-\int f_n$.}
+\begin{ubox}{Theorem 4.2 \quad Dominated convergence (Lebesgue)}{blueink}
+If $f_n\in L^1$, $f_n\to f$ a.e.\ and $|f_n|\le g$ a.e.\ for a fixed $g\in L^1$, then $f\in L^1$ and $\|f_n-f\|_1\to0$.
+\end{ubox}
+\aside{Equivalently, for measurable $f_k,f$ with a.e.\ convergence and a common summable majorant $g\ge0$, $\lim_k\int|f_k-f|\dd\mu=0$.}
+\begin{ubox}{Lemma 4.1 \quad Fatou}{berry}
+For nonnegative $f_n\in L^1$ with $\sup_n\int f_n<\oo$, $f=\liminf_n f_n$ belongs to $L^1$ and $\int f\le\liminf_n\int f_n$.
+\end{ubox}
+\aside{More generally $\int\liminf_k f_k\dd\mu\le\liminf_k\int f_k\dd\mu$ for any nonnegative measurable $f_k$.}
+Write $C_c(\R^N)$ for continuous functions vanishing outside some compact $K\sub\R^N$.
+\begin{ubox}{Theorem 4.3 \quad Density}{blueink}
+For each $f\in L^1(\R^N)$ and $\eps>0$ there is $f_1\in C_c(\R^N)$ with $\|f-f_1\|_1<\eps$.
+\end{ubox}
+Equip the Cartesian product of two $\si$-finite measure spaces with its product $\si$-algebra and product measure.
+\begin{ubox}{Theorem 4.4 \quad Tonelli}{blueink}
+For measurable $F$ on $\Omega_1\times\Omega_2$, if $\int_{\Omega_2}|F(x,y)|\dd\mu_2$ is finite for a.e.\ $x$ and its integral in $x$ is finite, then $F\in L^1(\Omega_1\times\Omega_2)$.
+\end{ubox}
+\aside{For measurable $f:X\times Y\to[0,\oo]$ on $\si$-finite spaces $(X,\A,\mu),(Y,\B,\nu)$, even without integrability, $\int_X(\int_Y f\dd\nu)\dd\mu=\int_Y(\int_X f\dd\mu)\dd\nu=\int_{X\times Y} f\dd(\mu\times\nu)$.}
+\begin{ubox}{Theorem 4.5 \quad Fubini}{blueink}
+If $F\in L^1(\Omega_1\times\Omega_2)$, almost all sections in either variable are integrable. The integrals of these sections belong to $L^1$ in the remaining variable, and
+\[\int_{\Omega_1}\!\left(\int_{\Omega_2}F\dd\mu_2\right)\dd\mu_1
+=\int_{\Omega_2}\!\left(\int_{\Omega_1}F\dd\mu_1\right)\dd\mu_2
+=\int_{\Omega_1\times\Omega_2}F\dd(\mu_1\times\mu_2).\]
+\end{ubox}
+\section{Definition and elementary properties}
+\begin{ubox}{Definition \quad The spaces $L^p(\Omega)$}{pine}
+Take measurable real functions modulo equality a.e. For $1\le p<\oo$ require $|f|^p\in L^1$ and put $\|f\|_{L^p}=\|f\|_p=(\int_\Omega |f(x)|^p\dd\mu)^{1/p}$. For $p=\oo$ require $|f|\le C$ a.e.\ for some finite $C$ and set
+\[\|f\|_\oo=\inf\{C\ge0:|f|\le C\text{ a.e.}\}.\]
+\end{ubox}
+\aside{$|f|\le\|f\|_\oo$ a.e. Take admissible $C_n\to\|f\|_\oo$. Outside the null set $\bigcup_n E_n$, where $E_n=\{|f|>C_n\}$, all bounds hold simultaneously. Pass to the limit.}
+Write $p'$ for the conjugate exponent, $1/p+1/p'=1$ with $1/\oo=0$.
+\begin{ubox}{Theorem 4.6 \quad Hölder}{blueink}
+For $1\le p\le\oo$, $f\in L^p$ and $g\in L^{p'}$, we have $fg\in L^1$ and $\int |fg|\le\|f\|_p\|g\|_{p'}$.
+\end{ubox}
+\begin{pf} For $p=\oo$ integrate $|fg|\le\|f\|_\oo|g|$, and interchange the factors for $p=1$. Suppose $1<p<\oo$. Young's inequality is
+\[ab\le a^p/p+b^{p'}/p'\qquad(a,b\ge0).\]
+Indeed for positive arguments $(\log x)''=-1/x^2<0$, hence by Jensen
+\[\log(a^p/p+b^{p'}/p')\ge p^{-1}\log a^p+(p')^{-1}\log b^{p'}=\log(ab).\]
+Zero arguments are immediate. Apply pointwise and integrate. Replacing $f$ by $\la f$ and dividing by $\la>0$ gives
+\[\int |fg|\le\frac{\la^{p-1}}p\|f\|_p^p+\frac1{\la p'}\|g\|_{p'}^{p'}.\]
+For nonzero norms take $\la=\|g\|_{p'}^{p'/p}/\|f\|_p$. Both terms then have the common factor $\|f\|_p\|g\|_{p'}$. The zero case is immediate.
+\topic{Another method}
+Set $f_1=|f|/\|f\|_p$, $g_1=|g|/\|g\|_{p'}$. Young's inequality gives
+\[\frac{\int|fg|}{\|f\|_p\|g\|_{p'}}=\int f_1g_1\le\frac1p\int f_1^p+\frac1{p'}\int g_1^{p'}=1.\]\end{pf}
+\aside{Rescaled Young gives $ab\le\eps a^p+C_\eps b^{p'}$ with $C_\eps=\eps^{-1/(p-1)}$. More generally if $\sum_{i=1}^k1/p_i=1/r\le1$ and $f_i\in L^{p_i}$, then $\|\prod_i f_i\|_r\le\prod_i\|f_i\|_{p_i}$.}
+\begin{ubox}{Interpolation inequality}{sea}
+For $f\in L^p\cap L^q$, $1\le p\le r\le q\le\oo$,
+\[\|f\|_r\le\|f\|_p^\al\|f\|_q^{1-\al},\quad \frac1r=\frac\al p+\frac{1-\al}q,\quad0\le\al\le1.\]
+\end{ubox}
+\begin{ubox}{Theorem 4.7 \quad Minkowski}{blueink}
+$L^p$ is a vector space and $\|\cdot\|_p$ is a norm for $1\le p\le\oo$.
+\end{ubox}
+\begin{pf} The endpoints are direct. For $1<p<\oo$, $|f+g|^p\le(|f|+|g|)^p\le2^{p-1}(|f|^p+|g|^p)$, so $f+g\in L^p$.
+\aside{The rough constant $2^p$ improves to $2^{p-1}$ by Jensen applied to $(a+b)/2$ since $(x^p)''=p(p-1)x^{p-2}\ge0$ on $x>0$.}
+As $(p-1)p'=p$, Hölder gives
+\eqn{\|f+g\|_p^p&\le\int |f+g|^{p-1}|f|+\int |f+g|^{p-1}|g|\\
+&\le\|f+g\|_p^{p-1}(\|f\|_p+\|g\|_p).}
+Divide if $\|f+g\|_p\ne0$. The other norm axioms follow directly.\end{pf}
+\begin{ubox}{Theorem 4.8 \quad Riesz--Fischer}{blueink}
+$L^p$ is a Banach space for $1\le p\le\oo$.
+\end{ubox}
+\begin{pf} \textbf{1.}\enspace  For a Cauchy sequence in $L^\oo$ choose $N_k$ so that for $m,n\ge N_k$, $\|f_m-f_n\|_\oo\le1/k$. For each $k$ remove the union $E_k$ of the exceptional sets for these countably many pairs. Outside $\bigcup_k E_k$, $(f_n(x))$ is Cauchy in $\R$. Define $f$ by the pointwise limit there and zero elsewhere. Letting $m\to\oo$ gives $|f-f_n|\le1/k$ a.e.\ for $n\ge N_k$, hence $f\in L^\oo$ and $f_n\to f$ in norm.
+
+\step{2} For finite $p$ it suffices to find a convergent subsequence of the Cauchy sequence. Choose increasing $n_k$ so that all pairs beyond $n_k$ differ in norm by at most $2^{-k}$. Relabel $f_{n_k}$ as $f_k$. Then
+\[g_n=\sum_{k=1}^n|f_{k+1}-f_k|,\qquad \|g_n\|_p\le\sum_{k=1}^n2^{-k}\le1.\]
+Monotone convergence applied to $g_n^p$ gives $g_n\uparrow g$ finite a.e.\ with $g\in L^p$. For $m>n\ge2$,
+\[|f_m-f_n|\le g_{m-1}-g_{n-1}\le g-g_{n-1}.\]
+Thus $f_n(x)$ is Cauchy a.e.\ with limit $f(x)$. Also $|f|\le |f_1|+g$, so $f\in L^p$, and $|f-f_n|^p\le g^p$. Dominated convergence yields norm convergence of the subsequence and hence of the whole original sequence.\end{pf}
+\begin{ubox}{Theorem 4.9}{blueink}
+If $f_n\to f$ in $L^p$, some subsequence converges a.e.\ to $f$ and satisfies $|f_{n_k}|\le h$ a.e.\ for all $k$ with one $h\in L^p$.
+\end{ubox}
+\begin{pf} For $p=\oo$ remove a countable union of null sets and use a constant bound. For finite $p$ use the subsequence above, with differences at most $2^{-k}$ in norm and a.e.\ limit $f^*$. Since $|f^*-f_{n_k}|\le g$, dominated convergence gives $f_{n_k}\to f^*$ in norm, so $f^*=f$ a.e. Take $h=|f^*|+g$.\end{pf}
+
+
+\section{Reflexivity, separability and duality}
+\subsection{The case \texorpdfstring{$1<p<\oo$}{1 < p < infinity}}
+\begin{ubox}{Theorem 4.10}{blueink}
+$L^p$ is reflexive for $1<p<\oo$.
+\end{ubox}
+\begin{pf} \textbf{1.}\enspace  Clarkson's first inequality for $2\le p<\oo$ reads
+\[\|(f+g)/2\|_p^p+\|(f-g)/2\|_p^p\le(\|f\|_p^p+\|g\|_p^p)/2.\]
+First $\al^p+\be^p\le(\al^2+\be^2)^{p/2}$ for $\al,\be\ge0$. If $\be>0$, divide by $\be^p$ and consider $F(x)=(x^2+1)^{p/2}-x^p-1$. Then $F(0)=0$ and $F'(x)=px[(x^2+1)^{p/2-1}-x^{p-2}]\ge0$ for $x>0$. The case $\be=0$ is immediate. Taking $\al=|a+b|/2,\be=|a-b|/2$ gives
+\[\left|\frac{a+b}2\right|^p+\left|\frac{a-b}2\right|^p
+\le\left(\frac{a^2+b^2}2\right)^{p/2}\le\frac{|a|^p+|b|^p}2\]
+by convexity of $t^{p/2}$. Integrate pointwise.
+
+\step{2} For $\|f\|_p,\|g\|_p\le1$ and $\|f-g\|_p>\eps$, $0<\eps<2$, the midpoint has $p$th power of its norm bounded by $1-\|(f-g)/2\|_p^p<1-(\eps/2)^p$. Thus $\del=1-[1-(\eps/2)^p]^{1/p}>0$ works. Apply Milman--Pettis.
+
+\step{3} For $1<p<\oo$ define $T:L^p\to(L^{p'})^*$ by $\pr{Tu}f=\int uf$. Hölder gives $\|Tu\|\le\|u\|_p$. For $u\ne0$, set $f_0=|u|^{p-2}u$, zero where $u=0$. Since $(p-1)p'=p$,
+\[\int |f_0|^{p'}=\int |u|^p,\quad \|f_0\|_{p'}=\|u\|_p^{p-1},\quad
+\|Tu\|\ge\frac{\pr{Tu}{f_0}}{\|f_0\|_{p'}}=\|u\|_p.\]
+Thus $T$ is isometric, so $T(L^p)$ is complete and closed. When $1<p\le2$, $p'\ge2$ and $L^{p'}$ is reflexive by Step 2. Its dual is reflexive by Corollary 3.21, and the closed image is reflexive by Proposition 3.20. Transfer this property by $T$.\end{pf}
+\aside{In fact $L^p$ is uniformly convex also for $1<p\le2$, by Clarkson's second inequality $\|(f+g)/2\|_p^{p'}+\|(f-g)/2\|_p^{p'}\le[(\|f\|_p^p+\|g\|_p^p)/2]^{p'/p}$.}
+\begin{ubox}{Theorem 4.11 \quad Riesz representation}{blueink}
+For $1<p<\oo$ each $\phi\in(L^p)^*$ has a unique representation $\pr\phi f=\int uf$ for all $f\in L^p$, with $u\in L^{p'}$ and $\|u\|_{p'}=\|\phi\|$.
+\end{ubox}
+\aside{The map $\phi\mapsto u$ realizes an abstract continuous functional concretely as integration. We use the resulting surjective linear isometry $(L^p)^*=L^{p'}$ throughout.}
+\begin{pf} Take $T:L^{p'}\to(L^p)^*$ with $\pr{Tu}f=\int uf$. By Step 3 its range is closed and $T$ is isometric, giving uniqueness. For density let $h\in(L^p)^{**}$ vanish on this range. By reflexivity $h=Jh_0$ for some $h_0\in L^p$. Thus $0=\pr h{Tu}=\pr{Tu}{h_0}=\int uh_0$ for all $u$. Taking $u=|h_0|^{p-2}h_0$ gives $\int|h_0|^p=0$, so $h=0$. Apply Corollary 1.8.\end{pf}
+\aside{In this identification we often write $h$ for $h_0$. Reversing the pairing here uses the canonical embedding.}
+\begin{ubox}{Theorem 4.12}{blueink}
+$C_c(\R^N)$ is dense in $L^p(\R^N)$ for $1\le p<\oo$.
+\end{ubox}
+Write $T_n r=r$ for $|r|\le n$ and $T_nr=nr/|r|$ otherwise. Write $\chi_E(x)=1$ on $E$ and $0$ off $E$.
+\begin{pf} First approximate $f$ by a bounded compactly supported $g$. Take $\chi_n=\chi_{B(0,n)}$ and $f_n=\chi_n T_n f$. Then $|f_n|\le n$ and $f_n=0$ off the ball. For a.e.\ $x$, eventually $x\in B(0,n)$ and $|f(x)|\le n$, so $f_n(x)=f(x)$. Since $|T_nf|\le|f|$ in both cases, $|f_n-f|\le2|f|$ and dominated convergence gives $\|f_n-f\|_p\to0$. Choose $g=f_n$ with error $<\eps$.
+
+Now $g\in L^1$ by boundedness and compact support. By Theorem 4.3 choose $g_1\in C_c$ with $\|g-g_1\|_1<\del$. Truncate $g_1$ at $\|g\|_\oo$ without increasing the error. For $g\ne0$, interpolation yields
+\[\|g-g_1\|_p\le\|g-g_1\|_1^{1/p}\|g-g_1\|_\oo^{1-1/p}\le\del^{1/p}(2\|g\|_\oo)^{1-1/p}.\]
+Choose $\del$ to make this $<\eps$. Then $\|f-g_1\|_p<2\eps$. If $g=0$ take $g_1=0$.\end{pf}
+\begin{ubox}{Definition \quad Separable measure space}{pine}
+Here separability of a measure space means that $\M$ is generated by a countable family of measurable sets, i.e.\ is the smallest $\si$-algebra containing them.
+\end{ubox}
+\begin{ubox}{Example \quad Borel sets}{rust}
+In $\R^N$ use balls with rational centers and radii. More generally a separable metric space has a countable base, whose unions give all open sets. Hence its Borel $\si$-algebra is countably generated.
+\end{ubox}
+\begin{ubox}{Theorem 4.13}{blueink}
+For such a $\si$-finite space, $L^p(\Omega)$ is separable for $1\le p<\oo$.
+\end{ubox}
+\subsection{The case \texorpdfstring{$p=1$}{p = 1}}
+\begin{ubox}{Theorem 4.14 \quad Riesz representation}{blueink}
+For $\phi\in(L^1)^*$ there is a unique $u\in L^\oo$ with $\pr\phi f=\int uf$ for every $f\in L^1$, and $\|u\|_\oo=\|\phi\|$. We identify $(L^1)^*=L^\oo$ by this surjective linear isometry.
+\end{ubox}
+\begin{pf} Choose $\Omega_n\uparrow\Omega$ of finite measure, replacing a cover by successive finite unions. Write $\chi_n=\chi_{\Omega_n}$. If $\int uf=0$ for all $f$, use $f=\chi_n\sgn u$ with $\sgn0=0$ to get $u=0$ a.e.\ on each $\Omega_n$, hence uniqueness.
+
+For existence construct $\theta\in L^2$ strictly positive and bounded below on each $\Omega_n$. On $\Omega_n\setminus\Omega_{n-1}$ take $\theta=\al_n=2^{-n}(1+|\Omega_n|)^{-1/2}$, $\Omega_0=\emptyset$. Then $\int\theta^2\le\sum4^{-n}$ and $\theta\ge\eps_n=\min_{i\le n}\al_i$ on $\Omega_n$. Since
+\[|\pr\phi{\theta f}|\le\|\phi\|\|\theta f\|_1\le\|\phi\|\|\theta\|_2\|f\|_2,\]
+Theorem 4.11 gives $v\in L^2$ with $\pr\phi{\theta f}=\int vf$ for $f\in L^2$. Put $u=v/\theta$. It is measurable and $\|\chi_nu\|_2\le\eps_n^{-1}\|v\|_2$. For $g\in L^\oo$, $f=\chi_ng/\theta$ is bounded with finite measure support, hence belongs to $L^2$. Therefore
+\[\pr\phi{\chi_n g}=\int u\chi_n g.\]
+For $C>\|\phi\|$ let $A=\{|u|>C\}$ and take $g=\chi_A\sgn u$. Then
+\[C|A\cap\Omega_n|\le\int_{A\cap\Omega_n}|u|\le\|\phi\||A\cap\Omega_n|.\]
+Each intersection is null, so $|A|=0$ and $\|u\|_\oo\le\|\phi\|$. Finally choose $g=T_n h$ for $h\in L^1$. Since $\chi_nT_nh\to h$ in $L^1$ by domination, the identity extends to $h$. The bound $|\pr\phi h|\le\|u\|_\oo\|h\|_1$ proves equality of norms.\end{pf}
+\subsection{The case \texorpdfstring{$p=\oo$}{p = infinity}}
+As a dual space, $L^\oo$ has weak star compact unit ball by Theorem 3.16. On a measurable $\Omega\sub\R^N$ with Lebesgue measure, bounded sequences in $L^\oo$ have weak star convergent subsequences by Corollary 3.30 and separability of $L^1$ (completion does not change the classes modulo null sets).
+\aside{In the usual infinite-dimensional cases $L^1$ is not reflexive, so neither is its dual $L^\oo$. Thus $(L^\oo)^*$ strictly contains the canonical image of $L^1$. Finite-dimensional spaces are exceptions.}
+\begin{ubox}{Lemma 4.2}{berry}
+A Banach space containing an uncountable disjoint family $(O_i)_{i\in I}$ of nonempty open sets is not separable.
+\end{ubox}
+\begin{pf} Otherwise choose a countable dense $(u_n)$. For every $i$ take $n(i)$ with $u_{n(i)}\in O_i$. Equality of indices forces intersection and thus $i=j$, an injection into $\N$, impossible.\end{pf}
+\aside{In $L^\oo(0,1)$ take balls of radius $1/3$ about $\chi_{(0,t)}$, $0<t<1$. Distinct centers have distance one. The same argument works with nested sets of strictly increasing measure.}
+\begin{center}\small
+\begin{tabular}{lccc}\hline
+Lebesgue space, $|\Omega|>0$&Reflexive&Separable&Dual\\\hline
+$L^p,\ 1<p<\oo$&Yes&Yes&$L^{p'}$\\
+$L^1$&No&Yes&$L^\oo$\\
+$L^\oo$&No&No&Strictly larger than $L^1$\\\hline
+\end{tabular}\end{center}
+
+
+\section{Convolution and regularization}
+\begin{ubox}{Theorem 4.15 \quad Young}{blueink}
+For $f\in L^1(\R^N)$, $g\in L^p(\R^N)$, $1\le p\le\oo$, the integral
+\[(f*g)(x)=\int_{\R^N} f(x-y)g(y)\dd y\]
+converges absolutely for a.e.\ $x$, and $\|f*g\|_p\le\|f\|_1\|g\|_p$.
+\end{ubox}
+\begin{pf} The endpoint $p=\oo$ follows by bounding $|g|$ by its essential supremum. For $p=1$ set $F(x,y)=f(x-y)g(y)$. Then $\int|F(x,y)|\dd x=|g(y)|\|f\|_1$ a.e., so Tonelli gives $F\in L^1$ on the product. Fubini gives integrable sections in $y$ for a.e.\ $x$ and
+\[\int|f*g|\le\int\!\left(\int|F(x,y)|\dd y\right)\dd x=\|g\|_1\|f\|_1.\]
+For $1<p<\oo$, apply the first case to $|f|$ and $|g|^p$. For a.e.\ $x$, $|f(x-y)|^{1/p}|g(y)|\in L_y^p$ and $|f(x-y)|^{1/p'}\in L_y^{p'}$. Multiply these factors and apply Hölder to obtain
+\[\int |f(x-y)g(y)|\dd y\le\|f\|_1^{1/p'}\big((|f|*|g|^p)(x)\big)^{1/p}.\]
+Raise to $p$ and integrate. The first case gives $\|f*g\|_p^p\le\|f\|_1^{p/p'}\|f\|_1\|g\|_p^p$, as claimed.\end{pf}
+Write $\check f(x)=f(-x)$.
+\begin{ubox}{Proposition 4.16}{sea}
+If $f\in L^1$, $g\in L^p$ and $h\in L^{p'}$ on $\R^N$, then $\int(f*g)h=\int g(\check f*h)$.
+\end{ubox}
+\begin{pf} $F(x,y)=f(x-y)g(y)h(x)$ is integrable since $\int |h|(|f|*|g|)\le\|h\|_{p'}\|f\|_1\|g\|_p$. Interchange integrals and use $f(x-y)=\check f(y-x)$.\end{pf}
+\begin{ubox}{Proposition 4.17 \quad Support}{sea}
+Let $\om$ be the union of all open $\om_i$ on which $f=0$ a.e. Then $f=0$ a.e.\ on $\om$. Define $\operatorname{supp}f=\R^N\setminus\om$.
+\end{ubox}
+\begin{pf} The family need not be countable. Write each $\om_i=\bigcup_{n\in A_i}O_n$ using a countable base. Then $\om=\bigcup_{n\in\cup_i A_i}O_n$ and $f=0$ a.e.\ on each of these countably many sets.\end{pf}
+\aside{Functions equal a.e.\ have the same support.}
+\begin{ubox}{Proposition 4.18}{sea}
+For $f\in L^1$ and $g\in L^p$, $\spt(f*g)\sub\cl{\spt f+\spt g}$.
+\end{ubox}
+\begin{pf} For a.e.\ fixed $x$, the integral reduces to $(x-\spt f)\cap\spt g$. Indeed outside a null set a nonzero product requires $y\in\spt g$ and $x-y\in\spt f$. This intersection is empty when $x\notin\spt f+\spt g$. Thus the convolution vanishes a.e.\ on the interior of the complement, giving the inclusion.\end{pf}
+\aside{Two compact supports give compact support of the convolution. One alone need not suffice.}
+\begin{ubox}{Definition \quad Local integrability}{pine}
+For open $\Omega\sub\R^N$, $f\in L^p_{\rm loc}(\Omega)$ if $f\chi_K\in L^p(\Omega)$ for each compact $K\sub\Omega$. Then $f\in L^1_{\rm loc}$ by Hölder.
+\end{ubox}
+\begin{ubox}{Proposition 4.19}{sea}
+If $f\in C_c(\R^N)$ and $g\in L^1_{\rm loc}(\R^N)$, $f*g$ is defined everywhere and continuous.
+\end{ubox}
+\begin{pf} For fixed $x$ the integrand is bounded in absolute value by $\|f\|_\oo|g|$ on the compact $x-\spt f$ and zero elsewhere. For $x_n\to x$ choose one compact $K$ containing all $x_n-\spt f$ and $x-\spt f$. Uniform continuity gives $|f(x_n-y)-f(x-y)|\le\eps_n\chi_K(y)$ with $\eps_n\to0$. The convolution difference is bounded by $\eps_n\int_K|g|\to0$.\end{pf}
+\topic{Notation for derivatives}
+$C^k(\Omega)$ denotes functions with continuous derivatives through order $k$, $C^0=C$, $C^\oo=\bigcap_k C^k$ and $C_c^k=C^k\cap C_c$. Authors also write $\D(\Omega)$ or $C_0^\oo(\Omega)$ for $C_c^\oo(\Omega)$. For $\al=(\al_1,\ldots,\al_N)$, $|\al|=\sum\al_i\le k$,
+\[\nabla f=(\bd_{x_1}f,\ldots,\bd_{x_N}f),\qquad D^\al f=\bd_{x_1}^{\al_1}\cdots\bd_{x_N}^{\al_N}f.\]
+\begin{ubox}{Proposition 4.20}{sea}
+If $f\in C_c^k(\R^N)$, $k\ge1$, and $g\in L^1_{\rm loc}$, then $f*g\in C^k$ and $D^\al(f*g)=(D^\al f)*g$ for $|\al|\le k$. In particular a smooth compactly supported factor gives a smooth convolution.
+\end{ubox}
+\begin{pf} By induction it suffices to treat $k=1$. Fix $x$ and $|h|<1$. Uniform continuity of $\nabla f$ gives
+\eqn{&|f(x+h-y)-f(x-y)-h\cdot\nabla f(x-y)|\\
+&\quad=\left|\int_0^1 h\cdot[\nabla f(x+sh-y)-\nabla f(x-y)]\dd s\right|\le |h|\eps(|h|),}
+where $\eps(t)\to0$ as $t\to0$. Choose compact $K$ containing $x+\cl{B(0,1)}-\spt f$. For $y\notin K$, both $x+h-y$ and $x-y$ are outside the support (take $h=0$ for the latter), so the remainder vanishes. Multiply the bound by $\chi_K(y)|g(y)|$ and integrate. Then
+\[|(f*g)(x+h)-(f*g)(x)-h\cdot((\nabla f)*g)(x)|\le |h|\eps(|h|)\int_K|g|.\]
+This gives the derivative, continuous by Proposition 4.19.\end{pf}
+\begin{ubox}{Definition \quad Mollifiers}{pine}
+A sequence $\rho_n\in C_c^\oo(\R^N)$ is a sequence of mollifiers if $\rho_n\ge0$, $\int\rho_n=1$ and $\spt\rho_n\sub\cl{B(0,1/n)}$.
+\end{ubox}
+For example use $\rho(x)=\exp(1/(|x|^2-1))$ for $|x|<1$ and zero otherwise. Take $\rho_n(x)=Cn^N\rho(nx)$ with $C=1/\int\rho$.
+\begin{ubox}{Proposition 4.21}{sea}
+For $f\in C(\R^N)$, $\rho_n*f\to f$ uniformly on compact sets.
+\end{ubox}
+\begin{pf} Given compact $K$, uniform continuity on its closed unit neighborhood gives $0<\del<1$ such that $|f(x-y)-f(x)|<\eps$ for $x\in K$, $|y|<\del$. For $1/n<\del$,
+\[|(\rho_n*f)(x)-f(x)|\le\int_{|y|\le1/n}|f(x-y)-f(x)|\rho_n(y)\dd y\le\eps.\]\end{pf}
+\begin{ubox}{Theorem 4.22}{blueink}
+For $f\in L^p(\R^N)$, $1\le p<\oo$, $\rho_n*f\to f$ in $L^p$.
+\end{ubox}
+\begin{pf} By Theorem 4.12 choose $f_1\in C_c$ within $\eps$ of $f$. Proposition 4.18 puts all supports of $\rho_n*f_1$ in the fixed compact $K=\cl{B(0,1)}+\spt f_1$. Thus $\|\rho_n*f_1-f_1\|_p^p=\int_K|\rho_n*f_1-f_1|^p\to0$ by uniform convergence. Write
+\[\rho_n*f-f=\rho_n*(f-f_1)+(\rho_n*f_1-f_1)+(f_1-f).\]
+Young bounds the first norm by $\|\rho_n\|_1\|f-f_1\|_p<\eps$. Hence $\limsup_n\|\rho_n*f-f\|_p\le2\eps$ for every $\eps>0$.\end{pf}
+\begin{ubox}{Corollary 4.23}{pine}
+$C_c^\oo(\Omega)$ is dense in $L^p(\Omega)$ for open $\Omega\sub\R^N$, $1\le p<\oo$.
+\end{ubox}
+\begin{pf} Extend $f$ by zero to $\cl f$. Use the compact exhaustion
+\[K_n=\{x:|x|\le n,\ \dist(x,\Omega^c)\ge2/n\},\qquad g_n=\chi_{K_n}\cl f,\qquad f_n=\rho_n*g_n.\]
+\aside{The margin $2/n$ matters. Enlarging $K_n$ by a ball of radius $1/n$ still leaves a distance at least $1/n$ to $\Omega^c$.}
+Thus $f_n\in C_c^\oo(\Omega)$, and Young yields
+\[\|f_n-f\|_{L^p(\Omega)}=\|f_n-\cl f\|_{L^p(\R^N)}\le\|g_n-\cl f\|_p+\|\rho_n*\cl f-\cl f\|_p.\]
+The first term tends to zero by domination by $2|\cl f|$ and pointwise convergence, the second by Theorem 4.22.\end{pf}
+\begin{ubox}{Corollary 4.24}{pine}
+If $u\in L^1_{\rm loc}(\Omega)$ satisfies $\int uf=0$ for all $f\in C_c^\oo(\Omega)$, then $u=0$ a.e.
+\end{ubox}
+\begin{pf} Let $g\in L^\oo(\R^N)$ have compact support in $\Omega$. Then $g_n=\rho_n*g\in C_c^\oo(\Omega)$ for all large $n$, with supports in one compact $K'\sub\Omega$. Since $g\in L^1$, Theorems 4.22 and 4.9 yield a subsequence converging a.e.\ to $g$. Also $\|g_n\|_\oo\le\|g\|_\oo$. Domination by $\|g\|_\oo|u|\chi_{K'}$ gives $\int ug=\lim\int ug_n=0$. Choose $g=\chi_K\sgn u$ for any compact $K\sub\Omega$. Then $\int_K|u|=0$. Exhaust $\Omega$ by the preceding $K_n$.\end{pf}
+
+
+\section{A criterion for strong compactness}
+The question is when a family in $L^p(\Omega)$ has compact norm closure. Recall first the corresponding question in $C(K)$ for a compact metric space $K$.
+\begin{ubox}{Theorem 4.25 \quad Ascoli--Arzelà}{blueink}
+A bounded uniformly equicontinuous family $H\sub C(K)$ has compact closure. Thus every sequence in $H$ has a uniformly convergent subsequence.
+\end{ubox}
+\aside{Bounded means $|f(x)|\le M$ for one $M$ and all $x,f$. Uniform equicontinuity means that for each $\eps>0$ one $\del>0$ works for all $f\in H$ and all $x,y$ with $d(x,y)<\del$, giving $|f(x)-f(y)|<\eps$.}
+\topic{Diagonal proof from the Michigan State University notes \cite{shapiro}}
+\step{1} Write $X=K$. For each $n$, cover $X$ by the balls $B(x,1/n)$ and take a finite subcover. Its centers $S_n$ form a finite $1/n$-net. Then $S=\bigcup_n S_n$ is countable and dense.
+
+\step{2} Enumerate $S=\{x_1,x_2,\ldots\}$, repeating if necessary. From a sequence in $H$ extract a first row $(f_{1,j})_j$ converging at $x_1$ by boundedness and Bolzano--Weierstrass. From it choose a second row converging also at $x_2$. Continue, keeping the indices in increasing order.
+\[\begin{matrix}
+\color{rust}f_{1,1}&f_{1,2}&f_{1,3}&\cdots\\
+f_{2,1}&\color{rust}f_{2,2}&f_{2,3}&\cdots\\
+f_{3,1}&f_{3,2}&\color{rust}f_{3,3}&\cdots\\
+\vdots&\vdots&\vdots&\ddots
+\end{matrix}\]
+The diagonal $g_n=f_{n,n}$ is eventually a subsequence of each row, so converges at every point of $S$.
+
+\step{3} Given $\eps>0$, choose $\del$ for $\eps/3$ and $M>1/\del$. Convergence on the finite $S_M$ gives one $N$ so that $|g_n(s)-g_m(s)|<\eps/3$ for all $s\in S_M$ and $n,m>N$. For $x\in X$ take $s\in S_M$ within $\del$ of $x$. Then
+\[|g_n(x)-g_m(x)|\le |g_n(x)-g_n(s)|+|g_n(s)-g_m(s)|+|g_m(s)-g_m(x)|<\eps.\]
+Completeness gives uniform convergence. The same bounds and equicontinuity pass to the closure (first use $\eps/2$), proving compactness.\hfill$\square$
+
+Write $(\tau_h f)(x)=f(x+h)$. The next results play the role of Ascoli--Arzelà in $L^p$.
+\begin{ubox}{Theorem 4.26 \quad Kolmogorov--M. Riesz--Fréchet}{blueink}
+Let $\F$ be bounded in $L^p(\R^N)$, $1\le p<\oo$. Suppose $\|\tau_hf-f\|_p\to0$ as $|h|\to0$ uniformly in $f\in\F$. For every measurable $\Omega$ of finite measure the restrictions $\F|_\Omega$ have compact closure in $L^p(\Omega)$.
+\end{ubox}
+\begin{pf} \textbf{1.}\enspace  Choose $\del>0$ so $|h|<\del$ implies $\|\tau_h f-f\|_p<\eps$ throughout $\F$. Hölder for the probability measure $\rho_n(y)\dd y$ gives
+\[|\rho_n*f(x)-f(x)|^p\le \int |f(x-y)-f(x)|^p\rho_n(y)\dd y.\]
+Integrate and interchange integrals. For $1/n<\del$ the right side integrates to $\int_{|y|\le1/n}\rho_n(y)\|\tau_{-y}f-f\|_p^p\dd y\le\eps^p$.
+
+\step{2} Hölder, differentiation of convolution and the mean value theorem give
+\eqn{\|\rho_n*f\|_\oo&\le\|\rho_n\|_{p'}\|f\|_p,\qquad
+\|\nabla(\rho_n*f)\|_\oo\le\|\nabla\rho_n\|_{p'}\|f\|_p,\\
+|(\rho_n*f)(x_1)-(\rho_n*f)(x_2)|&\le C_n\|f\|_p|x_1-x_2|.}
+The constants depend only on the fixed kernel at index $n$.
+
+\step{3} Choose $n$ for error $<\eps/2$ in Step 1. Put $\om=\Omega\cap B(0,R)$. Since $|\Omega|<\oo$, $|\Omega\setminus\om|\to0$. For large $R$, uniformly in $f$,
+\[\|f\|_{L^p(\Omega\setminus\om)}\le\|f-\rho_n*f\|_p+\|\rho_n*f\|_\oo|\Omega\setminus\om|^{1/p}<\eps.\]
+
+\step{4} Completeness reduces the question to total boundedness. By Step 2 and Ascoli--Arzelà, $(\rho_n*\F)|_{\cl\om}$ has compact closure in $C(\cl\om)$ and hence its restriction has compact closure in $L^p(\om)$. Choose a finite $\eps$-net $g_i$ there and extend by zero to $\cl g_i$ on $\Omega$. For each $f$ choose the matching $g_i$. Then
+\eqn{\|f-\cl g_i\|_{L^p(\Omega)}^p&=\int_{\Omega\setminus\om}|f|^p+\int_\om|f-g_i|^p,\\
+\|f-\cl g_i\|_{L^p(\Omega)}&\le\eps+\|f-\rho_n*f\|_p+\|\rho_n*f-g_i\|_{L^p(\om)}<3\eps.}
+This supplies the finite covering.\end{pf}
+\begin{ubox}{Corollary 4.27}{pine}
+Under the hypotheses of Theorem 4.26 suppose in addition that for each $\eps>0$ some bounded measurable $\Omega$ satisfies $\|f\|_{L^p(\R^N\setminus\Omega)}<\eps$ for every $f\in\F$. Then $\F$ has compact closure in $L^p(\R^N)$.
+\end{ubox}
+\begin{pf} Cover the restrictions by finitely many $\eps$-balls centered at $g_i\in L^p(\Omega)$. Extend by zero. The error inside and outside $\Omega$ adds to less than $2\eps$.\end{pf}
+\begin{ubox}{Corollary 4.28}{pine}
+Let $G\in L^1(\R^N)$ and $\B$ be bounded in $L^p(\R^N)$, $1\le p<\oo$. Then $(G*\B)|_\Omega$ has compact closure in $L^p(\Omega)$ for every measurable $\Omega$ of finite measure.
+\end{ubox}
+\begin{pf} Young gives boundedness. For $f=G*u$, $u\in\B$, $\|\tau_h f-f\|_p=\|(\tau_hG-G)*u\|_p\le C\|\tau_hG-G\|_1$ with $C=\sup_{u\in\B}\|u\|_p$. Use the following lemma and Theorem 4.26.\end{pf}
+\begin{ubox}{Lemma 4.3}{berry}
+If $G\in L^q(\R^N)$, $1\le q<\oo$, then $\|\tau_hG-G\|_q\to0$ as $h\to0$.
+\end{ubox}
+\begin{pf} By Theorem 4.12 choose $G_1\in C_c$ within $\eps$ of $G$. Translation is isometric, so
+\[\|\tau_hG-G\|_q\le2\eps+\|\tau_hG_1-G_1\|_q.\]
+The last term vanishes by uniform continuity and a common compact support for $|h|\le1$. Thus the upper limit is at most $2\eps$ for every $\eps>0$.\end{pf}
+
+
+\section{Exercises}
+Throughout these exercises $\Omega$ is a $\si$-finite measure space unless otherwise specified.
+\begin{ubox}{Exercise 4.1}{rust}
+\pdfbookmark[2]{Exercise 4.1}{ex-4.1}%
+For $\al,\be>0$, determine when $f(x)=(1+|x|^\al)^{-1}(1+|\log|x||^\be)^{-1}$ belongs to $L^p(\R^N)$.
+\end{ubox}
+\begin{pf}[Solution] The value at the origin is immaterial. For finite $p$, polar coordinates give
+\[\int_{\R^N}|f|^p=C_N\int_0^\oo\frac{r^{N-1}\dd r}{(1+r^\al)^p(1+|\log r|^\be)^p}.\]
+Split at $1/2$ and $2$. The middle integral is finite. Near zero compare with $r^{N-1}/|\ln r|^{\be p}$. With $t=-\ln r$, the corresponding integral is $\int_{\ln 2}^\oo e^{-Nt}t^{-\be p}\dd t$, finite by comparison with an exponential.
+
+At infinity compare with $r^{N-1-\al p}(\ln r)^{-\be p}$. If $\ga=\al p-N>0$, the ratio to $r^{-1-\ga}$ tends to zero. If $\al p=N$, put $t=\ln r$ to obtain $\int_{\ln 2}^\oo t^{-\be p}\dd t$, finite precisely when $\be p>1$ (at equality its primitive is $\ln t$). If $\al p<N$, the same substitution gives $e^{(N-\al p)t}t^{-\be p}$, which tends to infinity. Thus the answer is
+\[\al p>N\qquad\text{or}\qquad \al p=N\ \text{ and }\ \be p>1.\]
+Also $0\le f\le1$, so $f\in L^\oo$.\end{pf}
+\begin{ubox}{Exercise 4.2}{rust}
+\pdfbookmark[2]{Exercise 4.2}{ex-4.2}%
+For $0<|\Omega|<\oo$ and $1\le p\le q\le\oo$, prove the continuous inclusion $L^q\sub L^p$ with $\|f\|_p\le|\Omega|^{1/p-1/q}\|f\|_q$.
+\end{ubox}
+\aside{The finite measure hypothesis matters. On $\R^N$, for $p<q$ the function $(1+|x|)^{-N/p}$ lies in $L^q$ but fails to lie in $L^p$.}
+\begin{pf}[Solution] For $p<q<\oo$, apply Hölder to $|f|^p\cdot1$ with exponents $q/p$ and $q/(q-p)$. Thus
+\[\|f\|_p^p\le\left(\int_\Omega |f|^q\right)^{p/q}|\Omega|^{(q-p)/q}.\]
+Take the $p$th root. For $p<q=\oo$ integrate $|f|^p\le\|f\|_\oo^p$. Equality holds for $p=q$.\end{pf}
+\begin{ubox}{Exercise 4.3}{rust}
+\pdfbookmark[2]{Exercise 4.3}{ex-4.3}%
+Show that the pointwise maximum preserves $L^p$ and is continuous in its two arguments. For $p<\oo$ prove also that if $f_n\to f$ in $L^p$ and $(g_n)$ is bounded in $L^\oo$ with $g_n\to g$ a.e., then $f_ng_n\to fg$ in $L^p$.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace  For real functions let $h=\max(f,g)=(f+g)/2+|f-g|/2$. By convexity,
+\[\int\left|\frac{f\pm g}{2}\right|^p\le\frac12\int |f|^p+\frac12\int|g|^p<\oo.\]
+Both summands therefore belong to $L^p$. The essential supremum case follows from $|h|\le\max(|f|,|g|)$.
+
+\step{2} For $h_n=\max(f_n,g_n)$, Minkowski gives
+\[2\|h_n-h\|_p\le\|f_n-f\|_p+\|g_n-g\|_p+\big\||f_n-g_n|-|f-g|\big\|_p.\]
+Indeed $\|(f_n\pm g_n)-(f\pm g)\|_p\le\|f_n-f\|_p+\|g_n-g\|_p\to0$, and the two triangle inequalities give $\big||u_n|-|u|\big|\le|u_n-u|$. Taking norms and applying this to $u_n=f_n-g_n$ proves the assertion.
+
+\step{3} Let $M=\sup_n\|g_n\|_\oo$. Outside one null set $|g_n|,|g|\le M$. Insert $fg_n$ to get
+\[|f_ng_n-fg|^p\le2^{p-1}\big(|g_n|^p|f_n-f|^p+|f|^p|g_n-g|^p\big).\]
+The first integral in parentheses is bounded by $M^p\|f_n-f\|_p^p\to0$. The second integrand tends to zero a.e. and is dominated by $(2M)^p|f|^p\in L^1$. Apply dominated convergence and take roots.\end{pf}
+\begin{ubox}{Exercise 4.4 \quad Products and interpolation}{rust}
+\pdfbookmark[2]{Exercise 4.4}{ex-4.4}%
+Let $1\le p_i\le\oo$, $1/p=\sum_{i=1}^k1/p_i\le1$. Prove $\|\prod_i f_i\|_p\le\prod_i\|f_i\|_{p_i}$. Deduce the interpolation estimate for $f\in L^p\cap L^q$.
+\end{ubox}
+\begin{pf}[Solution] For $k=2$, Hölder with exponents $p_1/p,p_2/p$ gives
+\[\int |f_1|^p|f_2|^p\le\left(\int |f_1|^{p_1}\right)^{p/p_1}\left(\int |f_2|^{p_2}\right)^{p/p_2}.\]
+An $L^\oo$ factor is taken outside the norm using its essential bound. Suppose the result holds for $k$. Group the last two factors of a product of length $k+1$ into $f'=f_k f_{k+1}$, with $1/p'=1/p_k+1/p_{k+1}$. By the two-factor case $f'\in L^{p'}$. The induction hypothesis yields
+\[\|f_1\cdots f_{k+1}\|_p\le\prod_{i=1}^{k-1}\|f_i\|_{p_i}\|f'\|_{p'}\le\prod_{i=1}^{k+1}\|f_i\|_{p_i}.\]
+For $1/r=\al/p+(1-\al)/q$, apply the result to $|f|^\al |f|^{1-\al}$ with exponents $p/\al,q/(1-\al)$. Equivalently, for finite exponents apply Hölder to $\int |f|^{\al r}|f|^{(1-\al)r}$ with reciprocal exponents $\al r/p,(1-\al)r/q$. Thus $\|f\|_r\le\|f\|_p^\al\|f\|_q^{1-\al}$, with the endpoints $\al=0,1$ given by equality.\end{pf}
+\begin{ubox}{Exercise 4.5}{rust}
+\pdfbookmark[2]{Exercise 4.5}{ex-4.5}%
+Let $1\le p<\oo$ and $1\le q\le\oo$. Prove density of $L^1\cap L^\oo$ in $L^p$, closedness in $L^p$ of $S=\{f\in L^p\cap L^q:\|f\|_q\le1\}$, and convergence in $L^r$ between $p$ and $q$ ($r\ne q$) under $L^p$ convergence and a uniform $L^q$ bound.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace  Take $1/p=\al/\oo+(1-\al)/1$, so $\al=(p-1)/p$. Then $\|f\|_p^p\le\|f\|_\oo^{p-1}\|f\|_1$. Choose $\Omega_n\uparrow\Omega$ of finite measure. For $f\in L^p$, set $f_n=\one_{\Omega_n}T_nf$, where $T_nf=f$ on $|f|\le n$ and $T_nf=nf/|f|$ elsewhere. Then $\|f_n\|_\oo\le n$, $\|f_n\|_1\le n|\Omega_n|$ and
+\[\|f_n-f\|_p^p=\int_{\Omega_n}|T_nf-f|^p+\int_{\Omega\setminus\Omega_n}|f|^p.\]
+Here $|T_nf-f|=(|f|-n)_+\le|f|$. Both integrands with their indicators tend to zero and are dominated by $|f|^p$.
+
+\step{2} If $f_n\in S$ and $f_n\to f$ in $L^p$, pass to a subsequence converging a.e. Fatou gives $\int|f|^q\le\liminf_k\int |f_{n_k}|^q\le1$ for finite $q$. For $q=\oo$, pass to the pointwise limit in $|f_{n_k}|\le1$ off a common null set.
+
+\step{3} By rescaling Step 2, $\|f\|_q\le C$ if $\sup_n\|f_n\|_q\le C$. For $1/r=\al/p+(1-\al)/q$ with $0<\al<1$, both $f_n$ and $f$ belong to $L^r$ and $\|f_n-f\|_r\le\|f_n-f\|_p^\al(2C)^{1-\al}\to0$. The endpoint $r=p$ is given.\end{pf}
+\begin{ubox}{Exercise 4.6}{rust}
+\pdfbookmark[2]{Exercise 4.6}{ex-4.6}%
+Assume $0<|\Omega|<\oo$. Relate the limit of $\|f\|_p$ to $\|f\|_\oo$, and distinguish uniform boundedness of these norms from mere membership in every finite $L^p$.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace  For bounded $f$, Exercise 4.2 gives $\limsup_{p\to\oo}\|f\|_p\le\|f\|_\oo$. For $0<k<\|f\|_\oo$, $A=\{|f|>k\}$ has positive measure and $\|f\|_p\ge k|A|^{1/p}$. Thus $\liminf\|f\|_p\ge k$. Let $k\uparrow\|f\|_\oo$. The case $f=0$ is immediate.
+
+\step{2} Conversely, if $\|f\|_p\le C$ for every finite $p$, take $k>C$. Then $k^p|A|\le\int_A |f|^p\le C^p$, so $|A|\le(C/k)^p\to0$. Taking $k\downarrow C$ through a sequence proves $\|f\|_\oo\le C$.
+
+\step{3} On $(0,1)$ take $f(x)=\ln x$. Split the integral at $1/2$. Since $x^{1/2}|\ln x|^p\to0$ for every finite $p$, comparison with $x^{-1/2}$ gives integrability near zero. The other half is bounded. But $\{|\ln x|>k\}=(0,e^{-k})$ has positive measure for all $k>0$.\end{pf}
+\begin{ubox}{Exercise 4.7}{rust}
+\pdfbookmark[2]{Exercise 4.7}{ex-4.7}%
+Suppose $1\le q<p\le\oo$ and $au\in L^q$ for all $u\in L^p$, with $a$ measurable. Show $a\in L^r$, $1/r=1/q-1/p$.
+\end{ubox}
+\begin{pf}[Solution] Define $Tu=au$. If $u_n\to u$ in $L^p$ and $au_n\to f$ in $L^q$, take a common subsequence converging a.e. in both relations. Then $f=au$ a.e. The closed graph theorem gives $\|au\|_q\le C\|u\|_p$.
+
+For $p<\oo$, put $u=|v|^{1/q}$, $v\in L^{p/q}$. Then
+\[\int |a|^q|v|\le C^q\left(\int|v|^{p/q}\right)^{q/p}=C^q\|v\|_{p/q}.\]
+Thus $v\mapsto\int |a|^qv$ is a continuous linear functional. Its Riesz representative $g\in L^{(p/q)'}$ agrees with $|a|^q$ by testing on indicators of finite measure sets and exhausting $\Omega$. Since $(p/q)'=p/(p-q)$, $\int|a|^{pq/(p-q)}<\oo$. For $p=\oo$ choose $u=1$, giving $\|a\|_q\le C$.\end{pf}
+\begin{ubox}{Exercise 4.8}{rust}
+\pdfbookmark[2]{Exercise 4.8}{ex-4.8}%
+Let $X$ be a closed linear subspace of $L^1$ contained in $\bigcup_{1<q\le\oo}L^q$. Prove that for some $p>1$ one has $X\sub L^p$ and $\|f\|_p\le C\|f\|_1$ on $X$.
+\end{ubox}
+\begin{pf}[Solution] Equipped with $\|\cdot\|_1$, $X$ is complete. By Exercise 4.5 each $X_n=\{f\in X\cap L^{1+1/n}:\|f\|_{1+1/n}\le n\}$ is closed in $X$. For each $f\in X$ choose $q>1$ with $f\in L^q$. For all sufficiently large $n$, $1+1/n\le q$, and interpolation gives $\|f\|_{1+1/n}\le\|f\|_1^{\al_n}\|f\|_q^{1-\al_n}\le\max(\|f\|_1,\|f\|_q)\le n$. Hence $X=\bigcup X_n$.
+
+By Baire some $B_X(f_0,r)\sub X_{n_0}$. Put $p=1+1/n_0$. For $g\in X$ choose $\eps>0$ with $\eps\|g\|_1<r$. Then $f_0+\eps g,f_0\in X_{n_0}$, so $\eps\|g\|_p\le2n_0$. This gives the inclusion. The identity $X\to L^p$ has closed graph by the common a.e. subsequence argument of Exercise 4.7, hence is bounded. Equivalently take $\eps=r/(2\|g\|_1)$ for $g\ne0$.\end{pf}
+\begin{ubox}{Exercise 4.9 \quad Jensen's inequality}{rust}
+\pdfbookmark[2]{Exercise 4.9}{ex-4.9}%
+Let $0<|\Omega|<\oo$, $j:\R\to(-\oo,+\oo]$ be proper, convex and lower semicontinuous. If $f,j(f)\in L^1$ and $f(x)\in\dom j$ a.e., show that $j(|\Omega|^{-1}\int f)\le|\Omega|^{-1}\int j(f)$.
+\end{ubox}
+\begin{pf}[Solution] Recall $\vp^*(f)=\sup_{x\in E}(\pr f x-\vp(x))$ is convex and lower semicontinuous. For proper convex lower semicontinuous $\vp$, Fenchel--Moreau yields $\vp(x)=\vp^{**}(x)=\sup_{f\in E^*}(\pr f x-\vp^*(f))$. Thus for every $t\in\dom j^*$, $tf(x)\le j^*(t)+j(f(x))$. Integrating gives
+\[\frac{t}{|\Omega|}\int_\Omega f-j^*(t)\le\frac1{|\Omega|}\int_\Omega j(f).\]
+Take the supremum in $t$ and use $j^{**}=j$.\end{pf}
+\aside{Here $E=\R$ and $E^*=\R$, so the pairing $\pr s t$ is just multiplication $st$.}
+
+
+\begin{ubox}{Exercise 4.11 \quad The spaces $L^\al$, $0<\al<1$}{rust}
+\pdfbookmark[2]{Exercise 4.11}{ex-4.11}%
+For measurable real $u$ with $|u|^\al\in L^1$ put $[u]_\al=(\int |u|^\al)^{1/\al}$. Verify the vector space property, the reverse triangle inequality on the positive cone and subadditivity of $[\,\cdot\,]_\al^\al$.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace  Let $u,v\ge0$, $f=u^\al$, $g=v^\al$, $p=1/\al$, $a=\int f$, $b=\int g$. Hölder on the two coordinates gives
+\eqn{a^p+b^p&=\int(a^{p-1}f+b^{p-1}g)\\
+&\le (a^p+b^p)^{1/p'}\int(f^p+g^p)^{1/p}.}
+When $a^p+b^p>0$, divide and raise to $p$ to obtain $[u]_\al+[v]_\al\le[u+v]_\al$. The zero case is immediate. Taking indicators of disjoint sets of positive finite measure makes this inequality strict, ruling out a norm whenever such sets exist. In dimension at most one the exception is genuine.
+
+\step{2} For $b\ge0$ put $h(x)=(x+b)^\al-x^\al-b^\al$ on $[0,\oo)$. Since $h'(x)=\al((x+b)^{\al-1}-x^{\al-1})\le0$ for $x>0$ and $h(0)=0$, $(a+b)^\al\le a^\al+b^\al$ for $a,b\ge0$. For arbitrary real $a,b$ use $|a+b|\le |a|+|b|$. Hence
+\[[u+v]_\al^\al=\int |u+v|^\al\le\int(|u|^\al+|v|^\al)=[u]_\al^\al+[v]_\al^\al.\]
+Together with $[cu]_\al=|c|[u]_\al$ this proves closure under linear combinations.\end{pf}
+\begin{ubox}{Exercise 4.12 \quad Uniform convexity by the method of C. Morawetz}{rust}
+\pdfbookmark[2]{Exercise 4.12}{ex-4.12}%
+Let $1<p\le2$, $s=p/2$. Show that for $C=C(p)$,
+\[|a-b|^p\le C(|a|^p+|b|^p)^{1-s}\left(|a|^p+|b|^p-2\left|\frac{a+b}{2}\right|^p\right)^s.\]
+Deduce uniform convexity of $L^p$.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace  Interchange $a,b$ so that $|a|\ge|b|$. When $a\ne0$, put $t=b/a\in[-1,1]$. Write $\vp(t)=1+|t|^p-2|(1+t)/2|^p$. It suffices to bound
+\[\frac{(1+|t|^p)^{1-s}\vp(t)^s}{|1-t|^p}\quad\text{away from zero on }[-1,1).\]
+For $0\le t<1$, $\vp'(t)=p[t^{p-1}-((1+t)/2)^{p-1}]<0$, so $\vp(t)>\vp(1)=0$. For $t=-u<0$, the derivative of $\vp(-u)$ in $u$ is $p[u^{p-1}+((1-u)/2)^{p-1}]>0$, and $\vp(0)=1-2^{1-p}>0$.
+At $1$, $\vp(1)=\vp'(1)=0$. Applying l'Hôpital twice gives
+\[\lim_{t\uparrow1}\frac{\vp(t)}{(1-t)^2}=\frac{\vp''(1)}2=\frac{p(p-1)}4>0.\]
+Since $2s=p$, the quotient extends continuously to a positive function on the compact interval. Take $C$ to be the reciprocal of its minimum. Equality of $a,b$ is immediate.
+
+\step{2} For $\|f\|_p,\|g\|_p\le1$ apply the inequality pointwise. With $A=|f|^p+|g|^p$, $B=A-2|(f+g)/2|^p$, Hölder with exponents $1/(1-s)$ and $1/s$ gives
+\eqn{\|f-g\|_p^p&\le C\left(\int A\right)^{1-s}\left(\int B\right)^s\\
+&\le2C\left(1-\left\|\frac{f+g}{2}\right\|_p^p\right)^s.}
+For $s=1$ integrate directly. If $\|f-g\|_p\ge\eps>0$, the midpoint has norm at most $1-\del$ with $\del=1-(1-(\eps^p/(2C))^{1/s})^{1/p}>0$, enlarging $C$ if needed for $\eps\le2$.\end{pf}
+\begin{ubox}{Exercise 4.13}{rust}
+\pdfbookmark[2]{Exercise 4.13}{ex-4.13}%
+Prove $\big||a+b|-|a|-|b|\big|\le2|b|$. If $f_n\to f$ a.e. and $\|f_n\|_1\le M$, show $f\in L^1$ and $\int(|f_n|-|f_n-f|)\to\int|f|$. Deduce strong convergence if $\|f_n\|_1\to\|f\|_1$.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace  If $b=0$ the expression vanishes. Otherwise divide by $|b|$ and set $t=a/b$. Then $|t+1|-|t|-1$ equals $0$ for $t\ge0$, $2t$ for $-1\le t<0$ and $-2$ for $t<-1$. Alternatively $|a|-|b|\le|a+b|\le|a|+|b|$ gives the bound at once.
+
+\step{2} Fatou gives $\int |f|\le\liminf\int|f_n|\le M$. Set $a=f_n-f$, $b=f$. Then $\vp_n=\big||f_n|-|f_n-f|-|f|\big|\le2|f|$ and $\vp_n\to0$ a.e. Dominated convergence gives $\int\vp_n\to0$, hence the asserted limit.
+
+\step{3} Since $\|f_n\|_1\to\|f\|_1$, Step 2 gives $\|f_n-f\|_1=\|f_n\|_1-\int(|f_n|-|f_n-f|)\to0$. One can also set $g_n=|f_n|+|f|-|f_n-f|\ge0$. As $g_n\to2|f|$ a.e., Fatou yields
+\[2\|f\|_1\le\liminf\int g_n=2\|f\|_1-\limsup\|f_n-f\|_1.\]
+Here $\int g_n=\|f_n\|_1+\|f\|_1-\|f_n-f\|_1$, so the minus sign changes the lower limit of the difference into the negative upper limit of the last norm. Nonnegativity forces $\|f_n-f\|_1\to0$.\end{pf}
+\begin{ubox}{Exercise 4.14 \quad Egorov and Vitali}{rust}
+\pdfbookmark[2]{Exercise 4.14}{ex-4.14}%
+Suppose $|\Omega|<\oo$ and $f_n\to f$ a.e., $f$ finite a.e. By Egorov, for every $\del>0$ there is a measurable $A$ of measure $<\del$ such that convergence is uniform on $\Omega\setminus A$.
+For $1\le p<\oo$, assume $f_n\in L^p$ and for every $\eps>0$ there is $\del>0$ such that $\int_A |f_n|^p\le\eps$ for all $n$ whenever $|A|<\del$. Then $f\in L^p$ and $f_n\to f$ in $L^p$.
+\end{ubox}
+\begin{pf} For Vitali's assertion choose $\del$ for $\eps$ and $A$ by Egorov. Fatou gives $\int_A|f|^p\le\liminf\int_A|f_n|^p\le\eps$. On the complement $f$ differs from a fixed sufficiently late $f_n$ by a bounded function, hence is in $L^p$ there. Thus
+\[\int_\Omega |f_n-f|^p\le 2^{p-1}\int_A(|f_n|^p+|f|^p)+|\Omega|\|f_n-f\|_{L^\oo(\Omega\setminus A)}^p.\]
+Take the upper limit to obtain at most $2^p\eps$, and let $\eps\downarrow0$.\end{pf}
+\begin{ubox}{Exercise 4.15 \quad Concentration at the endpoint}{rust}
+\pdfbookmark[2]{Exercise 4.15}{ex-4.15}%
+On $(0,1)$ compare a.e., strong and weak convergence of $f_n(x)=ne^{-nx}$ in $L^1$ and $g_n(x)=n^{1/p}e^{-nx}$ in $L^p$, $1<p<\oo$.
+\end{ubox}
+\begin{pf}[Solution] Both tend to zero at every $x>0$. Yet $\int_0^1ne^{-nx}\dd x=1-e^{-n}\to1$. Thus $(f_n)$ is bounded, does not converge strongly to zero, and testing against $1\in L^\oo$ excludes weak convergence to zero. If a subsequence converged weakly to $f$, testing against indicators of arbitrary measurable subsets of $(\del,1)$ would give zero since $\int_\del^1 f_n\le e^{-n\del}$. Hence $f=0$ there for every rational $\del>0$, contradicting the test against $1$. There is no weakly convergent subsequence.
+
+For $g_n$, $\|g_n\|_p^p=\int_0^1ne^{-pnx}\dd x=(1-e^{-pn})/p\to1/p$. The sequence is bounded. A strong limit would agree with the a.e. limit zero by passage to a subsequence, contradicting the norm limit. For $h\in C_c(0,1)$,
+\[\left|\int g_nh\right|\le\|h\|_\oo n^{1/p-1}(1-e^{-n})\to0.\]
+Since $p'<\oo$, these tests are dense in $L^{p'}$. For an arbitrary test $v$, the error is bounded by $\sup_n\|g_n\|_p\|v-h\|_{p'}$, proving $g_n\wk0$.\end{pf}
+\pic{\begin{scope}[x=6cm,y=.28cm]
+\draw[->] (0,0)--(1.09,0)node[right]{$x$};\draw[->](0,0)--(0,9.3);
+\foreach \n/\col in {2/sea,4/rust,8/blueink}{\draw[\col,domain=0:1,samples=60] plot (\x,{\n*exp(-\n*\x)});\node[left,\col] at (0,\n){$\n$};}
+\draw (1,.15)--(1,-.15)node[below]{$1$};\end{scope}}{The graphs of $ne^{-nx}$ for $n=2,4,8$. The integral over every fixed interval $(\del,1)$ tends to zero while the total integral tends to one.}
+\begin{ubox}{Exercise 4.16}{rust}
+\pdfbookmark[2]{Exercise 4.16}{ex-4.16}%
+Let $1<p<\oo$ and $\|f_n\|_p\le C$. Show that either a.e. convergence to $f$ or $\|f_n-f\|_1\to0$ implies $f_n\wk f$ in $L^p$. With a.e. convergence and $|\Omega|<\oo$, show convergence in every $L^q$, $1\le q<p$.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace  Fatou gives $\|f\|_p\le C$. If also $f_n\wk\wh f$, by Exercise 3.4 there are $g_n\in\co\{f_n,f_{n+1},\ldots\}$ converging strongly to $\wh f$. At each point of convergence of $f_n$, $|g_n-f|\le\sup_{k\ge n}|f_k-f|\to0$. A subsequence of $g_n$ tends a.e. to $\wh f$, hence $\wh f=f$ a.e. By reflexivity every subsequence of $f_n$ has a weakly convergent further subsequence. Its limit must be $f$. Failure of weak convergence would supply a subsequence outside one weak neighborhood of $f$, a contradiction.
+
+\step{2} Under the $L^1$ assumption, every subsequence has a further subsequence converging a.e. to $f$. Apply Step 1 and the same neighborhood argument.
+
+\step{3} Given $\del>0$, choose $A$ by Egorov with $|A|<\del$. Hölder gives
+\[\int |f_n-f|^q\le|\Omega|\|f_n-f\|_{L^\oo(\Omega\setminus A)}^q+\|f_n-f\|_p^q|A|^{1-q/p}.\]
+The upper limit is bounded by $(2C)^q\del^{1-q/p}$. Let $\del\downarrow0$.\end{pf}
+\begin{ubox}{Exercise 4.17 \quad Brezis--Lieb lemma}{rust}
+\pdfbookmark[2]{Exercise 4.17}{ex-4.17}%
+For $1<p<\oo$ establish the scalar estimate
+\[\big||a+b|^p-|a|^p-|b|^p\big|\le C_p\big(|a|^{p-1}|b|+|a|\,|b|^{p-1}\big).\]
+If $f_n\to f$ a.e. and $(f_n)$ is bounded in $L^p$, prove $\int(|f_n|^p-|f_n-f|^p)\to\int |f|^p$. Deduce strong convergence if also $\|f_n\|_p\to\|f\|_p$.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace  The cases $ab=0$ are trivial. By symmetry take $|a|\ge|b|$ and set $t=b/a$. We need boundedness of
+\[\vp(t)=\frac{\big||1+t|^p-|t|^p-1\big|}{|t|^{p-1}+|t|},\qquad0<|t|\le1.\]
+For $t>0$ the numerator is $(1+t)^p-t^p-1$. For $t=-s<0$ it is $1+s^p-(1-s)^p$. The corresponding derivative quotients at the positive variable $s$ are
+\[\frac{p(1+s)^{p-1}-ps^{p-1}}{(p-1)s^{p-2}+1},\qquad
+\frac{ps^{p-1}+p(1-s)^{p-1}}{(p-1)s^{p-2}+1}.\]
+By l'Hôpital both limits are $0$ for $p<2$, $1$ for $p=2$ and $p$ for $p>2$. Thus $\vp$ extends continuously to $[-1,1]$ and is bounded.
+
+\step{2} Fatou yields $\int|f|^p\le\liminf\int|f_n|^p<\oo$. Write $u_n=f_n-f$. Then $|u_n|\to0$ a.e. and $(|u_n|)$ is bounded in $L^p$. Also $\int(|u_n|^{p-1})^{p'}=\int |u_n|^p$, so Exercise 4.16 gives $|u_n|\wk0$ in $L^p$ and $|u_n|^{p-1}\wk0$ in $L^{p'}$. Step 1 now gives
+\[\int\big||f_n|^p-|u_n|^p-|f|^p\big|\le C_p\int |u_n|^{p-1}|f|+C_p\int |u_n||f|^{p-1}\to0,\]
+since $|f|\in L^p$ and $|f|^{p-1}\in L^{p'}$. This implies the stated limit.
+
+\step{3} If the norms converge, $\|f_n-f\|_p^p=\|f_n\|_p^p-\int(|f_n|^p-|f_n-f|^p)\to\|f\|_p^p-\|f\|_p^p=0$.\end{pf}
+
+
+\chapter{Hilbert Spaces}
+\section{Scalar products and projection onto a closed convex set}
+\begin{ubox}{Definition \quad Scalar product}{pine}
+Let $H$ be a real vector space. A scalar product is a bilinear form $(u,v)$ on $H\times H$ with values in $\R$ (linear in both variables) such that
+\[(u,v)=(v,u),\qquad (u,u)\ge0,\qquad (u,u)>0\quad\text{if }u\ne0.\]
+These are symmetry, positivity and definiteness.
+\end{ubox}
+Recall the Cauchy--Schwarz inequality $|(u,v)|\le(u,u)^{1/2}(v,v)^{1/2}$. It follows that $|u|=(u,u)^{1/2}$ is a norm. We often write $|\cdot|$ instead of $\|\cdot\|$ for norms induced by scalar products. Indeed,
+\[|u+v|^2=(u+v,u+v)=|u|^2+(u,v)+(v,u)+|v|^2\le(|u|+|v|)^2,\]
+and thus $|u+v|\le|u|+|v|$. Recall the parallelogram law
+\[\left|\frac{a+b}{2}\right|^2+\left|\frac{a-b}{2}\right|^2=\frac12(|a|^2+|b|^2),\qquad a,b\in H.\]
+\pic{\draw[fill=pine!5] (0,0) node[below left]{$0$}--(3.6,0) node[below]{$b$}--(4.7,1.8) node[right]{$a+b$}--(1.1,1.8) node[above]{$a$}--cycle;
+\draw[->,pine] (0,0)--(4.7,1.8);\draw[->,rust] (3.6,0)--node[pos=.82,above right]{$a-b$}(1.1,1.8);\fill (2.35,.9) circle(1.6pt);}{The diagonals bisect each other. Their half-lengths occur on the left.}
+\begin{ubox}{Definition \quad Hilbert space}{pine}
+A Hilbert space is a vector space $H$ equipped with a scalar product such that $H$ is complete for the norm $|\cdot|$. In what follows $H$ denotes a Hilbert space.
+\end{ubox}
+\topic{Basic example}
+$L^2(\Omega)$ with $(u,v)=\int_\Omega u(x)v(x)\dd\mu$ is a Hilbert space. In particular $\ell^2$ is a Hilbert space.
+\begin{ubox}{Proposition 5.1}{sea}
+$H$ is uniformly convex and thus reflexive.
+\end{ubox}
+\begin{pf} Let $0<\eps\le2$, $|u|,|v|\le1$ and $|u-v|\ge\eps$. By the parallelogram law
+\[\left|\frac{u+v}{2}\right|^2=\frac12(|u|^2+|v|^2)-\frac14|u-v|^2\le1-\frac{\eps^2}{4}=(1-\del)^2,\]
+where $\del=1-(1-\eps^2/4)^{1/2}>0$. Thus $|(u+v)/2|\le1-\del$. Since $H$ is complete, the Milman--Pettis theorem gives reflexivity.\end{pf}
+\begin{ubox}{Theorem 5.2 \quad Projection onto a closed convex set}{blueink}
+Let $K\sub H$ be nonempty, closed and convex. For every $f\in H$ there exists a unique $u\in K$ such that
+\[|f-u|=\min_{v\in K}|f-v|=\dist(f,K).\tag{*}\]
+The projection $u=P_K f$ is characterized by
+\[u\in K,\qquad (f-u,v-u)\le0\quad\text{for all }v\in K.\tag{**}\]
+\end{ubox}
+\pic{\draw[pine,fill=pine!6] (0,0) ellipse(2.4 and 1.05);\node at (0,-.55){$K$};
+\coordinate (u) at (1.44,.84);\coordinate (v) at (-1.25,.84);\coordinate (f) at (2.24,2.44);
+\draw[->,rust] (u)--(f) node[right]{$f$};\draw[->] (u)--(v) node[below]{$v$};
+\draw[berry] (1.72,1.4) arc[start angle=63.435,end angle=180,radius=.626];
+\node[berry] at (.99,1.56){$\theta$};\fill (u) circle(1.6pt) node[right]{$u=P_K f$};}{Whenever both vectors are nonzero, the angle between $f-u$ and $v-u$ is at least $\pi/2$.}
+\begin{pf} \textbf{1.}\enspace  Existence. Let $(u_n)$ be a minimizing sequence in $K$, i.e. $d_n=|f-u_n|\to d=\inf_{v\in K}|f-v|$. Apply the parallelogram law to $a=f-u_n$, $b=f-u_m$:
+\[\left|f-\frac{u_n+u_m}{2}\right|^2+\left|\frac{u_n-u_m}{2}\right|^2=\tfrac12(d_n^2+d_m^2).\]
+By convexity $(u_n+u_m)/2\in K$, so the first term is at least $d^2$. Consequently
+\[0\le\left|\frac{u_n-u_m}{2}\right|^2\le\tfrac12(d_n^2+d_m^2)-d^2\longrightarrow0\quad(m,n\to\oo).\]
+Thus $(u_n)$ is Cauchy and converges to $u\in H$. As $K$ is closed, $u\in K$. Passing to the limit in $d_n=|f-u_n|$ yields $|f-u|=d$.
+
+\step{2} Equivalence. Suppose $u$ satisfies $(*)$. For $w\in K$ and $0<t\le1$ the point $v=(1-t)u+tw$ belongs to $K$. Thus
+\[|f-u|^2\le|(f-u)-t(w-u)|^2=|f-u|^2-2t(f-u,w-u)+t^2|w-u|^2.\]
+Cancel and divide by $t$ to get $2(f-u,w-u)\le t|w-u|^2$. Letting $t\downarrow0$ gives $(**)$. Conversely, if $(**)$ holds, then for every $v\in K$,
+\eqn{|u-f|^2-|v-f|^2&=(f-u,f-u)-(f-u+u-v,f-v)\\
+&=(f-u,v-u)-(u-v,f-u+u-v)\\
+&=2(f-u,v-u)-|u-v|^2\le0.}
+Hence $u$ minimizes the distance.
+
+\step{3} Uniqueness. If $u_1,u_2$ satisfy $(**)$, take $v=u_2$ in the first inequality and $v=u_1$ in the second:
+\[(f-u_1,u_2-u_1)\le0,\qquad(f-u_2,u_1-u_2)\le0.\]
+Adding gives $|u_1-u_2|^2\le0$. Alternatively, if $|f-u_i|=d$, the midpoint belongs to $K$ and
+\[\left|\frac{u_1-u_2}{2}\right|^2\le\tfrac12(d^2+d^2)-d^2=0.\]
+Both arguments give $u_1=u_2$.\end{pf}
+\aside{A nonempty closed convex set $K$ in a uniformly convex Banach space $E$ also has a unique nearest point to each $f\in E$. Uniform convexity replaces the parallelogram identity. For $d>0$, divide $f-u_n,f-u_m$ by $\max(d_n,d_m)$; the norm of the normalized midpoint lies between $d/\max(d_n,d_m)$ and $1$. Thus the normalized difference tends to zero. For $d=0$ the sequence tends to $f$ directly. Applying the same argument to two minimizers proves uniqueness.}
+\begin{ubox}{Proposition 5.3}{sea}
+Projection onto a nonempty closed convex set does not increase distances:
+\[|P_Kf_1-P_Kf_2|\le|f_1-f_2|,\qquad f_1,f_2\in H.\]
+\end{ubox}
+\begin{pf} Set $u_i=P_Kf_i$. We have $(f_i-u_i,v_i-u_i)\le0$ for every $v_i\in K$. Taking $v_1=u_2$, $v_2=u_1$ and adding yields
+\[|u_1-u_2|^2\le(f_1-f_2,u_1-u_2)\le|f_1-f_2|\,|u_1-u_2|.\]
+If $u_1\ne u_2$, divide by $|u_1-u_2|$. Otherwise the assertion is immediate.\end{pf}
+\begin{ubox}{Corollary 5.4 \quad Orthogonal projection}{pine}
+Let $M$ be a closed linear subspace of $H$. Then $u=P_M f$ is characterized by
+\[u\in M,\qquad(f-u,v)=0\quad\text{for every }v\in M.\]
+Moreover, $P_M$ is linear.
+\end{ubox}
+\begin{pf} Apply $(**)$ with $tv\in M$ to obtain $t(f-u,v)\le(f-u,u)$ for every $t\in\R$. If $t>0$, then $(f-u,v)\le(f-u,u)/t$. Let $t\to+\oo$. For $t<0$ division reverses the inequality, and $t\to-\oo$ gives $(f-u,v)\ge0$. Thus $(f-u,v)=0$. Conversely, orthogonality applied to $v-u\in M$ gives $(**)$. For scalars $a,b$, the vector $aP_Mf+bP_Mg$ belongs to $M$ and its difference from $af+bg$ is orthogonal to $M$. Uniqueness gives linearity.\end{pf}
+
+\section{The dual space of a Hilbert space}
+\begin{ubox}{Theorem 5.5 \quad Riesz--Fréchet representation theorem}{blueink}
+Given any $\vp\in H^*$ there exists a unique $f\in H$ such that
+\[\pr\vp u=(f,u)\qquad(u\in H).\]
+Moreover $|f|=\|\vp\|_{H^*}$.
+\end{ubox}
+\begin{pf} \textbf{Method 1.} For $f\in H$, the map $u\mapsto(f,u)$ is a continuous linear functional. Define $T:H\to H^*$ by $\pr{Tf}u=(f,u)$. Cauchy--Schwarz gives $\|Tf\|\le|f|$, with equality by testing on $u=f/|f|$ when $f\ne0$. Thus $T$ is a linear isometry. Its range is complete, hence closed.
+
+It suffices to show that $T(H)$ is dense in $H^*$. Let a continuous linear functional on $H^*$ vanish on $T(H)$. By reflexivity it is represented by some $h\in H$, so $0=\pr{Tf}h=(f,h)$ for all $f\in H$. Taking $f=h$ gives $h=0$. By Hahn--Banach the range is dense. Injectivity gives uniqueness.\end{pf}
+\begin{pf} \textbf{Method 2.} This is the more usual textbook proof. Let $M=\vp^{-1}(\{0\})$, a closed subspace of $H$. If $M=H$, take $f=0$. Otherwise choose $g_0\notin M$, put $g_1=P_Mg_0$ and let
+\[g=\frac{g_0-g_1}{|g_0-g_1|}.\]
+Then $|g|=1$ and $(g,v)=(g_0-g_1,v)/|g_0-g_1|=0$ for all $v\in M$ by Corollary 5.4. Thus $g\in M^\perp$ and $g\notin M$.
+\pic{\draw[draw=pine,fill=pine!7](-2.6,-.65)--(1.2,-.65)--(2.6,.65)--(-1.2,.65)--cycle;\node at (-1.65,-.3){$M$};
+\draw[->](-1,0) node[left]{$0$}--(.65,0) node[below]{$g_1$};\draw[->,rust](.65,0)--(.65,2) node[above]{$g_0$};
+\draw[->,pine](-1,0)--(.65,2);\draw (.45,0)--(.45,.2)--(.65,.2);\node[right,rust] at (.65,1.25){$g_0-g_1\in M^\perp$};}{The projection theorem gives $g_0=P_Mg_0+(g_0-P_Mg_0)$, with orthogonal summands.}
+For any $u\in H$ put $v=u-\la g$ with $\la=\pr\vp u/\pr\vp g$. The denominator is nonzero and $\pr\vp v=\pr\vp u-\la\pr\vp g=0$, so $v\in M$. Therefore
+\[0=(g,v)=(g,u)-\la(g,g)=(g,u)-\frac{\pr\vp u}{\pr\vp g}.\]
+It follows that $\pr\vp u=\pr\vp g(g,u)=(\pr\vp g g,u)$. Take $f=\pr\vp g g$. The same norm computation as above gives the norm identity and implies uniqueness.\end{pf}
+\aside{We previously defined $M^\perp$ as a subspace of $H^*$. Identifying $H^*$ with $H$ gives $M^\perp=\{u\in H:(u,v)=0\text{ for every }v\in M\}$. Clearly $M\cap M^\perp=\{0\}$. If $M$ is closed, then $f=P_M f+(f-P_M f)$ and $f-P_M f=P_{M^\perp}f$ by Corollary 5.4. Thus every closed subspace has a complement, with $H=M\oplus M^\perp$.}
+
+\section{The theorems of Stampacchia and Lax--Milgram}
+\begin{ubox}{Definition \quad Continuous and coercive bilinear forms}{pine}
+A bilinear form $a:H\times H\to\R$ is called \emph{continuous} if $|a(u,v)|\le C|u|\,|v|$ for some $C$ and every $u,v\in H$. It is called \emph{coercive} if there is an $\al>0$ such that $a(v,v)\ge\al|v|^2$ for all $v\in H$.
+\end{ubox}
+\begin{ubox}{Theorem 5.6 \quad Stampacchia}{blueink}
+Assume that $a$ is continuous and coercive. Let $K\sub H$ be a nonempty closed convex set. Given $\vp\in H^*$, there exists a unique $u\in K$ such that
+\[a(u,v-u)\ge\pr\vp{v-u}\qquad(v\in K).\tag{*}\]
+If $a$ is symmetric, $u$ is characterized by $u\in K$ and
+\[\tfrac12 a(u,u)-\pr\vp u=\min_{v\in K}\left\{\tfrac12 a(v,v)-\pr\vp v\right\}.\]
+\end{ubox}
+\begin{ubox}{Theorem 5.7 \quad Banach fixed-point theorem (contraction mapping principle)}{blueink}
+Let $X$ be a nonempty complete metric space and $S:X\to X$ a strict contraction, i.e. $d(Sv_1,Sv_2)\le k\,d(v_1,v_2)$ for all $v_1,v_2\in X$ with $0\le k<1$. Then $S$ has a unique fixed point $u=Su$.
+\end{ubox}
+
+
+\begin{pf}[Proof of Theorem 5.6]
+By the Riesz--Fréchet theorem there is a unique $f\in H$ such that $\pr\vp v=(f,v)$ for all $v\in H$. For fixed $u$, the map $v\mapsto a(u,v)$ is in $H^*$. Applying the theorem once more gives a unique $Au\in H$ such that $a(u,v)=(Au,v)$ for all $v$. By bilinearity and uniqueness $A$ is linear. Moreover,
+\[|Au|=\sup_{|v|=1}|(Au,v)|\le C|u|,\qquad (Au,u)\ge\al|u|^2.\]
+Here and below the case $H=\{0\}$ is immediate. Problem $(*)$ is equivalent to finding $u\in K$ with
+\[(Au,v-u)\ge(f,v-u)\quad(v\in K).\tag{**}\]
+For $\rho>0$ this says $(\rho f-\rho Au+u-u,v-u)\le0$ for every $v\in K$. By Theorem 5.2 this is exactly $u=P_K(\rho f-\rho Au+u)$. Set $Sv=P_K(\rho f-\rho Av+v)$ for $v\in K$. Writing $h=v_1-v_2$ and using Proposition 5.3 gives
+\eqn{|Sv_1-Sv_2|^2&\le |(v_1-v_2)-\rho(Av_1-Av_2)|^2\\
+&=|h|^2-2\rho(Ah,h)+\rho^2|Ah|^2\le(1-2\rho\al+\rho^2 C^2)|h|^2.}
+Choose $0<\rho<2\al/C^2$. Then $k^2=1-2\rho\al+\rho^2 C^2<1$. Since $K$ is closed in $H$, it is complete. Theorem 5.7 gives a unique fixed point.
+
+Assume now that $a$ is symmetric. Then $a$ is itself a scalar product. Indeed, $a(u,u)=(Au,u)\ge\al |u|^2$ and $|a(u,u)|\le |Au|\,|u|\le C|u|^2$, hence
+\[\sqrt\al\,|u|\le a(u,u)^{1/2}\le\sqrt C\,|u|.\]
+The new norm is equivalent to the original one, so $H$ remains complete, $K$ remains closed and $\vp$ is still continuous. Represent $\vp$ in this scalar product by $g\in H$, i.e. $\pr\vp v=a(g,v)$. Problem $(*)$ now reads
+\[a(g-u,v-u)\le0\qquad (v\in K).\tag{***}\]
+This is the projection problem again. The point $u$ is the projection of $g$ onto $K$ in the scalar product $a$. It uniquely minimizes $a(g-v,g-v)^{1/2}$. Squaring and expanding gives
+\[a(g-v,g-v)=a(v,v)-2a(g,v)+a(g,g)=a(v,v)-2\pr\vp v+a(g,g).\]
+The last term is independent of $v$. Subtract it and divide by two to obtain the stated functional.\end{pf}
+\topic{Convexity of the quadratic form}
+For a bilinear form with $a(v,v)\ge0$ for every $v$, the function $f(v)=a(v,v)$ is convex. Indeed, if $0\le\la\le1$, bilinearity in each variable gives
+\eqn{f(\la u+(1-\la)v)&=a(\la u,\la u+(1-\la)v)+a((1-\la)v,\la u+(1-\la)v)\\
+&=\la^2 a(u,u)+\la(1-\la)[a(u,v)+a(v,u)]+(1-\la)^2a(v,v).}
+Since $a(u-v,u-v)\ge0$, we have $a(u,v)+a(v,u)\le a(u,u)+a(v,v)$. Thus the right side is at most
+\[\big[\la^2+\la(1-\la)\big]a(u,u)+\big[\la(1-\la)+(1-\la)^2\big]a(v,v)=\la f(u)+(1-\la)f(v).\]
+\aside{If $a$ is symmetric the mixed sum is $2a(u,v)$. The operator estimates above give both continuity, $|a(u,v)|\le |Au|\,|v|\le C|u|\,|v|$, and positivity through coercivity. Positivity alone suffices for convexity.}
+\begin{ubox}{Corollary 5.8 \quad Lax--Milgram}{pine}
+Let $a$ be a continuous coercive bilinear form on $H$. For every $\vp\in H^*$ there is a unique $u\in H$ with
+\[a(u,v)=\pr\vp v\qquad(v\in H).\]
+If $a$ is symmetric, $u$ is the unique minimizer of $\frac12 a(v,v)-\pr\vp v$ on $H$.
+\end{ubox}
+\begin{pf} Use Theorem 5.6 with $K=H$ and argue as in Corollary 5.4. Substituting $u+v$ and $u-v$ gives the two opposite inequalities. The converse follows by testing the equation on $v-u$. The symmetric case follows from the same theorem.\end{pf}
+\section{Lax--Milgram by the operator method}
+This second proof follows Evans \cite[Section 6.2.1]{evans} and uses his notation.
+\begin{ubox}{Lax--Milgram in operator form}{sea}
+Suppose $B:H\times H\to\R$ is bilinear and $\al,\be>0$ satisfy
+\[|B[u,v]|\le\al\|u\|\|v\|,\qquad \be\|u\|^2\le B[u,u]\quad (u,v\in H).\]
+For each bounded linear functional $f:H\to\R$ there is exactly one $u\in H$ satisfying
+\[B[u,v]=\pr f v\qquad(v\in H).\tag{1}\]
+\end{ubox}
+\begin{pf} \textbf{1.}\enspace  For each fixed $u$, the functional $v\mapsto B[u,v]$ is bounded and linear. By Riesz representation there exists a unique $w\in H$ satisfying
+\[B[u,v]=(w,v)\quad(v\in H).\tag{2}\]
+Write $Au=w$, so
+\[B[u,v]=(Au,v)\quad(u,v\in H).\tag{3}\]
+
+\step{2} For $\la_1,\la_2\in\R$ and $u_1,u_2,v\in H$,
+\eqn{(A(\la_1u_1+\la_2u_2),v)&=B[\la_1u_1+\la_2u_2,v]=\la_1 B[u_1,v]+\la_2 B[u_2,v]\\
+&=\la_1(Au_1,v)+\la_2(Au_2,v)=(\la_1 Au_1+\la_2 Au_2,v).}
+This holds for every $v$, so $A$ is linear. Moreover,
+\[\|Au\|^2=(Au,Au)=B[u,Au]\le\al\|u\|\|Au\|.\]
+Thus $\|Au\|\le\al\|u\|$, and $A$ is bounded.
+
+\step{3} We claim
+\[A\text{ is one-to-one and } R(A)\text{ is closed in }H.\tag{4}\]
+Indeed, $\be\|u\|^2\le B[u,u]=(Au,u)\le\|Au\|\|u\|$ implies $\be\|u\|\le\|Au\|$. In particular $Au=0$ forces $u=0$, so $A$ is injective. Let $w_n=Au_n\to w$ in $H$. Since $(w_n)$ is Cauchy and
+\[\be\|u_n-u_m\|\le\|Au_n-Au_m\|=\|w_n-w_m\|,\]
+$(u_n)$ is Cauchy in $H$ and converges to some $u$. By continuity $Au_n\to Au$. Uniqueness of the limit gives $w=Au\in R(A)$.
+
+\step{4} Next,
+\[R(A)=H.\tag{5}\]
+Otherwise the closed proper subspace $R(A)$ has a nonzero vector $w$ in its orthogonal complement. But $\be\|w\|^2\le B[w,w]=(Aw,w)=0$ since $Aw\in R(A)$, a contradiction.
+
+\step{5} Represent $\pr f v=(w,v)$ by Riesz once more. By (4) and (5) there exists $u$ with $Au=w$. Thus $B[u,v]=(Au,v)=(w,v)=\pr f v$ for every $v\in H$.
+
+\step{6} If $u$ and $\wt u$ both solve (1), subtraction gives $B[u-\wt u,v]=0$ for every $v$. Choosing $v=u-\wt u$ yields $\be\|u-\wt u\|^2\le B[u-\wt u,u-\wt u]=0$, so $u=\wt u$.\end{pf}
+
+
+\section{Hilbert sums and orthonormal bases}
+\begin{ubox}{Definition \quad Hilbert sum}{pine}
+Let $(E_n)_{n\ge1}$ be closed subspaces of $H$. We write $H=\bigoplus_n E_n$ if
+
+(a) the $E_n$ are mutually orthogonal, i.e. $(u,v)=0$ when $u\in E_n$, $v\in E_m$ and $m\ne n$,
+
+(b) the linear span of $\bigcup_{n\ge1}E_n$ is dense in $H$.
+\end{ubox}
+\begin{ubox}{Theorem 5.9 \quad Bessel--Parseval identity}{blueink}
+Suppose $H=\bigoplus_n E_n$. Given $u\in H$, put $u_n=P_{E_n}u$ and $S_n=\sum_{k=1}^n u_k$. Then
+\[S_n\longrightarrow u,\qquad\sum_{k=1}^\oo |u_k|^2=|u|^2.\]
+\end{ubox}
+\begin{ubox}{Lemma 5.1}{berry}
+Let $(u_n)$ be any orthogonal sequence in $H$ with $\sum_{k\ge1}|u_k|^2<\oo$. Then $S_n=\sum_{k=1}^n u_k$ has a limit $S$ and $|S|^2=\sum_{k\ge1}|u_k|^2$.
+\end{ubox}
+\begin{pf} For $m>n$, $|S_m-S_n|^2=\sum_{k=n+1}^m|u_k|^2$. The tails tend to zero, so $(S_n)$ is Cauchy and $S=\lim S_n$ exists. On the other hand,
+\[|S_n|^2=\left(\sum_{k=1}^n u_k,\sum_{j=1}^n u_j\right)=\sum_{k=1}^n |u_k|^2\]
+since all mixed products vanish. Let $n\to\oo$.\end{pf}
+\begin{pf}[Proof of Theorem 5.9]
+Since $u_n=P_{E_n}u$, $(u-u_n,v)=0$ for every $v\in E_n$. In particular, taking $v=u_n$ gives $(u,u_n)=|u_n|^2$. Adding yields
+\[(u,S_n)=\sum_{k=1}^n |u_k|^2=|S_n|^2.\]
+Thus $|S_n|^2\le|u|\,|S_n|$ and $\sum_{k=1}^n|u_k|^2\le |u|^2$. Lemma 5.1 gives $S=\lim S_n$.
+
+First identify $S$ without (b). Let $F$ be the linear span of the $E_n$. We claim $S=P_{\cl F}u$. Indeed, if $v\in E_m$ and $n\ge m$, then
+\[(u-S_n,v)=(u-u_m,v)-\sum_{\substack{1\le k\le n\\ k\ne m}}(u_k,v)=0.\]
+The first term vanishes by Corollary 5.4 and each remaining term by (a). Letting $n\to\oo$ gives $(u-S,v)=0$ on $E_m$, hence by linearity on $F$ and by continuity on $\cl F$. Since $S_n\in F$, we have $S\in\cl F$, proving the claim. With (b), $\cl F=H$, so $S=u$. Pass to the limit in $|S_n|^2=\sum_{k=1}^n|u_k|^2$ to conclude.\end{pf}
+\begin{ubox}{Definition \quad Orthonormal basis}{pine}
+A sequence $(e_n)_{n\ge1}$ is an orthonormal basis (a Hilbert basis, or simply a basis) if $|e_n|=1$, $(e_n,e_m)=0$ for $n\ne m$, and its linear span is dense in $H$.
+\end{ubox}
+\begin{ubox}{Corollary 5.10}{pine}
+For any orthonormal basis $(e_n)$ and every $u\in H$,
+\[u=\sum_{k=1}^\oo(u,e_k)e_k,\qquad |u|^2=\sum_{k=1}^\oo|(u,e_k)|^2.\]
+The first equality means norm convergence of the partial sums. Conversely, for $(\al_k)\in\ell^2$, the series $\sum_{k\ge1}\al_ke_k$ converges to a vector $u$ with $(u,e_k)=\al_k$ for every $k$ and $|u|^2=\sum_k\al_k^2$.
+\end{ubox}
+\begin{pf} Apply Theorem 5.9 to $E_n=\R e_n$ with $P_{E_n}u=(u,e_n)e_n$. In the converse direction apply Lemma 5.1 to $u_k=\al_ke_k$ and take scalar products of the partial sums with $e_k$ before passing to the limit.\end{pf}
+\begin{ubox}{Theorem 5.11}{blueink}
+Every separable Hilbert space admits a finite or countable orthonormal basis.
+\end{ubox}
+\begin{pf} Take a countable dense subset $(v_n)$ and put $F_k=\operatorname{span}\{v_1,\ldots,v_k\}$. These finite-dimensional spaces increase and their union is dense in $H$. Discard zero vectors and skip steps at which $F_k=F_{k-1}$. Choose a unit vector $e_1$ in the first nonzero space. At each strict increase the vector $v_k-P_{F_{k-1}}v_k$ is nonzero and orthogonal to the preceding space. Normalize it to extend the orthonormal basis by one vector. Repetition gives an orthonormal family whose span contains every $F_k$ and is therefore dense in $H$.\end{pf}
+\aside{By Theorem 5.11 and Corollary 5.10, every infinite-dimensional separable Hilbert space is linearly isometric to $\ell^2$ via $u\mapsto((u,e_k))_k$. In dimension $d<\oo$ the corresponding space is $\R^d$.}
+\subsection{Characterization of Hilbert spaces}
+When does a given norm on a vector space $E$ come from a scalar product, i.e. $\|u\|=(u,u)^{1/2}$ for every $u\in E$? We call such a norm a Hilbert norm.
+\begin{ubox}{Theorem 5.12 \quad Fréchet--von Neumann--Jordan}{blueink}
+If $\|\cdot\|$ satisfies the parallelogram law, it is a Hilbert norm.
+\end{ubox}
+\begin{ubox}{Theorem 5.13 \quad Kakutani}{blueink}
+Let $E$ be a normed space with $\dim E\ge3$. If every two-dimensional subspace $F$ admits a projection of norm one, i.e. a bounded linear operator $P:E\to F$ with $Pu=u$ on $F$ and $\|P\|\le1$, then $\|\cdot\|$ is a Hilbert norm.
+\end{ubox}
+\begin{ubox}{Theorem 5.14 \quad de Figueiredo--Karlovitz}{blueink}
+Suppose $\dim E\ge3$. Consider the radial projection onto the unit ball,
+\[Tu=\begin{cases}u&\|u\|\le1,\\ u/\|u\|&\|u\|>1.\end{cases}\]
+If $\|Tu-Tv\|\le\|u-v\|$ for all $u,v\in E$, then $\|\cdot\|$ is a Hilbert norm.
+\end{ubox}
+\begin{ubox}{Theorem 5.15 \quad Lindenstrauss--Tzafriri}{blueink}
+If every closed subspace of a Banach space $E$ has a complement, then $E$ is Hilbertizable, i.e. it admits an equivalent Hilbert norm.
+\end{ubox}
+\begin{ubox}{Theorem 5.16 \quad Minty--Browder}{blueink}
+Let $E$ be a reflexive Banach space. Suppose $A:E\to E^*$ is continuous, possibly nonlinear, and
+\[\pr{Av_1-Av_2}{v_1-v_2}>0\quad(v_1\ne v_2),\qquad
+\lim_{\|v\|\to\oo}\frac{\pr{Av}v}{\|v\|}=\oo.\]
+For every $f\in E^*$ there exists a unique solution $u\in E$ of $Au=f$.
+\end{ubox}
+
+
+\section{Exercises}
+\begin{ubox}{Exercise 5.1 \quad The parallelogram law}{rust}
+\pdfbookmark[2]{Exercise 5.1}{ex-5.1}%
+Suppose the norm of a real vector space $E$ satisfies
+\[\|a+b\|^2+\|a-b\|^2=2(\|a\|^2+\|b\|^2),\qquad a,b\in E.\]
+Set $(u,v)=\frac12(\|u+v\|^2-\|u\|^2-\|v\|^2)$. Check symmetry, the effect of replacing $u$ by $-u$ or $v$ by $2v$, additivity and real homogeneity. Conclude that this is a scalar product with $(u,u)=\|u\|^2$.
+\end{ubox}
+\begin{pf}[Solution] \textbf{1.}\enspace  Symmetry follows by interchanging $u,v$ in the definition. Since $\|-u\|=\|u\|$ and $\|v-u\|=\|u-v\|$, the parallelogram law gives
+\eqn{(-u,v)&=\tfrac12(\|u-v\|^2-\|u\|^2-\|v\|^2)\\
+&=\tfrac12(2\|u\|^2+2\|v\|^2-\|u+v\|^2-\|u\|^2-\|v\|^2)=-(u,v).}
+Next use $a=u+v$, $b=v$. Then $\|u+2v\|^2=2\|u+v\|^2+2\|v\|^2-\|u\|^2$, so
+\eqn{(u,2v)&=\tfrac12(2\|u+v\|^2+2\|v\|^2-\|u\|^2-\|u\|^2-4\|v\|^2)\\
+&=\|u+v\|^2-\|u\|^2-\|v\|^2=2(u,v).}
+
+\step{2} Additivity. We want $(u+v,w)=(u,w)+(v,w)$. The left side is $\tfrac12(\|u+v+w\|^2-\|u+v\|^2-\|w\|^2)$. As suggested, use the law successively with $(a,b)=(u,v),(u+w,v+w),(u+v+w,w)$. This gives
+\eqn{\|u+v\|^2+\|u-v\|^2&=2(\|u\|^2+\|v\|^2),\qquad\qquad\text{(i)}\\
+\|u+v+2w\|^2+\|u-v\|^2&=2(\|u+w\|^2+\|v+w\|^2),\quad\text{(ii)}\\
+\|u+v+2w\|^2+\|u+v\|^2&=2(\|u+v+w\|^2+\|w\|^2).\quad\text{(iii)}}
+Use (ii), then (iii), then (i) on the right side:
+\eqn{(u,w)+(v,w)
+&=\tfrac12(\|u+w\|^2+\|v+w\|^2)-\tfrac12(\|u\|^2+\|v\|^2)-\|w\|^2\\
+&=\tfrac14(\|u+v+2w\|^2+\|u-v\|^2)-\tfrac12(\|u\|^2+\|v\|^2)-\|w\|^2\\
+&=\tfrac12\|u+v+w\|^2-\tfrac12\|w\|^2-\tfrac14\|u+v\|^2+\tfrac14\|u-v\|^2\\
+&\qquad-\tfrac12(\|u\|^2+\|v\|^2)\\
+&=\tfrac12\|u+v+w\|^2-\tfrac12\|w\|^2-\tfrac12\|u+v\|^2=(u+v,w).}
+
+\step{3} Homogeneity. The case $n=1$ is clear. Assuming $(nu,v)=n(u,v)$, additivity yields
+\[((n+1)u,v)=(nu+u,v)=(nu,v)+(u,v)=(n+1)(u,v).\]
+We have $(0,v)=0$ and $(-nu,v)=-(nu,v)=-n(u,v)$, proving the assertion on $\Z$. For $\la=p/q$ with $p\in\Z$, $q\in\N$, $q>0$,
+\[q\big((p/q)u,v\big)=(pu,v)=p(u,v),\qquad\text{hence}\qquad(\la u,v)=\la(u,v).\]
+For $\la\in\R$ choose rationals $\la_k\to\la$. By continuity of the norm in the defining formula,
+\[(\la u,v)=\lim_k(\la_k u,v)=\lim_k\la_k(u,v)=\la(u,v).\]
+
+\step{4} Symmetry, additivity and homogeneity give bilinearity. Finally $(u,u)=\tfrac12(4\|u\|^2-2\|u\|^2)=\|u\|^2\ge0$, with equality exactly for $u=0$. Thus the given norm comes from this scalar product. If $E$ is complete, it is a Hilbert space.\end{pf}
+\begin{ubox}{Exercise 5.2 \quad $\bigstar$ \quad $L^p$ for $p\ne2$}{rust}
+\pdfbookmark[2]{Exercise 5.2}{ex-5.2}%
+Let $\Omega$ be a $\si$-finite measure space and suppose $A\sub\Omega$ is measurable with $0<|A|<|\Omega|$. Prove that the $L^p$ norm fails the parallelogram law for $1\le p\le\oo$, $p\ne2$. Use functions with disjoint supports.
+\end{ubox}
+\begin{pf}[Solution] Since $|\Omega\setminus A|>0$, take a measurable $B\sub\Omega\setminus A$ of finite positive measure. Indeed, intersect $\Omega\setminus A$ with a countable cover by sets of finite measure. At least one intersection has positive measure. Set $u=\chi_A$, $v=\chi_B$.
+\pic{\draw[rounded corners=9pt](-2.7,-.85)rectangle(2.7,.85);\node at (2.31,.53){$\Omega$};
+\draw[draw=pine,fill=pine!13](-1.22,0) ellipse(.84 and .54);\draw[draw=rust,fill=rust!10](1.02,0) ellipse(.64 and .54);
+\node at (-1.22,0){$A$};\node at (1.02,0){$B$};}{On $A$ only $u$ is nonzero and on $B$ only $v$ is nonzero. Thus $|u+v|=|u-v|=\chi_{A\cup B}$ a.e.}
+For $1\le p<\oo$ split the integral into three pieces:
+\[\|u+v\|_p^p=\int_{\Omega\setminus(A\cup B)}0+\int_A|u|^p+\int_B|v|^p=|A|+|B|=\|u-v\|_p^p.\]
+Thus
+\eqn{\|u+v\|_p^2+\|u-v\|_p^2&=2(|A|+|B|)^{2/p},\\
+2(\|u\|_p^2+\|v\|_p^2)&=2(|A|^{2/p}+|B|^{2/p}).}
+To compare these, take $\al,\be>0$, divide by $\be^{2/p}$ and set $x=\al/\be$. Consider
+\[f(x)=(x+1)^{2/p}-x^{2/p}-1,\qquad
+f'(x)=\frac2p\big[(x+1)^{2/p-1}-x^{2/p-1}\big]\quad (x>0).\]
+For $p<2$, $2/p-1>0$, so $f'(x)>0$ and $f(x)>f(0)=0$. Thus $(\al+\be)^{2/p}>\al^{2/p}+\be^{2/p}$. For $p>2$ the derivative is negative and the strict inequality reverses. Set $\al=|A|,\be=|B|$ to conclude in the finite case.
+
+For $p=\oo$, $\|u\|_\oo=\|v\|_\oo=\|u+v\|_\oo=\|u-v\|_\oo=1$. The two sides of the parallelogram law are $2$ and $4$. In all these cases the norm cannot be induced by a scalar product.\end{pf}
+
+
+\chapter[Compact Operators and Spectral Decomposition]{Compact Operators and Spectral Decomposition of Self-Adjoint Compact Operators}
+\section{Definitions, elementary properties and the adjoint}
+Throughout this chapter, unless otherwise specified, $E$ and $F$ are Banach spaces.
+\begin{ubox}{Definition \quad Compact operator}{pine}
+A bounded linear operator $T\in\LL(E,F)$ is compact if $T(B_E)$ has compact closure in the strong topology of $F$, i.e. $\cl{T(B_E)}$ is compact in $F$. Write $K(E,F)$ for this class and $K(E)=K(E,E)$.
+\end{ubox}
+\begin{ubox}{Theorem 6.1}{blueink}
+$K(E,F)$ is a closed linear subspace of $\LL(E,F)$ in the operator norm.
+\end{ubox}
+\begin{pf} Sums and scalar multiples of compact operators are compact, since addition and scalar multiplication are continuous and a finite product of compact sets is compact. Suppose $T_n\in K(E,F)$ and $\|T_n-T\|_{\LL(E,F)}\to0$. Since $F$ is complete, it suffices to cover $T(B_E)$ by finitely many balls of radius $\eps$ for every $\eps>0$.
+
+Choose $n$ such that $\|T_n-T\|<\eps/2$. Compactness gives a finite set of centers $f_i$ with $T_n(B_E)\sub\bigcup_{i\in I} B(f_i,\eps/2)$. Given $x\in B_E$ choose $i$ with $\|T_n x-f_i\|<\eps/2$. Then $\|Tx-f_i\|\le\|T-T_n\|\|x\|+\|T_n x-f_i\|<\eps$. Thus $T(B_E)\sub\bigcup_{i\in I}B(f_i,\eps)$.\end{pf}
+\aside{A metric space is compact if and only if it is complete and totally bounded. Total boundedness passes to the closure.}
+\begin{ubox}{Definition \quad Finite rank}{pine}
+$T\in\LL(E,F)$ has finite rank if its range $R(T)$ is finite-dimensional.
+\end{ubox}
+Every finite-rank operator is compact, since a closed bounded subset of a finite-dimensional normed space is compact.
+\begin{ubox}{Corollary 6.2}{pine}
+If $T_n$ has finite rank and $\|T_n-T\|_{\LL(E,F)}\to0$, then $T\in K(E,F)$.
+\end{ubox}
+\begin{ubox}{Proposition 6.3}{sea}
+Let $E,F,G$ be Banach spaces. If $T\in\LL(E,F)$ and $S\in K(F,G)$, or if $T\in K(E,F)$ and $S\in\LL(F,G)$, then $S\circ T\in K(E,G)$.
+\end{ubox}
+\begin{pf} In the first case $T(B_E)$ is bounded in $F$ and $S$ takes bounded sets into relatively compact sets, by scaling the unit ball. In the second case $S(\cl{T(B_E)})$ is compact by continuity and contains $S(T(B_E))$, hence also its closure.\end{pf}
+\begin{ubox}{Theorem 6.4 \quad Schauder}{blueink}
+For $T\in\LL(E,F)$, $T\in K(E,F)$ if and only if $T^*\in K(F^*,E^*)$.
+\end{ubox}
+\begin{pf} Suppose $T$ is compact. We must show that $T^*(B_{F^*})$ has compact closure in $E^*$. Let $(v_n)$ be a sequence in $B_{F^*}$ and set $K=\cl{T(B_E)}$, a compact metric space. Consider
+\[\HH=\{\vp_n:K\to\R,\ \vp_n(x)=\pr{v_n}x,\ n\ge1\}\sub C(K).\]
+These functions are uniformly bounded since $|\vp_n(x)|\le\|v_n\|\|x\|\le\|x\|\le\|T\|$. Also
+\[|\vp_n(x)-\vp_n(y)|=|\pr{v_n}{x-y}|\le\|x-y\|,\qquad x,y\in K,\]
+so the family is equicontinuous. By Ascoli--Arzelà some subsequence $\vp_{n_k}$ converges uniformly on $K$ to $\vp\in C(K)$. In particular
+\[\sup_{u\in B_E}|\pr{v_{n_k}}{Tu}-\vp(Tu)|\longrightarrow0.\]
+By the definitions of the adjoint and the dual norm,
+\eqn{\|T^*v_{n_k}-T^*v_{n_l}\|_{E^*}
+&=\sup_{\|u\|\le1}|\pr{T^*(v_{n_k}-v_{n_l})}u|\\
+&=\sup_{\|u\|\le1}|\pr{v_{n_k}}{Tu}-\pr{v_{n_l}}{Tu}|\\
+&\le\|\vp_{n_k}-\vp_{n_l}\|_{C(K)}\longrightarrow0.}
+Thus $(T^*v_{n_k})$ converges in $E^*$ by completeness.
+
+Conversely, let $T^*$ be compact. The first part applied to $T^*$ gives $T^{**}\in K(E^{**},F^{**})$. Write $J_E,J_F$ for the canonical isometries. For $x\in E$ and $g\in F^*$,
+\[\pr{T^{**}J_E x}g=\pr{J_E x}{T^*g}=\pr{T^*g}x=\pr g{Tx}=\pr{J_F(Tx)}g.\]
+\pic{\node (e) at (0,1.7){$E$};\node (f) at (3.4,1.7){$F$};
+\node (ee) at (0,0){$E^{**}$};\node (ff) at (3.4,0){$F^{**}$};
+\draw[->](e)--node[above]{$T$}(f);\draw[->](ee)--node[below]{$T^{**}$}(ff);
+\draw[->,pine](e)--node[left]{$J_E$}(ee);\draw[->,pine](f)--node[right]{$J_F$}(ff);}{The two paths agree on every $x\in E$. The vertical maps preserve norms.}
+Identify $E,F$ with $J_E(E),J_F(F)$ respectively. Then $J_F(T(B_E))=T^{**}(J_E(B_E))\sub T^{**}(B_{E^{**}})$ has compact closure in $F^{**}$. Since $J_F(F)$ is complete and hence closed, this closure lies in $J_F(F)$. Pulling it back by the isometry proves compactness in $F$.\end{pf}
+\topic{Weak convergence and compactness}
+If $T\in K(E,F)$ and $u_n\wk u$ in $E$, then $Tu_n\to Tu$ strongly in $F$. Conversely, if $E$ is reflexive and $T\in\LL(E,F)$ sends every weakly convergent sequence to a strongly convergent sequence, then $T$ is compact.
+\begin{pf}[Proof of the forward implication] By Proposition 3.5 and Banach--Steinhaus, $\|u_n\|\le M$ for some $M$ and all $n$. Thus $(Tu_n)$ has a strongly convergent subsequence $Tu_{n_k}\to v$ in $F$. To identify $v$, fix $g\in F^*$. The map $x\mapsto\pr g{Tx}$ belongs to $E^*$ since
+\[|\pr{T^*g}x|=|\pr g{Tx}|\le\|g\|\|Tx\|\le\|T\|\|g\|\|x\|.\]
+Hence
+\[\pr g{Tu_{n_k}}=\pr{T^*g}{u_{n_k}}\longrightarrow\pr{T^*g}u=\pr g{Tu}.\]
+Strong convergence also gives $\pr g{Tu_{n_k}}\to\pr g v$. Uniqueness of the weak limit yields $v=Tu$. If $Tu_n$ did not converge strongly to $Tu$, some subsequence would satisfy $\|Tu_{n_j}-Tu\|\ge\eps>0$ for every $j$. But $u_{n_j}\wk u$, so the preceding argument gives a further subsequence converging in image norm to $Tu$, a contradiction.\end{pf}
+
+\section{The Riesz--Fredholm theory}
+\begin{ubox}{Lemma 6.1 \quad Riesz's lemma}{berry}
+Let $M$ be a proper closed linear subspace of a normed space $E$. For each $\eps>0$ there is $u\in E$ with $\|u\|=1$ and $\dist(u,M)\ge1-\eps$.
+\end{ubox}
+\begin{pf} It suffices to take $0<\eps<1$. Choose $v\in E\setminus M$. Since $M$ is closed, $d=\dist(v,M)>0$. Choose $m_0\in M$ such that $d\le\|v-m_0\|\le d/(1-\eps)$ and let $u=(v-m_0)/\|v-m_0\|$. For $m\in M$,
+\[\|u-m\|=\frac{\|v-(m_0+\|v-m_0\|m)\|}{\|v-m_0\|}\ge\frac d{\|v-m_0\|}\ge1-\eps,\]
+because $m_0+\|v-m_0\|m\in M$. Also $\|u\|=1$.\end{pf}
+\pic{\draw[pine,fill=pine!5](-1.5,-.4)--(2.4,-.4)--(3.4,.4)--(-.5,.4)--cycle;
+\node at (2.31,.04){$M$};\draw[->,rust](0,0)node[below]{$m_0$}--(1.11,1.86)node[above]{$v$};
+\draw[->,blueink](4.35,.86)--node[above]{$\div\|v-m_0\|$}(6.55,.86);
+\begin{scope}[xshift=8cm]\draw[pine,fill=pine!5](-1.25,-.4)--(1.65,-.4)--(2.65,.4)--(-.25,.4)--cycle;
+\node at (1.64,.04){$M$};\draw[->,rust](0,0)node[below]{$0$}--(.67,1.12)node[above]{$u$};\end{scope}}{Translate by $-m_0$ and normalize. No orthogonal projection is assumed.}
+\aside{If $M$ is finite-dimensional, or more generally reflexive, a nearest point exists and one can take $\eps=0$ in Lemma 6.1.}
+\begin{ubox}{Theorem 6.5 \quad Riesz}{blueink}
+If the closed unit ball $B_E$ of a normed space $E$ is compact, then $E$ is finite-dimensional.
+\end{ubox}
+\begin{pf} Otherwise choose a strictly increasing sequence of finite-dimensional subspaces $E_0\subsetneq E_1\subsetneq\cdots$. Each is closed. Apply Lemma 6.1 in $E_n$ to $E_{n-1}$ to get $u_n\in E_n$ with $\|u_n\|=1$ and $\dist(u_n,E_{n-1})\ge1/2$. For $m<n$, $u_m\in E_{n-1}$, so $\|u_n-u_m\|\ge1/2$. The sequence has no convergent subsequence, contradicting compactness of $B_E$.\end{pf}
+
+
+\begin{ubox}{Theorem 6.6 \quad Fredholm alternative}{blueink}
+Let $T\in K(E)$. Then
+
+(a) $N(I-T)$ is finite-dimensional.
+
+(b) $R(I-T)$ is closed and $R(I-T)=N(I-T^*)^\perp$.
+
+(c) $N(I-T)=\{0\}$ if and only if $R(I-T)=E$.
+
+(d) $\dim N(I-T)=\dim N(I-T^*)$.
+\end{ubox}
+\topic{$\bigstar\ \bigstar\ \bigstar$ \quad Solvability of $u-Tu=f$}
+Either $u-Tu=f$ has a unique solution for every $f\in E$, or the homogeneous equation $u-Tu=0$ has $n>0$ linearly independent solutions forming a basis of its solution space. In the latter case the inhomogeneous equation is solvable precisely when $f$ satisfies $n$ orthogonality conditions:
+\[f\in N(I-T^*)^\perp,\qquad\text{i.e.}\quad \pr{g_j}f=0\quad(1\le j\le n),\]
+where $g_1,\dots,g_n$ form a basis of $N(I-T^*)$.
+\aside{Part (c) is familiar in finite dimensions. For a linear operator from a finite-dimensional space into itself, injectivity and surjectivity are equivalent. In infinite dimensions a general bounded operator can be injective without being surjective, or surjective without being injective.}
+\begin{pf} \textbf{(a) The kernel.} Let $E_1=N(I-T)$. If $x\in B_{E_1}$, then $(I-T)x=0$ and $\|x\|\le1$, so $x=Tx\in T(B_E)$. Thus $B_{E_1}\sub T(B_E)\sub\cl{T(B_E)}$. As $E_1$ is the kernel of a continuous operator, its closed unit ball is closed in $E$. Hence this ball is a closed subset of a compact set and is compact.
+
+\aside{To see the last step, suppose $K$ is compact and $A$ is closed in $K$. Write a relative open cover of $A$ as $(U_\al\cap A)_\al$, with $U_\al$ open in $K$. Then $(U_\al)_\al$ together with $K\setminus A$ covers $K$. From a finite subcover of $K$ discard $K\setminus A$ and restrict the remaining sets to $A$. They still cover $A$.}
+
+Theorem 6.5 now shows that $E_1$ is finite-dimensional.
+
+\textbf{(b) Closedness of the range.} Suppose $f_n=u_n-Tu_n\to f$. We want $f\in R(I-T)$. Put $d_n=\dist(u_n,N(I-T))$. By finite dimensionality, choose $v_n\in N(I-T)$ with $d_n=\|u_n-v_n\|$. Indeed, a minimizing sequence in the kernel is bounded by the triangle inequality and has a convergent subsequence there. As $v_n=Tv_n$,
+\[f_n=(u_n-v_n)-T(u_n-v_n).\tag{*}\]
+
+We claim $\|u_n-v_n\|$ remains bounded. Otherwise, along a subsequence $d_{n_k}\to\oo$. For these indices put $w_{n_k}=(u_{n_k}-v_{n_k})/d_{n_k}$. Equation $(*)$ gives $w_{n_k}-Tw_{n_k}=f_{n_k}/d_{n_k}\to0$. Since $\|w_{n_k}\|=1$, compactness gives a further subsequence, still denoted by $n_k$, with $Tw_{n_k}\to z$. Therefore $w_{n_k}\to z$ and $z=Tz$, so $\dist(w_{n_k},N(I-T))\to0$. But the kernel is linear and contains $v_{n_k}$, whence
+\[\dist(w_{n_k},N(I-T))=\frac{\dist(u_{n_k},N(I-T))}{\|u_{n_k}-v_{n_k}\|}=1.\]
+This contradiction proves boundedness. Now take a subsequence such that $T(u_{n_k}-v_{n_k})\to\ell$. From $(*)$ we have $u_{n_k}-v_{n_k}\to f+\ell=g$. By continuity $g-Tg=f$, and the range is closed. Theorem 2.19 gives
+\[R(I-T)=N(I-T^*)^\perp,\qquad R(I-T^*)=N(I-T)^\perp.\]
+\aside{For a bounded linear operator $A$ between Banach spaces, the closed range theorem identifies closedness of $R(A)$ with each of $R(A)=N(A^*)^\perp$ and $R(A^*)=N(A)^\perp$. The first annihilator is taken in the original target space.}
+
+\textbf{(c) Injectivity implies surjectivity.} Assume $N(I-T)=\{0\}$ but $E_1=R(I-T)\ne E$ (we now use $E_1$ for the range). By (b), $E_1$ is closed and is itself a Banach space. We check the steps in the construction of the descending chain.
+
+\step{1} Why is $T(E_1)\sub E_1$? If $y=(I-T)x$, then
+\[Ty=T(x-Tx)=Tx-T^2x=(I-T)(Tx)\in R(I-T)=E_1.\]
+
+\step{2} Why is $T|_{E_1}$ compact? Every bounded set $B\sub E_1$ is bounded in $E$, so $\cl{T(B)}$ is compact in $E$. Since $T(B)\sub E_1$ and $E_1$ is closed, this closure lies in $E_1$ and is compact there. Thus $T|_{E_1}\in K(E_1)$.
+
+\step{3} Why is $E_2=(I-T)(E_1)$ closed? Apply (b) to the compact restriction $T|_{E_1}:E_1\to E_1$. Its corresponding range $R(I-T|_{E_1})=E_2$ is closed in $E_1$, hence in $E$.
+
+\step{4} Why is $E_2\ne E_1$? If $E_2=E_1$, then for every $y\in E$, $(I-T)y\in E_1=E_2$ gives $z\in E_1$ with $(I-T)z=(I-T)y$. Thus $z-y\in N(I-T)=\{0\}$, so $y=z\in E_1$. This contradicts $E_1\ne E$.
+
+Put $E_0=E$ and $E_n=(I-T)^n(E)$. Repeating these steps on each closed invariant subspace gives
+\[E_0\supsetneq E_1\supsetneq E_2\supsetneq\cdots.\]
+In particular equality at any stage would, by injectivity, give equality at the preceding stage. By Riesz's lemma choose $u_n\in E_n$ with $\|u_n\|=1$ and $\dist(u_n,E_{n+1})\ge1/2$. For $n>m$ write
+\[Tu_n-Tu_m=\underbrace{-(u_n-Tu_n)}_{\in E_{n+1}}+
+\underbrace{(u_m-Tu_m)}_{\in E_{m+1}}+\underbrace{u_n}_{\in E_n}-u_m.\]
+The first three terms belong to $E_{m+1}$ because $E_{n+1}\sub E_n\sub E_{m+1}$. Hence $\|Tu_n-Tu_m\|\ge\dist(u_m,E_{m+1})\ge1/2$. This contradicts compactness of $T$, so $R(I-T)=E$.
+
+\textbf{Surjectivity implies injectivity.} If $R(I-T)=E$, then $N(I-T^*)=R(I-T)^\perp=\{0\}$. By Theorem 6.4, $T^*\in K(E^*)$. Apply the preceding implication to $T^*$ to obtain $R(I-T^*)=E^*$. Hence $N(I-T)=R(I-T^*)^\perp=\{0\}$ by Corollary 2.18.
+
+\textbf{(d) Equality of dimensions.} Put $d=\dim N(I-T)$ and $d^*=\dim N(I-T^*)$. Both are finite by (a) and Schauder's theorem. First we show that $d^*\le d$. Suppose instead that $d<d^*$. The finite-dimensional space $N(I-T)$ has a complement, so there is a continuous projection $P:E\to N(I-T)$. By (b) the range $R(I-T)$ is closed and has codimension $d^*$, since $(E/R(I-T))^*$ identifies with $N(I-T^*)$. Thus it admits a complement $F$ of dimension $d^*$:
+\[E=R(I-T)\oplus F.\]
+As $d<d^*$, choose a linear map $\La:N(I-T)\to F$ that is injective but not surjective. Let $S=T+\La\circ P$. The second summand is bounded and of finite rank, so $S\in K(E)$.
+
+We claim $N(I-S)=\{0\}$. If $0=u-Su=(u-Tu)-\La Pu$, uniqueness of the decomposition in $R(I-T)\oplus F$ gives $u-Tu=0$ and $\La Pu=0$. Now $u\in N(I-T)$ implies $Pu=u$, so $\La u=0$ and injectivity gives $u=0$. Part (c) applied to $S$ gives $R(I-S)=E$.
+
+Choose $f\in F\setminus R(\La)$. If $u-Su=f$, then $(u-Tu)-\La Pu=f\in F$. Comparing components gives $u-Tu=0$ and $-\La Pu=f$. Again $Pu=u$, whence $f=-\La u\in R(\La)$, a contradiction. Thus $d^*\le d$.
+
+Applying this inequality to $T^*$ yields
+\[\dim N(I-T^{**})\le\dim N(I-T^*)\le\dim N(I-T).\]
+Finally, $J_E(N(I-T))\sub N(I-T^{**})$. Indeed, if $Tx=x$, then for every $f\in E^*$,
+\eqn{\pr{(I-T^{**})J_E x}f
+&=\pr{J_E x}f-\pr{J_E x}{T^*f}=f(x)-(T^*f)(x)\\
+&=f(x)-f(Tx)=f(x)-f(x)=0.}
+Since $J_E$ is injective, $\dim N(I-T)\le\dim N(I-T^{**})$. The inequalities are therefore equalities and $d=d^*$.\end{pf}
+
+\section{The spectrum of a compact operator}
+\begin{ubox}{Definition \quad Resolvent set, spectrum and point spectrum}{pine}
+Let $T\in\LL(E)$, with real scalars. The resolvent set is
+\[\rho(T)=\{\la\in\R:T-\la I\text{ is bijective from }E\text{ onto }E\}.\]
+Its complement $\si(T)=\R\setminus\rho(T)$ is the spectrum. A real number $\la$ is an eigenvalue if $N(T-\la I)\ne\{0\}$, and $N(T-\la I)$ is its eigenspace. The set of eigenvalues $EV(T)=\si_p(T)$ is the point spectrum.
+\end{ubox}
+If $\la\in\rho(T)$, then $(T-\la I)^{-1}\in\LL(E)$ by the Banach inverse operator theorem.
+\aside{Clearly $EV(T)\sub\si(T)$. Equality holds in finite dimensions. In general the inclusion can be strict, since $N(T-\la I)=\{0\}$ and $R(T-\la I)\ne E$ may hold simultaneously. Such a $\la$ lies in the spectrum but is not an eigenvalue.}
+\begin{ubox}{Proposition 6.7}{sea}
+The spectrum $\si(T)$ of a bounded linear operator $T$ is compact and satisfies
+\[\si(T)\sub[-\|T\|,+\|T\|].\]
+\end{ubox}
+
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{10pt}
+\bibitem{brezis} H. Brezis, \href{https://doi.org/10.1007/978-0-387-70914-7}{\emph{Functional Analysis, Sobolev Spaces and Partial Differential Equations}}. Universitext, Springer, New York, 2011. Chapters 1--6 and selected exercises.
+\bibitem{zhang} G. Zhang and Y. Lin, \emph{Fanhan Fenxi Jiangyi} [Lectures on Functional Analysis], vol.~I. Peking University Press, Beijing. In Chinese.
+\bibitem{measure} L. C. Evans and R. F. Gariepy, \emph{Measure Theory and Fine Properties of Functions}. Revised edition, CRC Press, 2015. Chapter 1.
+\bibitem{shapiro} J. H. Shapiro, \href{https://users.math.msu.edu/users/shapiro/pubvit/Downloads/ArzNotes/ArzNotes.pdf}{\emph{The Arzela--Ascoli Theorem}}. Math 829, Michigan State University, spring 1999. Section 2, pp.~2--3.
+\bibitem{evans} L. C. Evans, \emph{Partial Differential Equations}. Second edition, Graduate Studies in Mathematics, vol.~19, American Mathematical Society, Providence, RI, 2010. Section 6.2.1.
+\end{thebibliography}
+
+
+\par\vfill{\color{pine}\rule{28mm}{.55pt}\par}
+{\small\textbf{\color{pine}Cover image.} \emph{Leap Year}.\par}
+\end{document}
