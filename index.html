@@ -168,6 +168,13 @@ footer{border-top:1px solid var(--line);background:#f2f6f9}
     .identity h1 span { white-space: nowrap; }
     .identity .name-zh { font: 400 .80em/1 "Jiaxin Signature", "Kaiti SC", KaiTi, serif; letter-spacing: 0; }
     .identity .portrait { object-position: 50% 20%; }
+    #publications .entry-meta { min-width: 4.75rem; }
+    #publications .entry-meta strong {
+      display: inline-block;
+      min-width: 2em;
+      color: var(--accent);
+      font-weight: 600;
+    }
     #publications .entry {
       grid-template-columns: max-content minmax(0, 1fr);
       column-gap: 2rem;
@@ -525,6 +532,14 @@ footer{border-top:1px solid var(--line);background:#f2f6f9}
   <footer><div class="wrap footer-inner"><span>© <span id="copyright-year"></span> Jiaxin Liu</span></div></footer>
   <script>
     (() => {
+      // New publications are inserted at the top. Number from the oldest up.
+      const publications = document.querySelectorAll('#publications .entry-meta');
+      publications.forEach((meta, index) => {
+        const number = document.createElement('strong');
+        number.textContent = '[' + (publications.length - index) + ']';
+        meta.prepend(number, ' ');
+      });
+
       const yearLabel = document.getElementById('copyright-year');
       function updateYear() {
         const now = new Date();
